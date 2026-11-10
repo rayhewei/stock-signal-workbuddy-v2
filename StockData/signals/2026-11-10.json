@@ -1,6 +1,6 @@
 {
   "session": "postclose",
-  "generated_at_utc": "2026-11-10T09:12:32+00:00",
+  "generated_at_utc": "2026-11-10T09:17:35+00:00",
   "trading_day_et": "2026-11-10",
   "new_signals": 0,
   "tracked": 11,
@@ -88,11 +88,11 @@
       "direction": 0,
       "stance": "flat",
       "is_new": false,
-      "price": 190.29,
-      "change_pct": 0.0016,
-      "target_price": 190.29,
+      "price": 190.32,
+      "change_pct": 0.0002,
+      "target_price": 190.32,
       "target_pct": 0.15,
-      "stop_price": 190.29,
+      "stop_price": 190.32,
       "atr_pct": 0.0362,
       "strategy": "rsi_reversal",
       "params": {
@@ -215,7 +215,7 @@
       "roc21": -0.4425,
       "note": "unvalidated: research gates not fully met",
       "session": "postclose",
-      "quote_session": "regular",
+      "quote_session": "extended",
       "market_status": "Pre-Market"
     },
     {
@@ -300,8 +300,5 @@
       "market_status": "Pre-Market"
     }
   ],
-  "health": {
-    "AA": "quote:RuntimeError|cached_quote",
-    "AAP": "quote:RuntimeError|cached_quote"
-  }
+  "health": {}
 }
