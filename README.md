@@ -84,13 +84,23 @@ the registry records the gate values used, so the choice is always visible.
 
 Set in **Settings → Secrets and variables → Actions**:
 
-| Secret | Value |
-|---|---|
-| `SLACK_BOT_TOKEN` | bot token (`xoxb-…`) with `chat:write` |
-| `SLACK_CHANNEL_ID` | channel ID (`C…`) the bot has been invited to |
+| Secret | Required | Value |
+|---|---|---|
+| `SLACK_BOT_TOKEN` | yes | bot token (`xoxb-…`) with `chat:write` |
+| `SLACK_CHANNEL_ID` | optional | channel ID (`C…`) |
+| `SLACK_CHANNEL_NAME` | optional | channel name, e.g. `stock-signals` |
 
-The bot must be a member of the channel. With only `chat:write` it cannot list or join
-channels, so the ID must be supplied explicitly.
+**The bot must be invited to the target channel** — Slack refuses posts from
+non-members (`not_in_channel`). With only `chat:write` the token cannot list or create
+channels, but Slack *does* resolve channel names server-side, so no ID is needed:
+
+1. In Slack, create `#stock-signals` (or pick an existing channel).
+2. Run `/invite @stocksignalworkbuddyv` in that channel.
+3. Leave `SLACK_CHANNEL_ID` unset. The default destination is `#stock-signals`.
+
+If you prefer an exact destination, set `SLACK_CHANNEL_ID` instead. Setting either one
+is enough; a wrong or missing destination fails the run with a message naming the fix,
+while the signal is still written to `StockData/signals/` so nothing is lost.
 
 ## Repository layout
 

@@ -71,10 +71,26 @@ def list_channels(limit: int = 200) -> list[dict[str, Any]]:
 
 
 def ensure_channel(preferred_name: str = "stock-signals") -> str:
-    """Resolve the target channel, creating and joining it if necessary."""
+    """Resolve a destination channel for chat.postMessage.
+
+    Order of preference:
+      1. SLACK_CHANNEL_ID  - exact ID, always correct if the bot is a member.
+      2. SLACK_CHANNEL_NAME / preferred_name - Slack resolves names server-side,
+         so no ID or scope is required. This is the low-friction path: invite the
+         bot to the channel and it just works.
+      3. conversations.list, if the token happens to carry channels:read.
+
+    The final fallback deliberately returns a name rather than raising, because a
+    name-based post is still attempted and produces a precise error if the bot is
+    not a member. Failing late with a good message beats failing early with a guess.
+    """
     env_id = os.environ.get("SLACK_CHANNEL_ID", "").strip()
     if env_id:
         return env_id
+
+    env_name = os.environ.get("SLACK_CHANNEL_NAME", "").strip()
+    if env_name:
+        return env_name if env_name.startswith("#") else f"#{env_name}"
 
     channels = list_channels()
     for ch in channels:
@@ -84,23 +100,23 @@ def ensure_channel(preferred_name: str = "stock-signals") -> str:
                 _call("conversations.join", {"channel": cid})
             return cid
 
-    created = _call("conversations.create", {"name": preferred_name, "is_private": False})
-    if created.get("ok"):
-        return created["channel"]["id"]
-
-    # Private channels cannot be listed without membership; try to find any
-    # channel the bot already belongs to as a last resort.
-    for ch in channels:
-        if ch.get("is_member"):
-            return ch["id"]
-    raise RuntimeError(f"cannot resolve or create Slack channel '{preferred_name}': {created.get('error')}")
+    # Name-based addressing: no scope needed, Slack resolves it.
+    return f"#{preferred_name}"
 
 
 def post_message(channel: str, text: str, blocks: list[dict] | None = None) -> dict[str, Any]:
     payload: dict[str, Any] = {"channel": channel, "text": text, "unfurl_links": False, "unfurl_media": False}
     if blocks:
         payload["blocks"] = blocks
-    return _call("chat.postMessage", payload)
+    resp = _call("chat.postMessage", payload)
+    if not resp.get("ok"):
+        err = resp.get("error")
+        if err in {"not_in_channel", "channel_not_found"}:
+            raise RuntimeError(
+                f"Slack cannot post to '{channel}' ({err}). Invite the bot to the channel: "
+                f"/invite @<your-bot-name> in that channel, or set the SLACK_CHANNEL_ID secret."
+            )
+    return resp
 
 
 # --------------------------------------------------------------------------- #
