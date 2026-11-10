@@ -236,6 +236,13 @@
         "yahoo"
       ],
       "updated_at_utc": "2026-11-10T08:51:58+00:00"
+    },
+    "MARA": {
+      "rows": 1470,
+      "first": "2021-01-04",
+      "last": "2026-11-09",
+      "spine": "scout_ingest",
+      "note": "promoted by Scout; manifest entry backfilled"
     }
   },
   "generated_at_utc": "2026-11-10T08:51:58+00:00"
