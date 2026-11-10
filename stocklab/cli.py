@@ -1,0 +1,172 @@
+"""Command line interface. Every GitHub Actions workflow calls this."""
+from __future__ import annotations
+
+import argparse
+import json
+import sys
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+from . import evolution, paths, research, signals, sources, store, universe
+
+
+def cmd_ingest(args: argparse.Namespace) -> dict[str, Any]:
+    settings = research.load_settings()
+    syms = args.symbols or universe.active_symbols()
+    start = settings.get("start_date", "2021-01-01")
+    paths.ensure_dirs()
+    ok, failed = {}, {}
+    for s in syms:
+        try:
+            df, meta = sources.fetch_daily(s, start)
+            store.write_daily(s, df, meta)
+            ok[s] = {"rows": len(df), "last": meta["last"], "spine": meta["spine"]}
+            store.log_line(f"ingest {s}: {len(df)} bars -> {meta['last']} (spine={meta['spine']})")
+        except Exception as exc:  # noqa: BLE001
+            failed[s] = f"{type(exc).__name__}: {exc}"
+            store.log_line(f"ingest {s}: FAILED {exc}")
+        if args.with_quotes:
+            try:
+                store.write_quote(s, sources.fetch_nasdaq_quote(s))
+            except Exception as exc:  # noqa: BLE001
+                store.log_line(f"quote {s}: {type(exc).__name__}")
+    return {"ok": ok, "failed": failed}
+
+
+def cmd_verify(args: argparse.Namespace) -> dict[str, Any]:
+    """Data integrity gate. A bad bar silently poisons every downstream decision."""
+    syms = args.symbols or store.available_symbols()
+    report: dict[str, Any] = {}
+    for s in syms:
+        df = store.read_daily(s)
+        if df.empty:
+            report[s] = {"status": "missing"}
+            continue
+        ret = df["adj_close"].pct_change()
+        gaps = df["date"].diff().dt.days
+        issues = []
+        if df["date"].duplicated().any():
+            issues.append("duplicate_dates")
+        if (ret.abs() > 0.6).any():
+            issues.append(f"extreme_bar:{ret.abs().max():.2f}")
+        if (df[["open", "high", "low", "close"]] <= 0).any().any():
+            issues.append("non_positive_price")
+        if ((df["high"] < df["low"])).sum() > 0:
+            issues.append("high_below_low")
+        if gaps.max() > 10:
+            issues.append(f"gap_days:{int(gaps.max())}")
+        report[s] = {
+            "status": "ok" if not issues else "warn",
+            "rows": int(len(df)),
+            "first": df["date"].iloc[0].date().isoformat(),
+            "last": df["date"].iloc[-1].date().isoformat(),
+            "max_abs_daily_return": round(float(ret.abs().max()), 4),
+            "issues": issues,
+        }
+    bad = {k: v for k, v in report.items() if v.get("status") != "ok"}
+    store.log_line(f"verify: {len(report) - len(bad)}/{len(report)} clean")
+    for k, v in bad.items():
+        store.log_line(f"  {k}: {v.get('issues')}")
+    return report
+
+
+def cmd_research(args: argparse.Namespace) -> dict[str, Any]:
+    settings = research.load_settings()
+    syms = args.symbols or universe.active_symbols()
+    results = research.research_all(syms, settings)
+    reg = research.build_registry(results)
+    store.write_registry(reg)
+    paths.ensure_dirs()
+    out = paths.REPORT_DIR / "research_latest.json"
+    out.write_text(json.dumps(results, indent=2, default=str), encoding="utf-8")
+    qualified = [s for s, r in results.items() if r.get("qualified")]
+    store.log_line(f"research: {len(qualified)}/{len(results)} qualified -> {sorted(qualified)}")
+    return {"qualified": qualified, "results": results}
+
+
+def cmd_signal(args: argparse.Namespace) -> dict[str, Any]:
+    settings = research.load_settings()
+    if getattr(args, "guard", False):
+        from . import timeguard
+
+        ok, reason = timeguard.guard(args.session)
+        store.log_line(f"guard[{args.session}]: {reason}")
+        if not ok:
+            return {"skipped": True, "reason": reason, "session": args.session}
+    return signals.run(args.session, settings, refresh=not args.no_refresh, dry_run=args.dry_run)
+
+
+def cmd_evolve(args: argparse.Namespace) -> dict[str, Any]:
+    settings = research.load_settings()
+    out = evolution.run(settings)
+    paths.ensure_dirs()
+    (paths.REPORT_DIR / "evolution_latest.json").write_text(json.dumps(out, indent=2, default=str), encoding="utf-8")
+    return out
+
+
+def cmd_status(args: argparse.Namespace) -> dict[str, Any]:
+    reg = store.read_registry()
+    man = store.read_manifest()
+    rows = []
+    for sym, e in (reg.get("symbols") or {}).items():
+        oos = e.get("oos") or {}
+        rows.append(
+            {
+                "symbol": sym,
+                "status": e.get("status"),
+                "strategy": e.get("strategy"),
+                "oos_precision": oos.get("precision"),
+                "n": oos.get("n"),
+                "wilson_lb": oos.get("wilson_lb"),
+                "lift": e.get("lift"),
+                "verdict": e.get("verdict"),
+            }
+        )
+    df = pd.DataFrame(rows).sort_values("symbol") if rows else pd.DataFrame()
+    if not df.empty:
+        print(df.to_string(index=False))
+    print(f"\ndataset freshness: {len(man.get('symbols', {}))} symbols in manifest")
+    return {"symbols": rows}
+
+
+def main(argv: list[str] | None = None) -> int:
+    p = argparse.ArgumentParser(prog="stocklab", description="US equity signal research and monitoring")
+    sub = p.add_subparsers(dest="cmd", required=True)
+
+    pi = sub.add_parser("ingest", help="download daily history + quotes")
+    pi.add_argument("--symbols", nargs="*")
+    pi.add_argument("--with-quotes", action="store_true")
+    pi.set_defaults(func=cmd_ingest)
+
+    pv = sub.add_parser("verify", help="data integrity checks")
+    pv.add_argument("--symbols", nargs="*")
+    pv.set_defaults(func=cmd_verify)
+
+    pr = sub.add_parser("research", help="run walk-forward strategy research")
+    pr.add_argument("--symbols", nargs="*")
+    pr.set_defaults(func=cmd_research)
+
+    ps = sub.add_parser("signal", help="generate and send signals")
+    ps.add_argument("--session", choices=["preclose", "postclose"], required=True)
+    ps.add_argument("--dry-run", action="store_true")
+    ps.add_argument("--no-refresh", action="store_true")
+    ps.add_argument("--guard", action="store_true", help="exit unless the exchange clock is at the target time")
+    ps.set_defaults(func=cmd_signal)
+
+    pe = sub.add_parser("evolve", help="audit live performance and scout new symbols")
+    pe.set_defaults(func=cmd_evolve)
+
+    pst = sub.add_parser("status", help="show registry")
+    pst.set_defaults(func=cmd_status)
+
+    args = p.parse_args(argv)
+    result = args.func(args)
+    if args.cmd in {"ingest", "verify", "simulate"}:
+        print(json.dumps(result, indent=2, default=str)[:3000])
+    return 0
+
+
+if __name__ == "__main__":
+    sys.exit(main())

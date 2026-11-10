@@ -1,0 +1,253 @@
+"""Live signal generation for the pre-close and post-close runs.
+
+Semantics of each run:
+  * preclose  - executed ~15:00 ET. The current session is still open, so the
+                latest daily bar does not exist yet. We synthesise a provisional
+                bar from the live quote and ask: "if the session closed here,
+                would a new stance trigger?" This is precisely the decision a
+                trader faces an hour before the bell.
+  * postclose - executed ~17:00 ET. The regular session bar is final, and the
+                extended session is live. We ingest the settled bar and prefer
+                the after-hours price for the reference level.
+
+A signal only fires on a *stance transition* on the latest bar, so the same trend
+is not re-announced every day. Existing stances are still reported as context.
+"""
+from __future__ import annotations
+
+import datetime as dt
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+from . import indicators, sources, store, strategies
+from .research import load_settings
+
+ET = dt.timezone(dt.timedelta(hours=-5))
+
+
+def _today_et() -> dt.date:
+    return dt.datetime.now(dt.timezone.utc).astimezone(ET).date()
+
+
+def _live_price(quote: dict[str, Any] | None, prefer_extended: bool) -> dict[str, Any]:
+    """Pick the most relevant reference price from a Nasdaq quote payload."""
+    out = {"price": np.nan, "change_pct": np.nan, "as_of": None, "session": "none", "status": None}
+    if not quote:
+        return out
+    out["status"] = quote.get("market_status")
+    reg = quote.get("regular") or {}
+    ext = quote.get("extended") or {}
+    use_ext = prefer_extended and ext.get("last")
+    src = ext if use_ext else reg
+    if src.get("last"):
+        out.update(
+            price=float(src["last"]),
+            change_pct=float(src.get("change_pct", np.nan)),
+            as_of=src.get("as_of"),
+            session="extended" if use_ext else "regular",
+        )
+    return out
+
+
+def live_frame(daily: pd.DataFrame, price: float, day: dt.date) -> pd.DataFrame:
+    """Append today's provisional bar using the live price.
+
+    A flat bar (open=high=low=close) would zero out range, gap and volatility
+    features and blind half the strategy library. Instead we anchor the open at
+    the prior close, which preserves the two quantities that actually matter
+    intraday: today's return and the true range so far.
+    """
+    df = daily.copy()
+    today = pd.Timestamp(day)
+    if df.empty:
+        return df
+    if df["date"].iloc[-1] == today:
+        prev_close = float(df["close"].iloc[-2]) if len(df) > 1 else price
+        df.loc[df.index[-1], "close"] = price
+        df.loc[df.index[-1], "adj_close"] = price
+        df.loc[df.index[-1], "high"] = max(price, float(df.loc[df.index[-1], "open"]))
+        df.loc[df.index[-1], "low"] = min(price, float(df.loc[df.index[-1], "low"]))
+        return df
+    prev_close = float(df["close"].iloc[-1])
+    ref_open = prev_close if np.isfinite(prev_close) else price
+    new_row = {
+        "date": today,
+        "open": ref_open,
+        "high": max(ref_open, price),
+        "low": min(ref_open, price),
+        "close": price,
+        "volume": np.nan,
+        "adj_close": price,
+    }
+    return pd.concat([df, pd.DataFrame([new_row])], ignore_index=True)
+
+
+def _ensure_today_bar(df: pd.DataFrame, symbol: str, day: dt.date, session: str) -> pd.DataFrame:
+    """Post-close: pull the settled bar. Pre-close: leave it to live_frame."""
+    if session != "postclose" or df.empty:
+        return df
+    if df["date"].iloc[-1] == pd.Timestamp(day):
+        return df
+    bar = sources.fetch_today_bar(symbol, day)
+    if not bar:
+        return df
+    return pd.concat([df, pd.DataFrame([bar])], ignore_index=True)
+
+
+def evaluate_entry(symbol: str, entry: dict[str, Any], df: pd.DataFrame, price: float, change_pct: float) -> dict[str, Any] | None:
+    """Compute the current stance and whether it just flipped."""
+    if df.empty or len(df) < 260:
+        return None
+    feats = indicators.build_features(df)
+    try:
+        sig = strategies.signal_for(entry["strategy"], entry["params"], feats)
+    except Exception as exc:  # noqa: BLE001
+        store.log_line(f"{symbol}: signal error {exc}")
+        return None
+    if len(sig) < 2:
+        return None
+    last, prev = float(sig.iloc[-1]), float(sig.iloc[-2])
+    direction = int(last)
+    # Only VALIDATED rules may raise an alert. A watch-tier rule that has not
+    # cleared the gates is still shown for context, but never as a new signal -
+    # otherwise a 28%-precision rule would page you like a 75% one.
+    validated = entry.get("status") == "active"
+    is_new = validated and direction != 0 and direction != int(prev)
+
+    atr_pct = float(feats["atr_pct"].iloc[-1]) if np.isfinite(feats["atr_pct"].iloc[-1]) else 0.03
+    thr = float(load_settings()["labeling"]["move_threshold"])
+    oos = entry.get("oos") or {}
+    avg_days = oos.get("avg_days_to_target") or 15
+
+    ref = price if np.isfinite(price) else float(feats["close"].iloc[-1])
+    target = ref * (1 + direction * thr)
+    stop = ref * (1 - direction * 2.0 * atr_pct)
+
+    return {
+        "symbol": symbol,
+        "direction": direction,
+        "stance": {1: "bullish", -1: "bearish", 0: "flat"}[direction],
+        "is_new": bool(is_new),
+        "price": round(ref, 4),
+        "change_pct": None if change_pct != change_pct else round(change_pct, 4),
+        "target_price": round(target, 4),
+        "target_pct": thr,
+        "stop_price": round(stop, 4),
+        "atr_pct": round(atr_pct, 4),
+        "strategy": entry["strategy"],
+        "params": entry.get("params"),
+        "oos_precision": (oos.get("precision") or 0.0),
+        "oos_n": oos.get("n", 0),
+        "wilson_lb": (oos.get("wilson_lb") or 0.0),
+        "lift": entry.get("lift", 0.0),
+        "expected_days_to_target": avg_days,
+        "roc21": round(float(feats["roc21"].iloc[-1]), 4) if np.isfinite(feats["roc21"].iloc[-1]) else None,
+        "note": None if entry.get("status") == "active" else "unvalidated: research gates not fully met",
+    }
+
+
+def _fetch_quote_safe(sym: str) -> tuple[str, dict[str, Any] | None, str]:
+    """Concurrent worker: never raises, always reports."""
+    try:
+        q = sources.fetch_nasdaq_quote(sym)
+        store.write_quote(sym, q)
+        return sym, q, "ok"
+    except Exception as exc:  # noqa: BLE001
+        return sym, None, f"{type(exc).__name__}"
+
+
+def run(session: str, settings: dict[str, Any] | None = None, refresh: bool = True, dry_run: bool = False) -> dict[str, Any]:
+    from concurrent.futures import ThreadPoolExecutor
+
+    settings = settings or load_settings()
+    health: dict[str, str] = {}
+    alerts: list[dict[str, Any]] = []
+    registry = store.read_registry()
+    entries = {k: v for k, v in (registry.get("symbols") or {}).items() if v.get("status") in {"active", "watch"}}
+    today = _today_et()
+
+    if not entries:
+        store.log_line("signal: registry has no active/watch symbols - run `research` first")
+        return {"session": session, "alerts": [], "new_signals": 0, "tracked": 0, "reason": "empty_registry"}
+
+    # Quotes are fetched concurrently: the endpoint is intermittently slow and
+    # serial fetching turns one bad minute into a six-minute job.
+    quotes: dict[str, dict[str, Any] | None] = {}
+    with ThreadPoolExecutor(max_workers=8) as pool:
+        for sym, quote, status in pool.map(_fetch_quote_safe, list(entries)):
+            quotes[sym] = quote
+            if status != "ok":
+                health[sym] = f"quote:{status}"
+
+    for sym, entry in entries.items():
+        try:
+            df = store.read_daily(sym)
+            df = _ensure_today_bar(df, sym, today, session)
+        except Exception as exc:  # noqa: BLE001
+            health[sym] = health.get(sym, "") + f"|read:{type(exc).__name__}"
+            df = store.read_daily(sym)
+
+        quote = quotes.get(sym)
+        if quote is None:
+            quote = store.read_quote(sym)  # last known good snapshot
+            if quote:
+                health[sym] = health.get(sym, "") + "|cached_quote"
+
+        lp = _live_price(quote, prefer_extended=(session == "postclose"))
+        price = lp["price"]
+        if not np.isfinite(price):
+            price = float(df["close"].iloc[-1]) if not df.empty else np.nan
+            health[sym] = health.get(sym, "") + "|price_from_history"
+
+        frame = live_frame(df, price, today) if session == "preclose" else df
+        alert = evaluate_entry(sym, entry, frame, price, lp["change_pct"] or np.nan)
+        if alert is None:
+            continue
+        alert["session"] = session
+        alert["quote_session"] = lp["session"]
+        alert["market_status"] = lp["status"]
+        alerts.append(alert)
+
+    alerts.sort(key=lambda a: (not a["is_new"], -a["oos_precision"], -a["wilson_lb"], a["symbol"]))
+    new_alerts = [a for a in alerts if a["is_new"]]
+
+    payload = {
+        "session": session,
+        "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "trading_day_et": today.isoformat(),
+        "new_signals": len(new_alerts),
+        "tracked": len(alerts),
+        "alerts": alerts,
+        "health": health,
+    }
+    store.write_signals(today.isoformat(), payload)
+
+    if not dry_run and alerts:
+        from . import slack
+
+        try:
+            channel = slack.ensure_channel(settings["slack"].get("channel_fallback_name", "stock-signals"))
+            meta = {
+                "data_status": f"{len(alerts)}/{len(entries)} symbols priced",
+                "market_status": alerts[0].get("market_status") if alerts else "n/a",
+                "registry_version": registry.get("version", 1),
+            }
+            text, blocks = slack.build_signal_message(alerts, session, meta)
+            resp = slack.post_message(channel, text, blocks)
+            payload["slack"] = {"ok": bool(resp.get("ok")), "error": resp.get("error"), "channel": channel}
+        except Exception as exc:  # noqa: BLE001
+            payload["slack"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+
+    store.log_line(
+        f"session={session} tracked={len(alerts)} new={len(new_alerts)} "
+        f"slack={payload.get('slack', {}).get('ok')}"
+    )
+    return payload
+
+
+if __name__ == "__main__":  # pragma: no cover
+    import json
+
+    print(json.dumps(run("preclose", dry_run=True), indent=2, default=str)[:4000])

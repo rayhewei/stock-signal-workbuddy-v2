@@ -1,0 +1,23 @@
+# --- credentials: NEVER commit ---
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- data scratch ---
+StockData/_cache/
+*.log
+.DS_Store
+Thumbs.db
+
+# --- OS ---
+desktop.ini

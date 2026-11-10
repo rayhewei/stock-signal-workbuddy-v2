@@ -1,0 +1,62 @@
+name: daily-ingest
+
+# Refreshes daily OHLCV for every tracked symbol and commits it back to the repo.
+# Other agents consume StockData/ - keeping the dataset in git means every consumer
+# gets a versioned, reproducible snapshot without needing market-data access.
+
+on:
+  schedule:
+    # 22:00 UTC = 18:00 ET (EDT) / 17:00 ET (EST). Runs after the post-close run
+    # so the settled bar is available for the next session.
+    - cron: "0 22 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      symbols:
+        description: "Space-separated symbols (blank = full universe)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stocklab-data
+  cancel-in-progress: false
+
+jobs:
+  ingest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Ingest daily bars and quotes
+        run: |
+          if [ -n "${{ github.event.inputs.symbols }}" ]; then
+            python -m stocklab.cli ingest --with-quotes --symbols ${{ github.event.inputs.symbols }}
+          else
+            python -m stocklab.cli ingest --with-quotes
+          fi
+
+      - name: Verify data integrity
+        run: python -m stocklab.cli verify
+
+      - name: Commit dataset
+        run: |
+          git config user.name "stocklab-bot"
+          git config user.email "stocklab-bot@users.noreply.github.com"
+          git add StockData
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "data: daily ingest $(date -u +%Y-%m-%d)"
+            git push
+          fi

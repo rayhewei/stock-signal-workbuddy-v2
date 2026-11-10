@@ -1,0 +1,16 @@
+{
+  "symbol": "AAP",
+  "market_status": "Pre-Market",
+  "regular": {
+    "last": 45.96,
+    "net_change": 0.46,
+    "change_pct": 0.0101,
+    "volume": 2411594.0,
+    "as_of": "Nov 9, 2026",
+    "real_time": false
+  },
+  "extended": null,
+  "previous_close": 45.5,
+  "fetched_at_utc": "2026-11-10T09:10:17.522550+00:00",
+  "source": "nasdaq_info"
+}
