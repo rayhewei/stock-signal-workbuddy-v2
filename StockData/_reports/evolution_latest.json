@@ -1,0 +1,54 @@
+{
+  "audit": {
+    "resolved": 0,
+    "strategies": 0,
+    "changes": []
+  },
+  "scout": {
+    "examined": 9,
+    "promoted": [],
+    "rejected": [
+      {
+        "symbol": "TSLA",
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
+      },
+      {
+        "symbol": "NVDA",
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
+      },
+      {
+        "symbol": "AMD",
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
+      },
+      {
+        "symbol": "MU",
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound"
+      },
+      {
+        "symbol": "SMCI",
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
+      },
+      {
+        "symbol": "COIN",
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
+      },
+      {
+        "symbol": "MSTR",
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound"
+      },
+      {
+        "symbol": "PLTR",
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
+      },
+      {
+        "symbol": "SOFI",
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
+      }
+    ]
+  },
+  "shadow": {
+    "resolved": 0,
+    "promoted": [],
+    "dropped": []
+  }
+}

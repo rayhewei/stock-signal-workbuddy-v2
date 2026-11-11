@@ -1438,50 +1438,187 @@
       "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
     }
   },
-  "MARA": {
-    "symbol": "MARA",
+  "ANET": {
+    "symbol": "ANET",
     "qualified": true,
     "verdict": "qualified",
-    "bars": 1470,
+    "bars": 1255,
     "period": [
-      "2021-01-04",
-      "2026-11-09"
+      "2021-11-10",
+      "2026-11-10"
     ],
     "label_stats": {
-      "resolved": 1449,
-      "bull": 675,
-      "bear": 633,
-      "none": 141,
-      "bull_rate": 0.4658,
-      "bear_rate": 0.4369,
-      "base_rate_any": 0.9027,
-      "avg_days_to_target": 7.45
+      "resolved": 1234,
+      "bull": 323,
+      "bear": 173,
+      "none": 738,
+      "bull_rate": 0.2618,
+      "bear_rate": 0.1402,
+      "base_rate_any": 0.4019,
+      "avg_days_to_target": 12.52
     },
     "strategies_tested": 14,
     "param_sets_tested": 88,
     "strategies_with_enough_oos": 11,
+    "best": {
+      "strategy": "zscore_meanrev",
+      "params": {
+        "z": 2.0
+      },
+      "oos": {
+        "n": 10,
+        "hits": 8,
+        "precision": 0.8,
+        "wilson_lb": 0.49015684672072346,
+        "avg_signed_return": 0.1626931010018882,
+        "avg_signed_excursion": 0.22066522720483323,
+        "avg_days_to_target": 9.0,
+        "bull_share": 0.9,
+        "direction_accuracy_excl_none": 1.0
+      },
+      "null_precision": 0.2496,
+      "lift": 3.205,
+      "param_stability": 0.75,
+      "in_sample_best": {
+        "precision": 0.5,
+        "n": 22,
+        "params": {
+          "z": 2.0
+        }
+      },
+      "gates": {
+        "min_oos_signals": {
+          "pass": true,
+          "value": 10
+        },
+        "min_oos_precision": {
+          "pass": true,
+          "value": 0.8
+        },
+        "min_wilson_lower_bound": {
+          "pass": true,
+          "value": 0.4902
+        },
+        "min_lift_vs_base_rate": {
+          "pass": true,
+          "value": 3.205
+        },
+        "param_stability": {
+          "pass": true,
+          "value": 0.75
+        }
+      },
+      "folds": [
+        {
+          "train_n": 11,
+          "train_precision": 0.273,
+          "test_n": 4,
+          "test_precision": 1.0,
+          "chosen": "{\"z\":2.0}"
+        },
+        {
+          "train_n": 13,
+          "train_precision": 0.385,
+          "test_n": 3,
+          "test_precision": 0.667,
+          "chosen": "{\"z\":2.0}"
+        },
+        {
+          "train_n": 8,
+          "train_precision": 0.5,
+          "test_n": 1,
+          "test_precision": 0.0,
+          "chosen": "{\"z\":2.5}"
+        },
+        {
+          "train_n": 20,
+          "train_precision": 0.45,
+          "test_n": 2,
+          "test_precision": 1.0,
+          "chosen": "{\"z\":2.0}"
+        }
+      ]
+    },
+    "runner_up": [
+      {
+        "strategy": "gap_momentum",
+        "params": {
+          "gap": 0.02
+        },
+        "precision": 0.2222,
+        "n": 90,
+        "wilson_lb": 0.1487
+      },
+      {
+        "strategy": "supertrend",
+        "params": {
+          "k": 3.0
+        },
+        "precision": 0.1935,
+        "n": 31,
+        "wilson_lb": 0.0919
+      },
+      {
+        "strategy": "keltner_breakout",
+        "params": {
+          "n": 10
+        },
+        "precision": 0.2,
+        "n": 20,
+        "wilson_lb": 0.0807
+      }
+    ],
+    "overfit_gap": {
+      "best_in_sample_precision": 0.5833,
+      "in_sample_n": 12,
+      "best_out_of_sample_precision": 0.8,
+      "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
+    }
+  },
+  "MARA": {
+    "symbol": "MARA",
+    "qualified": true,
+    "verdict": "qualified",
+    "bars": 1255,
+    "period": [
+      "2021-11-10",
+      "2026-11-10"
+    ],
+    "label_stats": {
+      "resolved": 1234,
+      "bull": 540,
+      "bear": 555,
+      "none": 139,
+      "bull_rate": 0.4376,
+      "bear_rate": 0.4498,
+      "base_rate_any": 0.8874,
+      "avg_days_to_target": 7.63
+    },
+    "strategies_tested": 14,
+    "param_sets_tested": 88,
+    "strategies_with_enough_oos": 13,
     "best": {
       "strategy": "supertrend",
       "params": {
         "k": 3.0
       },
       "oos": {
-        "n": 28,
-        "hits": 19,
-        "precision": 0.6785714285714286,
-        "wilson_lb": 0.4933850455563118,
-        "avg_signed_return": 0.08796840564654455,
-        "avg_signed_excursion": 0.23775810248002457,
-        "avg_days_to_target": 9.0,
-        "bull_share": 0.5,
-        "direction_accuracy_excl_none": 0.7037037037037037
+        "n": 23,
+        "hits": 16,
+        "precision": 0.6956521739130435,
+        "wilson_lb": 0.4913387093942739,
+        "avg_signed_return": 0.059048579180727166,
+        "avg_signed_excursion": 0.19543611806262579,
+        "avg_days_to_target": 10.0,
+        "bull_share": 0.4782608695652174,
+        "direction_accuracy_excl_none": 0.7272727272727273
       },
-      "null_precision": 0.4514,
-      "lift": 1.503,
+      "null_precision": 0.444,
+      "lift": 1.567,
       "param_stability": 1.0,
       "in_sample_best": {
-        "precision": 0.6364,
-        "n": 44,
+        "precision": 0.6667,
+        "n": 36,
         "params": {
           "k": 3.0
         }
@@ -1489,19 +1626,19 @@
       "gates": {
         "min_oos_signals": {
           "pass": true,
-          "value": 28
+          "value": 23
         },
         "min_oos_precision": {
           "pass": true,
-          "value": 0.6786
+          "value": 0.6957
         },
         "min_wilson_lower_bound": {
           "pass": true,
-          "value": 0.4934
+          "value": 0.4913
         },
         "min_lift_vs_base_rate": {
           "pass": true,
-          "value": 1.503
+          "value": 1.567
         },
         "param_stability": {
           "pass": true,
@@ -1510,31 +1647,31 @@
       },
       "folds": [
         {
-          "train_n": 15,
-          "train_precision": 0.533,
-          "test_n": 7,
-          "test_precision": 0.714,
-          "chosen": "{\"k\":3.0}"
-        },
-        {
-          "train_n": 22,
-          "train_precision": 0.591,
+          "train_n": 12,
+          "train_precision": 0.583,
           "test_n": 6,
           "test_precision": 0.833,
           "chosen": "{\"k\":3.0}"
         },
         {
-          "train_n": 28,
-          "train_precision": 0.643,
-          "test_n": 8,
-          "test_precision": 0.375,
+          "train_n": 18,
+          "train_precision": 0.722,
+          "test_n": 5,
+          "test_precision": 0.6,
           "chosen": "{\"k\":3.0}"
         },
         {
-          "train_n": 37,
-          "train_precision": 0.595,
-          "test_n": 7,
-          "test_precision": 0.857,
+          "train_n": 24,
+          "train_precision": 0.667,
+          "test_n": 6,
+          "test_precision": 0.5,
+          "chosen": "{\"k\":3.0}"
+        },
+        {
+          "train_n": 30,
+          "train_precision": 0.633,
+          "test_n": 6,
+          "test_precision": 0.833,
           "chosen": "{\"k\":3.0}"
         }
       ]
@@ -1545,34 +1682,35 @@
         "params": {
           "adx": 20
         },
-        "precision": 0.625,
-        "n": 24,
-        "wilson_lb": 0.4271
+        "precision": 0.6316,
+        "n": 19,
+        "wilson_lb": 0.4104
       },
       {
-        "strategy": "range_expansion",
+        "strategy": "rsi_reversal",
         "params": {
-          "mult": 2.0,
-          "move": 0.02
+          "lo": 20,
+          "hi": 70,
+          "trend_filter": 0
         },
-        "precision": 0.5417,
-        "n": 24,
-        "wilson_lb": 0.3507
+        "precision": 0.6,
+        "n": 10,
+        "wilson_lb": 0.3127
       },
       {
         "strategy": "keltner_breakout",
         "params": {
           "n": 10
         },
-        "precision": 0.55,
-        "n": 20,
-        "wilson_lb": 0.3421
+        "precision": 0.5294,
+        "n": 17,
+        "wilson_lb": 0.3096
       }
     ],
     "overfit_gap": {
       "best_in_sample_precision": 0.75,
       "in_sample_n": 4,
-      "best_out_of_sample_precision": 0.6786,
+      "best_out_of_sample_precision": 0.6957,
       "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
     }
   }
