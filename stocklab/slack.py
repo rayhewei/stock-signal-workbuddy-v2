@@ -2,10 +2,12 @@
 
 Tokens come from the environment - never from a committed file:
   SLACK_BOT_TOKEN   xoxb-...
-  SLACK_CHANNEL_ID  C...   (optional; falls back to lookup by name)
+  SLACK_DM_USER_ID  U...   (the human receiving DM alerts)
 
-The bot must be a member of the target channel. `ensure_channel()` will join a
-public channel automatically and report clearly if it cannot.
+Default delivery is a *direct message*: chat.postMessage accepts a raw user ID
+as the channel and Slack opens the DM automatically - no channel membership,
+no invite, no scopes beyond chat:write. Channel delivery remains available via
+SLACK_CHANNEL_ID / SLACK_CHANNEL_NAME for operators who opt in.
 """
 from __future__ import annotations
 
@@ -71,18 +73,10 @@ def list_channels(limit: int = 200) -> list[dict[str, Any]]:
 
 
 def ensure_channel(preferred_name: str = "stock-signals") -> str:
-    """Resolve a destination channel for chat.postMessage.
+    """Legacy channel-based destination. Kept for opt-in channel delivery.
 
-    Order of preference:
-      1. SLACK_CHANNEL_ID  - exact ID, always correct if the bot is a member.
-      2. SLACK_CHANNEL_NAME / preferred_name - Slack resolves names server-side,
-         so no ID or scope is required. This is the low-friction path: invite the
-         bot to the channel and it just works.
-      3. conversations.list, if the token happens to carry channels:read.
-
-    The final fallback deliberately returns a name rather than raising, because a
-    name-based post is still attempted and produces a precise error if the bot is
-    not a member. Failing late with a good message beats failing early with a guess.
+    A DM destination (ensure_dm) is preferred for this system: it needs no
+    channel membership and no extra scopes.
     """
     env_id = os.environ.get("SLACK_CHANNEL_ID", "").strip()
     if env_id:
@@ -104,6 +98,42 @@ def ensure_channel(preferred_name: str = "stock-signals") -> str:
     return f"#{preferred_name}"
 
 
+def ensure_dm(settings: dict[str, Any] | None = None) -> str:
+    """Resolve the DM destination - a Slack *user* ID, not a channel ID.
+
+    chat.postMessage accepts a raw user ID as `channel` and Slack opens (or
+    reuses) the DM automatically, so no im:write scope and no channel invite
+    are required. Resolution order:
+
+      1. SLACK_DM_USER_ID   - explicit, authoritative
+      2. settings["slack"]["dm_user_id"] - committed config
+      3. SLACK_CHANNEL_ID / SLACK_CHANNEL_NAME - an operator who set these
+         wants channel delivery, honour it
+      4. fail loudly with the pairing instructions
+    """
+    env_dm = os.environ.get("SLACK_DM_USER_ID", "").strip()
+    if env_dm:
+        return env_dm
+
+    cfg = ((settings or {}).get("slack") or {})
+    cfg_dm = str(cfg.get("dm_user_id") or "").strip()
+    if cfg_dm:
+        return cfg_dm
+
+    env_id = os.environ.get("SLACK_CHANNEL_ID", "").strip()
+    if env_id:
+        return env_id
+    env_name = os.environ.get("SLACK_CHANNEL_NAME", "").strip()
+    if env_name:
+        return env_name if env_name.startswith("#") else f"#{env_name}"
+
+    raise RuntimeError(
+        "No DM destination configured. Either set the SLACK_DM_USER_ID secret to your "
+        "Slack member ID (U...), or send any DM to the bot and run "
+        "`python scripts/slack_pair.py` to capture it automatically."
+    )
+
+
 def post_message(channel: str, text: str, blocks: list[dict] | None = None) -> dict[str, Any]:
     payload: dict[str, Any] = {"channel": channel, "text": text, "unfurl_links": False, "unfurl_media": False}
     if blocks:
@@ -115,6 +145,12 @@ def post_message(channel: str, text: str, blocks: list[dict] | None = None) -> d
             raise RuntimeError(
                 f"Slack cannot post to '{channel}' ({err}). Invite the bot to the channel: "
                 f"/invite @<your-bot-name> in that channel, or set the SLACK_CHANNEL_ID secret."
+            )
+        if err in {"user_not_found", "could_not_dm"}:
+            raise RuntimeError(
+                f"Slack cannot DM '{channel}' ({err}). The DM user ID is wrong or the "
+                f"account does not allow bot DMs. Re-run scripts/slack_pair.py or fix "
+                f"the SLACK_DM_USER_ID secret."
             )
     return resp
 

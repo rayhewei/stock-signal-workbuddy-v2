@@ -87,20 +87,31 @@ Set in **Settings → Secrets and variables → Actions**:
 | Secret | Required | Value |
 |---|---|---|
 | `SLACK_BOT_TOKEN` | yes | bot token (`xoxb-…`) with `chat:write` |
-| `SLACK_CHANNEL_ID` | optional | channel ID (`C…`) |
-| `SLACK_CHANNEL_NAME` | optional | channel name, e.g. `stock-signals` |
+| `SLACK_DM_USER_ID` | recommended | recipient's member ID (`U…`) for DM delivery |
+| `SLACK_CHANNEL_ID` | optional | channel ID (`C…`) — opt-in channel delivery |
+| `SLACK_CHANNEL_NAME` | optional | channel name — opt-in channel delivery |
 
-**The bot must be invited to the target channel** — Slack refuses posts from
-non-members (`not_in_channel`). With only `chat:write` the token cannot list or create
-channels, but Slack *does* resolve channel names server-side, so no ID is needed:
+### Direct-message delivery (default)
 
-1. In Slack, create `#stock-signals` (or pick an existing channel).
-2. Run `/invite @stocksignalworkbuddyv` in that channel.
-3. Leave `SLACK_CHANNEL_ID` unset. The default destination is `#stock-signals`.
+Alerts go to a DM: `chat.postMessage` accepts a raw user ID as the channel and
+Slack opens the DM automatically — no channel invite, no scope beyond
+`chat:write`. Two prerequisites:
 
-If you prefer an exact destination, set `SLACK_CHANNEL_ID` instead. Setting either one
-is enough; a wrong or missing destination fails the run with a message naming the fix,
-while the signal is still written to `StockData/signals/` so nothing is lost.
+1. **The app's Messages tab must be enabled** in the Slack app console
+   (api.slack.com/apps → your app → *App Home* → *Show Tabs* → **Messages Tab**,
+   plus "Allow users to send messages from the messages tab"). Without it every
+   DM post fails with `messages_tab_disabled`.
+2. The recipient's member ID goes in `SLACK_DM_USER_ID` (or
+   `config/settings.yaml: slack.dm_user_id`). To capture it automatically, run
+   `SLACK_APP_TOKEN=xapp-… python scripts/slack_pair.py` and DM the bot once.
+
+### Channel delivery (opt-in)
+
+Set `SLACK_CHANNEL_ID` or `SLACK_CHANNEL_NAME` and the bot posts to that channel
+instead. The bot must be a member of the channel — run
+`/invite @stocksignalworkbuddyv` in it. A wrong or missing destination fails the
+run with a message naming the fix, while the signal is still written to
+`StockData/signals/` so nothing is lost.
 
 ## Repository layout
 

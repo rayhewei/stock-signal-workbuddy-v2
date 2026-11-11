@@ -22,6 +22,7 @@ jobs:
     timeout-minutes: 20
     env:
       SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+      SLACK_DM_USER_ID: ${{ secrets.SLACK_DM_USER_ID }}
       SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
       TZ: America/New_York
       STOCKLAB_SKIP_GUARD: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}

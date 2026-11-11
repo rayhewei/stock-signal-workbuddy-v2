@@ -228,7 +228,10 @@ def run(session: str, settings: dict[str, Any] | None = None, refresh: bool = Tr
         from . import slack
 
         try:
-            channel = slack.ensure_channel(settings["slack"].get("channel_fallback_name", "stock-signals"))
+            # Direct message by default: a user ID needs no channel invite and
+            # no scopes beyond chat:write. Channel delivery is opt-in via
+            # SLACK_CHANNEL_ID / SLACK_CHANNEL_NAME.
+            channel = slack.ensure_dm(settings)
             meta = {
                 "data_status": f"{len(alerts)}/{len(entries)} symbols priced",
                 "market_status": alerts[0].get("market_status") if alerts else "n/a",
@@ -236,7 +239,7 @@ def run(session: str, settings: dict[str, Any] | None = None, refresh: bool = Tr
             }
             text, blocks = slack.build_signal_message(alerts, session, meta)
             resp = slack.post_message(channel, text, blocks)
-            payload["slack"] = {"ok": bool(resp.get("ok")), "error": resp.get("error"), "channel": channel}
+            payload["slack"] = {"ok": bool(resp.get("ok")), "error": resp.get("error"), "destination": channel}
         except Exception as exc:  # noqa: BLE001
             payload["slack"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
 

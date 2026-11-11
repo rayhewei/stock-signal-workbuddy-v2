@@ -45,7 +45,11 @@ evolution:
   revalidate_days: 30
 
 slack:
-  channel_env: "SLACK_CHANNEL_ID"
+  # DM delivery is the default. chat.postMessage accepts a raw user ID as the
+  # channel and Slack opens the DM automatically - no invite, no extra scopes.
+  # Filled in via `python scripts/slack_pair.py`, or set SLACK_DM_USER_ID.
+  dm_user_id: "U057TNKNXPW"    # alert recipient (paired 2026-11-11)
+  channel_env: "SLACK_CHANNEL_ID"   # opt-in channel delivery instead of DMs
   channel_fallback_name: "stock-signals"
   max_alerts_per_message: 12
 
