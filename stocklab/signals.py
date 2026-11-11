@@ -242,6 +242,8 @@ def run(session: str, settings: dict[str, Any] | None = None, refresh: bool = Tr
             payload["slack"] = {"ok": bool(resp.get("ok")), "error": resp.get("error"), "destination": channel}
         except Exception as exc:  # noqa: BLE001
             payload["slack"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+        # Re-write so the committed audit artifact includes the delivery verdict.
+        store.write_signals(today.isoformat(), payload)
 
     store.log_line(
         f"session={session} tracked={len(alerts)} new={len(new_alerts)} "
