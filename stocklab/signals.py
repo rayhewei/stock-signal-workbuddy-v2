@@ -117,6 +117,7 @@ def evaluate_entry(symbol: str, entry: dict[str, Any], df: pd.DataFrame, price: 
     is_new = validated and direction != 0 and direction != int(prev)
 
     atr_pct = float(feats["atr_pct"].iloc[-1]) if np.isfinite(feats["atr_pct"].iloc[-1]) else 0.03
+
     thr = float(load_settings()["labeling"]["move_threshold"])
     oos = entry.get("oos") or {}
     avg_days = oos.get("avg_days_to_target") or 15
@@ -125,11 +126,30 @@ def evaluate_entry(symbol: str, entry: dict[str, Any], df: pd.DataFrame, price: 
     target = ref * (1 + direction * thr)
     stop = ref * (1 - direction * 2.0 * atr_pct)
 
+    # Trend start: the first bar of the current contiguous same-direction run.
+    # This answers "since when?" for every stance shown, not just the new ones.
+    trend_start = trend_days = trend_start_price = trend_move_pct = None
+    if direction != 0:
+        i = len(sig) - 1
+        while i >= 0 and float(sig.iloc[i]) == direction:
+            i -= 1
+        start_i = i + 1
+        trend_days = len(sig) - 1 - start_i  # bars elapsed since the run began
+        trend_start = str(df["date"].iloc[start_i].date())
+        sp = float(df["close"].iloc[start_i]) if np.isfinite(df["close"].iloc[start_i]) else None
+        trend_start_price = round(sp, 4) if sp is not None else None
+        if sp and ref and np.isfinite(ref):
+            trend_move_pct = round((ref - sp) / sp, 4)
+
     return {
         "symbol": symbol,
         "direction": direction,
         "stance": {1: "bullish", -1: "bearish", 0: "flat"}[direction],
         "is_new": bool(is_new),
+        "trend_start": trend_start,
+        "trend_days": trend_days,
+        "trend_start_price": trend_start_price,
+        "trend_move_pct": trend_move_pct,
         "price": round(ref, 4),
         "change_pct": None if change_pct != change_pct else round(change_pct, 4),
         "target_price": round(target, 4),
