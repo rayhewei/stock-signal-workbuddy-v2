@@ -131,6 +131,21 @@ def main() -> None:
     # 2. tree on top of the remote base TREE (not the commit)
     tree = _req("POST", f"{API}/git/trees", {"base_tree": remote_tree, "tree": entries})
 
+    # 2b. Safety net: a tree that silently lost files is a deleted repo. Verify
+    # that every file tracked locally exists in the new tree BEFORE moving the
+    # ref, because a push that drops half the code base still returns 200.
+    check = _req("GET", f"{API}/git/trees/{tree['sha']}?recursive=1")
+    present = {t["path"] for t in check.get("tree", []) if t["type"] == "blob"}
+    expected = {
+        p.replace("\\", "/")
+        for p in subprocess.run(["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True).stdout.splitlines()
+        if p.strip()
+    }
+    lost = sorted(expected - present)
+    if lost:
+        sys.exit(f"ABORTED: new tree is missing {len(lost)} tracked files, ref not moved: {lost[:10]}")
+    print(f"  tree verified: {len(present)} blobs, all {len(expected)} tracked files present")
+
     # 3. commit
     msg = args.message or subprocess.run(
         ["git", "log", "-1", "--pretty=%B"], cwd=ROOT, capture_output=True, text=True, check=True
