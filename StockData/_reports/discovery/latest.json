@@ -1,0 +1,1185 @@
+{
+ "generated_at": "2026-11-11T09:49:44+00:00",
+ "seed": 20261111,
+ "rules_tested": 120,
+ "symbols_tested": 12,
+ "hypotheses": 733,
+ "fdr_q": 0.1,
+ "fdr_significant": 5,
+ "passed_all_gates": 4,
+ "novel_survivors": 3,
+ "survivors": [
+  {
+   "rule_id": "disc_ee53b3a55b",
+   "rule": {
+    "id": "disc_ee53b3a55b",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "adx14",
+      "op": "gt",
+      "v": 25.0
+     },
+     {
+      "f": "roc5",
+      "op": "lt",
+      "v": -0.06
+     }
+    ],
+    "rationale": "5d selloff, confirmed by directional trend strength"
+   },
+   "sig_hash": "9e8a06d20252",
+   "n": 42,
+   "hits": 30,
+   "precision": 0.7143,
+   "wilson_lb": 0.5643,
+   "lift": 1.625,
+   "p_value": 0.0002928024569911868,
+   "null_precision": 0.4396,
+   "fold_consistency": 0.75,
+   "folds": [
+    {
+     "train_n": 18,
+     "train_precision": 0.278,
+     "test_n": 15,
+     "test_precision": 0.6,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 32,
+     "train_precision": 0.406,
+     "test_n": 8,
+     "test_precision": 0.75,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 39,
+     "train_precision": 0.462,
+     "test_n": 6,
+     "test_precision": 0.333,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 46,
+     "train_precision": 0.457,
+     "test_n": 13,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 4,
+   "symbol": "AAOI",
+   "fdr_significant": true,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 42
+    },
+    "min_oos_precision": {
+     "pass": true,
+     "value": 0.7143
+    },
+    "min_wilson_lower_bound": {
+     "pass": true,
+     "value": 0.5643
+    },
+    "min_lift_vs_base_rate": {
+     "pass": true,
+     "value": 1.625
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 0.75
+    },
+    "fdr_significant": {
+     "pass": true,
+     "value": 0.000293
+    }
+   },
+   "passed_all": true,
+   "overlap_existing": 0.686,
+   "novel": true
+  },
+  {
+   "rule_id": "disc_7f9ddcdcf1",
+   "rule": {
+    "id": "disc_7f9ddcdcf1",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "close_z20",
+      "op": "lt",
+      "v": -1.5
+     },
+     {
+      "f": "vol_ratio",
+      "op": "gt",
+      "v": 1.8
+     }
+    ],
+    "rationale": "20d z-score stretched below, confirmed by volume 1.8x its 20d average"
+   },
+   "sig_hash": "610b15a0fb5e",
+   "n": 12,
+   "hits": 9,
+   "precision": 0.75,
+   "wilson_lb": 0.4677,
+   "lift": 2.865,
+   "p_value": 0.0005693050910424919,
+   "null_precision": 0.2618,
+   "fold_consistency": 1.0,
+   "folds": [
+    {
+     "train_n": 4,
+     "train_precision": 0.75,
+     "test_n": 3,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 7,
+     "train_precision": 0.857,
+     "test_n": 3,
+     "test_precision": 0.333,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 10,
+     "train_precision": 0.7,
+     "test_n": 5,
+     "test_precision": 0.8,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 16,
+     "train_precision": 0.75,
+     "test_n": 1,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 4,
+   "symbol": "ANET",
+   "fdr_significant": true,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 12
+    },
+    "min_oos_precision": {
+     "pass": true,
+     "value": 0.75
+    },
+    "min_wilson_lower_bound": {
+     "pass": true,
+     "value": 0.4677
+    },
+    "min_lift_vs_base_rate": {
+     "pass": true,
+     "value": 2.865
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 1.0
+    },
+    "fdr_significant": {
+     "pass": true,
+     "value": 0.000569
+    }
+   },
+   "passed_all": true,
+   "overlap_existing": 0.0,
+   "novel": true
+  },
+  {
+   "rule_id": "disc_65a4533036",
+   "rule": {
+    "id": "disc_65a4533036",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "roc5",
+      "op": "lt",
+      "v": -0.06
+     },
+     {
+      "f": "vol_ratio",
+      "op": "gt",
+      "v": 1.8
+     }
+    ],
+    "rationale": "5d selloff, confirmed by volume 1.8x its 20d average"
+   },
+   "sig_hash": "02bf55064d19",
+   "n": 12,
+   "hits": 9,
+   "precision": 0.75,
+   "wilson_lb": 0.4677,
+   "lift": 2.865,
+   "p_value": 0.0005693050910424919,
+   "null_precision": 0.2618,
+   "fold_consistency": 1.0,
+   "folds": [
+    {
+     "train_n": 4,
+     "train_precision": 0.5,
+     "test_n": 3,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 7,
+     "train_precision": 0.714,
+     "test_n": 3,
+     "test_precision": 0.333,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 9,
+     "train_precision": 0.667,
+     "test_n": 5,
+     "test_precision": 0.8,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 16,
+     "train_precision": 0.688,
+     "test_n": 1,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 4,
+   "symbol": "ANET",
+   "fdr_significant": true,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 12
+    },
+    "min_oos_precision": {
+     "pass": true,
+     "value": 0.75
+    },
+    "min_wilson_lower_bound": {
+     "pass": true,
+     "value": 0.4677
+    },
+    "min_lift_vs_base_rate": {
+     "pass": true,
+     "value": 2.865
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 1.0
+    },
+    "fdr_significant": {
+     "pass": true,
+     "value": 0.000569
+    }
+   },
+   "passed_all": true,
+   "overlap_existing": 0.0,
+   "novel": true
+  }
+ ],
+ "near_duplicates": [
+  {
+   "symbol": "AAOI",
+   "rule_id": "disc_ce2f19d2bc",
+   "precision": 0.6489,
+   "n": 94,
+   "overlap_existing": 1.0
+  }
+ ],
+ "top_rejected": [
+  {
+   "rule_id": "disc_188c25d267",
+   "rule": {
+    "id": "disc_188c25d267",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "above200",
+      "op": "gt",
+      "v": 0.0
+     },
+     {
+      "f": "st_dir",
+      "op": "gt",
+      "v": 0.0
+     }
+    ],
+    "rationale": "Supertrend up, confirmed by above the 200d average"
+   },
+   "sig_hash": "23b244d698c3",
+   "n": 16,
+   "hits": 13,
+   "precision": 0.8125,
+   "wilson_lb": 0.5699,
+   "lift": 1.848,
+   "p_value": 0.0026774030883378076,
+   "null_precision": 0.4396,
+   "fold_consistency": 1.0,
+   "folds": [
+    {
+     "train_n": 6,
+     "train_precision": 0.0,
+     "test_n": 6,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 11,
+     "train_precision": 0.455,
+     "test_n": 4,
+     "test_precision": 0.75,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 16,
+     "train_precision": 0.562,
+     "test_n": 2,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 18,
+     "train_precision": 0.611,
+     "test_n": 4,
+     "test_precision": 0.5,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 4,
+   "symbol": "AAOI",
+   "fdr_significant": false,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 16
+    },
+    "min_oos_precision": {
+     "pass": true,
+     "value": 0.8125
+    },
+    "min_wilson_lower_bound": {
+     "pass": true,
+     "value": 0.5699
+    },
+    "min_lift_vs_base_rate": {
+     "pass": true,
+     "value": 1.848
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 1.0
+    },
+    "fdr_significant": {
+     "pass": false,
+     "value": 0.002677
+    }
+   },
+   "passed_all": false
+  },
+  {
+   "rule_id": "disc_c10c0f44e7",
+   "rule": {
+    "id": "disc_c10c0f44e7",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "adx14",
+      "op": "gt",
+      "v": 25.0
+     },
+     {
+      "f": "macd_hist",
+      "op": "gt",
+      "v": 0.0
+     },
+     {
+      "f": "vol_ratio",
+      "op": "gt",
+      "v": 1.8
+     }
+    ],
+    "rationale": "MACD histogram positive, with volume 1.8x its 20d average and directional trend strength"
+   },
+   "sig_hash": "9e81e0087ecc",
+   "n": 19,
+   "hits": 14,
+   "precision": 0.7368,
+   "wilson_lb": 0.5121,
+   "lift": 1.676,
+   "p_value": 0.008541657011486677,
+   "null_precision": 0.4396,
+   "fold_consistency": 1.0,
+   "folds": [
+    {
+     "train_n": 6,
+     "train_precision": 0.0,
+     "test_n": 11,
+     "test_precision": 0.727,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 16,
+     "train_precision": 0.438,
+     "test_n": 3,
+     "test_precision": 0.667,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 20,
+     "train_precision": 0.5,
+     "test_n": 2,
+     "test_precision": 0.5,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 22,
+     "train_precision": 0.5,
+     "test_n": 3,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 4,
+   "symbol": "AAOI",
+   "fdr_significant": false,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 19
+    },
+    "min_oos_precision": {
+     "pass": true,
+     "value": 0.7368
+    },
+    "min_wilson_lower_bound": {
+     "pass": true,
+     "value": 0.5121
+    },
+    "min_lift_vs_base_rate": {
+     "pass": true,
+     "value": 1.676
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 1.0
+    },
+    "fdr_significant": {
+     "pass": false,
+     "value": 0.008542
+    }
+   },
+   "passed_all": false
+  },
+  {
+   "rule_id": "disc_e14ed06b27",
+   "rule": {
+    "id": "disc_e14ed06b27",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "gap",
+      "op": "gt",
+      "v": 0.015
+     },
+     {
+      "f": "obv_slope",
+      "op": "gt",
+      "v": 0.0
+     }
+    ],
+    "rationale": "gap up on the open, confirmed by OBV slope positive"
+   },
+   "sig_hash": "f86bc8537b80",
+   "n": 115,
+   "hits": 67,
+   "precision": 0.5826,
+   "wilson_lb": 0.4912,
+   "lift": 1.325,
+   "p_value": 0.0014264885270449138,
+   "null_precision": 0.4396,
+   "fold_consistency": 1.0,
+   "folds": [
+    {
+     "train_n": 19,
+     "train_precision": 0.368,
+     "test_n": 22,
+     "test_precision": 0.682,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 38,
+     "train_precision": 0.5,
+     "test_n": 23,
+     "test_precision": 0.522,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 61,
+     "train_precision": 0.541,
+     "test_n": 32,
+     "test_precision": 0.531,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 94,
+     "train_precision": 0.543,
+     "test_n": 38,
+     "test_precision": 0.605,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 4,
+   "symbol": "AAOI",
+   "fdr_significant": false,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 115
+    },
+    "min_oos_precision": {
+     "pass": false,
+     "value": 0.5826
+    },
+    "min_wilson_lower_bound": {
+     "pass": true,
+     "value": 0.4912
+    },
+    "min_lift_vs_base_rate": {
+     "pass": false,
+     "value": 1.325
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 1.0
+    },
+    "fdr_significant": {
+     "pass": false,
+     "value": 0.001426
+    }
+   },
+   "passed_all": false
+  },
+  {
+   "rule_id": "disc_55a094bf9f",
+   "rule": {
+    "id": "disc_55a094bf9f",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "gap",
+      "op": "gt",
+      "v": 0.015
+     },
+     {
+      "f": "rvol_rank",
+      "op": "lt",
+      "v": 0.5
+     }
+    ],
+    "rationale": "gap up on the open, confirmed by realised vol in the lower half of the year"
+   },
+   "sig_hash": "fa4b2c260fce",
+   "n": 75,
+   "hits": 45,
+   "precision": 0.6,
+   "wilson_lb": 0.4869,
+   "lift": 1.365,
+   "p_value": 0.0037709452517251415,
+   "null_precision": 0.4396,
+   "fold_consistency": 1.0,
+   "folds": [
+    {
+     "train_n": 13,
+     "train_precision": 0.538,
+     "test_n": 27,
+     "test_precision": 0.519,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 39,
+     "train_precision": 0.564,
+     "test_n": 32,
+     "test_precision": 0.625,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 72,
+     "train_precision": 0.583,
+     "test_n": 16,
+     "test_precision": 0.688,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 3,
+   "symbol": "AAOI",
+   "fdr_significant": false,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 75
+    },
+    "min_oos_precision": {
+     "pass": true,
+     "value": 0.6
+    },
+    "min_wilson_lower_bound": {
+     "pass": true,
+     "value": 0.4869
+    },
+    "min_lift_vs_base_rate": {
+     "pass": true,
+     "value": 1.365
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 1.0
+    },
+    "fdr_significant": {
+     "pass": false,
+     "value": 0.003771
+    }
+   },
+   "passed_all": false
+  },
+  {
+   "rule_id": "disc_2ad2457a58",
+   "rule": {
+    "id": "disc_2ad2457a58",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "adx14",
+      "op": "gt",
+      "v": 25.0
+     },
+     {
+      "f": "roc5",
+      "op": "lt",
+      "v": -0.06
+     },
+     {
+      "f": "rvol_rank",
+      "op": "lt",
+      "v": 0.5
+     }
+    ],
+    "rationale": "5d selloff, with directional trend strength and realised vol in the lower half of the year"
+   },
+   "sig_hash": "ff17c236e6be",
+   "n": 9,
+   "hits": 7,
+   "precision": 0.7778,
+   "wilson_lb": 0.4526,
+   "lift": 1.769,
+   "p_value": 0.043514697024714395,
+   "null_precision": 0.4396,
+   "fold_consistency": 0.667,
+   "folds": [
+    {
+     "train_n": 5,
+     "train_precision": 0.8,
+     "test_n": 4,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 7,
+     "train_precision": 0.857,
+     "test_n": 2,
+     "test_precision": 0.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 11,
+     "train_precision": 0.727,
+     "test_n": 3,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 3,
+   "symbol": "AAOI",
+   "fdr_significant": false,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 9
+    },
+    "min_oos_precision": {
+     "pass": true,
+     "value": 0.7778
+    },
+    "min_wilson_lower_bound": {
+     "pass": true,
+     "value": 0.4526
+    },
+    "min_lift_vs_base_rate": {
+     "pass": true,
+     "value": 1.769
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 0.667
+    },
+    "fdr_significant": {
+     "pass": false,
+     "value": 0.043515
+    }
+   },
+   "passed_all": false
+  },
+  {
+   "rule_id": "disc_c4e36426b2",
+   "rule": {
+    "id": "disc_c4e36426b2",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "adx14",
+      "op": "gt",
+      "v": 25.0
+     },
+     {
+      "f": "macd_hist",
+      "op": "gt",
+      "v": 0.0
+     }
+    ],
+    "rationale": "MACD histogram positive, confirmed by directional trend strength"
+   },
+   "sig_hash": "0611cf3672b9",
+   "n": 27,
+   "hits": 17,
+   "precision": 0.6296,
+   "wilson_lb": 0.4423,
+   "lift": 1.432,
+   "p_value": 0.03669326894047374,
+   "null_precision": 0.4396,
+   "fold_consistency": 0.75,
+   "folds": [
+    {
+     "train_n": 17,
+     "train_precision": 0.059,
+     "test_n": 7,
+     "test_precision": 0.857,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 21,
+     "train_precision": 0.19,
+     "test_n": 4,
+     "test_precision": 0.75,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 27,
+     "train_precision": 0.333,
+     "test_n": 5,
+     "test_precision": 0.4,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 31,
+     "train_precision": 0.355,
+     "test_n": 11,
+     "test_precision": 0.545,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 4,
+   "symbol": "AAOI",
+   "fdr_significant": false,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 27
+    },
+    "min_oos_precision": {
+     "pass": true,
+     "value": 0.6296
+    },
+    "min_wilson_lower_bound": {
+     "pass": false,
+     "value": 0.4423
+    },
+    "min_lift_vs_base_rate": {
+     "pass": true,
+     "value": 1.432
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 0.75
+    },
+    "fdr_significant": {
+     "pass": false,
+     "value": 0.036693
+    }
+   },
+   "passed_all": false
+  },
+  {
+   "rule_id": "disc_481d9c725b",
+   "rule": {
+    "id": "disc_481d9c725b",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "gap",
+      "op": "gt",
+      "v": 0.015
+     },
+     {
+      "f": "vol_ratio",
+      "op": "gt",
+      "v": 1.8
+     }
+    ],
+    "rationale": "gap up on the open, confirmed by volume 1.8x its 20d average"
+   },
+   "sig_hash": "f6bd974b7254",
+   "n": 33,
+   "hits": 20,
+   "precision": 0.6061,
+   "wilson_lb": 0.4368,
+   "lift": 1.379,
+   "p_value": 0.040426696199040296,
+   "null_precision": 0.4396,
+   "fold_consistency": 0.75,
+   "folds": [
+    {
+     "train_n": 5,
+     "train_precision": 0.2,
+     "test_n": 12,
+     "test_precision": 0.75,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 16,
+     "train_precision": 0.562,
+     "test_n": 4,
+     "test_precision": 0.25,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 21,
+     "train_precision": 0.524,
+     "test_n": 10,
+     "test_precision": 0.5,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 30,
+     "train_precision": 0.533,
+     "test_n": 7,
+     "test_precision": 0.714,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 4,
+   "symbol": "AAOI",
+   "fdr_significant": false,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 33
+    },
+    "min_oos_precision": {
+     "pass": true,
+     "value": 0.6061
+    },
+    "min_wilson_lower_bound": {
+     "pass": false,
+     "value": 0.4368
+    },
+    "min_lift_vs_base_rate": {
+     "pass": true,
+     "value": 1.379
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 0.75
+    },
+    "fdr_significant": {
+     "pass": false,
+     "value": 0.040427
+    }
+   },
+   "passed_all": false
+  },
+  {
+   "rule_id": "disc_460186d9e8",
+   "rule": {
+    "id": "disc_460186d9e8",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "roc5",
+      "op": "lt",
+      "v": -0.06
+     },
+     {
+      "f": "rvol_rank",
+      "op": "lt",
+      "v": 0.5
+     }
+    ],
+    "rationale": "5d selloff, confirmed by realised vol in the lower half of the year"
+   },
+   "sig_hash": "06bf2e56dff1",
+   "n": 33,
+   "hits": 20,
+   "precision": 0.6061,
+   "wilson_lb": 0.4368,
+   "lift": 1.379,
+   "p_value": 0.040426696199040296,
+   "null_precision": 0.4396,
+   "fold_consistency": 1.0,
+   "folds": [
+    {
+     "train_n": 10,
+     "train_precision": 0.5,
+     "test_n": 15,
+     "test_precision": 0.6,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 23,
+     "train_precision": 0.522,
+     "test_n": 9,
+     "test_precision": 0.667,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 33,
+     "train_precision": 0.576,
+     "test_n": 9,
+     "test_precision": 0.556,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 3,
+   "symbol": "AAOI",
+   "fdr_significant": false,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 33
+    },
+    "min_oos_precision": {
+     "pass": true,
+     "value": 0.6061
+    },
+    "min_wilson_lower_bound": {
+     "pass": false,
+     "value": 0.4368
+    },
+    "min_lift_vs_base_rate": {
+     "pass": true,
+     "value": 1.379
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 1.0
+    },
+    "fdr_significant": {
+     "pass": false,
+     "value": 0.040427
+    }
+   },
+   "passed_all": false
+  },
+  {
+   "rule_id": "disc_aebc38a04a",
+   "rule": {
+    "id": "disc_aebc38a04a",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "above200",
+      "op": "gt",
+      "v": 0.0
+     },
+     {
+      "f": "gap",
+      "op": "gt",
+      "v": 0.015
+     },
+     {
+      "f": "obv_slope",
+      "op": "gt",
+      "v": 0.0
+     }
+    ],
+    "rationale": "gap up on the open, with above the 200d average and OBV slope positive"
+   },
+   "sig_hash": "69b5748ae2e1",
+   "n": 94,
+   "hits": 50,
+   "precision": 0.5319,
+   "wilson_lb": 0.4318,
+   "lift": 1.21,
+   "p_value": 0.04509830579992764,
+   "null_precision": 0.4396,
+   "fold_consistency": 0.75,
+   "folds": [
+    {
+     "train_n": 5,
+     "train_precision": 0.0,
+     "test_n": 19,
+     "test_precision": 0.632,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 21,
+     "train_precision": 0.429,
+     "test_n": 17,
+     "test_precision": 0.471,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 38,
+     "train_precision": 0.5,
+     "test_n": 22,
+     "test_precision": 0.364,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 61,
+     "train_precision": 0.459,
+     "test_n": 36,
+     "test_precision": 0.611,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 4,
+   "symbol": "AAOI",
+   "fdr_significant": false,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 94
+    },
+    "min_oos_precision": {
+     "pass": false,
+     "value": 0.5319
+    },
+    "min_wilson_lower_bound": {
+     "pass": false,
+     "value": 0.4318
+    },
+    "min_lift_vs_base_rate": {
+     "pass": false,
+     "value": 1.21
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 0.75
+    },
+    "fdr_significant": {
+     "pass": false,
+     "value": 0.045098
+    }
+   },
+   "passed_all": false
+  },
+  {
+   "rule_id": "disc_3b482e58e7",
+   "rule": {
+    "id": "disc_3b482e58e7",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "above200",
+      "op": "gt",
+      "v": 0.0
+     },
+     {
+      "f": "gap",
+      "op": "gt",
+      "v": 0.015
+     }
+    ],
+    "rationale": "gap up on the open, confirmed by above the 200d average"
+   },
+   "sig_hash": "3e2b4ec5ff26",
+   "n": 149,
+   "hits": 75,
+   "precision": 0.5034,
+   "wilson_lb": 0.424,
+   "lift": 1.145,
+   "p_value": 0.06910863150393422,
+   "null_precision": 0.4396,
+   "fold_consistency": 0.75,
+   "folds": [
+    {
+     "train_n": 5,
+     "train_precision": 0.0,
+     "test_n": 28,
+     "test_precision": 0.571,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 29,
+     "train_precision": 0.414,
+     "test_n": 28,
+     "test_precision": 0.464,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 57,
+     "train_precision": 0.474,
+     "test_n": 38,
+     "test_precision": 0.395,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 93,
+     "train_precision": 0.441,
+     "test_n": 55,
+     "test_precision": 0.564,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 4,
+   "symbol": "AAOI",
+   "fdr_significant": false,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 149
+    },
+    "min_oos_precision": {
+     "pass": false,
+     "value": 0.5034
+    },
+    "min_wilson_lower_bound": {
+     "pass": false,
+     "value": 0.424
+    },
+    "min_lift_vs_base_rate": {
+     "pass": false,
+     "value": 1.145
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 0.75
+    },
+    "fdr_significant": {
+     "pass": false,
+     "value": 0.069109
+    }
+   },
+   "passed_all": false
+  }
+ ],
+ "catalogue_size": {
+  "two_way": 80,
+  "three_way": 160
+ }
+}

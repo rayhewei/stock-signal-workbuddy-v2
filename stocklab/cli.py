@@ -124,6 +124,19 @@ def cmd_batch_research(args: argparse.Namespace) -> dict[str, Any]:
     return batch.research_batch(limit=args.limit, promote=not args.no_promote)
 
 
+def cmd_discover(args: argparse.Namespace) -> dict[str, Any]:
+    from . import discovery
+
+    return discovery.discover(
+        symbols=args.symbols,
+        seed=args.seed if args.seed is not None else discovery.DEFAULT_SEED,
+        n_two_way=args.two_way,
+        n_three_way=args.three_way,
+        q=args.q if args.q is not None else discovery.FDR_Q,
+        register=not args.no_register,
+    )
+
+
 def cmd_sync_ignore(args: argparse.Namespace) -> dict[str, Any]:
     """Regenerate the StockData/daily whitelist in .gitignore from the registry."""
     from . import store
@@ -210,6 +223,15 @@ def main(argv: list[str] | None = None) -> int:
 
     psi = sub.add_parser("sync-ignore", help="regenerate the daily-data gitignore whitelist from the registry")
     psi.set_defaults(func=cmd_sync_ignore)
+
+    pd_ = sub.add_parser("discover", help="autonomous strategy discovery over the composition space")
+    pd_.add_argument("--symbols", nargs="*")
+    pd_.add_argument("--seed", type=int, default=None)
+    pd_.add_argument("--two-way", type=int, default=80, dest="two_way")
+    pd_.add_argument("--three-way", type=int, default=40, dest="three_way")
+    pd_.add_argument("--q", type=float, default=None, help="Benjamini-Hochberg FDR level")
+    pd_.add_argument("--no-register", action="store_true", help="report only, do not register shadows")
+    pd_.set_defaults(func=cmd_discover)
 
     pst = sub.add_parser("status", help="show registry")
     pst.set_defaults(func=cmd_status)

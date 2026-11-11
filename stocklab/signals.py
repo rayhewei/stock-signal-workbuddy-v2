@@ -233,6 +233,16 @@ def run(session: str, settings: dict[str, Any] | None = None, refresh: bool = Tr
     alerts.sort(key=lambda a: (not a["is_new"], -a["oos_precision"], -a["wilson_lb"], a["symbol"]))
     new_alerts = [a for a in alerts if a["is_new"]]
 
+    # Shadow rules are recorded silently. A discovered rule must accumulate
+    # live evidence before it may alert, so it never appears in `alerts`.
+    shadow_stats: dict[str, Any] = {}
+    try:
+        from . import discovery
+
+        shadow_stats = discovery.shadow_scan(today.isoformat())
+    except Exception as exc:  # noqa: BLE001
+        shadow_stats = {"error": f"{type(exc).__name__}: {exc}"}
+
     payload = {
         "session": session,
         "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
@@ -240,6 +250,7 @@ def run(session: str, settings: dict[str, Any] | None = None, refresh: bool = Tr
         "new_signals": len(new_alerts),
         "tracked": len(alerts),
         "alerts": alerts,
+        "shadow": shadow_stats,
         "health": health,
     }
     store.write_signals(today.isoformat(), payload)
