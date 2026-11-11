@@ -1,0 +1,59 @@
+# ---------------------------------------------------------------------------
+# Universe: symbols under active coverage.
+#
+# tier:
+#   core      - user-requested, always ingested and signalled
+#   promoted  - discovered by the Scout agent, passed all validation gates
+#   candidate - under evaluation, ingested but NOT signalled until promoted
+# ---------------------------------------------------------------------------
+start_date: "2021-01-01"
+
+symbols:
+  AA:   {tier: core, sector: "Basic Materials",      note: "Alcoa - aluminum, cyclical/commodity beta"}
+  AAL:  {tier: core, sector: "Industrials",          note: "American Airlines - high-beta recovery/leverage"}
+  AAOI: {tier: core, sector: "Technology",           note: "Applied Optoelectronics - low float, high dispersion"}
+  AAP:  {tier: core, sector: "Consumer Cyclical",    note: "Advance Auto Parts - turnaround, event-driven"}
+  AAPL: {tier: core, sector: "Technology",           note: "Apple - mega-cap anchor, low volatility"}
+  ABAT: {tier: core, sector: "Basic Materials",      note: "American Battery Technology - micro-cap, speculative"}
+  ABBV: {tier: core, sector: "Healthcare",           note: "AbbVie - defensive pharma, dividend"}
+  ABNB: {tier: core, sector: "Consumer Cyclical",    note: "Airbnb - travel cyclical"}
+  ABR:  {tier: core, sector: "Financials",           note: "Arbor Realty Trust - mortgage REIT, rate sensitive"}
+  ABT:  {tier: core, sector: "Healthcare",           note: "Abbott Labs - medtech, defensive"}
+
+# Scout screens these when hunting for new qualified symbols.
+scout:
+  enabled: true
+  # A liquid, sector-diverse candidate pool. Extend freely; the Scout validates
+  # each one before promotion, so breadth costs compute, not correctness.
+  candidate_pool:
+    - TSLA
+    - NVDA
+    - AMD
+    - MU
+    - SMCI
+    - COIN
+    - MSTR
+    - PLTR
+    - SOFI
+    - RIVN
+    - LCID
+    - AFRM
+    - DKNG
+    - UBER
+    - SHOP
+    - SNOW
+    - NET
+    - CRWD
+    - PANW
+    - ENPH
+    - FSLR
+    - RUN
+    - XPEV
+    - LI
+    - NIO
+    - MARA
+    - RIOT
+    - CLSK
+    - HOOD
+    - TOST
+  max_new_per_run: 3

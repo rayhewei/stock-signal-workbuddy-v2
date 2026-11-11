@@ -1,0 +1,23 @@
+{
+  "symbol": "AAL",
+  "market_status": "Pre-Market",
+  "regular": {
+    "last": 14.1,
+    "net_change": -0.01,
+    "change_pct": -0.0007000000000000001,
+    "volume": 53161.994271,
+    "as_of": "Nov 11, 2026 4:40 AM ET",
+    "real_time": true
+  },
+  "extended": {
+    "last": 14.11,
+    "net_change": -0.05,
+    "change_pct": -0.0034999999999999996,
+    "volume": NaN,
+    "as_of": "Closed at Nov 10, 2026 4:00 PM ET",
+    "real_time": false
+  },
+  "previous_close": 14.11,
+  "fetched_at_utc": "2026-11-11T09:44:55.503175+00:00",
+  "source": "nasdaq_info"
+}

@@ -1,0 +1,149 @@
+# StockLab — US equity trend signal system
+
+Autonomous research and monitoring for ten US equities: daily data collection,
+walk-forward strategy validation, and Slack alerts one hour before and one hour after
+the market close.
+
+## Read this first
+
+The brief asked for strategies that identify a ≥15% monthly move with **100% accuracy**.
+This system does not claim that, because it is not achievable and any system claiming it
+is overfitting. What it does instead:
+
+- searches 15 strategy families × parameter grids, **plus agreement ensembles**
+- validates everything with nested purged walk-forward (21-bar embargo)
+- reports precision **with a Wilson 95% lower bound**, and the in-sample maximum beside it
+- refuses to label a symbol "qualified" unless every gate is cleared out of sample
+
+Current result on your ten symbols: **2 of 10 qualify.**
+
+| Symbol | Rule | OOS precision | n | Wilson LB | Lift |
+|---|---|---|---|---|---|
+| AAOI | vol_regime_momentum | 75.0% | 16 | 50.5% | 1.79× |
+| MARA | supertrend (Scout-promoted) | 67.9% | 28 | 49.3% | 1.50× |
+
+The other eight are monitored as `watch`, with the specific failing gate recorded. The
+reason is measurable: your ten symbols contain only **99 distinct 15%-month episodes in
+five years**. That is the entire population of the event you asked to predict. See
+[docs/METHODOLOGY.md](docs/METHODOLOGY.md) for the full evidence, including a live
+example of a rule that scores **80% in-sample and 28.6% out-of-sample**.
+
+## What is built
+
+* **Data layer** — 1,470 bars per symbol, 2021-01-04 onwards, four sources reconciled
+  with adjustment-factor continuity across the source seam.
+* **Research engine** — 15 strategy families, ~94 parameter sets, nested walk-forward
+  with purged embargo, pooled out-of-sample scoring.
+* **Signal engine** — stance transitions only, so a trend is announced once.
+* **Slack notifications** — 15:00 ET and 17:00 ET, DST-correct, holiday-aware.
+* **GitHub Actions** — daily ingest, two daily signal runs, weekly evolution.
+* **Self-evolution** — audits published signals against outcomes, demotes decaying
+  rules, scouts new symbols with the same gates.
+
+## Quickstart
+
+```bash
+pip install -r requirements.txt
+
+python -m stocklab.cli ingest --with-quotes   # fetch history + live quotes
+python -m stocklab.cli verify                 # integrity checks
+python -m stocklab.cli research               # walk-forward grid, writes registry
+python -m stocklab.cli status                 # what qualified and why
+
+python -m stocklab.cli signal --session preclose --dry-run
+python -m stocklab.cli evolve                 # audit + scout
+```
+
+## Automation
+
+| Workflow | When (ET) | Purpose |
+|---|---|---|
+| `daily-ingest` | 18:00 | refresh bars + quotes, commit dataset |
+| `signal-preclose` | 15:00 | alert 1h before close |
+| `signal-postclose` | 17:00 | alert 1h after close |
+| `evolve` | Sundays | audit, demote, scout, re-research |
+
+Both signal workflows schedule two UTC crons and guard on the exchange clock, because
+GitHub cron has no DST awareness.
+
+## Configuration
+
+| File | Owner | Purpose |
+|---|---|---|
+| `config/universe.yaml` | human | core symbols + scout candidate pool |
+| `config/universe_auto.yaml` | Scout | promoted symbols |
+| `config/settings.yaml` | human | gates, thresholds, notification times |
+| `config/strategy_registry.json` | research | active rules + OOS metrics |
+| `config/agents.yaml` | human | agent roles, model assignment, guardrails |
+
+Raising or lowering a gate is a one-line change in `settings.yaml`. Lowering
+`min_oos_precision` below 0.60 will produce more "qualified" symbols and a worse system;
+the registry records the gate values used, so the choice is always visible.
+
+## Secrets
+
+Set in **Settings → Secrets and variables → Actions**:
+
+| Secret | Required | Value |
+|---|---|---|
+| `SLACK_BOT_TOKEN` | yes | bot token (`xoxb-…`) with `chat:write` |
+| `SLACK_DM_USER_ID` | recommended | recipient's member ID (`U…`) for DM delivery |
+| `SLACK_CHANNEL_ID` | optional | channel ID (`C…`) — opt-in channel delivery |
+| `SLACK_CHANNEL_NAME` | optional | channel name — opt-in channel delivery |
+
+### Direct-message delivery (default)
+
+Alerts go to a DM: `chat.postMessage` accepts a raw user ID as the channel and
+Slack opens the DM automatically — no channel invite, no scope beyond
+`chat:write`. Two prerequisites:
+
+1. **The app's Messages tab must be enabled** in the Slack app console
+   (api.slack.com/apps → your app → *App Home* → *Show Tabs* → **Messages Tab**,
+   plus "Allow users to send messages from the messages tab"). Without it every
+   DM post fails with `messages_tab_disabled`.
+2. The recipient's member ID goes in `SLACK_DM_USER_ID` (or
+   `config/settings.yaml: slack.dm_user_id`). To capture it automatically, run
+   `SLACK_APP_TOKEN=xapp-… python scripts/slack_pair.py` and DM the bot once.
+
+### Channel delivery (opt-in)
+
+Set `SLACK_CHANNEL_ID` or `SLACK_CHANNEL_NAME` and the bot posts to that channel
+instead. The bot must be a member of the channel — run
+`/invite @stocksignalworkbuddyv` in it. A wrong or missing destination fails the
+run with a message naming the fix, while the signal is still written to
+`StockData/signals/` so nothing is lost.
+
+## Repository layout
+
+```
+stocklab/          core package (14 modules)
+  sources.py       multi-source adapters + reconciliation
+  indicators.py    causal feature library
+  labeling.py      forward 15%/21d first-touch labels
+  backtest.py      purged walk-forward + ensembles + Wilson bounds
+  research.py      grid search, gates, registry
+  signals.py       live stance detection
+  evolution.py     audit, demote, scout
+  timeguard.py     exchange clock, DST and holiday logic
+config/            universe, settings, registry, agent contracts
+StockData/         dataset committed for other agents to consume
+docs/              methodology, architecture, agent organisation
+.github/workflows/ four scheduled pipelines
+```
+
+## Limits, stated plainly
+
+* Daily bars only. Intraday and extended-hours prices are used for the alert reference
+  level, not for intraday strategy logic.
+* 21-day labels mean a signal resolves a month later; live precision needs months to
+  accumulate before the audit has anything to say.
+* Free data sources are best-effort and blocked from some networks by design.
+* Not investment advice. Precision is measured, not guaranteed, and stops are heuristic.
+
+## Next steps that would actually raise accuracy
+
+1. Extend history to 10+ years (roughly doubles episodes) with a split-adjusted source.
+2. Widen the candidate pool — the Scout already does this; each added symbol adds
+   episodes, which is what statistical power is made of.
+3. Replace grid search with mechanism-driven hypotheses (earnings drift, squeeze
+   regimes) once the universe is broad enough to test them properly.

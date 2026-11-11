@@ -71,8 +71,17 @@ def _req(method: str, url: str, payload: dict | None = None, expect: tuple = (20
 
 
 def _remote_head() -> tuple[str, str]:
+    """Return (commit_sha, tree_sha) for the branch head.
+
+    The trees API requires a TREE sha in `base_tree`. Passing the commit sha
+    there is accepted but silently drops the base, which produces a commit that
+    contains only the pushed files and deletes everything else. That is exactly
+    how a previous push wiped half the repo - so resolve both explicitly.
+    """
     ref = _req("GET", f"{API}/git/ref/heads/{BRANCH}")
-    return ref["object"]["sha"], ref["object"]["sha"]
+    commit_sha = ref["object"]["sha"]
+    commit = _req("GET", f"{API}/git/commits/{commit_sha}")
+    return commit_sha, commit["tree"]["sha"]
 
 
 def _local_changed(base: str) -> list[str]:
@@ -95,15 +104,21 @@ def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--from", dest="base", default="HEAD~1", help="local base commit to diff against (default HEAD~1)")
     ap.add_argument("--message", default=None, help="commit message")
+    ap.add_argument("--all", action="store_true", help="push every tracked file (repo repair)")
     args = ap.parse_args()
 
-    remote_sha, _ = _remote_head()
-    files = _local_changed(args.base)
+    remote_sha, remote_tree = _remote_head()
+    if args.all:
+        files = [p.replace("\\", "/") for p in subprocess.run(
+            ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True
+        ).stdout.splitlines() if p.strip()]
+    else:
+        files = _local_changed(args.base)
     if not files:
         print("nothing to push (local matches base)")
         return
 
-    print(f"pushing {len(files)} files on top of remote {remote_sha[:10]}")
+    print(f"pushing {len(files)} files on top of remote {remote_sha[:10]} (base_tree {remote_tree[:10]})")
     # 1. blobs
     entries = []
     for f in files:
@@ -113,8 +128,8 @@ def main() -> None:
         entries.append({"path": f, "mode": "100644", "type": "blob", "sha": blob["sha"]})
         print(f"  blob {f} ({len(content)} B)")
 
-    # 2. tree on top of remote base
-    tree = _req("POST", f"{API}/git/trees", {"base_tree": remote_sha, "tree": entries})
+    # 2. tree on top of the remote base TREE (not the commit)
+    tree = _req("POST", f"{API}/git/trees", {"base_tree": remote_tree, "tree": entries})
 
     # 3. commit
     msg = args.message or subprocess.run(

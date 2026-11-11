@@ -1,0 +1,57 @@
+# ---------------------------------------------------------------------------
+# Runtime configuration. Every threshold here is a deliberate, auditable choice.
+# ---------------------------------------------------------------------------
+
+market:
+  timezone: "America/New_York"
+  open: "09:30"
+  close: "16:00"
+  pre_open: "04:00"
+  post_close: "20:00"
+  # Notification times (ET). 15:00 = 1h before close, 17:00 = 1h after close.
+  preclose_notify: "15:00"
+  postclose_notify: "17:00"
+
+labeling:
+  # ">= 15% price change in one month"
+  horizon_days: 21          # ~1 trading month
+  move_threshold: 0.15      # 15%
+  # A bar is bullish if the forward path reaches +15%; bearish if it reaches -15%.
+  # If BOTH are reached inside the horizon the bar is AMBIGUOUS and excluded from
+  # training, because the outcome depended on exit timing, not on direction.
+  direction_rule: "first_touch"   # first_touch | endpoint
+
+validation:
+  # Purged walk-forward. Embargo must be >= label horizon or the training set
+  # leaks the future into the test set.
+  n_folds: 5
+  embargo_days: 21
+  min_train_bars: 300
+  # A symbol only qualifies if OUT-OF-SAMPLE evidence clears all of these.
+  min_oos_signals: 8
+  min_oos_precision: 0.60
+  min_wilson_lower_bound: 0.45
+  min_lift_vs_base_rate: 1.35
+
+risk:
+  # Used only for sizing guidance in notifications, not for execution.
+  atr_stop_multiple: 2.0
+  max_position_pct: 0.05
+
+evolution:
+  # Live-vs-expected drift control. A promoted strategy that decays gets demoted.
+  live_audit_min_signals: 5
+  demote_precision_floor: 0.45
+  revalidate_days: 30
+
+slack:
+  # DM delivery is the default. chat.postMessage accepts a raw user ID as the
+  # channel and Slack opens the DM automatically - no invite, no extra scopes.
+  # Filled in via `python scripts/slack_pair.py`, or set SLACK_DM_USER_ID.
+  dm_user_id: "U057TNKNXPW"    # alert recipient (paired 2026-11-11)
+  channel_env: "SLACK_CHANNEL_ID"   # opt-in channel delivery instead of DMs
+  channel_fallback_name: "stock-signals"
+  max_alerts_per_message: 12
+
+paths:
+  data_dir: "StockData"
