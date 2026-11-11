@@ -92,3 +92,69 @@ rules:
       hits: 0
       precision: null
       wilson_lb: null
+  CIEN::disc_67f900ab06:
+    symbol: CIEN
+    rule_id: disc_67f900ab06
+    rule:
+      id: disc_67f900ab06
+      side: 1
+      predicates:
+      - f: obv_slope
+        op: gt
+        v: 0.0
+      - f: roc5
+        op: lt
+        v: -0.06
+      rationale: 5d selloff, confirmed by OBV slope positive
+    status: shadow
+    registered_at: '2026-11-11T10:23:59+00:00'
+    discovery:
+      n: 10
+      hits: 10
+      precision: 1.0
+      wilson_lb: 0.7225
+      lift: 3.189
+      p_value: 9.199421971583299e-06
+      fold_consistency: 1.0
+      overlap_existing: 0.0
+    live:
+      signals: 0
+      resolved: 0
+      hits: 0
+      precision: null
+      wilson_lb: null
+  WDC::disc_de7af1cc64:
+    symbol: WDC
+    rule_id: disc_de7af1cc64
+    rule:
+      id: disc_de7af1cc64
+      side: 1
+      predicates:
+      - f: adx14
+        op: gt
+        v: 25.0
+      - f: gap
+        op: gt
+        v: 0.015
+      - f: rvol_rank
+        op: lt
+        v: 0.5
+      rationale: gap up on the open, with directional trend strength and realised
+        vol in the lower half of the year
+    status: shadow
+    registered_at: '2026-11-11T10:23:59+00:00'
+    discovery:
+      n: 20
+      hits: 17
+      precision: 0.85
+      wilson_lb: 0.6396
+      lift: 2.629
+      p_value: 1.7632347995170196e-06
+      fold_consistency: 0.667
+      overlap_existing: 0.824
+    live:
+      signals: 0
+      resolved: 0
+      hits: 0
+      precision: null
+      wilson_lb: null

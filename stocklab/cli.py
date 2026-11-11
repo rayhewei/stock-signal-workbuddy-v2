@@ -14,7 +14,7 @@ from . import evolution, paths, research, signals, sources, store, universe
 
 def cmd_ingest(args: argparse.Namespace) -> dict[str, Any]:
     settings = research.load_settings()
-    syms = args.symbols or universe.active_symbols()
+    syms = args.symbols or universe.tracked_symbols()
     start = settings.get("start_date", "2021-01-01")
     paths.ensure_dirs()
     ok, failed = {}, {}
@@ -146,9 +146,13 @@ def cmd_sync_ignore(args: argparse.Namespace) -> dict[str, Any]:
     start = text.index("StockData/daily/*")
     head = text[:start]
     reg = store.read_registry()
-    monitored = sorted(
+    monitored = set(
         s for s, e in (reg.get("symbols") or {}).items() if e.get("status") in {"active", "watch"}
     )
+    # Shadow rules die without bars, so their symbols need tracked data even
+    # though they are not part of the live universe yet.
+    monitored.update(universe.shadow_symbols())
+    monitored = sorted(monitored)
     lines = ["StockData/daily/*\n"]
     for s in monitored:
         lines.append(f"!StockData/daily/{s}.parquet\n")

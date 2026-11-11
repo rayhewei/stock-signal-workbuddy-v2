@@ -4,7 +4,7 @@ symbols:
     oos_precision: 0.8
     params:
       z: 2.0
-    promoted_at: '2026-11-11T07:13:12+00:00'
+    promoted_at: '2026-11-11T10:21:32+00:00'
     strategy: zscore_meanrev
     tier: promoted
     wilson_lb: 0.4902

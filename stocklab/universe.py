@@ -47,6 +47,36 @@ def candidate_pool() -> list[str]:
     return list(((u.get("scout") or {}).get("candidate_pool")) or [])
 
 
+def shadow_symbols() -> list[str]:
+    """Symbols holding a silent discovery rule that is still awaiting live evidence.
+
+    A shadow rule resolves only when its symbol keeps producing bars. Discovery can
+    nominate a name that is not part of the live universe, so those names have to be
+    ingested too - otherwise the shadow period never ends and the rule sits in limbo
+    forever, looking like patience while actually being starvation.
+    """
+    doc = _read(paths.CONFIG_DIR / "discovery_shadow.yaml", {})
+    out: list[str] = []
+    for entry in (doc.get("rules") or {}).values():
+        if (entry or {}).get("status") != "shadow":
+            continue
+        sym = (entry or {}).get("symbol")
+        if sym and sym not in out:
+            out.append(sym)
+    return out
+
+
+def tracked_symbols() -> list[str]:
+    """Everything that needs a daily bar: live signals plus open shadow rules."""
+    seen: set[str] = set()
+    out: list[str] = []
+    for sym in active_symbols() + shadow_symbols():
+        if sym not in seen:
+            seen.add(sym)
+            out.append(sym)
+    return out
+
+
 def add_promoted(symbol: str, meta: dict[str, Any]) -> None:
     path = paths.CONFIG_DIR / "universe_auto.yaml"
     auto = _read(path, {"symbols": {}})

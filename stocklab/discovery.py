@@ -496,6 +496,45 @@ def discover(
 
     survivors.sort(key=lambda t: (t["wilson_lb"], t["precision"], t["n"]), reverse=True)
 
+    def _per_symbol_best() -> list[dict[str, Any]]:
+        """Best hypothesis per symbol, so a zero-survivor run is still auditable.
+
+        Without this a batch of 300+ names reports "0 discoveries" and the reader
+        cannot tell whether the space was searched or simply not reached. Ranked
+        by Wilson lower bound, which is the gate that actually decides.
+        """
+        floor = int(val["min_oos_signals"])
+        best: dict[str, dict[str, Any]] = {}
+        for t in tests:
+            if t["n"] < floor:
+                continue
+            cur = best.get(t["symbol"])
+            if cur is None or (t["wilson_lb"], t["precision"]) > (cur["wilson_lb"], cur["precision"]):
+                best[t["symbol"]] = t
+        rows = []
+        for sym, t in sorted(best.items(), key=lambda kv: (-kv[1]["wilson_lb"], kv[0])):
+            preds = []
+            for p in t["rule"]["predicates"]:
+                op = ">" if p["op"] == "gt" else "<"
+                preds.append(f'{p["f"]}{op}{p["v"]:g}')
+            rows.append(
+                {
+                    "symbol": sym,
+                    "rule_id": t["rule_id"],
+                    "side": t["rule"]["side"],
+                    "predicates": preds,
+                    "n": t["n"],
+                    "precision": round(t["precision"], 4),
+                    "wilson_lb": round(t["wilson_lb"], 4),
+                    "lift": t["lift"],
+                    "p_value": t["p_value"],
+                    "fold_consistency": t["fold_consistency"],
+                    "fdr_significant": bool(t.get("fdr_significant")),
+                    "passed_all": bool(t.get("passed_all")),
+                }
+            )
+        return rows
+
     DISCOVERY_DIR.mkdir(parents=True, exist_ok=True)
     run_at = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
     report = {
@@ -509,6 +548,7 @@ def discover(
         "passed_all_gates": int(sum(1 for t in tests if t.get("passed_all"))),
         "novel_survivors": len(survivors),
         "survivors": survivors,
+        "per_symbol_best": _per_symbol_best(),
         "near_duplicates": [
             {k: t[k] for k in ("symbol", "rule_id", "precision", "n", "overlap_existing")}
             for t in tests
