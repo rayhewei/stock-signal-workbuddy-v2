@@ -275,6 +275,18 @@ _BENCHED: set[str] = set()
 _MAX_FAILURES = 2
 
 
+def reset_breaker() -> None:
+    """Clear failure counts and benches.
+
+    The breaker exists to stop two permanently-blocked endpoints from doubling
+    every ingest. In batch mode over hundreds of symbols, a run of genuinely
+    renamed/delisted tickers would otherwise bench the sources for every
+    innocent symbol that follows, so the batch path resets it per symbol.
+    """
+    _FAILURES.clear()
+    _BENCHED.clear()
+
+
 def fetch_daily(symbol: str, start: str = "2021-01-01") -> tuple[pd.DataFrame, dict[str, Any]]:
     """Try every source; reconcile whatever survives. Raises only if all fail."""
     frames: dict[str, pd.DataFrame] = {}

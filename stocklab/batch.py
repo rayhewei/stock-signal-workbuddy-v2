@@ -47,7 +47,13 @@ MIN_BARS_RESEARCH = 400
 
 def load_candidates() -> list[str]:
     cfg = yaml.safe_load(CANDIDATES_PATH.read_text(encoding="utf-8")) or {}
-    return list(cfg.get("symbols") or [])
+    # YAML 1.1 parses bare ON/NO/YES/OFF as booleans - drop anything that
+    # leaked through as a non-string instead of passing it to data sources.
+    syms = [s for s in (cfg.get("symbols") or []) if isinstance(s, str)]
+    dropped = len(cfg.get("symbols") or []) - len(syms)
+    if dropped:
+        print(f"warning: dropped {dropped} non-string candidate entries (YAML boolean trap?)", flush=True)
+    return syms
 
 
 # --------------------------------------------------------------------------- #
@@ -65,6 +71,9 @@ def _ingest_one(sym: str, start: str) -> dict[str, Any]:
             raise ValueError(f"short history ({len(df)})")
     except Exception:  # noqa: BLE001
         try:
+            # per-symbol reset: renamed/delisted tickers must not bench the
+            # sources for the rest of the batch (circuit-breaker cascade)
+            sources.reset_breaker()
             df, meta = sources.fetch_daily(sym, start)
             health = "failover"
         except Exception as exc:  # noqa: BLE001
@@ -162,7 +171,10 @@ def _screen_one(sym: str) -> dict[str, Any]:
         last = i
 
     ret21 = feats["close"].pct_change(21).dropna()
-    dollar_vol = float((feats["close"] * feats["volume"]).tail(120).median()) if feats["volume"].notna().any() else np.nan
+    # dollar volume comes from the RAW frame: build_features output has only
+    # derived indicators, not the original volume column.
+    vol = df["volume"] if "volume" in df.columns else None
+    dollar_vol = float((df["close"] * vol).tail(120).median()) if vol is not None and vol.notna().any() else np.nan
 
     return {
         "symbol": sym,
