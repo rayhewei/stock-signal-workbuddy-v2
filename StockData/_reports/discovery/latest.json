@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-11-11T09:55:47+00:00",
+ "generated_at": "2026-11-11T10:07:37+00:00",
  "seed": 20261111,
  "rules_tested": 120,
- "symbols_tested": 12,
- "hypotheses": 733,
+ "symbols_tested": 10,
+ "hypotheses": 622,
  "fdr_q": 0.1,
- "fdr_significant": 5,
- "passed_all_gates": 4,
- "novel_survivors": 3,
+ "fdr_significant": 3,
+ "passed_all_gates": 2,
+ "novel_survivors": 1,
  "survivors": [
   {
    "rule_id": "disc_ee53b3a55b",
@@ -98,188 +98,6 @@
    },
    "passed_all": true,
    "overlap_existing": 0.686,
-   "novel": true
-  },
-  {
-   "rule_id": "disc_7f9ddcdcf1",
-   "rule": {
-    "id": "disc_7f9ddcdcf1",
-    "side": 1,
-    "predicates": [
-     {
-      "f": "close_z20",
-      "op": "lt",
-      "v": -1.5
-     },
-     {
-      "f": "vol_ratio",
-      "op": "gt",
-      "v": 1.8
-     }
-    ],
-    "rationale": "20d z-score stretched below, confirmed by volume 1.8x its 20d average"
-   },
-   "sig_hash": "610b15a0fb5e",
-   "n": 12,
-   "hits": 9,
-   "precision": 0.75,
-   "wilson_lb": 0.4677,
-   "lift": 2.865,
-   "p_value": 0.0005693050910424919,
-   "null_precision": 0.2618,
-   "fold_consistency": 1.0,
-   "folds": [
-    {
-     "train_n": 4,
-     "train_precision": 0.75,
-     "test_n": 3,
-     "test_precision": 1.0,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 7,
-     "train_precision": 0.857,
-     "test_n": 3,
-     "test_precision": 0.333,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 10,
-     "train_precision": 0.7,
-     "test_n": 5,
-     "test_precision": 0.8,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 16,
-     "train_precision": 0.75,
-     "test_n": 1,
-     "test_precision": 1.0,
-     "chosen": "{}"
-    }
-   ],
-   "folds_hit": 4,
-   "symbol": "ANET",
-   "fdr_significant": true,
-   "gates": {
-    "min_oos_signals": {
-     "pass": true,
-     "value": 12
-    },
-    "min_oos_precision": {
-     "pass": true,
-     "value": 0.75
-    },
-    "min_wilson_lower_bound": {
-     "pass": true,
-     "value": 0.4677
-    },
-    "min_lift_vs_base_rate": {
-     "pass": true,
-     "value": 2.865
-    },
-    "fold_consistency": {
-     "pass": true,
-     "value": 1.0
-    },
-    "fdr_significant": {
-     "pass": true,
-     "value": 0.000569
-    }
-   },
-   "passed_all": true,
-   "overlap_existing": 0.0,
-   "novel": true
-  },
-  {
-   "rule_id": "disc_65a4533036",
-   "rule": {
-    "id": "disc_65a4533036",
-    "side": 1,
-    "predicates": [
-     {
-      "f": "roc5",
-      "op": "lt",
-      "v": -0.06
-     },
-     {
-      "f": "vol_ratio",
-      "op": "gt",
-      "v": 1.8
-     }
-    ],
-    "rationale": "5d selloff, confirmed by volume 1.8x its 20d average"
-   },
-   "sig_hash": "02bf55064d19",
-   "n": 12,
-   "hits": 9,
-   "precision": 0.75,
-   "wilson_lb": 0.4677,
-   "lift": 2.865,
-   "p_value": 0.0005693050910424919,
-   "null_precision": 0.2618,
-   "fold_consistency": 1.0,
-   "folds": [
-    {
-     "train_n": 4,
-     "train_precision": 0.5,
-     "test_n": 3,
-     "test_precision": 1.0,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 7,
-     "train_precision": 0.714,
-     "test_n": 3,
-     "test_precision": 0.333,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 9,
-     "train_precision": 0.667,
-     "test_n": 5,
-     "test_precision": 0.8,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 16,
-     "train_precision": 0.688,
-     "test_n": 1,
-     "test_precision": 1.0,
-     "chosen": "{}"
-    }
-   ],
-   "folds_hit": 4,
-   "symbol": "ANET",
-   "fdr_significant": true,
-   "gates": {
-    "min_oos_signals": {
-     "pass": true,
-     "value": 12
-    },
-    "min_oos_precision": {
-     "pass": true,
-     "value": 0.75
-    },
-    "min_wilson_lower_bound": {
-     "pass": true,
-     "value": 0.4677
-    },
-    "min_lift_vs_base_rate": {
-     "pass": true,
-     "value": 2.865
-    },
-    "fold_consistency": {
-     "pass": true,
-     "value": 1.0
-    },
-    "fdr_significant": {
-     "pass": true,
-     "value": 0.000569
-    }
-   },
-   "passed_all": true,
-   "overlap_existing": 0.0,
    "novel": true
   }
  ],

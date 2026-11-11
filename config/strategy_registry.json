@@ -35,7 +35,7 @@
         "base_rate_any": 0.5273,
         "avg_days_to_target": 11.37
       },
-      "research_run_at": "2026-11-11T09:55:50+00:00",
+      "research_run_at": "2026-11-11T10:07:24+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -78,7 +78,7 @@
         "base_rate_any": 0.4244,
         "avg_days_to_target": 12.59
       },
-      "research_run_at": "2026-11-11T09:55:50+00:00",
+      "research_run_at": "2026-11-11T10:07:24+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -119,7 +119,7 @@
         "base_rate_any": 0.8399,
         "avg_days_to_target": 8.01
       },
-      "research_run_at": "2026-11-11T09:55:50+00:00",
+      "research_run_at": "2026-11-11T10:07:24+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -160,7 +160,7 @@
         "base_rate_any": 0.3251,
         "avg_days_to_target": 12.29
       },
-      "research_run_at": "2026-11-11T09:55:50+00:00",
+      "research_run_at": "2026-11-11T10:07:24+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -202,7 +202,7 @@
         "base_rate_any": 0.0676,
         "avg_days_to_target": 15.94
       },
-      "research_run_at": "2026-11-11T09:55:50+00:00",
+      "research_run_at": "2026-11-11T10:07:24+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -243,7 +243,7 @@
         "base_rate_any": 0.8254,
         "avg_days_to_target": 8.6
       },
-      "research_run_at": "2026-11-11T09:55:50+00:00",
+      "research_run_at": "2026-11-11T10:07:24+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -286,7 +286,7 @@
         "base_rate_any": 0.0476,
         "avg_days_to_target": 14.97
       },
-      "research_run_at": "2026-11-11T09:55:50+00:00",
+      "research_run_at": "2026-11-11T10:07:24+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -329,7 +329,7 @@
         "base_rate_any": 0.3402,
         "avg_days_to_target": 12.52
       },
-      "research_run_at": "2026-11-11T09:55:50+00:00",
+      "research_run_at": "2026-11-11T10:07:24+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -371,7 +371,7 @@
         "base_rate_any": 0.2471,
         "avg_days_to_target": 13.1
       },
-      "research_run_at": "2026-11-11T09:55:50+00:00",
+      "research_run_at": "2026-11-11T10:07:24+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -412,7 +412,7 @@
         "base_rate_any": 0.0331,
         "avg_days_to_target": 16.1
       },
-      "research_run_at": "2026-11-11T09:55:50+00:00",
+      "research_run_at": "2026-11-11T10:07:24+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -426,34 +426,34 @@
         "k": 3.0
       },
       "oos": {
-        "n": 23,
-        "hits": 16,
-        "precision": 0.6956521739130435,
-        "wilson_lb": 0.4913387093942739,
-        "avg_signed_return": 0.059048579180727166,
-        "avg_signed_excursion": 0.19543611806262579,
-        "avg_days_to_target": 10.0,
-        "bull_share": 0.4782608695652174,
-        "direction_accuracy_excl_none": 0.7272727272727273
+        "n": 28,
+        "hits": 19,
+        "precision": 0.6785714285714286,
+        "wilson_lb": 0.4933850455563118,
+        "avg_signed_return": 0.08796840564654455,
+        "avg_signed_excursion": 0.23775810248002457,
+        "avg_days_to_target": 9.0,
+        "bull_share": 0.5,
+        "direction_accuracy_excl_none": 0.7037037037037037
       },
-      "lift": 1.567,
+      "lift": 1.503,
       "param_stability": 1.0,
       "verdict": "qualified",
       "period": [
-        "2021-11-10",
-        "2026-11-10"
+        "2021-01-04",
+        "2026-11-09"
       ],
       "label_stats": {
-        "resolved": 1234,
-        "bull": 540,
-        "bear": 555,
-        "none": 139,
-        "bull_rate": 0.4376,
-        "bear_rate": 0.4498,
-        "base_rate_any": 0.8874,
-        "avg_days_to_target": 7.63
+        "resolved": 1449,
+        "bull": 675,
+        "bear": 633,
+        "none": 141,
+        "bull_rate": 0.4658,
+        "bear_rate": 0.4369,
+        "base_rate_any": 0.9027,
+        "avg_days_to_target": 7.45
       },
-      "research_run_at": "2026-11-11T09:55:50+00:00",
+      "research_run_at": "2026-11-10T08:59:24+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -494,7 +494,7 @@
         "base_rate_any": 0.4019,
         "avg_days_to_target": 12.52
       },
-      "research_run_at": "2026-11-11T09:55:50+00:00",
+      "research_run_at": "2026-11-11T07:13:12+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -502,5 +502,5 @@
       }
     }
   },
-  "updated_at_utc": "2026-11-11T09:55:50+00:00"
+  "updated_at_utc": "2026-11-11T10:07:24+00:00"
 }

@@ -1,6 +1,6 @@
 {
   "session": "postclose",
-  "generated_at_utc": "2026-11-11T09:47:56+00:00",
+  "generated_at_utc": "2026-11-11T10:10:36+00:00",
   "trading_day_et": "2026-11-11",
   "new_signals": 0,
   "tracked": 12,
@@ -378,5 +378,11 @@
     "scanned": 3,
     "new_signals": 0
   },
-  "health": {}
+  "health": {
+    "AAP": "quote:RuntimeError|cached_quote",
+    "ABAT": "quote:RuntimeError|cached_quote",
+    "ABBV": "quote:RuntimeError|cached_quote",
+    "ABNB": "quote:RuntimeError|cached_quote",
+    "ABT": "quote:RuntimeError|cached_quote"
+  }
 }
