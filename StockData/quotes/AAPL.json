@@ -1,23 +1,16 @@
 {
   "symbol": "AAPL",
-  "market_status": "Pre-Market",
+  "market_status": "Closed",
   "regular": {
-    "last": 349.8294,
-    "net_change": -0.8606,
-    "change_pct": -0.0025,
-    "volume": 59717.671418,
-    "as_of": "Nov 10, 2026 4:11 AM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 350.69,
-    "net_change": 8.32,
-    "change_pct": 0.024300000000000002,
-    "volume": NaN,
-    "as_of": "Closed at Nov 9, 2026 4:00 PM ET",
+    "last": 348.51,
+    "net_change": -2.18,
+    "change_pct": -0.0062,
+    "volume": 29756060.0,
+    "as_of": "Nov 10, 2026",
     "real_time": false
   },
+  "extended": null,
   "previous_close": 350.69,
-  "fetched_at_utc": "2026-11-10T09:11:18.444581+00:00",
+  "fetched_at_utc": "2026-11-11T06:19:14.356522+00:00",
   "source": "nasdaq_info"
 }
