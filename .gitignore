@@ -1,0 +1,53 @@
+# --- credentials: NEVER commit ---
+.env
+.env.*
+*.pem
+*.key
+secrets.json
+
+# --- python ---
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# --- data scratch ---
+StockData/_cache/
+StockData/_reports/batch/
+*.log
+.DS_Store
+Thumbs.db
+
+# --- batch expansion: candidate daily data stays local; only MONITORED
+# symbols (active + watch, i.e. everything the registry tracks) are committed.
+# Keep the exceptions in sync with `python -m stocklab.cli sync-ignore`. ---
+StockData/daily/*
+!StockData/daily/AA.parquet
+!StockData/daily/AA.csv
+!StockData/daily/AAL.parquet
+!StockData/daily/AAL.csv
+!StockData/daily/AAOI.parquet
+!StockData/daily/AAOI.csv
+!StockData/daily/AAP.parquet
+!StockData/daily/AAP.csv
+!StockData/daily/AAPL.parquet
+!StockData/daily/AAPL.csv
+!StockData/daily/ABAT.parquet
+!StockData/daily/ABAT.csv
+!StockData/daily/ABBV.parquet
+!StockData/daily/ABBV.csv
+!StockData/daily/ABNB.parquet
+!StockData/daily/ABNB.csv
+!StockData/daily/ABR.parquet
+!StockData/daily/ABR.csv
+!StockData/daily/ABT.parquet
+!StockData/daily/ABT.csv
+!StockData/daily/MARA.parquet
+!StockData/daily/MARA.csv
+
+# --- OS ---
+desktop.ini
+
+.workbuddy/
