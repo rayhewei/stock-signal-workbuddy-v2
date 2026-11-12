@@ -1,23 +1,16 @@
 {
   "symbol": "CIEN",
-  "market_status": "Pre-Market",
+  "market_status": "Closed",
   "regular": {
-    "last": 288.44,
-    "net_change": 16.34,
-    "change_pct": 0.0601,
-    "volume": 6939.615769,
-    "as_of": "Nov 11, 2026 5:34 AM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 271.98,
-    "net_change": 2.65,
-    "change_pct": 0.0098,
-    "volume": NaN,
-    "as_of": "Closed at Nov 10, 2026 4:00 PM ET",
+    "last": 296.21,
+    "net_change": 24.11,
+    "change_pct": 0.0886,
+    "volume": 3717601.0,
+    "as_of": "Nov 11, 2026",
     "real_time": false
   },
-  "previous_close": 272.1,
-  "fetched_at_utc": "2026-11-11T10:34:48.145372+00:00",
+  "extended": null,
+  "previous_close": 272.09999999999997,
+  "fetched_at_utc": "2026-11-12T02:48:40.896346+00:00",
   "source": "nasdaq_info"
 }

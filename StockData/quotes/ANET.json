@@ -1,23 +1,16 @@
 {
   "symbol": "ANET",
-  "market_status": "Pre-Market",
+  "market_status": "Closed",
   "regular": {
-    "last": 194.35,
-    "net_change": 9.33,
-    "change_pct": 0.0504,
-    "volume": 22800.190692,
-    "as_of": "Nov 11, 2026 5:34 AM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 185.1,
-    "net_change": -1.07,
-    "change_pct": -0.005699999999999999,
-    "volume": NaN,
-    "as_of": "Closed at Nov 10, 2026 4:00 PM ET",
+    "last": 196.72,
+    "net_change": 11.7,
+    "change_pct": 0.0632,
+    "volume": 8417297.0,
+    "as_of": "Nov 11, 2026",
     "real_time": false
   },
-  "previous_close": 185.01999999999998,
-  "fetched_at_utc": "2026-11-11T10:34:36.838614+00:00",
+  "extended": null,
+  "previous_close": 185.02,
+  "fetched_at_utc": "2026-11-12T02:48:31.409436+00:00",
   "source": "nasdaq_info"
 }

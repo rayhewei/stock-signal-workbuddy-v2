@@ -1,23 +1,16 @@
 {
   "symbol": "AA",
-  "market_status": "Pre-Market",
+  "market_status": "Closed",
   "regular": {
-    "last": 40.549,
-    "net_change": 0.569,
-    "change_pct": 0.014199999999999999,
-    "volume": 6437.051537,
-    "as_of": "Nov 11, 2026 5:32 AM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 39.98,
-    "net_change": -1.84,
-    "change_pct": -0.044000000000000004,
-    "volume": NaN,
-    "as_of": "Closed at Nov 10, 2026 4:00 PM ET",
+    "last": 41.035,
+    "net_change": 1.055,
+    "change_pct": 0.0264,
+    "volume": 4146255.0,
+    "as_of": "Nov 11, 2026",
     "real_time": false
   },
+  "extended": null,
   "previous_close": 39.98,
-  "fetched_at_utc": "2026-11-11T10:33:46.677706+00:00",
+  "fetched_at_utc": "2026-11-12T02:47:35.513942+00:00",
   "source": "nasdaq_info"
 }
