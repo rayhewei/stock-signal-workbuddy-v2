@@ -655,6 +655,7 @@ def shadow_scan(day: str | None = None) -> dict[str, Any]:
                 continue
 
     new_rows: list[dict[str, Any]] = []
+    blackout_skipped = 0
     today = day or dt.date.today().isoformat()
     for key, entry in rules.items():
         sym = entry["symbol"]
@@ -674,6 +675,18 @@ def shadow_scan(day: str | None = None) -> dict[str, Any]:
         bar_day = str(df["date"].iloc[-1].date())
         if f"{key}::{bar_day}" in existing:
             continue
+        # Shadow evidence must survive the same standard as live alerts: a
+        # signal born on an earnings bar is calendar noise, not rule skill,
+        # and letting it into the log would inflate live precision the same
+        # way it would inflate research precision.
+        try:
+            from . import earnings as earnings_mod
+
+            if earnings_mod.blackout_info(sym, bar_day) is not None:
+                blackout_skipped += 1
+                continue
+        except Exception:  # noqa: BLE001 - gate failure must not kill the scan
+            pass
         new_rows.append(
             {
                 "key": key,
@@ -691,7 +704,9 @@ def shadow_scan(day: str | None = None) -> dict[str, Any]:
             for row in new_rows:
                 fh.write(json.dumps(row) + "\n")
         store.log_line(f"shadow_scan {today}: {len(new_rows)} new shadow signals")
-    return {"scanned": len(rules), "new_signals": len(new_rows)}
+    if blackout_skipped:
+        store.log_line(f"shadow_scan {today}: {blackout_skipped} signals withheld (earnings blackout)")
+    return {"scanned": len(rules), "new_signals": len(new_rows), "blackout_skipped": blackout_skipped}
 
 
 def _resolve_shadow(rec: dict[str, Any], horizon: int, threshold: float) -> bool | None:

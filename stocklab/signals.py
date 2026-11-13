@@ -96,8 +96,20 @@ def _ensure_today_bar(df: pd.DataFrame, symbol: str, day: dt.date, session: str)
     return pd.concat([df, pd.DataFrame([bar])], ignore_index=True)
 
 
-def evaluate_entry(symbol: str, entry: dict[str, Any], df: pd.DataFrame, price: float, change_pct: float) -> dict[str, Any] | None:
-    """Compute the current stance and whether it just flipped."""
+def evaluate_entry(
+    symbol: str,
+    entry: dict[str, Any],
+    df: pd.DataFrame,
+    price: float,
+    change_pct: float,
+    day: dt.date | None = None,
+) -> dict[str, Any] | None:
+    """Compute the current stance and whether it just flipped.
+
+    `day` (the trading day under evaluation) enables the earnings blackout:
+    a NEW stance is never announced inside the report window, but an existing
+    trend may freely end there - suppression is asymmetric by design.
+    """
     if df.empty or len(df) < 260:
         return None
     feats = indicators.build_features(df)
@@ -115,6 +127,31 @@ def evaluate_entry(symbol: str, entry: dict[str, Any], df: pd.DataFrame, price: 
     # otherwise a 28%-precision rule would page you like a 75% one.
     validated = entry.get("status") == "active"
     is_new = validated and direction != 0 and direction != int(prev)
+
+    # Earnings blackout. The +15%-in-a-month move this lab hunts is exactly
+    # what earnings gaps produce unaided, so a stance born on the report bar
+    # (or the bar either side of it) is calendar noise, not strategy skill.
+    # Suppression is asymmetric: is_new dies, the stance itself lives on and
+    # is still reported as context. Trends may END before earnings any day.
+    blackout = None
+    if day is not None and is_new:
+        from . import earnings as earnings_mod
+
+        try:
+            blackout = earnings_mod.blackout_info(symbol, day)
+        except Exception:  # noqa: BLE001 - a blackout crash must not kill alerts
+            blackout = None
+    if blackout is not None:
+        is_new = False
+
+    upcoming_report = None
+    if day is not None and direction != 0:
+        from . import earnings as earnings_mod
+
+        try:
+            upcoming_report = earnings_mod.next_earnings(symbol, day)
+        except Exception:  # noqa: BLE001
+            upcoming_report = None
 
     atr_pct = float(feats["atr_pct"].iloc[-1]) if np.isfinite(feats["atr_pct"].iloc[-1]) else 0.03
 
@@ -141,11 +178,19 @@ def evaluate_entry(symbol: str, entry: dict[str, Any], df: pd.DataFrame, price: 
         if sp and ref and np.isfinite(ref):
             trend_move_pct = round((ref - sp) / sp, 4)
 
+    note = None if entry.get("status") == "active" else "unvalidated: research gates not fully met"
+    if blackout is not None:
+        from . import earnings as earnings_mod
+
+        ban = earnings_mod.suppress_note(blackout)
+        note = f"{note}; {ban}" if note else ban
+
     return {
         "symbol": symbol,
         "direction": direction,
         "stance": {1: "bullish", -1: "bearish", 0: "flat"}[direction],
         "is_new": bool(is_new),
+        "blackout": blackout,
         "trend_start": trend_start,
         "trend_days": trend_days,
         "trend_start_price": trend_start_price,
@@ -164,7 +209,8 @@ def evaluate_entry(symbol: str, entry: dict[str, Any], df: pd.DataFrame, price: 
         "lift": entry.get("lift", 0.0),
         "expected_days_to_target": avg_days,
         "roc21": round(float(feats["roc21"].iloc[-1]), 4) if np.isfinite(feats["roc21"].iloc[-1]) else None,
-        "note": None if entry.get("status") == "active" else "unvalidated: research gates not fully met",
+        "next_earnings": upcoming_report,
+        "note": note,
     }
 
 
@@ -222,7 +268,7 @@ def run(session: str, settings: dict[str, Any] | None = None, refresh: bool = Tr
             health[sym] = health.get(sym, "") + "|price_from_history"
 
         frame = live_frame(df, price, today) if session == "preclose" else df
-        alert = evaluate_entry(sym, entry, frame, price, lp["change_pct"] or np.nan)
+        alert = evaluate_entry(sym, entry, frame, price, lp["change_pct"] or np.nan, day=today)
         if alert is None:
             continue
         alert["session"] = session
@@ -253,6 +299,14 @@ def run(session: str, settings: dict[str, Any] | None = None, refresh: bool = Tr
         "shadow": shadow_stats,
         "health": health,
     }
+    # Blackout gating depends on the earnings cache; its absence must be
+    # visible in the committed artifact, not silently discovered months later.
+    try:
+        from . import earnings as earnings_mod
+
+        payload["earnings_calendar"] = earnings_mod.calendar_meta()
+    except Exception as exc:  # noqa: BLE001
+        payload["earnings_calendar"] = {"status": "error", "error": type(exc).__name__}
     store.write_signals(today.isoformat(), payload)
 
     if not dry_run and alerts:

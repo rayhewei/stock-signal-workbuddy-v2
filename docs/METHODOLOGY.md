@@ -193,3 +193,42 @@ cat StockData/_reports/discovery/latest.json | python -m json.tool | head -80
 The report carries the seed, the hypothesis count, the FDR level, every gate
 verdict, and the overlap score — so a discovery can be re-derived, audited, or
 rejected without trusting the run that produced it.
+
+## Earnings blackout (2026-11-13)
+
+A stance transition is only *news* if it survives the one event that
+manufactures ±15% moves without any strategy's help: the earnings report.
+The blackout window is the trading day **before** the report, the report day
+itself, and the trading day **after** it (the after-leg exists because most
+releases land after the close and the market's first repricing bar is the
+next session).
+
+The asymmetry is deliberate: an EXISTING trend may end on any day, including
+the day before earnings — nothing is frozen. Only the *announcement* of a NEW
+stance is withheld, and it returns automatically the second trading day after
+the report. Alerts suppressed by the gate still appear as context rows
+(⏸ marker) with the report date named, so the operator sees what was
+withheld and why, not a hole in the digest.
+
+The same gate governs shadow-rule evidence: a shadow signal born on an
+earnings bar never enters the live-precision log, because letting it in would
+inflate the very statistic that is supposed to decide promotion. Research
+(walk-forward, discovery, FDR) still runs on the full history including
+report bars — a deliberate, documented divergence between offline statistics
+and live announcements; closing it means blackout-aware labeling, which is
+listed as future work.
+
+Mechanics:
+
+- **Source**: `api.nasdaq.com/api/calendar/earnings?date=YYYY-MM-DD`, scanned
+  over [today − 7, today + 60] trading days by the daily ingest
+  (`python -m stocklab.cli calendar` refreshes standalone). Coverage forward
+  is ~3-6 weeks — the calendar populates as companies confirm dates.
+- **Cache**: `StockData/calendar/earnings.json`, committed with the dataset
+  so signal runs never need the network for the gate.
+- **Failure contract**: a missing, stale or unreadable calendar degrades to
+  "no blackout" with a visible `earnings_calendar` health block in every
+  signal artifact — the gate fails open, never silently, never fatally.
+- **Trading-day math** uses the exchange-holiday rules from `timeguard.py`,
+  so "one day before" a Monday report is Friday, and the after-leg of a
+  Wednesday-before-Thanksgiving report is Friday.

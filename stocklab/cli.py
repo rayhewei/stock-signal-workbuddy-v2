@@ -32,7 +32,30 @@ def cmd_ingest(args: argparse.Namespace) -> dict[str, Any]:
                 store.write_quote(s, sources.fetch_nasdaq_quote(s))
             except Exception as exc:  # noqa: BLE001
                 store.log_line(f"quote {s}: {type(exc).__name__}")
-    return {"ok": ok, "failed": failed}
+
+    # Earnings blackout needs the report calendar; the ingest job is the one
+    # place with slack to scan ~45 trading days of the Nasdaq calendar.
+    calendar: dict[str, Any] = {}
+    if not args.no_calendar:
+        try:
+            from . import earnings
+
+            calendar = earnings.refresh_calendar(syms)
+            store.log_line(f"calendar: {calendar.get('status')} days={calendar.get('days_scanned')}")
+        except Exception as exc:  # noqa: BLE001
+            calendar = {"status": f"error:{type(exc).__name__}"}
+            store.log_line(f"calendar: FAILED {exc}")
+    return {"ok": ok, "failed": failed, "calendar": calendar}
+
+
+def cmd_calendar(args: argparse.Namespace) -> dict[str, Any]:
+    """Standalone refresh of the earnings blackout calendar."""
+    from . import earnings
+
+    syms = args.symbols or universe.tracked_symbols()
+    out = earnings.refresh_calendar(syms)
+    store.log_line(f"calendar: {out.get('status')} days={out.get('days_scanned')} symbols={len(out.get('symbols') or [])}")
+    return out
 
 
 def cmd_verify(args: argparse.Namespace) -> dict[str, Any]:
@@ -190,10 +213,15 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="stocklab", description="US equity signal research and monitoring")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    pi = sub.add_parser("ingest", help="download daily history + quotes")
+    pi = sub.add_parser("ingest", help="download daily history + quotes + earnings calendar")
     pi.add_argument("--symbols", nargs="*")
     pi.add_argument("--with-quotes", action="store_true")
+    pi.add_argument("--no-calendar", action="store_true", help="skip the earnings calendar scan")
     pi.set_defaults(func=cmd_ingest)
+
+    pc = sub.add_parser("calendar", help="refresh the earnings blackout calendar (tracked symbols)")
+    pc.add_argument("--symbols", nargs="*")
+    pc.set_defaults(func=cmd_calendar)
 
     pv = sub.add_parser("verify", help="data integrity checks")
     pv.add_argument("--symbols", nargs="*")
@@ -242,7 +270,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args = p.parse_args(argv)
     result = args.func(args)
-    if args.cmd in {"ingest", "verify", "simulate"}:
+    if args.cmd in {"ingest", "verify", "simulate", "calendar"}:
         print(json.dumps(result, indent=2, default=str)[:3000])
     return 0
 

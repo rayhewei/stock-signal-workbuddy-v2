@@ -1,0 +1,31 @@
+{
+ "days_failed": [],
+ "earnings": {
+  "ABAT": [
+   {
+    "date": "2026-11-12",
+    "fiscal": "Sep/2026",
+    "time": "not-supplied"
+   }
+  ],
+  "CIEN": [
+   {
+    "date": "2026-12-10",
+    "fiscal": "Oct/2026",
+    "time": "not-supplied"
+   }
+  ],
+  "MARA": [
+   {
+    "date": "2026-11-09",
+    "fiscal": "Sep/2026",
+    "time": "not-supplied"
+   }
+  ]
+ },
+ "scan_window": {
+  "from": "2026-11-06",
+  "to": "2027-01-12"
+ },
+ "updated_at_utc": "2026-11-13T07:29:54+00:00"
+}

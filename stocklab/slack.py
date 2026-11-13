@@ -200,6 +200,10 @@ def build_signal_message(alerts: list[dict], session: str, meta: dict[str, Any])
 
     for a in alerts[:12]:
         flag = "\U0001F195 " if a.get("is_new") else ""
+        # Suppressed new signals keep their context line but lose the NEW tag:
+        # the operator sees WHAT was withheld and WHY, instead of wondering.
+        if not a.get("is_new") and a.get("blackout"):
+            flag = "\u23F8 "
         # When did this stance begin? "since DATE (Nd)" - the single most useful
         # fact about a trend besides its direction, and new signals start today.
         since = ""
@@ -228,6 +232,10 @@ def build_signal_message(alerts: list[dict], session: str, meta: dict[str, Any])
         )
         if a.get("note"):
             lines.append(f"_{a['note']}_")
+        # Upcoming report date: the one event most likely to end or gap this
+        # trend. "in Nd" trading-day distance is not needed - the date alone.
+        if a.get("next_earnings") and not a.get("blackout"):
+            lines.append(f":calendar: next earnings *{a['next_earnings']}*")
         blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": "\n".join(lines)}})
 
     blocks.append({"type": "divider"})

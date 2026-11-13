@@ -1,0 +1,268 @@
+"""Earnings blackout guarantees.
+
+The window is fixed by the operator (2026-11-13): the trading day BEFORE the
+report, the report day itself, and the trading day AFTER it. An existing
+trend may end on any day; only the *announcement* of a new stance is
+suppressed. The asymmetry is the point - the lab must not be deaf to
+earnings, only mute through them.
+
+What must hold, or the blackout is theatre:
+1.  Trading-day math skips weekends and exchange holidays in BOTH directions.
+2.  blackout_info is a pure function of the on-disk cache: window edges hit,
+    neighbours miss, unknown symbols and a missing calendar are no-ops.
+3.  evaluate_entry suppresses is_new inside the window and annotates why.
+4.  shadow_scan applies the same gate so live evidence is not polluted.
+5.  refresh_calendar rewrites the cache atomically-ish and never erases
+    symbols excluded from a filtered refresh.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+
+import numpy as np
+import pandas as pd
+
+from stocklab import discovery as D
+from stocklab import earnings as E
+from stocklab import indicators, signals, store
+
+
+def _frame(n: int = 300, seed: int = 11) -> pd.DataFrame:
+    rng = np.random.default_rng(seed)
+    ret = rng.normal(0.0005, 0.02, n)
+    close = 100 * np.exp(np.cumsum(ret))
+    return pd.DataFrame(
+        {
+            "date": pd.bdate_range("2021-06-01", periods=n),
+            "open": close,
+            "high": close * 1.01,
+            "low": close * 0.99,
+            "close": close,
+            "volume": 1e6,
+            "adj_close": close,
+        }
+    )
+
+
+def _write_cal(monkeypatch, tmp_path, entries) -> None:
+    path = tmp_path / "earnings.json"
+    path.write_text(json.dumps({"earnings": entries}), encoding="utf-8")
+    monkeypatch.setattr(E, "CALENDAR_PATH", path)
+
+
+# --------------------------------------------------------------------------- #
+# 1. trading-day arithmetic
+# --------------------------------------------------------------------------- #
+def test_next_trading_day_skips_weekend():
+    # Fri 2026-11-13 -> Mon 2026-11-16
+    assert E.next_trading_day(dt.date(2026, 11, 13)) == dt.date(2026, 11, 16)
+
+
+def test_prev_trading_day_skips_weekend():
+    # Mon 2026-11-16 -> Fri 2026-11-13
+    assert E.prev_trading_day(dt.date(2026, 11, 16)) == dt.date(2026, 11, 13)
+
+
+def test_next_trading_day_skips_thanksgiving():
+    # Wed 2026-11-25 -> Fri 2026-11-27 (Thu Nov 26 is the holiday)
+    assert E.next_trading_day(dt.date(2026, 11, 25)) == dt.date(2026, 11, 27)
+    assert E.prev_trading_day(dt.date(2026, 11, 27)) == dt.date(2026, 11, 25)
+
+
+# --------------------------------------------------------------------------- #
+# 2. blackout window edges
+# --------------------------------------------------------------------------- #
+def test_blackout_hits_window_and_misses_neighbours(monkeypatch, tmp_path):
+    # Monday 2026-11-16 report: Fri 13, Mon 16, Tue 17 are blacked out.
+    _write_cal(monkeypatch, tmp_path, {"AA": [{"date": "2026-11-16", "time": "after-market", "fiscal": "Q4"}]})
+
+    assert E.blackout_info("AA", dt.date(2026, 11, 13))["relation"] == "day_before"
+    assert E.blackout_info("AA", dt.date(2026, 11, 16))["relation"] == "earnings_day"
+    assert E.blackout_info("AA", dt.date(2026, 11, 17))["relation"] == "day_after"
+    assert E.blackout_info("AA", dt.date(2026, 11, 12)) is None
+    assert E.blackout_info("AA", dt.date(2026, 11, 18)) is None
+
+
+def test_blackout_after_leg_skips_holiday(monkeypatch, tmp_path):
+    # Wed 2026-11-25 report: the after-leg is Fri 11-27, not Thu 11-26.
+    _write_cal(monkeypatch, tmp_path, {"AA": [{"date": "2026-11-25", "time": "pre-market", "fiscal": "Q3"}]})
+    assert E.blackout_info("AA", dt.date(2026, 11, 27))["relation"] == "day_after"
+    assert E.blackout_info("AA", dt.date(2026, 11, 26)) is None  # holiday itself: no bar anyway
+
+
+def test_blackout_unknown_symbol_and_missing_calendar(monkeypatch, tmp_path):
+    _write_cal(monkeypatch, tmp_path, {"AA": [{"date": "2026-11-16", "time": "", "fiscal": None}]})
+    assert E.blackout_info("ZZZZ", dt.date(2026, 11, 16)) is None
+    monkeypatch.setattr(E, "CALENDAR_PATH", tmp_path / "nope.json")
+    assert E.read_calendar() == {}
+    assert E.blackout_info("AA", dt.date(2026, 11, 16)) is None
+
+
+def test_next_earnings_strictly_after(monkeypatch, tmp_path):
+    _write_cal(
+        monkeypatch,
+        tmp_path,
+        {"AA": [{"date": "2026-11-16"}, {"date": "2026-12-10"}]},
+    )
+    assert E.next_earnings("AA", dt.date(2026, 11, 13)) == "2026-11-16"
+    assert E.next_earnings("AA", dt.date(2026, 11, 16)) == "2026-12-10"
+    assert E.next_earnings("AA", dt.date(2026, 12, 30)) is None
+
+
+# --------------------------------------------------------------------------- #
+# 3. live suppression in evaluate_entry
+# --------------------------------------------------------------------------- #
+def _flip_signal_fn(monkeypatch):
+    """A fake strategy that flips to bullish on the very last bar."""
+    def fake(strategy_id, params, feats):
+        s = np.zeros(len(feats))
+        s[-1] = 1.0
+        return pd.Series(s)
+    monkeypatch.setattr(signals.strategies, "signal_for", fake)
+
+
+def _entry() -> dict:
+    return {
+        "strategy": "faketest",
+        "params": {},
+        "status": "active",
+        "oos": {"precision": 0.7, "n": 12, "wilson_lb": 0.5, "avg_days_to_target": 10},
+        "lift": 1.5,
+    }
+
+
+def test_evaluate_entry_new_signal_without_blackout(monkeypatch, tmp_path):
+    _flip_signal_fn(monkeypatch)
+    monkeypatch.setattr(E, "CALENDAR_PATH", tmp_path / "none.json")
+    df = _frame()
+    day = df["date"].iloc[-1].date()
+    alert = signals.evaluate_entry("AA", _entry(), df, 100.0, 0.0, day=day)
+    assert alert["is_new"] is True
+    assert alert["blackout"] is None
+    assert alert["direction"] == 1
+
+
+def test_evaluate_entry_suppresses_new_signal_in_blackout(monkeypatch, tmp_path):
+    _flip_signal_fn(monkeypatch)
+    df = _frame()
+    day = df["date"].iloc[-1].date()
+    # Earnings tomorrow: today is the day before the report.
+    _write_cal(monkeypatch, tmp_path, {"AA": [{"date": E.next_trading_day(day).isoformat(), "time": "after-market", "fiscal": "Q4"}]})
+    alert = signals.evaluate_entry("AA", _entry(), df, 100.0, 0.0, day=day)
+    assert alert["is_new"] is False
+    assert alert["blackout"]["relation"] == "day_before"
+    assert "blackout" in (alert["note"] or "")
+    # The stance itself survives: suppression is on announcement, not existence.
+    assert alert["direction"] == 1
+    assert alert["next_earnings"] == E.next_trading_day(day).isoformat()
+
+
+def test_evaluate_entry_without_day_still_alerts(monkeypatch, tmp_path):
+    """Old call sites that pass no day keep legacy behaviour (no gating)."""
+    _flip_signal_fn(monkeypatch)
+    _write_cal(monkeypatch, tmp_path, {"AA": [{"date": "2026-11-16"}]})
+    df = _frame()
+    alert = signals.evaluate_entry("AA", _entry(), df, 100.0, 0.0)
+    assert alert["is_new"] is True
+    assert alert["next_earnings"] is None
+
+
+# --------------------------------------------------------------------------- #
+# 4. shadow evidence is not polluted by earnings bars
+# --------------------------------------------------------------------------- #
+class _FakeRule:
+    def __init__(self, flip: bool):
+        self._flip = flip
+
+    def signal(self, feats):
+        s = np.zeros(len(feats))
+        if self._flip:
+            s[-1] = 1.0
+        return pd.Series(s)
+
+    @classmethod
+    def from_dict(cls, doc):
+        return cls(flip=doc.get("flip", True))
+
+
+def _shadow_doc() -> dict:
+    return {
+        "rules": {
+            "r1": {
+                "status": "shadow",
+                "symbol": "AA",
+                "rule_id": "disc_x",
+                "rule": {"flip": True},
+            }
+        }
+    }
+
+
+def _prep_shadow(monkeypatch, tmp_path):
+    monkeypatch.setattr(D, "read_shadow", lambda: _shadow_doc())
+    monkeypatch.setattr(D, "SHADOW_LOG", tmp_path / "shadow.jsonl")
+    monkeypatch.setattr(D, "Rule", _FakeRule)
+    monkeypatch.setattr(store, "read_daily", lambda sym: _frame())
+    monkeypatch.setattr(store, "log_line", lambda line: None)
+
+
+def test_shadow_scan_records_when_clear(monkeypatch, tmp_path):
+    _prep_shadow(monkeypatch, tmp_path)
+    monkeypatch.setattr(E, "blackout_info", lambda sym, day: None)
+    out = D.shadow_scan("2021-07-01")
+    assert out["new_signals"] == 1
+    assert out["blackout_skipped"] == 0
+    lines = (tmp_path / "shadow.jsonl").read_text(encoding="utf-8").splitlines()
+    assert len(lines) == 1
+
+
+def test_shadow_scan_withholds_in_blackout(monkeypatch, tmp_path):
+    _prep_shadow(monkeypatch, tmp_path)
+    monkeypatch.setattr(E, "blackout_info", lambda sym, day: {"earnings_date": "2021-07-01", "relation": "earnings_day"})
+    out = D.shadow_scan("2021-07-01")
+    assert out["new_signals"] == 0
+    assert out["blackout_skipped"] == 1
+    assert not (tmp_path / "shadow.jsonl").exists()
+
+
+# --------------------------------------------------------------------------- #
+# 5. calendar refresh writes the cache, filters safely, fails open
+# --------------------------------------------------------------------------- #
+def _prep_refresh(monkeypatch, tmp_path):
+    monkeypatch.setattr(E, "CALENDAR_PATH", tmp_path / "earnings.json")
+    monkeypatch.setattr(E, "CALENDAR_DIR", tmp_path)
+
+
+def test_refresh_calendar_filters_and_preserves_other_symbols(monkeypatch, tmp_path):
+    _prep_refresh(monkeypatch, tmp_path)
+    # An older cache already knows about ZZZ; a filtered refresh for AA only.
+    E.CALENDAR_PATH.write_text(json.dumps({"earnings": {"ZZZ": [{"date": "2026-12-01", "time": "", "fiscal": None}]}}), encoding="utf-8")
+
+    def fake_fetch(day):
+        # Contract of _fetch_day: rows come back ALREADY parsed (time- prefix stripped).
+        return [] if day.isoformat() != "2026-11-16" else [
+            {"symbol": "AA", "time": "pre-market", "fiscal": "Q4"},
+            {"symbol": "MSFT", "time": "after-market", "fiscal": "Q1"},
+        ]
+
+    monkeypatch.setattr(E, "_fetch_day", fake_fetch)
+    out = E.refresh_calendar(["AA"], today=dt.date(2026, 11, 13))
+    assert out["status"] == "ok"
+    cal = E.read_calendar()
+    assert cal["AA"] == [{"date": "2026-11-16", "time": "pre-market", "fiscal": "Q4"}]
+    assert "MSFT" not in cal  # filter respected
+    assert cal["ZZZ"] == [{"date": "2026-12-01", "time": "", "fiscal": None}]  # carried over
+
+
+def test_refresh_calendar_all_days_failed_keeps_old_cache(monkeypatch, tmp_path):
+    _prep_refresh(monkeypatch, tmp_path)
+    E.CALENDAR_PATH.write_text(json.dumps({"earnings": {"AA": [{"date": "2026-11-16", "time": "", "fiscal": None}]}}), encoding="utf-8")
+
+    def boom(day):
+        raise RuntimeError("network down")
+
+    monkeypatch.setattr(E, "_fetch_day", boom)
+    out = E.refresh_calendar(["AA"], today=dt.date(2026, 11, 13))
+    assert out["status"] == "failed_all_days"
+    assert E.read_calendar()["AA"][0]["date"] == "2026-11-16"  # cache untouched
