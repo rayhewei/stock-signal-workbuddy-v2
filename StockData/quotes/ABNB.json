@@ -3,14 +3,14 @@
   "market_status": "Closed",
   "regular": {
     "last": 181.13,
-    "net_change": -5.77,
-    "change_pct": -0.030899999999999997,
-    "volume": 6462302.0,
-    "as_of": "Nov 11, 2026",
+    "net_change": NaN,
+    "change_pct": NaN,
+    "volume": 4394792.0,
+    "as_of": "Nov 12, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 186.9,
-  "fetched_at_utc": "2026-11-12T02:48:18.037460+00:00",
+  "previous_close": NaN,
+  "fetched_at_utc": "2026-11-13T02:30:48.812638+00:00",
   "source": "nasdaq_info"
 }

@@ -2,15 +2,15 @@
   "symbol": "MARA",
   "market_status": "Closed",
   "regular": {
-    "last": 7.66,
-    "net_change": 0.32,
-    "change_pct": 0.0436,
-    "volume": 49191388.0,
-    "as_of": "Nov 11, 2026",
+    "last": 7.2,
+    "net_change": -0.46,
+    "change_pct": -0.0601,
+    "volume": 44263178.0,
+    "as_of": "Nov 12, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 7.34,
-  "fetched_at_utc": "2026-11-12T02:48:36.053765+00:00",
+  "previous_close": 7.66,
+  "fetched_at_utc": "2026-11-13T02:31:18.175990+00:00",
   "source": "nasdaq_info"
 }
