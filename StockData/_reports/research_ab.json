@@ -1,0 +1,290 @@
+[
+  {
+    "symbol": "AA",
+    "mirror_on": {
+      "qualified": false,
+      "n": 22,
+      "precision": 0.3181818181818182,
+      "wilson_lb": 0.16360387354692477,
+      "lift": 1.261,
+      "rule": "range_expansion"
+    },
+    "mirror_off": {
+      "qualified": false,
+      "n": 28,
+      "precision": 0.2857142857142857,
+      "wilson_lb": 0.15253815848329966,
+      "lift": 1.142,
+      "rule": "zscore_meanrev"
+    },
+    "blackout": {
+      "enabled": true,
+      "bars_masked": 72,
+      "share_of_bars": 0.049
+    }
+  },
+  {
+    "symbol": "AAL",
+    "mirror_on": {
+      "qualified": false,
+      "n": 20,
+      "precision": 0.35,
+      "wilson_lb": 0.1811895478679446,
+      "lift": 1.677,
+      "rule": "ema_cross"
+    },
+    "mirror_off": {
+      "qualified": false,
+      "n": 21,
+      "precision": 0.3333333333333333,
+      "wilson_lb": 0.17194536432683688,
+      "lift": 1.583,
+      "rule": "ema_cross"
+    },
+    "blackout": {
+      "enabled": true,
+      "bars_masked": 69,
+      "share_of_bars": 0.0469
+    }
+  },
+  {
+    "symbol": "AAOI",
+    "mirror_on": {
+      "qualified": true,
+      "n": 24,
+      "precision": 0.7083333333333334,
+      "wilson_lb": 0.5083193634129031,
+      "lift": 1.68,
+      "rule": "donchian_breakout"
+    },
+    "mirror_off": {
+      "qualified": true,
+      "n": 16,
+      "precision": 0.75,
+      "wilson_lb": 0.5050123107060135,
+      "lift": 1.786,
+      "rule": "vol_regime_momentum"
+    },
+    "blackout": {
+      "enabled": true,
+      "bars_masked": 72,
+      "share_of_bars": 0.049
+    }
+  },
+  {
+    "symbol": "AAP",
+    "mirror_on": {
+      "qualified": false,
+      "n": 25,
+      "precision": 0.36,
+      "wilson_lb": 0.20247656431735636,
+      "lift": 2.195,
+      "rule": "vol_regime_momentum"
+    },
+    "mirror_off": {
+      "qualified": false,
+      "n": 25,
+      "precision": 0.36,
+      "wilson_lb": 0.20247656431735636,
+      "lift": 2.195,
+      "rule": "vol_regime_momentum"
+    },
+    "blackout": {
+      "enabled": true,
+      "bars_masked": 72,
+      "share_of_bars": 0.049
+    }
+  },
+  {
+    "symbol": "AAPL",
+    "mirror_on": {
+      "qualified": false,
+      "n": 10,
+      "precision": 0.2,
+      "wilson_lb": 0.05668094798069328,
+      "lift": 5.348,
+      "rule": "donchian_breakout"
+    },
+    "mirror_off": {
+      "qualified": false,
+      "n": 10,
+      "precision": 0.2,
+      "wilson_lb": 0.05668094798069328,
+      "lift": 5.348,
+      "rule": "donchian_breakout"
+    },
+    "blackout": {
+      "enabled": true,
+      "bars_masked": 72,
+      "share_of_bars": 0.049
+    }
+  },
+  {
+    "symbol": "ABAT",
+    "mirror_on": {
+      "qualified": false,
+      "n": 43,
+      "precision": 0.5348837209302325,
+      "wilson_lb": 0.3891538972887278,
+      "lift": 1.381,
+      "rule": "gap_momentum"
+    },
+    "mirror_off": {
+      "qualified": false,
+      "n": 48,
+      "precision": 0.5,
+      "wilson_lb": 0.36389098932037767,
+      "lift": 1.287,
+      "rule": "gap_momentum"
+    },
+    "blackout": {
+      "enabled": true,
+      "bars_masked": 36,
+      "share_of_bars": 0.0245
+    }
+  },
+  {
+    "symbol": "ABBV",
+    "mirror_on": {
+      "qualified": false,
+      "n": 40,
+      "precision": 0.05,
+      "wilson_lb": 0.013820377146101093,
+      "lift": 2.218,
+      "rule": "ema_cross"
+    },
+    "mirror_off": {
+      "qualified": false,
+      "n": 46,
+      "precision": 0.043478260869565216,
+      "wilson_lb": 0.012005193588830823,
+      "lift": 1.914,
+      "rule": "ema_cross"
+    },
+    "blackout": {
+      "enabled": true,
+      "bars_masked": 69,
+      "share_of_bars": 0.0469
+    }
+  },
+  {
+    "symbol": "ABNB",
+    "mirror_on": {
+      "qualified": false,
+      "n": 9,
+      "precision": 0.4444444444444444,
+      "wilson_lb": 0.188775429471914,
+      "lift": 2.509,
+      "rule": "rsi_reversal"
+    },
+    "mirror_off": {
+      "qualified": false,
+      "n": 12,
+      "precision": 0.5,
+      "wilson_lb": 0.2537781703934222,
+      "lift": 2.822,
+      "rule": "rsi_reversal"
+    },
+    "blackout": {
+      "enabled": true,
+      "bars_masked": 72,
+      "share_of_bars": 0.049
+    }
+  },
+  {
+    "symbol": "ABR",
+    "mirror_on": {
+      "qualified": false,
+      "n": 19,
+      "precision": 0.2631578947368421,
+      "wilson_lb": 0.11806238339540162,
+      "lift": 2.121,
+      "rule": "donchian_breakout"
+    },
+    "mirror_off": {
+      "qualified": false,
+      "n": 25,
+      "precision": 0.28,
+      "wilson_lb": 0.14283673837381572,
+      "lift": 2.259,
+      "rule": "donchian_breakout"
+    },
+    "blackout": {
+      "enabled": true,
+      "bars_masked": 72,
+      "share_of_bars": 0.049
+    }
+  },
+  {
+    "symbol": "ABT",
+    "mirror_on": {
+      "qualified": false,
+      "n": 29,
+      "precision": 0.06896551724137931,
+      "wilson_lb": 0.019120864097994437,
+      "lift": 3.837,
+      "rule": "zscore_meanrev"
+    },
+    "mirror_off": {
+      "qualified": false,
+      "n": 32,
+      "precision": 0.0625,
+      "wilson_lb": 0.01731020319515724,
+      "lift": 3.454,
+      "rule": "zscore_meanrev"
+    },
+    "blackout": {
+      "enabled": true,
+      "bars_masked": 69,
+      "share_of_bars": 0.0469
+    }
+  },
+  {
+    "symbol": "MARA",
+    "mirror_on": {
+      "qualified": true,
+      "n": 21,
+      "precision": 0.7142857142857143,
+      "wilson_lb": 0.5004322617716241,
+      "lift": 1.611,
+      "rule": "supertrend"
+    },
+    "mirror_off": {
+      "qualified": true,
+      "n": 23,
+      "precision": 0.6956521739130435,
+      "wilson_lb": 0.4913387093942739,
+      "lift": 1.567,
+      "rule": "supertrend"
+    },
+    "blackout": {
+      "enabled": true,
+      "bars_masked": 62,
+      "share_of_bars": 0.0494
+    }
+  },
+  {
+    "symbol": "ANET",
+    "mirror_on": {
+      "qualified": false,
+      "n": 10,
+      "precision": 0.7,
+      "wilson_lb": 0.3967732199795652,
+      "lift": 2.804,
+      "rule": "zscore_meanrev"
+    },
+    "mirror_off": {
+      "qualified": true,
+      "n": 10,
+      "precision": 0.8,
+      "wilson_lb": 0.49015684672072346,
+      "lift": 3.205,
+      "rule": "zscore_meanrev"
+    },
+    "blackout": {
+      "enabled": true,
+      "bars_masked": 60,
+      "share_of_bars": 0.0478
+    }
+  }
+]

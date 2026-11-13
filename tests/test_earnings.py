@@ -266,3 +266,93 @@ def test_refresh_calendar_all_days_failed_keeps_old_cache(monkeypatch, tmp_path)
     out = E.refresh_calendar(["AA"], today=dt.date(2026, 11, 13))
     assert out["status"] == "failed_all_days"
     assert E.read_calendar()["AA"][0]["date"] == "2026-11-16"  # cache untouched
+
+
+# --------------------------------------------------------------------------- #
+# 6. research mirror: blocked events are not evidence
+# --------------------------------------------------------------------------- #
+def test_score_events_drops_blocked_triggers():
+    from stocklab import backtest
+
+    labels = np.array([1.0, 1.0, 1.0, 1.0])
+    idx = np.array([0, 1, 2, 3])
+    dirs = np.array([1.0, 1.0, 1.0, 1.0])
+    z = np.zeros(4)
+    blocked = np.array([False, True, False, False])
+
+    plain = backtest.score_events(idx, dirs, labels, z, z, z, z)
+    masked = backtest.score_events(idx, dirs, labels, z, z, z, z, blocked=blocked)
+    assert plain["n"] == 4
+    assert masked["n"] == 3  # the blocked trigger is neither a hit nor a sample
+
+
+def test_walk_forward_never_scores_blocked_events():
+    from stocklab import backtest
+
+    n = 420
+    sig = np.zeros(n)
+    sig[100::40] = 1.0  # one-bar stances at 100, 140, 180, ... (each a transition)
+    labels = np.ones(n)
+    fwd = np.zeros(n)
+    bundles = {"fam": {"p": {"params": {}, "signal": sig}}}
+    blocked = np.zeros(n, dtype=bool)
+    blocked[300] = True  # inside the second test fold's window [280, 350)
+
+    plain = backtest.walk_forward_select(bundles, labels, fwd, fwd, fwd, fwd, min_train=120, min_train_events=1)
+    masked = backtest.walk_forward_select(
+        bundles, labels, fwd, fwd, fwd, fwd, min_train=120, min_train_events=1, blocked=blocked
+    )
+    assert plain["fam"].oos["n"] > 0
+    # The blocked trigger disappears from the out-of-sample count, exactly once.
+    assert masked["fam"].oos["n"] == plain["fam"].oos["n"] - 1
+
+
+def test_blackout_mask_maps_the_window(monkeypatch, tmp_path):
+    path = tmp_path / "earnings_history.json"
+    path.write_text(
+        json.dumps({"scanned_days": ["2021-07-01"], "days_failed": [],
+                    "earnings": {"AA": [{"date": "2021-07-02", "time": "", "fiscal": None}]}}),
+        encoding="utf-8",
+    )
+    monkeypatch.setattr(E, "HISTORY_PATH", path)
+    monkeypatch.setattr(E, "CALENDAR_PATH", tmp_path / "none.json")
+
+    dates = pd.Series(pd.bdate_range("2021-06-28", periods=7))  # Mon 6/28 .. Tue 7/6
+    mask = E.blackout_mask(dates, "AA")
+    got = [d.date().isoformat() for d, m in zip(dates, mask) if m]
+    # Fri 7/2 report -> Thu 7/1, Fri 7/2, and Tue 7/6: Mon 7/5 is the observed
+    # Independence Day holiday, so the after-leg skips it.
+    assert got == ["2021-07-01", "2021-07-02", "2021-07-06"], got
+
+
+def test_blackout_mask_none_without_calendar(monkeypatch, tmp_path):
+    monkeypatch.setattr(E, "HISTORY_PATH", tmp_path / "none1.json")
+    monkeypatch.setattr(E, "CALENDAR_PATH", tmp_path / "none2.json")
+    assert E.blackout_mask(pd.Series(pd.bdate_range("2021-06-28", periods=5)), "ZZZ") is None
+
+
+def test_research_aware_defaults_off():
+    assert E.research_aware({}) is False
+    assert E.research_aware({"earnings_blackout": {"research_aware": True}}) is True
+
+
+def test_refresh_history_resumes_without_refetching(monkeypatch, tmp_path):
+    monkeypatch.setattr(E, "HISTORY_PATH", tmp_path / "hist.json")
+    monkeypatch.setattr(E, "CALENDAR_DIR", tmp_path)
+    calls: list[str] = []
+
+    def fake_fetch(day):
+        calls.append(day.isoformat())
+        return [{"symbol": "AA", "time": "", "fiscal": None}] if day.weekday() == 2 else []
+
+    monkeypatch.setattr(E, "_fetch_day", fake_fetch)
+    out1 = E.refresh_history(["AA"], start="2021-07-01", end="2021-07-09", today=dt.date(2021, 7, 9))
+    # Thu 7/1, Fri 7/2, Tue 7/6..Fri 7/9 = 6 trading days: Mon 7/5 is the
+    # observed Independence Day holiday.
+    assert out1["days_new"] == 6
+    first_round = len(calls)
+
+    out2 = E.refresh_history(["AA"], start="2021-07-01", end="2021-07-09", today=dt.date(2021, 7, 9))
+    assert out2["days_new"] == 0
+    assert len(calls) == first_round  # resume fetched nothing again
+    assert E.read_history()["AA"][0]["date"] == "2021-07-07"  # only the Wednesday

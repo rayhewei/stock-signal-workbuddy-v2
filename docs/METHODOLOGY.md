@@ -232,3 +232,59 @@ Mechanics:
 - **Trading-day math** uses the exchange-holiday rules from `timeguard.py`,
   so "one day before" a Monday report is Friday, and the after-leg of a
   Wednesday-before-Thanksgiving report is Friday.
+
+### Research mirror: the same gate, applied offline
+
+The live gate only decides what gets *announced*. It does not fix the
+statistic that justifies a promotion — that statistic was computed on
+history where events on earnings bars were scored like any other. A rule can
+therefore clear the 60% precision gate partly on calendar luck and then go
+quiet in production for reasons that look like decay but are actually the
+gate doing its job.
+
+The mirror closes that loop: when `earnings_blackout.research_aware` is true
+(default in `config/settings.yaml`), an event whose trigger bar sits inside
+the blackout window is removed from walk-forward scoring entirely — not a
+hit, not a miss, not a sample. The exclusion applies to training folds,
+in-fold parameter selection, test folds, the pooled OOS statistic, and the
+in-sample "overfit exhibit", because each of those numbers is meant to
+describe the same rule the desk is allowed to trade.
+
+Implementation notes:
+
+- The mask is a boolean array over the symbol's bars
+  (`earnings.blackout_mask`), threaded through `score_events` - the single
+  choke point every scoring path already goes through. There is no second
+  code path that could quietly ignore it.
+- It requires historical report dates. `python -m stocklab.cli
+  calendar-history` scans the Nasdaq calendar forward from 2021-01-04
+  (~1490 trading days, checkpointed every 25 days, resumable, failed days
+  retried), keeping only symbols in the batch universe plus the live
+  universe. Output: `StockData/calendar/earnings_history.json`, committed.
+- Determinism holds: the mask is a pure function of committed calendar data,
+  so the same repository state reproduces the same research output byte for
+  byte.
+- With no calendar for a symbol the mask is `None` and scoring is unchanged -
+  the mirror degrades to the legacy statistic rather than failing.
+- Turning the switch off reproduces the pre-mirror numbers, which is how the
+  size of the earnings effect gets measured rather than asserted: run both,
+  compare `qualified` sets.
+
+#### Measured effect (12 live symbols, 2026-11-13)
+
+Backfilled 1,473 trading days of report dates (2021-01-04 → 2026-11-13,
+454 symbols, zero failed days). Masked bars run 4-5% of each symbol's
+history; 9 of 12 symbols had at least one OOS event removed.
+
+| Symbol | Gate off (pre-mirror) | Gate on (production) | Consequence |
+|---|---|---|---|
+| ANET | 80.0% (n=10), LB 49.0% | 70.0% (n=10), LB 39.7% | **active → watch**; the 10-point edge was earnings |
+| AAOI | 75.0% (n=16), `vol_regime_momentum` | 70.8% (n=24), `donchian_breakout` | stays active, larger and cleaner sample |
+| AA | 28.6% (n=28), `zscore_meanrev` | 31.8% (n=22), `range_expansion` | rule re-selected, still watch |
+| MARA | 69.6% (n=23), `supertrend` | 71.4% (n=21), `supertrend` | stays active, slightly stronger |
+
+The ANET case is the argument in miniature: a 2-of-10 difference flips a
+status, because both numbers are tiny and the Wilson bound is ruthless.
+That is the protocol working - the earlier "qualified" verdict was partly
+a calendar artefact, and the desk is better off knowing it now than after
+two quarters of watching a rule that never had the edge.

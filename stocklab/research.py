@@ -16,7 +16,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from . import backtest, indicators, labeling, paths, sources, store, strategies
+from . import backtest, earnings as earnings_mod, indicators, labeling, paths, sources, store, strategies
 
 
 def load_settings() -> dict[str, Any]:
@@ -60,6 +60,25 @@ def research_symbol(
     fwd_min = labels_df["fwd_min"].to_numpy(dtype=float)
     dtt = labels_df["days_to_target"].to_numpy(dtype=float)
 
+    # Earnings blackout, offline mirror. Live never announces a new stance on a
+    # report bar, so a research event triggered there is not evidence: excluding
+    # it keeps the statistic that justifies promotion identical to the rule the
+    # desk actually follows. Off by default; enabled per settings.
+    blocked = None
+    blackout_meta: dict[str, Any] = {"enabled": False}
+    if earnings_mod.research_aware(settings):
+        try:
+            blocked = earnings_mod.blackout_mask(df["date"], symbol)
+        except Exception as exc:  # noqa: BLE001 - research must not die on calendar issues
+            blocked = None
+            blackout_meta = {"enabled": True, "error": type(exc).__name__}
+        if blocked is not None:
+            blackout_meta = {
+                "enabled": True,
+                "bars_masked": int(np.sum(blocked)),
+                "share_of_bars": round(float(np.mean(blocked)), 4),
+            }
+
     bundles: dict[str, dict[str, dict]] = {}
     for spec in strategies.SPECS:
         combos: dict[str, dict] = {}
@@ -84,6 +103,7 @@ def research_symbol(
         embargo=int(val["embargo_days"]),
         min_train=int(val["min_train_bars"]),
         min_train_events=4,
+        blocked=blocked,
     )
     # Strategy *combinations*: top-K from distinct families, required to agree.
     family_of = {s.name: s.family for s in strategies.SPECS}
@@ -102,6 +122,7 @@ def research_symbol(
                 embargo=int(val["embargo_days"]),
                 min_train=int(val["min_train_bars"]),
                 min_train_events=4,
+                blocked=blocked,
             )
         )
     except Exception as exc:  # noqa: BLE001
@@ -166,6 +187,7 @@ def research_symbol(
         "strategies_tested": len(bundles),
         "param_sets_tested": int(sum(len(c) for c in bundles.values())),
         "strategies_with_enough_oos": len(ranked),
+        "earnings_blackout": blackout_meta,
         "best": best_block,
         "runner_up": runner_up,
     }

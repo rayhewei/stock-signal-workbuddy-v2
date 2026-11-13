@@ -33,6 +33,14 @@ validation:
   min_wilson_lower_bound: 0.45
   min_lift_vs_base_rate: 1.35
 
+earnings_blackout:
+  # Live announcement gate is ALWAYS on (signals.py). This switch governs the
+  # research mirror: exclude events triggered inside the report window from
+  # walk-forward precision, so the number that justifies promotion matches
+  # what the desk is allowed to trade. Turning it off reproduces the legacy
+  # (earnings-inclusive) statistics for comparison.
+  research_aware: true
+
 risk:
   # Used only for sizing guidance in notifications, not for execution.
   atr_stop_multiple: 2.0

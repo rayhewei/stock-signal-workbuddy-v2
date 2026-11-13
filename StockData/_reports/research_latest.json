@@ -21,82 +21,89 @@
     "strategies_tested": 14,
     "param_sets_tested": 88,
     "strategies_with_enough_oos": 12,
+    "earnings_blackout": {
+      "enabled": true,
+      "bars_masked": 72,
+      "share_of_bars": 0.049
+    },
     "best": {
-      "strategy": "zscore_meanrev",
+      "strategy": "range_expansion",
       "params": {
-        "z": 1.5
+        "mult": 2.0,
+        "move": 0.02
       },
       "oos": {
-        "n": 28,
-        "hits": 8,
-        "precision": 0.2857142857142857,
-        "wilson_lb": 0.15253815848329966,
-        "avg_signed_return": 0.02118741255265822,
-        "avg_signed_excursion": 0.10211036414868935,
-        "avg_days_to_target": 12.75,
-        "bull_share": 0.39285714285714285,
-        "direction_accuracy_excl_none": 0.5714285714285714
+        "n": 22,
+        "hits": 7,
+        "precision": 0.3181818181818182,
+        "wilson_lb": 0.16360387354692477,
+        "avg_signed_return": 0.017982615417575797,
+        "avg_signed_excursion": 0.11695689657983338,
+        "avg_days_to_target": 9.0,
+        "bull_share": 0.4090909090909091,
+        "direction_accuracy_excl_none": 0.7777777777777778
       },
-      "null_precision": 0.2503,
-      "lift": 1.142,
-      "param_stability": 1.0,
+      "null_precision": 0.2523,
+      "lift": 1.261,
+      "param_stability": 0.5,
       "in_sample_best": {
-        "precision": 0.3019,
-        "n": 53,
+        "precision": 0.3614,
+        "n": 83,
         "params": {
-          "z": 1.5
+          "mult": 1.5,
+          "move": 0.04
         }
       },
       "gates": {
         "min_oos_signals": {
           "pass": true,
-          "value": 28
+          "value": 22
         },
         "min_oos_precision": {
           "pass": false,
-          "value": 0.2857
+          "value": 0.3182
         },
         "min_wilson_lower_bound": {
           "pass": false,
-          "value": 0.1525
+          "value": 0.1636
         },
         "min_lift_vs_base_rate": {
           "pass": false,
-          "value": 1.142
+          "value": 1.261
         },
         "param_stability": {
           "pass": true,
-          "value": 1.0
+          "value": 0.5
         }
       },
       "folds": [
         {
-          "train_n": 22,
-          "train_precision": 0.364,
-          "test_n": 7,
-          "test_precision": 0.286,
-          "chosen": "{\"z\":1.5}"
-        },
-        {
-          "train_n": 31,
-          "train_precision": 0.323,
-          "test_n": 7,
-          "test_precision": 0.286,
-          "chosen": "{\"z\":1.5}"
-        },
-        {
-          "train_n": 39,
-          "train_precision": 0.308,
-          "test_n": 7,
+          "train_n": 4,
+          "train_precision": 0.75,
+          "test_n": 0,
           "test_precision": 0.0,
-          "chosen": "{\"z\":1.5}"
+          "chosen": "{\"move\":0.02,\"mult\":2.0}"
         },
         {
-          "train_n": 46,
-          "train_precision": 0.261,
-          "test_n": 7,
-          "test_precision": 0.571,
-          "chosen": "{\"z\":1.5}"
+          "train_n": 5,
+          "train_precision": 0.6,
+          "test_n": 2,
+          "test_precision": 0.5,
+          "chosen": "{\"move\":0.02,\"mult\":2.0}"
+        },
+        {
+          "train_n": 6,
+          "train_precision": 0.667,
+          "test_n": 8,
+          "test_precision": 0.125,
+          "chosen": "{\"move\":0.04,\"mult\":2.0}"
+        },
+        {
+          "train_n": 69,
+          "train_precision": 0.362,
+          "test_n": 12,
+          "test_precision": 0.417,
+          "chosen": "{\"move\":0.04,\"mult\":1.5}"
         }
       ]
     },
@@ -111,6 +118,15 @@
         "wilson_lb": 0.146
       },
       {
+        "strategy": "zscore_meanrev",
+        "params": {
+          "z": 1.5
+        },
+        "precision": 0.2692,
+        "n": 26,
+        "wilson_lb": 0.137
+      },
+      {
         "strategy": "supertrend",
         "params": {
           "k": 3.0
@@ -118,23 +134,12 @@
         "precision": 0.2593,
         "n": 27,
         "wilson_lb": 0.1317
-      },
-      {
-        "strategy": "ema_cross",
-        "params": {
-          "fast": 20,
-          "slow": 50,
-          "trend_filter": 0
-        },
-        "precision": 0.2609,
-        "n": 23,
-        "wilson_lb": 0.1255
       }
     ],
     "overfit_gap": {
       "best_in_sample_precision": 0.8,
       "in_sample_n": 5,
-      "best_out_of_sample_precision": 0.2857,
+      "best_out_of_sample_precision": 0.3182,
       "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
     }
   },
@@ -160,6 +165,11 @@
     "strategies_tested": 14,
     "param_sets_tested": 88,
     "strategies_with_enough_oos": 13,
+    "earnings_blackout": {
+      "enabled": true,
+      "bars_masked": 69,
+      "share_of_bars": 0.0469
+    },
     "best": {
       "strategy": "ema_cross",
       "params": {
@@ -168,22 +178,22 @@
         "trend_filter": 0
       },
       "oos": {
-        "n": 21,
+        "n": 20,
         "hits": 7,
-        "precision": 0.3333333333333333,
-        "wilson_lb": 0.17194536432683688,
-        "avg_signed_return": 0.022460487094777364,
-        "avg_signed_excursion": 0.10814946861970284,
+        "precision": 0.35,
+        "wilson_lb": 0.1811895478679446,
+        "avg_signed_return": 0.026050855426294168,
+        "avg_signed_excursion": 0.11402864016389551,
         "avg_days_to_target": 15.857142857142858,
-        "bull_share": 0.47619047619047616,
+        "bull_share": 0.45,
         "direction_accuracy_excl_none": 0.5833333333333334
       },
-      "null_precision": 0.2106,
-      "lift": 1.583,
+      "null_precision": 0.2088,
+      "lift": 1.677,
       "param_stability": 1.0,
       "in_sample_best": {
-        "precision": 0.3333,
-        "n": 30,
+        "precision": 0.3448,
+        "n": 29,
         "params": {
           "fast": 20,
           "slow": 50,
@@ -193,19 +203,19 @@
       "gates": {
         "min_oos_signals": {
           "pass": true,
-          "value": 21
+          "value": 20
         },
         "min_oos_precision": {
           "pass": false,
-          "value": 0.3333
+          "value": 0.35
         },
         "min_wilson_lower_bound": {
           "pass": false,
-          "value": 0.1719
+          "value": 0.1812
         },
         "min_lift_vs_base_rate": {
           "pass": true,
-          "value": 1.583
+          "value": 1.677
         },
         "param_stability": {
           "pass": true,
@@ -237,22 +247,21 @@
         {
           "train_n": 23,
           "train_precision": 0.348,
-          "test_n": 6,
-          "test_precision": 0.333,
+          "test_n": 5,
+          "test_precision": 0.4,
           "chosen": "{\"fast\":20,\"slow\":50,\"trend_filter\":0}"
         }
       ]
     },
     "runner_up": [
       {
-        "strategy": "range_expansion",
+        "strategy": "gap_momentum",
         "params": {
-          "mult": 2.0,
-          "move": 0.04
+          "gap": 0.06
         },
-        "precision": 0.2,
-        "n": 40,
-        "wilson_lb": 0.105
+        "precision": 0.3333,
+        "n": 9,
+        "wilson_lb": 0.1206
       },
       {
         "strategy": "squeeze_breakout",
@@ -260,25 +269,25 @@
           "squeeze_pct": 0.3,
           "lookback": 5
         },
-        "precision": 0.25,
-        "n": 16,
-        "wilson_lb": 0.1018
+        "precision": 0.2667,
+        "n": 15,
+        "wilson_lb": 0.109
       },
       {
-        "strategy": "donchian_breakout",
+        "strategy": "range_expansion",
         "params": {
-          "n": 20,
-          "trend_filter": 0
+          "mult": 2.0,
+          "move": 0.04
         },
-        "precision": 0.2273,
-        "n": 22,
-        "wilson_lb": 0.1012
+        "precision": 0.2143,
+        "n": 28,
+        "wilson_lb": 0.1021
       }
     ],
     "overfit_gap": {
-      "best_in_sample_precision": 0.3529,
-      "in_sample_n": 17,
-      "best_out_of_sample_precision": 0.3333,
+      "best_in_sample_precision": 0.4286,
+      "in_sample_n": 14,
+      "best_out_of_sample_precision": 0.35,
       "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
     }
   },
@@ -304,122 +313,130 @@
     "strategies_tested": 14,
     "param_sets_tested": 88,
     "strategies_with_enough_oos": 13,
+    "earnings_blackout": {
+      "enabled": true,
+      "bars_masked": 72,
+      "share_of_bars": 0.049
+    },
     "best": {
-      "strategy": "vol_regime_momentum",
+      "strategy": "donchian_breakout",
       "params": {
-        "calm": 0.4
+        "n": 20,
+        "trend_filter": 0
       },
       "oos": {
-        "n": 16,
-        "hits": 12,
-        "precision": 0.75,
-        "wilson_lb": 0.5050123107060135,
-        "avg_signed_return": 0.09535979809837741,
-        "avg_signed_excursion": 0.2808445578106691,
-        "avg_days_to_target": 6.333333333333333,
-        "bull_share": 0.5,
-        "direction_accuracy_excl_none": 0.75
+        "n": 24,
+        "hits": 17,
+        "precision": 0.7083333333333334,
+        "wilson_lb": 0.5083193634129031,
+        "avg_signed_return": 0.040453725389973376,
+        "avg_signed_excursion": 0.28917179343465693,
+        "avg_days_to_target": 6.352941176470588,
+        "bull_share": 0.5416666666666666,
+        "direction_accuracy_excl_none": 0.7391304347826086
       },
-      "null_precision": 0.4199,
-      "lift": 1.786,
-      "param_stability": 0.75,
+      "null_precision": 0.4216,
+      "lift": 1.68,
+      "param_stability": 0.5,
       "in_sample_best": {
-        "precision": 0.7368,
-        "n": 19,
+        "precision": 0.5938,
+        "n": 32,
         "params": {
-          "calm": 0.4
+          "n": 20,
+          "trend_filter": 1
         }
       },
       "gates": {
         "min_oos_signals": {
           "pass": true,
-          "value": 16
+          "value": 24
         },
         "min_oos_precision": {
           "pass": true,
-          "value": 0.75
+          "value": 0.7083
         },
         "min_wilson_lower_bound": {
           "pass": true,
-          "value": 0.505
+          "value": 0.5083
         },
         "min_lift_vs_base_rate": {
           "pass": true,
-          "value": 1.786
+          "value": 1.68
         },
         "param_stability": {
           "pass": true,
-          "value": 0.75
+          "value": 0.5
         }
       },
       "folds": [
         {
-          "train_n": 4,
-          "train_precision": 0.5,
-          "test_n": 3,
-          "test_precision": 1.0,
-          "chosen": "{\"calm\":0.6}"
-        },
-        {
-          "train_n": 5,
-          "train_precision": 0.8,
-          "test_n": 6,
-          "test_precision": 0.667,
-          "chosen": "{\"calm\":0.4}"
-        },
-        {
-          "train_n": 12,
-          "train_precision": 0.75,
-          "test_n": 2,
-          "test_precision": 0.5,
-          "chosen": "{\"calm\":0.4}"
-        },
-        {
-          "train_n": 14,
-          "train_precision": 0.714,
+          "train_n": 7,
+          "train_precision": 0.143,
           "test_n": 5,
-          "test_precision": 0.8,
-          "chosen": "{\"calm\":0.4}"
+          "test_precision": 1.0,
+          "chosen": "{\"n\":20,\"trend_filter\":0}"
+        },
+        {
+          "train_n": 11,
+          "train_precision": 0.455,
+          "test_n": 7,
+          "test_precision": 0.429,
+          "chosen": "{\"n\":20,\"trend_filter\":0}"
+        },
+        {
+          "train_n": 20,
+          "train_precision": 0.5,
+          "test_n": 4,
+          "test_precision": 1.0,
+          "chosen": "{\"n\":20,\"trend_filter\":1}"
+        },
+        {
+          "train_n": 24,
+          "train_precision": 0.583,
+          "test_n": 8,
+          "test_precision": 0.625,
+          "chosen": "{\"n\":20,\"trend_filter\":1}"
         }
       ]
     },
     "runner_up": [
       {
-        "strategy": "donchian_breakout",
-        "params": {
-          "n": 20,
-          "trend_filter": 0
-        },
-        "precision": 0.68,
-        "n": 25,
-        "wilson_lb": 0.4841
-      },
-      {
         "strategy": "ema_cross",
         "params": {
           "fast": 8,
           "slow": 34,
-          "trend_filter": 0
+          "trend_filter": 1
         },
-        "precision": 0.5938,
-        "n": 32,
-        "wilson_lb": 0.4226
+        "precision": 0.6333,
+        "n": 30,
+        "wilson_lb": 0.4551
       },
       {
-        "strategy": "volume_thrust",
+        "strategy": "macd_trend",
         "params": {
-          "move": 0.08,
-          "vol_mult": 1.5
+          "fast": 20,
+          "slow": 50,
+          "signal": 9,
+          "adx_filter": 0
         },
-        "precision": 0.5231,
-        "n": 65,
-        "wilson_lb": 0.4038
+        "precision": 0.56,
+        "n": 50,
+        "wilson_lb": 0.4231
+      },
+      {
+        "strategy": "vol_regime_momentum",
+        "params": {
+          "calm": 0.4
+        },
+        "precision": 0.6667,
+        "n": 12,
+        "wilson_lb": 0.3906
       }
     ],
     "overfit_gap": {
-      "best_in_sample_precision": 0.7368,
-      "in_sample_n": 19,
-      "best_out_of_sample_precision": 0.75,
+      "best_in_sample_precision": 0.7222,
+      "in_sample_n": 18,
+      "best_out_of_sample_precision": 0.7083,
       "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
     }
   },
@@ -444,7 +461,12 @@
     },
     "strategies_tested": 14,
     "param_sets_tested": 88,
-    "strategies_with_enough_oos": 12,
+    "strategies_with_enough_oos": 13,
+    "earnings_blackout": {
+      "enabled": true,
+      "bars_masked": 72,
+      "share_of_bars": 0.049
+    },
     "best": {
       "strategy": "vol_regime_momentum",
       "params": {
@@ -465,8 +487,8 @@
       "lift": 2.195,
       "param_stability": 0.75,
       "in_sample_best": {
-        "precision": 0.3333,
-        "n": 36,
+        "precision": 0.3429,
+        "n": 35,
         "params": {
           "calm": 0.6
         }
@@ -526,40 +548,40 @@
     },
     "runner_up": [
       {
-        "strategy": "macd_trend",
-        "params": {
-          "fast": 12,
-          "slow": 26,
-          "signal": 9,
-          "adx_filter": 0
-        },
-        "precision": 0.2909,
-        "n": 55,
-        "wilson_lb": 0.1877
-      },
-      {
         "strategy": "donchian_breakout",
         "params": {
           "n": 20,
           "trend_filter": 1
         },
-        "precision": 0.3226,
-        "n": 31,
-        "wilson_lb": 0.1857
+        "precision": 0.3448,
+        "n": 29,
+        "wilson_lb": 0.1994
+      },
+      {
+        "strategy": "macd_trend",
+        "params": {
+          "fast": 12,
+          "slow": 26,
+          "signal": 9,
+          "adx_filter": 25
+        },
+        "precision": 0.2917,
+        "n": 48,
+        "wilson_lb": 0.1824
       },
       {
         "strategy": "supertrend",
         "params": {
           "k": 3.0
         },
-        "precision": 0.2857,
-        "n": 28,
-        "wilson_lb": 0.1525
+        "precision": 0.2917,
+        "n": 24,
+        "wilson_lb": 0.1491
       }
     ],
     "overfit_gap": {
-      "best_in_sample_precision": 0.3333,
-      "in_sample_n": 21,
+      "best_in_sample_precision": 0.6667,
+      "in_sample_n": 6,
       "best_out_of_sample_precision": 0.36,
       "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
     }
@@ -585,7 +607,12 @@
     },
     "strategies_tested": 14,
     "param_sets_tested": 88,
-    "strategies_with_enough_oos": 14,
+    "strategies_with_enough_oos": 13,
+    "earnings_blackout": {
+      "enabled": true,
+      "bars_masked": 72,
+      "share_of_bars": 0.049
+    },
     "best": {
       "strategy": "donchian_breakout",
       "params": {
@@ -638,22 +665,22 @@
       },
       "folds": [
         {
-          "train_n": 5,
-          "train_precision": 0.2,
+          "train_n": 4,
+          "train_precision": 0.25,
           "test_n": 4,
           "test_precision": 0.0,
           "chosen": "{\"n\":100,\"trend_filter\":1}"
         },
         {
-          "train_n": 8,
-          "train_precision": 0.125,
+          "train_n": 7,
+          "train_precision": 0.143,
           "test_n": 4,
           "test_precision": 0.25,
           "chosen": "{\"n\":100,\"trend_filter\":1}"
         },
         {
-          "train_n": 13,
-          "train_precision": 0.154,
+          "train_n": 12,
+          "train_precision": 0.167,
           "test_n": 2,
           "test_precision": 0.5,
           "chosen": "{\"n\":100,\"trend_filter\":1}"
@@ -674,9 +701,9 @@
           "move": 0.03,
           "vol_mult": 1.5
         },
-        "precision": 0.1,
-        "n": 20,
-        "wilson_lb": 0.0279
+        "precision": 0.1333,
+        "n": 15,
+        "wilson_lb": 0.0374
       },
       {
         "strategy": "rsi_reversal",
@@ -685,9 +712,9 @@
           "hi": 80,
           "trend_filter": 0
         },
-        "precision": 0.0909,
-        "n": 11,
-        "wilson_lb": 0.0162
+        "precision": 0.1,
+        "n": 10,
+        "wilson_lb": 0.0179
       },
       {
         "strategy": "macd_trend",
@@ -697,14 +724,14 @@
           "signal": 9,
           "adx_filter": 20
         },
-        "precision": 0.0423,
-        "n": 71,
-        "wilson_lb": 0.0145
+        "precision": 0.0469,
+        "n": 64,
+        "wilson_lb": 0.0161
       }
     ],
     "overfit_gap": {
-      "best_in_sample_precision": 0.2222,
-      "in_sample_n": 9,
+      "best_in_sample_precision": 0.25,
+      "in_sample_n": 4,
       "best_out_of_sample_precision": 0.2,
       "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
     }
@@ -712,7 +739,7 @@
   "ABAT": {
     "symbol": "ABAT",
     "qualified": false,
-    "verdict": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate",
+    "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
     "bars": 1470,
     "period": [
       "2021-01-04",
@@ -731,28 +758,33 @@
     "strategies_tested": 14,
     "param_sets_tested": 88,
     "strategies_with_enough_oos": 12,
+    "earnings_blackout": {
+      "enabled": true,
+      "bars_masked": 36,
+      "share_of_bars": 0.0245
+    },
     "best": {
       "strategy": "gap_momentum",
       "params": {
-        "gap": 0.06
+        "gap": 0.04
       },
       "oos": {
-        "n": 48,
-        "hits": 24,
-        "precision": 0.5,
-        "wilson_lb": 0.36389098932037767,
-        "avg_signed_return": 0.054768437262056345,
-        "avg_signed_excursion": 0.4251453477330318,
-        "avg_days_to_target": 5.0,
-        "bull_share": 0.6666666666666666,
-        "direction_accuracy_excl_none": 0.5333333333333333
+        "n": 43,
+        "hits": 23,
+        "precision": 0.5348837209302325,
+        "wilson_lb": 0.3891538972887278,
+        "avg_signed_return": 0.04032976053820739,
+        "avg_signed_excursion": 0.411983110149443,
+        "avg_days_to_target": 5.130434782608695,
+        "bull_share": 0.6744186046511628,
+        "direction_accuracy_excl_none": 0.5609756097560976
       },
-      "null_precision": 0.3885,
-      "lift": 1.287,
+      "null_precision": 0.3874,
+      "lift": 1.381,
       "param_stability": 0.5,
       "in_sample_best": {
-        "precision": 0.5106,
-        "n": 47,
+        "precision": 0.5333,
+        "n": 45,
         "params": {
           "gap": 0.06
         }
@@ -760,19 +792,19 @@
       "gates": {
         "min_oos_signals": {
           "pass": true,
-          "value": 48
+          "value": 43
         },
         "min_oos_precision": {
           "pass": false,
-          "value": 0.5
+          "value": 0.5349
         },
         "min_wilson_lower_bound": {
           "pass": false,
-          "value": 0.3639
+          "value": 0.3892
         },
         "min_lift_vs_base_rate": {
-          "pass": false,
-          "value": 1.287
+          "pass": true,
+          "value": 1.381
         },
         "param_stability": {
           "pass": true,
@@ -783,29 +815,29 @@
         {
           "train_n": 28,
           "train_precision": 0.536,
-          "test_n": 12,
-          "test_precision": 0.333,
+          "test_n": 11,
+          "test_precision": 0.364,
           "chosen": "{\"gap\":0.04}"
         },
         {
           "train_n": 21,
           "train_precision": 0.476,
-          "test_n": 4,
+          "test_n": 3,
           "test_precision": 0.0,
           "chosen": "{\"gap\":0.06}"
         },
         {
-          "train_n": 52,
-          "train_precision": 0.423,
-          "test_n": 28,
-          "test_precision": 0.679,
+          "train_n": 48,
+          "train_precision": 0.458,
+          "test_n": 26,
+          "test_precision": 0.692,
           "chosen": "{\"gap\":0.04}"
         },
         {
-          "train_n": 36,
-          "train_precision": 0.528,
-          "test_n": 4,
-          "test_precision": 0.25,
+          "train_n": 35,
+          "train_precision": 0.543,
+          "test_n": 3,
+          "test_precision": 0.333,
           "chosen": "{\"gap\":0.06}"
         }
       ]
@@ -817,9 +849,9 @@
           "move": 0.08,
           "vol_mult": 2.0
         },
-        "precision": 0.4898,
-        "n": 49,
-        "wilson_lb": 0.3557
+        "precision": 0.5,
+        "n": 46,
+        "wilson_lb": 0.3612
       },
       {
         "strategy": "range_expansion",
@@ -827,9 +859,9 @@
           "mult": 2.0,
           "move": 0.02
         },
-        "precision": 0.4643,
-        "n": 56,
-        "wilson_lb": 0.3402
+        "precision": 0.4902,
+        "n": 51,
+        "wilson_lb": 0.3586
       },
       {
         "strategy": "adx_trend",
@@ -844,7 +876,7 @@
     "overfit_gap": {
       "best_in_sample_precision": 0.6364,
       "in_sample_n": 11,
-      "best_out_of_sample_precision": 0.5,
+      "best_out_of_sample_precision": 0.5349,
       "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
     }
   },
@@ -869,7 +901,12 @@
     },
     "strategies_tested": 14,
     "param_sets_tested": 88,
-    "strategies_with_enough_oos": 12,
+    "strategies_with_enough_oos": 11,
+    "earnings_blackout": {
+      "enabled": true,
+      "bars_masked": 69,
+      "share_of_bars": 0.0469
+    },
     "best": {
       "strategy": "ema_cross",
       "params": {
@@ -878,24 +915,24 @@
         "trend_filter": 1
       },
       "oos": {
-        "n": 46,
+        "n": 40,
         "hits": 2,
-        "precision": 0.043478260869565216,
-        "wilson_lb": 0.012005193588830823,
-        "avg_signed_return": 0.007808757714001259,
-        "avg_signed_excursion": 0.04662673338900506,
+        "precision": 0.05,
+        "wilson_lb": 0.013820377146101093,
+        "avg_signed_return": 0.01090659178284395,
+        "avg_signed_excursion": 0.04793603731421959,
         "avg_days_to_target": 18.0,
-        "bull_share": 0.41304347826086957,
-        "direction_accuracy_excl_none": 0.5
+        "bull_share": 0.4,
+        "direction_accuracy_excl_none": 0.6666666666666666
       },
-      "null_precision": 0.0227,
-      "lift": 1.914,
+      "null_precision": 0.0225,
+      "lift": 2.218,
       "param_stability": 0.5,
       "in_sample_best": {
-        "precision": 0.0417,
-        "n": 48,
+        "precision": 0.0476,
+        "n": 42,
         "params": {
-          "fast": 12,
+          "fast": 8,
           "slow": 100,
           "trend_filter": 1
         }
@@ -903,19 +940,19 @@
       "gates": {
         "min_oos_signals": {
           "pass": true,
-          "value": 46
+          "value": 40
         },
         "min_oos_precision": {
           "pass": false,
-          "value": 0.0435
+          "value": 0.05
         },
         "min_wilson_lower_bound": {
           "pass": false,
-          "value": 0.012
+          "value": 0.0138
         },
         "min_lift_vs_base_rate": {
           "pass": true,
-          "value": 1.914
+          "value": 2.218
         },
         "param_stability": {
           "pass": true,
@@ -924,56 +961,36 @@
       },
       "folds": [
         {
-          "train_n": 21,
+          "train_n": 18,
           "train_precision": 0.0,
           "test_n": 9,
           "test_precision": 0.0,
           "chosen": "{\"fast\":8,\"slow\":34,\"trend_filter\":0}"
         },
         {
-          "train_n": 33,
+          "train_n": 27,
           "train_precision": 0.0,
-          "test_n": 7,
+          "test_n": 6,
           "test_precision": 0.0,
           "chosen": "{\"fast\":12,\"slow\":34,\"trend_filter\":1}"
         },
         {
-          "train_n": 40,
+          "train_n": 34,
           "train_precision": 0.0,
-          "test_n": 13,
+          "test_n": 11,
           "test_precision": 0.0,
           "chosen": "{\"fast\":12,\"slow\":34,\"trend_filter\":1}"
         },
         {
-          "train_n": 55,
+          "train_n": 47,
           "train_precision": 0.0,
-          "test_n": 17,
-          "test_precision": 0.118,
+          "test_n": 14,
+          "test_precision": 0.143,
           "chosen": "{\"fast\":8,\"slow\":34,\"trend_filter\":1}"
         }
       ]
     },
     "runner_up": [
-      {
-        "strategy": "rsi_reversal",
-        "params": {
-          "lo": 30,
-          "hi": 70,
-          "trend_filter": 0
-        },
-        "precision": 0.0667,
-        "n": 15,
-        "wilson_lb": 0.0119
-      },
-      {
-        "strategy": "gap_momentum",
-        "params": {
-          "gap": 0.02
-        },
-        "precision": 0.0667,
-        "n": 15,
-        "wilson_lb": 0.0119
-      },
       {
         "strategy": "macd_trend",
         "params": {
@@ -982,15 +999,33 @@
           "signal": 9,
           "adx_filter": 0
         },
-        "precision": 0.0312,
-        "n": 64,
-        "wilson_lb": 0.0086
+        "precision": 0.0345,
+        "n": 58,
+        "wilson_lb": 0.0095
+      },
+      {
+        "strategy": "vol_regime_momentum",
+        "params": {
+          "calm": 0.6
+        },
+        "precision": 0.05,
+        "n": 20,
+        "wilson_lb": 0.0089
+      },
+      {
+        "strategy": "zscore_meanrev",
+        "params": {
+          "z": 1.5
+        },
+        "precision": 0.04,
+        "n": 25,
+        "wilson_lb": 0.0071
       }
     ],
     "overfit_gap": {
       "best_in_sample_precision": 0.0769,
       "in_sample_n": 13,
-      "best_out_of_sample_precision": 0.0435,
+      "best_out_of_sample_precision": 0.05,
       "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
     }
   },
@@ -1015,7 +1050,12 @@
     },
     "strategies_tested": 14,
     "param_sets_tested": 88,
-    "strategies_with_enough_oos": 13,
+    "strategies_with_enough_oos": 12,
+    "earnings_blackout": {
+      "enabled": true,
+      "bars_masked": 72,
+      "share_of_bars": 0.049
+    },
     "best": {
       "strategy": "rsi_reversal",
       "params": {
@@ -1024,19 +1064,19 @@
         "trend_filter": 0
       },
       "oos": {
-        "n": 12,
-        "hits": 6,
-        "precision": 0.5,
-        "wilson_lb": 0.2537781703934222,
-        "avg_signed_return": 0.08034967032109967,
-        "avg_signed_excursion": 0.1226458394485423,
-        "avg_days_to_target": 13.666666666666666,
+        "n": 9,
+        "hits": 4,
+        "precision": 0.4444444444444444,
+        "wilson_lb": 0.188775429471914,
+        "avg_signed_return": 0.06566874636636842,
+        "avg_signed_excursion": 0.10473890766069623,
+        "avg_days_to_target": 15.0,
         "bull_share": 0.6666666666666666,
-        "direction_accuracy_excl_none": 0.75
+        "direction_accuracy_excl_none": 0.6666666666666666
       },
       "null_precision": 0.1772,
-      "lift": 2.822,
-      "param_stability": 0.5,
+      "lift": 2.509,
+      "param_stability": 0.75,
       "in_sample_best": {
         "precision": 0.5,
         "n": 4,
@@ -1049,29 +1089,29 @@
       "gates": {
         "min_oos_signals": {
           "pass": true,
-          "value": 12
+          "value": 9
         },
         "min_oos_precision": {
           "pass": false,
-          "value": 0.5
+          "value": 0.4444
         },
         "min_wilson_lower_bound": {
           "pass": false,
-          "value": 0.2538
+          "value": 0.1888
         },
         "min_lift_vs_base_rate": {
           "pass": true,
-          "value": 2.822
+          "value": 2.509
         },
         "param_stability": {
           "pass": true,
-          "value": 0.5
+          "value": 0.75
         }
       },
       "folds": [
         {
-          "train_n": 5,
-          "train_precision": 0.4,
+          "train_n": 4,
+          "train_precision": 0.25,
           "test_n": 4,
           "test_precision": 0.25,
           "chosen": "{\"hi\":70,\"lo\":30,\"trend_filter\":0}"
@@ -1084,17 +1124,17 @@
           "chosen": "{\"hi\":80,\"lo\":30,\"trend_filter\":0}"
         },
         {
-          "train_n": 10,
-          "train_precision": 0.3,
-          "test_n": 3,
-          "test_precision": 0.667,
-          "chosen": "{\"hi\":75,\"lo\":30,\"trend_filter\":0}"
+          "train_n": 7,
+          "train_precision": 0.286,
+          "test_n": 1,
+          "test_precision": 1.0,
+          "chosen": "{\"hi\":80,\"lo\":30,\"trend_filter\":0}"
         },
         {
-          "train_n": 10,
-          "train_precision": 0.4,
-          "test_n": 4,
-          "test_precision": 0.75,
+          "train_n": 8,
+          "train_precision": 0.375,
+          "test_n": 3,
+          "test_precision": 0.667,
           "chosen": "{\"hi\":80,\"lo\":30,\"trend_filter\":0}"
         }
       ]
@@ -1105,9 +1145,19 @@
         "params": {
           "calm": 0.6
         },
-        "precision": 0.2571,
-        "n": 35,
-        "wilson_lb": 0.1416
+        "precision": 0.25,
+        "n": 32,
+        "wilson_lb": 0.1325
+      },
+      {
+        "strategy": "squeeze_breakout",
+        "params": {
+          "squeeze_pct": 0.2,
+          "lookback": 10
+        },
+        "precision": 0.2222,
+        "n": 18,
+        "wilson_lb": 0.09
       },
       {
         "strategy": "macd_trend",
@@ -1117,25 +1167,15 @@
           "signal": 9,
           "adx_filter": 0
         },
-        "precision": 0.1923,
-        "n": 52,
-        "wilson_lb": 0.108
-      },
-      {
-        "strategy": "donchian_breakout",
-        "params": {
-          "n": 100,
-          "trend_filter": 0
-        },
-        "precision": 0.3,
-        "n": 10,
-        "wilson_lb": 0.1078
+        "precision": 0.1702,
+        "n": 47,
+        "wilson_lb": 0.0889
       }
     ],
     "overfit_gap": {
       "best_in_sample_precision": 0.5,
       "in_sample_n": 4,
-      "best_out_of_sample_precision": 0.5,
+      "best_out_of_sample_precision": 0.4444,
       "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
     }
   },
@@ -1160,7 +1200,12 @@
     },
     "strategies_tested": 14,
     "param_sets_tested": 88,
-    "strategies_with_enough_oos": 13,
+    "strategies_with_enough_oos": 12,
+    "earnings_blackout": {
+      "enabled": true,
+      "bars_masked": 72,
+      "share_of_bars": 0.049
+    },
     "best": {
       "strategy": "donchian_breakout",
       "params": {
@@ -1168,22 +1213,22 @@
         "trend_filter": 0
       },
       "oos": {
-        "n": 25,
-        "hits": 7,
-        "precision": 0.28,
-        "wilson_lb": 0.14283673837381572,
-        "avg_signed_return": 0.04493273589972865,
-        "avg_signed_excursion": 0.0977567862346847,
-        "avg_days_to_target": 11.285714285714286,
-        "bull_share": 0.48,
-        "direction_accuracy_excl_none": 0.7777777777777778
+        "n": 19,
+        "hits": 5,
+        "precision": 0.2631578947368421,
+        "wilson_lb": 0.11806238339540162,
+        "avg_signed_return": 0.03582721092781166,
+        "avg_signed_excursion": 0.08943644034120662,
+        "avg_days_to_target": 11.6,
+        "bull_share": 0.47368421052631576,
+        "direction_accuracy_excl_none": 0.7142857142857143
       },
-      "null_precision": 0.124,
-      "lift": 2.259,
+      "null_precision": 0.1241,
+      "lift": 2.121,
       "param_stability": 1.0,
       "in_sample_best": {
-        "precision": 0.2381,
-        "n": 42,
+        "precision": 0.2286,
+        "n": 35,
         "params": {
           "n": 20,
           "trend_filter": 0
@@ -1192,19 +1237,19 @@
       "gates": {
         "min_oos_signals": {
           "pass": true,
-          "value": 25
+          "value": 19
         },
         "min_oos_precision": {
           "pass": false,
-          "value": 0.28
+          "value": 0.2632
         },
         "min_wilson_lower_bound": {
           "pass": false,
-          "value": 0.1428
+          "value": 0.1181
         },
         "min_lift_vs_base_rate": {
           "pass": true,
-          "value": 2.259
+          "value": 2.121
         },
         "param_stability": {
           "pass": true,
@@ -1213,31 +1258,31 @@
       },
       "folds": [
         {
-          "train_n": 17,
-          "train_precision": 0.176,
-          "test_n": 5,
-          "test_precision": 0.4,
-          "chosen": "{\"n\":20,\"trend_filter\":0}"
-        },
-        {
-          "train_n": 22,
-          "train_precision": 0.227,
-          "test_n": 8,
+          "train_n": 16,
+          "train_precision": 0.188,
+          "test_n": 4,
           "test_precision": 0.25,
           "chosen": "{\"n\":20,\"trend_filter\":0}"
         },
         {
-          "train_n": 29,
-          "train_precision": 0.241,
-          "test_n": 6,
-          "test_precision": 0.167,
-          "chosen": "{\"n\":20,\"trend_filter\":0}"
-        },
-        {
-          "train_n": 35,
+          "train_n": 20,
           "train_precision": 0.2,
           "test_n": 6,
           "test_precision": 0.333,
+          "chosen": "{\"n\":20,\"trend_filter\":0}"
+        },
+        {
+          "train_n": 26,
+          "train_precision": 0.231,
+          "test_n": 5,
+          "test_precision": 0.2,
+          "chosen": "{\"n\":20,\"trend_filter\":0}"
+        },
+        {
+          "train_n": 30,
+          "train_precision": 0.2,
+          "test_n": 4,
+          "test_precision": 0.25,
           "chosen": "{\"n\":20,\"trend_filter\":0}"
         }
       ]
@@ -1249,34 +1294,33 @@
           "mult": 2.0,
           "move": 0.02
         },
-        "precision": 0.2692,
-        "n": 26,
-        "wilson_lb": 0.137
-      },
-      {
-        "strategy": "volume_thrust",
-        "params": {
-          "move": 0.05,
-          "vol_mult": 3.0
-        },
-        "precision": 0.2941,
-        "n": 17,
-        "wilson_lb": 0.1328
-      },
-      {
-        "strategy": "supertrend",
-        "params": {
-          "k": 3.0
-        },
         "precision": 0.2632,
         "n": 19,
         "wilson_lb": 0.1181
+      },
+      {
+        "strategy": "vol_regime_momentum",
+        "params": {
+          "calm": 0.6
+        },
+        "precision": 0.2105,
+        "n": 38,
+        "wilson_lb": 0.1107
+      },
+      {
+        "strategy": "gap_momentum",
+        "params": {
+          "gap": 0.02
+        },
+        "precision": 0.1538,
+        "n": 39,
+        "wilson_lb": 0.0725
       }
     ],
     "overfit_gap": {
-      "best_in_sample_precision": 0.3,
-      "in_sample_n": 10,
-      "best_out_of_sample_precision": 0.28,
+      "best_in_sample_precision": 0.2692,
+      "in_sample_n": 26,
+      "best_out_of_sample_precision": 0.2632,
       "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
     }
   },
@@ -1301,29 +1345,34 @@
     },
     "strategies_tested": 14,
     "param_sets_tested": 88,
-    "strategies_with_enough_oos": 13,
+    "strategies_with_enough_oos": 12,
+    "earnings_blackout": {
+      "enabled": true,
+      "bars_masked": 69,
+      "share_of_bars": 0.0469
+    },
     "best": {
       "strategy": "zscore_meanrev",
       "params": {
         "z": 1.5
       },
       "oos": {
-        "n": 32,
+        "n": 29,
         "hits": 2,
-        "precision": 0.0625,
-        "wilson_lb": 0.01731020319515724,
-        "avg_signed_return": -0.014214406357983544,
-        "avg_signed_excursion": 0.037357120211491984,
+        "precision": 0.06896551724137931,
+        "wilson_lb": 0.019120864097994437,
+        "avg_signed_return": -0.01096540496473925,
+        "avg_signed_excursion": 0.04094846006933575,
         "avg_days_to_target": 9.5,
-        "bull_share": 0.59375,
+        "bull_share": 0.5862068965517241,
         "direction_accuracy_excl_none": 1.0
       },
-      "null_precision": 0.0181,
-      "lift": 3.454,
+      "null_precision": 0.018,
+      "lift": 3.837,
       "param_stability": 1.0,
       "in_sample_best": {
-        "precision": 0.0357,
-        "n": 56,
+        "precision": 0.0392,
+        "n": 51,
         "params": {
           "z": 1.5
         }
@@ -1331,19 +1380,19 @@
       "gates": {
         "min_oos_signals": {
           "pass": true,
-          "value": 32
+          "value": 29
         },
         "min_oos_precision": {
           "pass": false,
-          "value": 0.0625
+          "value": 0.069
         },
         "min_wilson_lower_bound": {
           "pass": false,
-          "value": 0.0173
+          "value": 0.0191
         },
         "min_lift_vs_base_rate": {
           "pass": true,
-          "value": 3.454
+          "value": 3.837
         },
         "param_stability": {
           "pass": true,
@@ -1352,31 +1401,31 @@
       },
       "folds": [
         {
-          "train_n": 20,
+          "train_n": 18,
           "train_precision": 0.0,
           "test_n": 7,
           "test_precision": 0.0,
           "chosen": "{\"z\":1.5}"
         },
         {
-          "train_n": 30,
+          "train_n": 28,
           "train_precision": 0.0,
-          "test_n": 3,
+          "test_n": 2,
           "test_precision": 0.0,
           "chosen": "{\"z\":1.5}"
         },
         {
-          "train_n": 34,
+          "train_n": 31,
           "train_precision": 0.0,
-          "test_n": 11,
-          "test_precision": 0.091,
+          "test_n": 10,
+          "test_precision": 0.1,
           "chosen": "{\"z\":1.5}"
         },
         {
-          "train_n": 43,
-          "train_precision": 0.023,
-          "test_n": 11,
-          "test_precision": 0.091,
+          "train_n": 40,
+          "train_precision": 0.025,
+          "test_n": 10,
+          "test_precision": 0.1,
           "chosen": "{\"z\":1.5}"
         }
       ]
@@ -1388,20 +1437,9 @@
           "mult": 1.5,
           "move": 0.02
         },
-        "precision": 0.04,
-        "n": 50,
-        "wilson_lb": 0.011
-      },
-      {
-        "strategy": "ema_cross",
-        "params": {
-          "fast": 8,
-          "slow": 34,
-          "trend_filter": 0
-        },
-        "precision": 0.0476,
-        "n": 21,
-        "wilson_lb": 0.0085
+        "precision": 0.0541,
+        "n": 37,
+        "wilson_lb": 0.015
       },
       {
         "strategy": "ensemble_k2",
@@ -1418,23 +1456,317 @@
               }
             },
             {
-              "strategy": "range_expansion",
+              "strategy": "zscore_meanrev",
               "params": {
-                "mult": 1.5,
-                "move": 0.02
+                "z": 1.5
               }
             }
           ]
         },
-        "precision": 0.0435,
-        "n": 23,
-        "wilson_lb": 0.0077
+        "precision": 0.0714,
+        "n": 14,
+        "wilson_lb": 0.0127
+      },
+      {
+        "strategy": "ema_cross",
+        "params": {
+          "fast": 8,
+          "slow": 34,
+          "trend_filter": 0
+        },
+        "precision": 0.05,
+        "n": 20,
+        "wilson_lb": 0.0089
       }
     ],
     "overfit_gap": {
-      "best_in_sample_precision": 0.0417,
-      "in_sample_n": 24,
-      "best_out_of_sample_precision": 0.0625,
+      "best_in_sample_precision": 0.05,
+      "in_sample_n": 20,
+      "best_out_of_sample_precision": 0.069,
+      "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
+    }
+  },
+  "ANET": {
+    "symbol": "ANET",
+    "qualified": false,
+    "verdict": "failed:min_wilson_lower_bound",
+    "bars": 1255,
+    "period": [
+      "2021-11-10",
+      "2026-11-10"
+    ],
+    "label_stats": {
+      "resolved": 1234,
+      "bull": 323,
+      "bear": 173,
+      "none": 738,
+      "bull_rate": 0.2618,
+      "bear_rate": 0.1402,
+      "base_rate_any": 0.4019,
+      "avg_days_to_target": 12.52
+    },
+    "strategies_tested": 14,
+    "param_sets_tested": 88,
+    "strategies_with_enough_oos": 11,
+    "earnings_blackout": {
+      "enabled": true,
+      "bars_masked": 60,
+      "share_of_bars": 0.0478
+    },
+    "best": {
+      "strategy": "zscore_meanrev",
+      "params": {
+        "z": 2.0
+      },
+      "oos": {
+        "n": 10,
+        "hits": 7,
+        "precision": 0.7,
+        "wilson_lb": 0.3967732199795652,
+        "avg_signed_return": 0.13859793783256363,
+        "avg_signed_excursion": 0.1974424300111353,
+        "avg_days_to_target": 10.0,
+        "bull_share": 0.9,
+        "direction_accuracy_excl_none": 1.0
+      },
+      "null_precision": 0.2496,
+      "lift": 2.804,
+      "param_stability": 1.0,
+      "in_sample_best": {
+        "precision": 0.4737,
+        "n": 19,
+        "params": {
+          "z": 2.0
+        }
+      },
+      "gates": {
+        "min_oos_signals": {
+          "pass": true,
+          "value": 10
+        },
+        "min_oos_precision": {
+          "pass": true,
+          "value": 0.7
+        },
+        "min_wilson_lower_bound": {
+          "pass": false,
+          "value": 0.3968
+        },
+        "min_lift_vs_base_rate": {
+          "pass": true,
+          "value": 2.804
+        },
+        "param_stability": {
+          "pass": true,
+          "value": 1.0
+        }
+      },
+      "folds": [
+        {
+          "train_n": 9,
+          "train_precision": 0.222,
+          "test_n": 3,
+          "test_precision": 1.0,
+          "chosen": "{\"z\":2.0}"
+        },
+        {
+          "train_n": 10,
+          "train_precision": 0.3,
+          "test_n": 3,
+          "test_precision": 0.667,
+          "chosen": "{\"z\":2.0}"
+        },
+        {
+          "train_n": 14,
+          "train_precision": 0.429,
+          "test_n": 2,
+          "test_precision": 0.0,
+          "chosen": "{\"z\":2.0}"
+        },
+        {
+          "train_n": 17,
+          "train_precision": 0.412,
+          "test_n": 2,
+          "test_precision": 1.0,
+          "chosen": "{\"z\":2.0}"
+        }
+      ]
+    },
+    "runner_up": [
+      {
+        "strategy": "gap_momentum",
+        "params": {
+          "gap": 0.02
+        },
+        "precision": 0.2466,
+        "n": 73,
+        "wilson_lb": 0.162
+      },
+      {
+        "strategy": "keltner_breakout",
+        "params": {
+          "n": 10
+        },
+        "precision": 0.2143,
+        "n": 14,
+        "wilson_lb": 0.0757
+      },
+      {
+        "strategy": "supertrend",
+        "params": {
+          "k": 3.0
+        },
+        "precision": 0.1667,
+        "n": 24,
+        "wilson_lb": 0.0668
+      }
+    ],
+    "overfit_gap": {
+      "best_in_sample_precision": 0.6364,
+      "in_sample_n": 11,
+      "best_out_of_sample_precision": 0.7,
+      "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
+    }
+  },
+  "MARA": {
+    "symbol": "MARA",
+    "qualified": true,
+    "verdict": "qualified",
+    "bars": 1255,
+    "period": [
+      "2021-11-10",
+      "2026-11-10"
+    ],
+    "label_stats": {
+      "resolved": 1234,
+      "bull": 540,
+      "bear": 555,
+      "none": 139,
+      "bull_rate": 0.4376,
+      "bear_rate": 0.4498,
+      "base_rate_any": 0.8874,
+      "avg_days_to_target": 7.63
+    },
+    "strategies_tested": 14,
+    "param_sets_tested": 88,
+    "strategies_with_enough_oos": 12,
+    "earnings_blackout": {
+      "enabled": true,
+      "bars_masked": 62,
+      "share_of_bars": 0.0494
+    },
+    "best": {
+      "strategy": "supertrend",
+      "params": {
+        "k": 3.0
+      },
+      "oos": {
+        "n": 21,
+        "hits": 15,
+        "precision": 0.7142857142857143,
+        "wilson_lb": 0.5004322617716241,
+        "avg_signed_return": 0.05051702573472988,
+        "avg_signed_excursion": 0.1911539268322658,
+        "avg_days_to_target": 10.2,
+        "bull_share": 0.5238095238095238,
+        "direction_accuracy_excl_none": 0.7142857142857143
+      },
+      "null_precision": 0.4434,
+      "lift": 1.611,
+      "param_stability": 1.0,
+      "in_sample_best": {
+        "precision": 0.6452,
+        "n": 31,
+        "params": {
+          "k": 3.0
+        }
+      },
+      "gates": {
+        "min_oos_signals": {
+          "pass": true,
+          "value": 21
+        },
+        "min_oos_precision": {
+          "pass": true,
+          "value": 0.7143
+        },
+        "min_wilson_lower_bound": {
+          "pass": true,
+          "value": 0.5004
+        },
+        "min_lift_vs_base_rate": {
+          "pass": true,
+          "value": 1.611
+        },
+        "param_stability": {
+          "pass": true,
+          "value": 1.0
+        }
+      },
+      "folds": [
+        {
+          "train_n": 9,
+          "train_precision": 0.444,
+          "test_n": 6,
+          "test_precision": 0.833,
+          "chosen": "{\"k\":3.0}"
+        },
+        {
+          "train_n": 15,
+          "train_precision": 0.667,
+          "test_n": 5,
+          "test_precision": 0.6,
+          "chosen": "{\"k\":3.0}"
+        },
+        {
+          "train_n": 21,
+          "train_precision": 0.619,
+          "test_n": 4,
+          "test_precision": 0.5,
+          "chosen": "{\"k\":3.0}"
+        },
+        {
+          "train_n": 25,
+          "train_precision": 0.6,
+          "test_n": 6,
+          "test_precision": 0.833,
+          "chosen": "{\"k\":3.0}"
+        }
+      ]
+    },
+    "runner_up": [
+      {
+        "strategy": "adx_trend",
+        "params": {
+          "adx": 20
+        },
+        "precision": 0.6667,
+        "n": 18,
+        "wilson_lb": 0.4375
+      },
+      {
+        "strategy": "gap_momentum",
+        "params": {
+          "gap": 0.02
+        },
+        "precision": 0.3799,
+        "n": 179,
+        "wilson_lb": 0.312
+      },
+      {
+        "strategy": "keltner_breakout",
+        "params": {
+          "n": 10
+        },
+        "precision": 0.5,
+        "n": 14,
+        "wilson_lb": 0.268
+      }
+    ],
+    "overfit_gap": {
+      "best_in_sample_precision": 0.75,
+      "in_sample_n": 4,
+      "best_out_of_sample_precision": 0.7143,
       "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
     }
   }

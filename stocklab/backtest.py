@@ -61,10 +61,19 @@ def score_events(
     days_to_target: np.ndarray,
     lo: int = 0,
     hi: int | None = None,
+    blocked: np.ndarray | None = None,
 ) -> dict:
-    """Score events restricted to bars in [lo, hi). Unresolved labels are dropped."""
+    """Score events restricted to bars in [lo, hi). Unresolved labels are dropped.
+
+    `blocked` (boolean, one entry per bar) removes events whose trigger bar
+    sits in a blackout window - offline mirror of the live rule that a new
+    stance is never announced there. An excluded event is not evidence in
+    either direction: not a hit, not a miss, not even a sample.
+    """
     hi = len(labels) if hi is None else hi
     keep = (idx >= lo) & (idx < hi)
+    if blocked is not None:
+        keep &= ~blocked[idx]
     idx_k, dir_k = idx[keep], direction[keep]
     if idx_k.size == 0:
         return {"n": 0, "hits": 0, "precision": 0.0}
@@ -158,6 +167,7 @@ def walk_forward_select(
     embargo: int = 21,
     min_train: int = 300,
     min_train_events: int = 4,
+    blocked: np.ndarray | None = None,
 ) -> dict[str, WalkForwardResult]:
     """Nested purged walk-forward with in-fold parameter selection.
 
@@ -184,7 +194,7 @@ def walk_forward_select(
         for (train_end, t_start, t_end) in folds:
             best_key, best_score = None, None
             for sig_key, (idx, dirs) in events.items():
-                tr = score_events(idx, dirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, 0, train_end)
+                tr = score_events(idx, dirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, 0, train_end, blocked)
                 if tr["n"] < min_train_events:
                     continue
                 score = (tr["precision"], tr["n"])
@@ -193,8 +203,10 @@ def walk_forward_select(
             if best_key is None:
                 continue
             idx, dirs = events[best_key]
-            te = score_events(idx, dirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, t_start, t_end)
+            te = score_events(idx, dirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, t_start, t_end, blocked)
             keep = (idx >= t_start) & (idx < t_end) & ~np.isnan(labels[idx])
+            if blocked is not None:
+                keep &= ~blocked[idx]
             pooled_idx.extend(idx[keep].tolist())
             pooled_dir.extend(dirs[keep].tolist())
             picks.append(best_key)
@@ -213,12 +225,12 @@ def walk_forward_select(
 
         oi = np.array(pooled_idx, dtype=int)
         od = np.array(pooled_dir, dtype=float)
-        pooled = score_events(oi, od, labels, fwd_end, fwd_max, fwd_min, days_to_target)
+        pooled = score_events(oi, od, labels, fwd_end, fwd_max, fwd_min, days_to_target, blocked=blocked)
 
         # In-sample reference: best precision achievable on the FULL sample.
         is_best = {"precision": 0.0, "n": 0, "params": None}
         for sig_key, (idx, dirs) in events.items():
-            full = score_events(idx, dirs, labels, fwd_end, fwd_max, fwd_min, days_to_target)
+            full = score_events(idx, dirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, blocked=blocked)
             if full["n"] >= min_train_events and full["precision"] > is_best["precision"]:
                 is_best = {"precision": round(float(full["precision"]), 4), "n": int(full["n"]), "params": combos[sig_key]["params"]}
 
@@ -279,6 +291,7 @@ def walk_forward_ensemble(
     embargo: int = 21,
     min_train: int = 300,
     min_train_events: int = 4,
+    blocked: np.ndarray | None = None,
 ) -> dict[str, WalkForwardResult]:
     """Ensemble selected *inside* each fold.
 
@@ -309,7 +322,7 @@ def walk_forward_ensemble(
         for (train_end, t_start, t_end) in folds:
             ranked: list[tuple[float, int, str]] = []
             for sig_key, (idx, dirs) in ev_cache.items():
-                tr = score_events(idx, dirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, 0, train_end)
+                tr = score_events(idx, dirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, 0, train_end, blocked)
                 if tr["n"] >= min_train_events:
                     ranked.append((tr["precision"], tr["n"], sig_key))
             ranked.sort(reverse=True)
@@ -330,8 +343,10 @@ def walk_forward_ensemble(
 
             combined = _combine([sig_cache[c] for c in chosen])
             cidx, cdirs = extract_events(combined)
-            te = score_events(cidx, cdirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, t_start, t_end)
+            te = score_events(cidx, cdirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, t_start, t_end, blocked)
             keep = (cidx >= t_start) & (cidx < t_end) & ~np.isnan(labels[cidx])
+            if blocked is not None:
+                keep &= ~blocked[cidx]
             pooled_idx.extend(cidx[keep].tolist())
             pooled_dir.extend(cdirs[keep].tolist())
             key = tuple(sorted(chosen))
@@ -348,7 +363,7 @@ def walk_forward_ensemble(
             continue
         oi = np.array(pooled_idx, dtype=int)
         od = np.array(pooled_dir, dtype=float)
-        pooled = score_events(oi, od, labels, fwd_end, fwd_max, fwd_min, days_to_target)
+        pooled = score_events(oi, od, labels, fwd_end, fwd_max, fwd_min, days_to_target, blocked=blocked)
         modal = max(set(picks), key=picks.count) if picks else None
         stability = picks.count(modal) / len(picks) if picks else 0.0
         members = []

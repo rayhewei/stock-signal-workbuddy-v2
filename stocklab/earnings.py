@@ -33,6 +33,9 @@ import json
 from pathlib import Path
 from typing import Any
 
+import numpy as np
+import pandas as pd
+
 from . import http
 from .paths import DATA_DIR
 from .sources import NASDAQ_HEADERS
@@ -55,6 +58,11 @@ SCAN_FORWARD_DAYS = 60
 
 CALENDAR_DIR = DATA_DIR / "calendar"
 CALENDAR_PATH = CALENDAR_DIR / "earnings.json"
+HISTORY_PATH = CALENDAR_DIR / "earnings_history.json"
+
+# Research backfill start. The lab's own daily history starts 2021-01-01, so
+# earlier report dates can never influence an event score.
+HISTORY_START = "2021-01-04"
 
 
 # --------------------------------------------------------------------------- #
@@ -250,3 +258,165 @@ def suppress_note(info: dict[str, Any]) -> str:
         info.get("relation"), "near earnings"
     )
     return f"earnings blackout ({rel}, report {info.get('earnings_date')})"
+
+
+# --------------------------------------------------------------------------- #
+# historical backfill (research layer)
+# --------------------------------------------------------------------------- #
+# The live calendar only knows +/- 60 days. Research needs every report date
+# since 2021 so that events triggered on a blackout bar can be excluded from
+# walk-forward statistics - the offline mirror of "live never announces inside
+# the window". The Nasdaq calendar answers past dates all the way back, so the
+# backfill is a one-time scan (~1490 trading days, checkpointed, resumable).
+def _read_history_doc() -> dict[str, Any]:
+    if not HISTORY_PATH.exists():
+        return {"scanned_days": [], "days_failed": [], "earnings": {}}
+    try:
+        doc = json.loads(HISTORY_PATH.read_text(encoding="utf-8"))
+    except (json.JSONDecodeError, OSError):
+        return {"scanned_days": [], "days_failed": [], "earnings": {}}
+    doc.setdefault("scanned_days", [])
+    doc.setdefault("days_failed", [])
+    doc.setdefault("earnings", {})
+    return doc
+
+
+def read_history() -> dict[str, list[dict[str, Any]]]:
+    return _read_history_doc()["earnings"]
+
+
+def refresh_history(
+    symbols: list[str],
+    start: str = HISTORY_START,
+    end: str | None = None,
+    checkpoint_every: int = 25,
+    today: dt.date | None = None,
+    workers: int = 3,
+) -> dict[str, Any]:
+    """Scan un-scanned trading days since `start`; merge; checkpoint in-file.
+
+    Resumable by construction: completed days are recorded in the file and
+    never re-fetched; failed days are retried on the next invocation. Each
+    completed checkpoint is a valid, usable calendar, so an interrupted
+    backfill degrades to a partial one instead of nothing.
+
+    Parallelism is bounded (3 workers) because the endpoint rate-limits: the
+    per-host throttle serialises to 0.35s, so more workers buy nothing but
+    429s. Days are independent, which is what makes this safe.
+    """
+    from concurrent.futures import ThreadPoolExecutor
+
+    today = today or dt.date.today()
+    end_d = _as_date(end) if end else today
+    want = {s.upper() for s in symbols}
+    doc = _read_history_doc()
+    scanned: set[str] = set(doc["scanned_days"])
+    earnings: dict[str, list[dict[str, Any]]] = doc["earnings"]
+
+    pending: list[dt.date] = []
+    d = _as_date(start)
+    while d <= end_d:
+        if is_trading_day(d) and d.isoformat() not in scanned:
+            pending.append(d)
+        d += dt.timedelta(days=1)
+
+    def _safe(day: dt.date) -> tuple[dt.date, list[dict[str, Any]] | None]:
+        try:
+            return day, _fetch_day(day)
+        except Exception:  # noqa: BLE001 - one bad day must not kill the backfill
+            return day, None
+
+    # Failed days from a previous run are retried, not memorialised.
+    failures: list[str] = []
+    scanned_now: list[str] = []
+    with ThreadPoolExecutor(max_workers=max(1, workers)) as pool:
+        for i, (day, rows) in enumerate(pool.map(_safe, pending), start=1):
+            if rows is None:
+                failures.append(day.isoformat())
+            else:
+                for r in rows:
+                    if r["symbol"] not in want:
+                        continue
+                    entry = {"date": day.isoformat(), "time": r["time"], "fiscal": r["fiscal"]}
+                    bucket = earnings.setdefault(r["symbol"], [])
+                    if entry not in bucket:
+                        bucket.append(entry)
+                scanned_now.append(day.isoformat())
+            if i % 100 == 0:
+                try:
+                    from .store import log_line
+
+                    log_line(f"calendar-history: {i}/{len(pending)} days, {len(failures)} failed")
+                except Exception:  # noqa: BLE001
+                    pass
+            if len(scanned_now) and len(scanned_now) % checkpoint_every == 0:
+                _write_history(doc, earnings, scanned | set(scanned_now), failures)
+
+    for sym in earnings:
+        earnings[sym].sort(key=lambda e: e["date"])
+    _write_history(doc, earnings, scanned | set(scanned_now), failures)
+    return {
+        "status": "ok",
+        "days_new": len(scanned_now),
+        "days_failed": failures,
+        "symbols": sorted(earnings),
+        "total_days_scanned": len(scanned) + len(scanned_now),
+    }
+
+
+def _write_history(
+    doc: dict[str, Any],
+    earnings: dict[str, list[dict[str, Any]]],
+    scanned: set[str],
+    failures: list[str],
+) -> None:
+    CALENDAR_DIR.mkdir(parents=True, exist_ok=True)
+    out = {
+        "updated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "scanned_days": sorted(scanned),
+        "days_failed": failures,
+        "earnings": earnings,
+    }
+    HISTORY_PATH.write_text(json.dumps(out, indent=1, sort_keys=True), encoding="utf-8")
+
+
+# --------------------------------------------------------------------------- #
+# research-facing mask
+# --------------------------------------------------------------------------- #
+def blackout_dates(symbol: str) -> set[str]:
+    """Every known blackout ISO date for `symbol`, historical + live cache."""
+    days: set[str] = set()
+    for entry in read_history().get(symbol.upper(), []):
+        days.add(_as_date(entry["date"]).isoformat())
+    for entry in read_calendar().get(symbol.upper(), []):
+        days.add(_as_date(entry["date"]).isoformat())
+    out: set[str] = set()
+    for iso in days:
+        e = _as_date(iso)
+        out.add(prev_trading_day(e).isoformat())
+        out.add(e.isoformat())
+        out.add(next_trading_day(e).isoformat())
+    return out
+
+
+def blackout_mask(dates: pd.Series, symbol: str) -> "np.ndarray | None":
+    """Boolean array over bars: True where the bar sits in a blackout window.
+
+    None when the symbol has no known report dates (missing calendar), so the
+    caller's default path - score everything - is preserved. Pure function of
+    committed data: same calendar file, same research output, every time.
+    """
+    days = blackout_dates(symbol)
+    if not days:
+        return None
+    return dates.dt.date.astype(str).isin(days).to_numpy()
+
+
+def research_aware(settings: dict[str, Any]) -> bool:
+    """Is blackout-aware event scoring enabled for research?
+
+    Gated by config so the live announcement gate (always on, cheap) and the
+    research statistic change (expensive: numbers move) are independently
+    switchable. Tests build settings inline without this key -> hermetic.
+    """
+    return bool(((settings or {}).get("earnings_blackout") or {}).get("research_aware", False))

@@ -41,7 +41,7 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from . import backtest, indicators, labeling, paths, store
+from . import backtest, earnings as earnings_mod, indicators, labeling, paths, store
 from .research import load_settings, null_precision
 
 SHADOW_PATH = paths.CONFIG_DIR / "discovery_shadow.yaml"
@@ -305,12 +305,21 @@ def _prepare(symbol: str, settings: dict[str, Any]) -> tuple[pd.DataFrame, dict[
     )
     # Direction-matched base rates are per symbol, not per rule: compute once.
     summary = labeling.label_summary(labels_df)
+    # Same blackout mask as the core library: a discovered rule must be scored
+    # on the bars where the desk would actually have been allowed to act.
+    blocked = None
+    if earnings_mod.research_aware(settings):
+        try:
+            blocked = earnings_mod.blackout_mask(df["date"], symbol)
+        except Exception:  # noqa: BLE001
+            blocked = None
     arrs = {
         "labels": labels_df["label"].to_numpy(dtype=float),
         "fwd_end": labels_df["fwd_end"].to_numpy(dtype=float),
         "fwd_max": labels_df["fwd_max"].to_numpy(dtype=float),
         "fwd_min": labels_df["fwd_min"].to_numpy(dtype=float),
         "dtt": labels_df["days_to_target"].to_numpy(dtype=float),
+        "blocked": blocked,
     }
     rates = {
         "bull": float(summary.get("bull_rate", 0.0)),
@@ -348,6 +357,7 @@ def evaluate_rule(
         embargo=int(val["embargo_days"]),
         min_train=int(val["min_train_bars"]),
         min_train_events=4,
+        blocked=arrs.get("blocked"),
     )
     r = res.get(rule.id)
     if r is None:

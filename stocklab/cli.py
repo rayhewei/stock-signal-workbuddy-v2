@@ -58,6 +58,22 @@ def cmd_calendar(args: argparse.Namespace) -> dict[str, Any]:
     return out
 
 
+def cmd_calendar_history(args: argparse.Namespace) -> dict[str, Any]:
+    """Backfill historical report dates so research can mirror the live gate."""
+    from . import batch, earnings
+
+    if args.symbols:
+        syms = args.symbols
+    else:
+        syms = sorted(set(batch.load_candidates()) | set(universe.tracked_symbols()))
+    out = earnings.refresh_history(syms, start=args.start, end=args.end, workers=args.workers)
+    store.log_line(
+        f"calendar-history: days_new={out.get('days_new')} total={out.get('total_days_scanned')} "
+        f"failed={len(out.get('days_failed') or [])} symbols={len(out.get('symbols') or [])}"
+    )
+    return out
+
+
 def cmd_verify(args: argparse.Namespace) -> dict[str, Any]:
     """Data integrity gate. A bad bar silently poisons every downstream decision."""
     syms = args.symbols or store.available_symbols()
@@ -223,6 +239,13 @@ def main(argv: list[str] | None = None) -> int:
     pc.add_argument("--symbols", nargs="*")
     pc.set_defaults(func=cmd_calendar)
 
+    pch = sub.add_parser("calendar-history", help="backfill report dates since 2021 (research mirror)")
+    pch.add_argument("--symbols", nargs="*")
+    pch.add_argument("--start", default="2021-01-04")
+    pch.add_argument("--end", default=None)
+    pch.add_argument("--workers", type=int, default=3)
+    pch.set_defaults(func=cmd_calendar_history)
+
     pv = sub.add_parser("verify", help="data integrity checks")
     pv.add_argument("--symbols", nargs="*")
     pv.set_defaults(func=cmd_verify)
@@ -270,7 +293,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args = p.parse_args(argv)
     result = args.func(args)
-    if args.cmd in {"ingest", "verify", "simulate", "calendar"}:
+    if args.cmd in {"ingest", "verify", "simulate", "calendar", "calendar-history"}:
         print(json.dumps(result, indent=2, default=str)[:3000])
     return 0
 
