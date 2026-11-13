@@ -17,3 +17,12 @@ symbols:
     strategy: supertrend
     tier: promoted
     wilson_lb: 0.4934
+  MU:
+    lift: 2.282
+    oos_precision: 0.7143
+    params:
+      z: 2.0
+    promoted_at: '2026-11-13T10:53:48+00:00'
+    strategy: zscore_meanrev
+    tier: promoted
+    wilson_lb: 0.4535

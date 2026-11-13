@@ -46,9 +46,9 @@ StockData/daily/*
 !StockData/daily/ABT.csv
 !StockData/daily/ANET.parquet
 !StockData/daily/ANET.csv
-!StockData/daily/CIEN.parquet
-!StockData/daily/CIEN.csv
 !StockData/daily/MARA.parquet
 !StockData/daily/MARA.csv
+!StockData/daily/MU.parquet
+!StockData/daily/MU.csv
 !StockData/daily/WDC.parquet
 !StockData/daily/WDC.csv

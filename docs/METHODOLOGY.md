@@ -288,3 +288,44 @@ status, because both numbers are tiny and the Wilson bound is ruthless.
 That is the protocol working - the earlier "qualified" verdict was partly
 a calendar artefact, and the desk is better off knowing it now than after
 two quarters of watching a rule that never had the edge.
+
+#### Batch-scale rerun (305 screened symbols, 2026-11-13)
+
+The full batch was re-researched from zero with the mirror on (pre-mirror
+checkpoints archived). The earnings effect is not a live-universe curiosity:
+
+- 245 of 305 symbols changed OOS precision; 174 lost OOS events outright.
+  Masked bars run ~4.8% of each symbol's history.
+- **The qualified set inverted: ANET out, MU in.** ANET's 80%/n=10 fell to
+  70% (LB 39.7%, below the 0.45 gate) exactly as in the live universe; MU
+  (zscore_meanrev z=2.0) qualified at 71.4% n=14, LB 45.4%, lift 2.28 -
+  a memory-sector name whose edge survives calendar honesty.
+- Rule identity churned widely (e.g. AAOI vol_regime_momentum ->
+  donchian_breakout on a larger sample): with earnings bars removed the
+  in-fold selection simply picks different parameters, which is the
+  selection process working on cleaner inputs, not noise.
+
+#### Discovery-layer rerun (305 symbols, 2026-11-13)
+
+Discovery was re-run over the same 305 screened symbols with the mirror on
+(baseline snapshotted as `latest_premirror_20261113.json`, local):
+
+- Tests 15,914 -> 13,725 (blackout bars remove evaluable events, so some
+  (symbol, rule) pairs fall below the minimum sample and stop being
+  hypotheses at all); FDR-significant 17 -> 20; gate-passing 4 -> 3.
+- Novel survivors 2 -> 1. **The CIEN rule - 100% precision on n=10 - did not
+  merely weaken, it stopped existing as a hypothesis**: after earnings bars
+  are excluded the rule triggers fewer than the minimum 8 times. A perfect
+  record built on ten trades, most of which sat on report days, was never
+  evidence. The WDC rule survives honestly (84.2% n=19, LB 62.4%); the same
+  rule fires on LITE at 83.3% n=18 but overlaps an existing registered rule
+  at 0.90, so it is replication evidence, not a novel entry.
+- Shadow registry audited under the same gates: of five registered rules,
+  two survive on their own merits (AAOI 71.8% n=39, WDC 84.2% n=19) and
+  three were **retired** (ANET x2, CIEN - each fell below n=8 once earnings
+  bars were excluded; their live counters were zero, so nothing observable
+  changes). CIEN's daily data leaves the tracked whitelist accordingly.
+
+The pattern across all three layers is one finding in three costumes: the
+loudest edges in the pre-mirror statistics were the ones the calendar was
+manufacturing.

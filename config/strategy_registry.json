@@ -502,7 +502,48 @@
         "hits": 0,
         "last_checked": null
       }
+    },
+    "MU": {
+      "status": "active",
+      "strategy": "zscore_meanrev",
+      "params": {
+        "z": 2.0
+      },
+      "oos": {
+        "n": 14,
+        "hits": 10,
+        "precision": 0.7142857142857143,
+        "wilson_lb": 0.4535045882751561,
+        "avg_signed_return": 0.13201735063959935,
+        "avg_signed_excursion": 0.21179535608906144,
+        "avg_days_to_target": 8.0,
+        "bull_share": 0.8571428571428571,
+        "direction_accuracy_excl_none": 0.8333333333333334
+      },
+      "lift": 2.282,
+      "param_stability": 0.75,
+      "verdict": "qualified",
+      "period": [
+        "2021-11-10",
+        "2026-11-10"
+      ],
+      "label_stats": {
+        "resolved": 1234,
+        "bull": 415,
+        "bear": 214,
+        "none": 605,
+        "bull_rate": 0.3363,
+        "bear_rate": 0.1734,
+        "base_rate_any": 0.5097,
+        "avg_days_to_target": 10.49
+      },
+      "research_run_at": "2026-11-13T10:53:48+00:00",
+      "live_audit": {
+        "signals": 0,
+        "hits": 0,
+        "last_checked": null
+      }
     }
   },
-  "updated_at_utc": "2026-11-13T10:21:48+00:00"
+  "updated_at_utc": "2026-11-13T10:53:48+00:00"
 }

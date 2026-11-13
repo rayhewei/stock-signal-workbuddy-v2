@@ -16,107 +16,16 @@ rules:
     status: shadow
     registered_at: '2026-11-11T09:49:44+00:00'
     discovery:
-      n: 42
-      hits: 30
-      precision: 0.7143
-      wilson_lb: 0.5643
-      lift: 1.625
-      p_value: 0.0002928024569911868
+      n: 39
+      hits: 28
+      precision: 0.7179
+      wilson_lb: 0.5622
+      lift: 1.633
+      p_value: 0.00040611100992742386
       fold_consistency: 0.75
-      overlap_existing: 0.686
-    live:
-      signals: 0
-      resolved: 0
-      hits: 0
-      precision: null
-      wilson_lb: null
-  ANET::disc_7f9ddcdcf1:
-    symbol: ANET
-    rule_id: disc_7f9ddcdcf1
-    rule:
-      id: disc_7f9ddcdcf1
-      side: 1
-      predicates:
-      - f: close_z20
-        op: lt
-        v: -1.5
-      - f: vol_ratio
-        op: gt
-        v: 1.8
-      rationale: 20d z-score stretched below, confirmed by volume 1.8x its 20d average
-    status: shadow
-    registered_at: '2026-11-11T09:49:44+00:00'
-    discovery:
-      n: 12
-      hits: 9
-      precision: 0.75
-      wilson_lb: 0.4677
-      lift: 2.865
-      p_value: 0.0005693050910424919
-      fold_consistency: 1.0
       overlap_existing: 0.0
-    live:
-      signals: 0
-      resolved: 0
-      hits: 0
-      precision: null
-      wilson_lb: null
-  ANET::disc_65a4533036:
-    symbol: ANET
-    rule_id: disc_65a4533036
-    rule:
-      id: disc_65a4533036
-      side: 1
-      predicates:
-      - f: roc5
-        op: lt
-        v: -0.06
-      - f: vol_ratio
-        op: gt
-        v: 1.8
-      rationale: 5d selloff, confirmed by volume 1.8x its 20d average
-    status: shadow
-    registered_at: '2026-11-11T09:49:44+00:00'
-    discovery:
-      n: 12
-      hits: 9
-      precision: 0.75
-      wilson_lb: 0.4677
-      lift: 2.865
-      p_value: 0.0005693050910424919
-      fold_consistency: 1.0
-      overlap_existing: 0.0
-    live:
-      signals: 0
-      resolved: 0
-      hits: 0
-      precision: null
-      wilson_lb: null
-  CIEN::disc_67f900ab06:
-    symbol: CIEN
-    rule_id: disc_67f900ab06
-    rule:
-      id: disc_67f900ab06
-      side: 1
-      predicates:
-      - f: obv_slope
-        op: gt
-        v: 0.0
-      - f: roc5
-        op: lt
-        v: -0.06
-      rationale: 5d selloff, confirmed by OBV slope positive
-    status: shadow
-    registered_at: '2026-11-11T10:23:59+00:00'
-    discovery:
-      n: 10
-      hits: 10
-      precision: 1.0
-      wilson_lb: 0.7225
-      lift: 3.189
-      p_value: 9.199421971583299e-06
-      fold_consistency: 1.0
-      overlap_existing: 0.0
+      rescored_at: '2026-11-13T11:00:00+00:00'
+      rescored_under: earnings_blackout.research_aware=true
     live:
       signals: 0
       resolved: 0
@@ -144,14 +53,16 @@ rules:
     status: shadow
     registered_at: '2026-11-11T10:23:59+00:00'
     discovery:
-      n: 20
-      hits: 17
-      precision: 0.85
-      wilson_lb: 0.6396
-      lift: 2.629
-      p_value: 1.7632347995170196e-06
+      n: 19
+      hits: 16
+      precision: 0.8421
+      wilson_lb: 0.6243
+      lift: 2.605
+      p_value: 4.657909442504501e-06
       fold_consistency: 0.667
-      overlap_existing: 0.824
+      overlap_existing: 0.0
+      rescored_at: '2026-11-13T11:00:00+00:00'
+      rescored_under: earnings_blackout.research_aware=true
     live:
       signals: 0
       resolved: 0

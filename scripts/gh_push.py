@@ -84,18 +84,36 @@ def _remote_head() -> tuple[str, str]:
     return commit_sha, commit["tree"]["sha"]
 
 
-def _local_changed(base: str) -> list[str]:
-    """Files changed between a local base commit and HEAD (committed changes)."""
+def _local_changed(base: str) -> list[tuple[str, str]]:
+    """(path, status) for committed changes between a local base and HEAD.
+
+    status is 'A'/'M' (blob to upload) or 'D' (file to delete remotely).
+    """
     out = subprocess.run(
-        ["git", "diff", "--name-only", base, "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True
+        ["git", "diff", "--name-status", base, "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True
     )
-    files = [l.replace("\\", "/") for l in out.stdout.splitlines() if l.strip()]
+    files = []
+    for line in out.stdout.splitlines():
+        if not line.strip():
+            continue
+        # Format: STATUS<tab>path  (or STATUS<tab>old->new for renames)
+        status, _, rest = line.partition("\t")
+        status = status[0]  # 'A', 'M', 'D' (rename 'R100' -> 'R')
+        path = rest.split("\t")[-1].replace("\\", "/")
+        if path:
+            files.append((path, status))
     if not files:
         # fall back to worktree diff vs HEAD (uncommitted changes)
-        out = subprocess.run(["git", "diff", "--name-only", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True)
-        files = [l.replace("\\", "/") for l in out.stdout.splitlines() if l.strip()]
+        out = subprocess.run(["git", "diff", "--name-status", "HEAD"], cwd=ROOT, capture_output=True, text=True, check=True)
+        for line in out.stdout.splitlines():
+            if not line.strip():
+                continue
+            status, _, rest = line.partition("\t")
+            path = rest.split("\t")[-1].replace("\\", "/")
+            if path:
+                files.append((path, status[0]))
         out2 = subprocess.run(["git", "ls-files", "--others", "--exclude-standard"], cwd=ROOT, capture_output=True, text=True, check=True)
-        files += [l.replace("\\", "/") for l in out2.stdout.splitlines()
+        files += [(l.replace("\\", "/"), "A") for l in out2.stdout.splitlines()
                   if l.strip() and not l.startswith(".workbuddy") and not l.startswith(".gh_pat")]
     return files
 
@@ -109,7 +127,7 @@ def main() -> None:
 
     remote_sha, remote_tree = _remote_head()
     if args.all:
-        files = [p.replace("\\", "/") for p in subprocess.run(
+        files = [(p.replace("\\", "/"), "A") for p in subprocess.run(
             ["git", "ls-files"], cwd=ROOT, capture_output=True, text=True, check=True
         ).stdout.splitlines() if p.strip()]
     else:
@@ -118,15 +136,20 @@ def main() -> None:
         print("nothing to push (local matches base)")
         return
 
-    print(f"pushing {len(files)} files on top of remote {remote_sha[:10]} (base_tree {remote_tree[:10]})")
-    # 1. blobs
+    deletions = [f for f, s in files if s == "D"]
+    uploads = [f for f, s in files if s != "D"]
+    print(f"pushing {len(uploads)} files + {len(deletions)} deletions on top of remote {remote_sha[:10]} (base_tree {remote_tree[:10]})")
+    # 1. blobs (deletions need no blob; a null sha in the tree entry removes the path)
     entries = []
-    for f in files:
+    for f in uploads:
         content = (ROOT / f).read_bytes()
         b64 = base64.b64encode(content).decode()
         blob = _req("POST", f"{API}/git/blobs", {"content": b64, "encoding": "base64"})
         entries.append({"path": f, "mode": "100644", "type": "blob", "sha": blob["sha"]})
         print(f"  blob {f} ({len(content)} B)")
+    for f in deletions:
+        entries.append({"path": f, "mode": "100644", "type": "blob", "sha": None})
+        print(f"  delete {f}")
 
     # 2. tree on top of the remote base TREE (not the commit)
     tree = _req("POST", f"{API}/git/trees", {"base_tree": remote_tree, "tree": entries})
