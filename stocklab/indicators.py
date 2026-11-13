@@ -134,8 +134,33 @@ def supertrend_dir(df: pd.DataFrame, n: int = 10, k: float = 3.0) -> pd.Series:
     return pd.Series(out, index=df.index)
 
 
-def build_features(df: pd.DataFrame) -> pd.DataFrame:
-    """Feature frame used by every strategy. Pure function of past data."""
+def streak(sign: int, close: pd.Series, cap: int = 6) -> pd.Series:
+    """Length of the current same-sign close-to-close streak, capped.
+
+    sign=+1 counts consecutive up closes, sign=-1 consecutive down closes.
+    Causal by construction: only completed day-over-day changes are counted.
+    """
+    s = np.sign(close.diff()).fillna(0.0).to_numpy()
+    out = np.zeros(len(s))
+    run = 0
+    for i in range(len(s)):
+        run = run + 1 if s[i] == sign else 0
+        out[i] = min(run, cap)
+    return pd.Series(out, index=close.index)
+
+
+def build_features(
+    df: pd.DataFrame,
+    bench: pd.DataFrame | None = None,
+) -> pd.DataFrame:
+    """Feature frame used by every strategy. Pure function of past data.
+
+    `bench` (optional) is the benchmark's daily frame (e.g. SPY) with `date`
+    and `close` columns; when supplied, cross-sectional features (relative
+    strength and market coupling) are computed against it, aligned by trading
+    date. Without a benchmark those columns exist but stay NaN - the column
+    set is stable so callers never branch.
+    """
     f = pd.DataFrame(index=df.index)
     c, h, l, v = df["close"], df["high"], df["low"], df["volume"]
     px = df["adj_close"].fillna(c) if "adj_close" in df else c
@@ -183,4 +208,42 @@ def build_features(df: pd.DataFrame) -> pd.DataFrame:
     f["sma50_slope"] = f["sma50"] / f["sma50"].shift(10) - 1.0
     f["sma200_slope"] = f["sma200"] / f["sma200"].shift(21) - 1.0
     f["intraday_range"] = (h - l) / c.shift(1).replace(0, np.nan)
+
+    # --- new dimensions (2026-11-13): risk-adjusted, streak, regime, cross-sectional ---
+    # Risk-adjusted momentum: 5d move measured in ATR units, not percent -
+    # a -6% week means different things at atr_pct 1% vs 5%.
+    f["atr_norm_roc5"] = f["roc5"] / (f["atr_pct"].replace(0, np.nan) * np.sqrt(5.0))
+    # Streaks: consecutive-direction persistence, capped at 6.
+    f["down_streak"] = streak(-1, px)
+    f["up_streak"] = streak(1, px)
+    # Short-horizon volatility regime (63d percentile) vs the 252d rank above.
+    f["rvol_pct63"] = pct_rank(f["rvol20"], 63)
+    # Bollinger-width percentile: squeeze vs expansion regime.
+    f["bb_width_rank252"] = pct_rank(f["bb_width"], 252)
+    # 20d volume trend: is participation building or fading.
+    f["vol_trend"] = f["vol_sma20"] / f["vol_sma20"].shift(20).replace(0, np.nan) - 1.0
+
+    # Cross-sectional features vs the benchmark (aligned by trading date).
+    if bench is not None and "close" in bench and "date" in bench and len(bench) > 0:
+        b = bench.sort_values("date")
+        bpx = pd.Series(b["close"].to_numpy(dtype=float), index=b["date"].to_numpy())
+        bpx = bpx.reindex(df["date"].to_numpy()).ffill()
+        broc21 = (bpx / bpx.shift(21) - 1.0).to_numpy(dtype=float)
+        broc63 = (bpx / bpx.shift(63) - 1.0).to_numpy(dtype=float)
+        bret1 = bpx.pct_change().to_numpy(dtype=float)
+        f["rs_spy21"] = f["roc21"].to_numpy(dtype=float) - broc21
+        f["rs_spy63"] = f["roc63"].to_numpy(dtype=float) - broc63
+        # Rolling 63d correlation of daily returns with the benchmark.
+        # Computed positionally (ndarray) so the result never re-aligns against
+        # whatever index style the caller's frame carries.
+        s_ret = pd.Series(f["ret1"].to_numpy(dtype=float))
+        s_ben = pd.Series(bret1)
+        aligned = pd.concat([s_ret, s_ben], axis=1)
+        corr = aligned.iloc[:, 0].rolling(63, min_periods=32).corr(aligned.iloc[:, 1])
+        f["corr_spy63"] = corr.to_numpy(dtype=float)
+    else:
+        f["rs_spy21"] = np.nan
+        f["rs_spy63"] = np.nan
+        f["corr_spy63"] = np.nan
+
     return f.replace([np.inf, -np.inf], np.nan)

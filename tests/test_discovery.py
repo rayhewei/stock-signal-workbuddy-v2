@@ -195,3 +195,83 @@ def test_shadow_promotion_requires_live_evidence(tmp_path, monkeypatch):
     assert captured["reg"]["symbols"][symbol]["strategy"] == rule.id
     # Promoted on live evidence, not on the discovery numbers.
     assert captured["reg"]["symbols"][symbol]["verdict"] == "promoted:discovery+shadow"
+
+
+# --------------------------------------------------------------------------- #
+# catalogue expansion (2026-11-13): new features, benchmark alignment, replication
+# --------------------------------------------------------------------------- #
+def test_streak_counts_consecutive_directions():
+    from stocklab.indicators import streak
+    import pandas as pd
+
+    closes = pd.Series([10, 11, 12, 13, 12, 11, 10, 10, 11])
+    up = streak(1, closes)
+    dn = streak(-1, closes)
+    assert up.tolist() == [0, 1, 2, 3, 0, 0, 0, 0, 1]
+    assert dn.tolist() == [0, 0, 0, 0, 1, 2, 3, 0, 0]
+
+
+def test_catalogue_expanded_with_new_features():
+    from stocklab import discovery
+
+    full = discovery.catalogue()
+    feats = {p.feature for r in full for p in r.preds}
+    for f in ("rs_spy21", "rs_spy63", "corr_spy63", "down_streak", "up_streak",
+              "atr_norm_roc5", "rvol_pct63", "bb_width_rank252", "vol_trend"):
+        assert f in feats, f
+    assert len(full) > 600  # was 240 pre-expansion
+    # seeded sampling is deterministic and bounded
+    a = discovery.generate_rules(200, 200)
+    b = discovery.generate_rules(200, 200)
+    assert [r.id for r in a] == [r.id for r in b]
+    assert len(a) == 400
+
+
+def test_build_features_benchmark_alignment():
+    import numpy as np
+    import pandas as pd
+    from stocklab.indicators import build_features
+
+    rng = np.random.default_rng(7)
+    dates = pd.bdate_range("2024-01-01", periods=400)
+    px = pd.Series(100 * np.cumprod(1 + rng.normal(0.001, 0.02, 400)), index=dates)
+    df = pd.DataFrame({"date": dates, "open": px, "high": px * 1.01, "low": px * 0.99,
+                       "close": px, "volume": 1e6, "adj_close": px})
+    # benchmark tracks the same calendar exactly
+    bpx = pd.Series(400 * np.cumprod(1 + rng.normal(0.0005, 0.01, 400)), index=dates)
+    bench = pd.DataFrame({"date": dates, "close": bpx})
+
+    f = build_features(df, bench)
+    g = build_features(df)
+    for col in ("rs_spy21", "rs_spy63", "corr_spy63"):
+        assert col in f.columns and col in g.columns
+        assert f[col].notna().sum() > 200          # aligned: real values
+        assert g[col].isna().all()                 # no bench: stable NaN columns
+
+
+def test_replication_channel_groups_correlated_gate_passers(monkeypatch):
+    import numpy as np
+    import pandas as pd
+    from stocklab import discovery
+
+    dates = pd.bdate_range("2024-01-01", periods=300)
+    base = np.random.default_rng(3).normal(0, 0.02, 300)
+    series = {
+        "AAA": pd.Series(100 * np.cumprod(1 + base), index=dates),
+        "BBB": pd.Series(100 * np.cumprod(1 + base * 0.98 + 0.0001), index=dates),  # highly correlated
+        "CCC": pd.Series(100 * np.cumprod(1 + np.random.default_rng(9).normal(0, 0.02, 300)), index=dates),
+    }
+    monkeypatch.setattr(discovery, "_ret_series", lambda sym, cache: series.get(sym))
+
+    def t(sym):
+        return {"rule_id": "disc_x", "symbol": sym, "n": 12, "precision": 0.7, "wilson_lb": 0.5}
+
+    groups = discovery._replication_channel([t("AAA"), t("BBB"), t("CCC")])
+    assert len(groups) == 1
+    assert set(groups[0]["symbols"]) == {"AAA", "BBB"}
+    assert groups[0]["pair_corr"] >= 0.5
+    assert groups[0]["combined_n"] == 24
+
+    # a rule passing on two uncorrelated names does not replicate
+    groups2 = discovery._replication_channel([t("AAA"), t("CCC")])
+    assert groups2 == []

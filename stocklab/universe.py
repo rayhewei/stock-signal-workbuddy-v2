@@ -66,11 +66,20 @@ def shadow_symbols() -> list[str]:
     return out
 
 
+BENCHMARK_SYMBOLS = ["SPY"]
+"""Always-ingested benchmark frames powering the cross-sectional features.
+
+Not part of the signal universe: nothing registers strategies on a benchmark,
+but every tracked symbol's feature frame aligns against it, so it needs a
+fresh daily bar exactly like the names that do."""
+
+
 def tracked_symbols() -> list[str]:
-    """Everything that needs a daily bar: live signals plus open shadow rules."""
+    """Everything that needs a daily bar: live signals plus open shadow rules,
+    plus the benchmark frames the cross-sectional features align against."""
     seen: set[str] = set()
     out: list[str] = []
-    for sym in active_symbols() + shadow_symbols():
+    for sym in active_symbols() + shadow_symbols() + BENCHMARK_SYMBOLS:
         if sym not in seen:
             seen.add(sym)
             out.append(sym)

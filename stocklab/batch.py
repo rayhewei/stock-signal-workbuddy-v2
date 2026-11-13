@@ -155,7 +155,7 @@ def _screen_one(sym: str) -> dict[str, Any]:
     if df.empty or len(df) < MIN_BARS_RESEARCH:
         return {"symbol": sym, "feasible": False, "reason": f"short_history:{len(df)}"}
 
-    feats = indicators.build_features(df)
+    feats = indicators.build_features(df, store.read_benchmark())
     thr = float(load_settings()["labeling"]["move_threshold"])
     horizon = int(load_settings()["labeling"]["horizon_days"])
     lab = labeling.forward_labels(feats["close"], horizon, thr, "first_touch")

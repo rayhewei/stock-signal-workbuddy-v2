@@ -69,3 +69,183 @@ rules:
       hits: 0
       precision: null
       wilson_lb: null
+  DAL::disc_4a84aacd05:
+    symbol: DAL
+    rule_id: disc_4a84aacd05
+    rule:
+      id: disc_4a84aacd05
+      side: 1
+      predicates:
+      - f: corr_spy63
+        op: gt
+        v: 0.5
+      - f: obv_slope
+        op: gt
+        v: 0.0
+      - f: rs_spy63
+        op: lt
+        v: -0.05
+      rationale: 63d relative strength 5pp behind SPY, with OBV slope positive and
+        63d correlation with SPY above 0.5
+    status: shadow
+    registered_at: '2026-11-13T12:29:27+00:00'
+    discovery:
+      n: 13
+      hits: 10
+      precision: 0.7692
+      wilson_lb: 0.4974
+      lift: 3.738
+      p_value: 2.096652720622143e-05
+      fold_consistency: 1.0
+      overlap_existing: 0.884
+      replicated: false
+    live:
+      signals: 0
+      resolved: 0
+      hits: 0
+      precision: null
+      wilson_lb: null
+  WDC::disc_52ce95314d:
+    symbol: WDC
+    rule_id: disc_52ce95314d
+    rule:
+      id: disc_52ce95314d
+      side: 1
+      predicates:
+      - f: adx14
+        op: gt
+        v: 25.0
+      - f: gap
+        op: gt
+        v: 0.015
+      - f: rvol_pct63
+        op: lt
+        v: 0.3
+      rationale: gap up on the open, with directional trend strength and realised
+        vol low vs the last quarter
+    status: shadow
+    registered_at: '2026-11-13T12:40:36+00:00'
+    discovery:
+      n: 16
+      hits: 16
+      precision: 1.0
+      wilson_lb: 0.8064
+      lift: 3.093
+      p_value: 1.4245945343591472e-08
+      fold_consistency: 1.0
+      overlap_existing: 0.0
+      replicated: false
+    live:
+      signals: 0
+      resolved: 0
+      hits: 0
+      precision: null
+      wilson_lb: null
+  LITE::disc_de7af1cc64:
+    symbol: LITE
+    rule_id: disc_de7af1cc64
+    rule:
+      id: disc_de7af1cc64
+      side: 1
+      predicates:
+      - f: adx14
+        op: gt
+        v: 25.0
+      - f: gap
+        op: gt
+        v: 0.015
+      - f: rvol_rank
+        op: lt
+        v: 0.5
+      rationale: gap up on the open, with directional trend strength and realised
+        vol in the lower half of the year
+    status: shadow
+    registered_at: '2026-11-13T12:40:36+00:00'
+    discovery:
+      n: 18
+      hits: 15
+      precision: 0.8333
+      wilson_lb: 0.6078
+      lift: 2.306
+      p_value: 5.544336051827019e-05
+      fold_consistency: 0.667
+      overlap_existing: 0.9
+      replicated: true
+    live:
+      signals: 0
+      resolved: 0
+      hits: 0
+      precision: null
+      wilson_lb: null
+  EL::disc_3845989305:
+    symbol: EL
+    rule_id: disc_3845989305
+    rule:
+      id: disc_3845989305
+      side: 1
+      predicates:
+      - f: corr_spy63
+        op: gt
+        v: 0.5
+      - f: gap
+        op: gt
+        v: 0.015
+      - f: obv_slope
+        op: gt
+        v: 0.0
+      rationale: gap up on the open, with OBV slope positive and 63d correlation with
+        SPY above 0.5
+    status: shadow
+    registered_at: '2026-11-13T12:40:36+00:00'
+    discovery:
+      n: 12
+      hits: 9
+      precision: 0.75
+      wilson_lb: 0.4677
+      lift: 4.244
+      p_value: 2.1997224583684538e-05
+      fold_consistency: 1.0
+      overlap_existing: 0.848
+      replicated: false
+    live:
+      signals: 0
+      resolved: 0
+      hits: 0
+      precision: null
+      wilson_lb: null
+  TWLO::disc_1f779297e5:
+    symbol: TWLO
+    rule_id: disc_1f779297e5
+    rule:
+      id: disc_1f779297e5
+      side: 1
+      predicates:
+      - f: above200
+        op: gt
+        v: 0.0
+      - f: gap
+        op: gt
+        v: 0.015
+      - f: rs_spy21
+        op: gt
+        v: 0.0
+      rationale: gap up on the open, with above the 200d average and 21d relative
+        strength ahead of SPY
+    status: shadow
+    registered_at: '2026-11-13T12:40:36+00:00'
+    discovery:
+      n: 28
+      hits: 18
+      precision: 0.6429
+      wilson_lb: 0.4583
+      lift: 2.253
+      p_value: 8.977171440946711e-05
+      fold_consistency: 0.667
+      overlap_existing: 0.898
+      replicated: false
+    live:
+      signals: 0
+      resolved: 0
+      hits: 0
+      precision: null
+      wilson_lb: null

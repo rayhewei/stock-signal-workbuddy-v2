@@ -112,7 +112,7 @@ def evaluate_entry(
     """
     if df.empty or len(df) < 260:
         return None
-    feats = indicators.build_features(df)
+    feats = indicators.build_features(df, store.read_benchmark())
     try:
         sig = strategies.signal_for(entry["strategy"], entry["params"], feats)
     except Exception as exc:  # noqa: BLE001

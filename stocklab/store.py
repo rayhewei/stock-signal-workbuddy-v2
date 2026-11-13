@@ -39,6 +39,20 @@ def read_daily(symbol: str) -> pd.DataFrame:
     return df.sort_values("date").reset_index(drop=True)
 
 
+def read_benchmark(symbol: str = "SPY") -> pd.DataFrame | None:
+    """Benchmark frame for cross-sectional features, or None if unavailable.
+
+    Callers pass this straight into indicators.build_features(df, bench=...);
+    a missing benchmark degrades the relative-strength features to NaN rather
+    than failing the run.
+    """
+    try:
+        df = read_daily(symbol)
+    except Exception:  # noqa: BLE001 - benchmark is an enhancement, not a dependency
+        return None
+    return df if len(df) else None
+
+
 def available_symbols() -> list[str]:
     if not paths.DAILY_DIR.exists():
         return []

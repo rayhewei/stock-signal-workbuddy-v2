@@ -191,6 +191,9 @@ def cmd_sync_ignore(args: argparse.Namespace) -> dict[str, Any]:
     # Shadow rules die without bars, so their symbols need tracked data even
     # though they are not part of the live universe yet.
     monitored.update(universe.shadow_symbols())
+    # Benchmark frames (SPY) power the cross-sectional features of every
+    # tracked name, so they are tracked data too - just never signalled.
+    monitored.update(universe.BENCHMARK_SYMBOLS)
     monitored = sorted(monitored)
     lines = ["StockData/daily/*\n"]
     for s in monitored:
@@ -282,8 +285,8 @@ def main(argv: list[str] | None = None) -> int:
     pd_ = sub.add_parser("discover", help="autonomous strategy discovery over the composition space")
     pd_.add_argument("--symbols", nargs="*")
     pd_.add_argument("--seed", type=int, default=None)
-    pd_.add_argument("--two-way", type=int, default=80, dest="two_way")
-    pd_.add_argument("--three-way", type=int, default=40, dest="three_way")
+    pd_.add_argument("--two-way", type=int, default=216, dest="two_way")
+    pd_.add_argument("--three-way", type=int, default=864, dest="three_way")
     pd_.add_argument("--q", type=float, default=None, help="Benjamini-Hochberg FDR level")
     pd_.add_argument("--no-register", action="store_true", help="report only, do not register shadows")
     pd_.set_defaults(func=cmd_discover)

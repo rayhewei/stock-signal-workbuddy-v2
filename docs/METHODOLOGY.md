@@ -329,3 +329,85 @@ Discovery was re-run over the same 305 screened symbols with the mirror on
 The pattern across all three layers is one finding in three costumes: the
 loudest edges in the pre-mirror statistics were the ones the calendar was
 manufacturing.
+
+## Search-space expansion + cross-symbol replication (2026-11-13)
+
+Two changes shipped together, because they offset each other's failure mode:
+
+**1. The catalogue grew 4x (120 -> 400 sampled rules, 240 -> 1,080 in the full
+catalogue).** Nine features joined the predicate vocabulary:
+
+- risk-adjusted momentum (`atr_norm_roc5`: the 5d move measured in ATRs),
+- streaks (`down_streak`, `up_streak`, capped at 6),
+- short-horizon volatility regime (`rvol_pct63`: 63d percentile) and
+  Bollinger-width percentile (`bb_width_rank252`: squeeze vs expansion),
+- 20d volume trend (`vol_trend`),
+- **cross-sectional relative strength** (`rs_spy21`, `rs_spy63`: return vs
+  SPY over the same window) and market coupling (`corr_spy63`).
+
+The cross-sectional features are why SPY became a *benchmark frame*: tracked
+data ingested daily like any symbol, but never registered for signals. The
+feature set is stable across callers - without a benchmark frame the rs/corr
+columns exist as NaN, and a rule whose predicates are NaN-everywhere is
+rejected as degenerate rather than silently half-firing. Mirroring rules for
+the new features are explicit (`down_streak` mirrors onto `up_streak`,
+percentile features mirror across the scale, `coupled`/`vol_building` are
+direction-agnostic confirmations) - no mechanical negation of level features,
+the same discipline as the original catalogue.
+
+The honest cost: 4x the rules means 4x the hypotheses under one BH-FDR
+correction, so each individual rule needs a smaller p-value to clear the same
+q=0.10. The expansion buys breadth of *ideas*, not breadth of *discoveries*;
+the replication channel is what converts breadth into yield.
+
+**2. Cross-symbol replication channel.** A rule that clears every gate
+(FDR included) on TWO symbols whose daily returns correlate >= 0.5 has been
+validated on independent samples of the same economic regime. This is the
+strongest offline evidence the pipeline can produce - the WDC/LITE pair from
+the batch rerun was the working proof before it became a mechanism.
+
+Replicated rules may enter the shadow registry even when they duplicate a
+hand-written family (overlap >= 0.90, which otherwise excludes them): the
+replication *is* the new information. Each registered shadow entry records
+`discovery.replicated: true` for audit. The report gains a `replicated` block
+(grouped by rule with pair correlation and per-symbol stats) and the survivor
+counts split into novel vs replicated-only.
+
+Rationale for stopping here: frequency was evaluated and rejected (repeated
+testing on one-new-bar-per-day inputs is optional stopping, not research);
+broadening the hypothesis space and demanding independent replication are the
+two levers that raise yield without lowering a single gate.
+
+### Measured effect of the expansion (305 symbols, 2026-11-13, full catalogue)
+
+| Run | Rules | Tests | FDR-sig | Gates | Survivors |
+|---|---|---|---|---|---|
+| pre-expansion (mirror on) | 120 | 13,725 | 20 | 3 | 1 (WDC) |
+| expanded sample (200/200) | 400 | 37,848 | 39 | 3 | 1 (DAL) |
+| full catalogue (216/864) | 1,080 | 71,474 | 96 | 18 | 6 |
+
+Defaults now run the full catalogue: ~10 min for a 305-symbol sweep locally,
+~1 min for the weekly CI sweep over the registry names.
+
+Six survivors, four of them expressible only through the new vocabulary:
+
+- **WDC `disc_52ce95314d`** (adx14>25, gap>0.015, **rvol_pct63<0.3**): the
+  storage-cluster rule with the 63d volatility percentile replacing the 252d
+  rank - 100% on n=16, LB 80.6%, p=1.4e-08 (survives Bonferroni, not just BH).
+  Audit: 38% of its triggers sit inside a 21-day window that contains an
+  earnings date - part of the edge is pre-earnings drift riding in the OUTCOME
+  window (the trigger bars themselves are mirror-clean). The shadow period,
+  where the live blackout suppresses earnings-week signals, is exactly the
+  test of how much edge remains without the calendar's help.
+- **LITE `disc_de7af1cc64`** - registered by the replication channel (pair corr
+  0.527 with WDC, combined n=37), the mechanism's first production use.
+- **DAL `disc_4a84aacd05`** (corr_spy63>0.5, obv_slope>0, **rs_spy63<-0.05**):
+  a market-coupled laggard mean-reversion setup - a hypothesis the old
+  catalogue could not state.
+- **EL** (corr_spy63>0.5, gap>0.015, obv_slope>0) and **TWLO**
+  (above200, gap>0.015, **rs_spy21>0**) - both cross-sectional.
+
+Shadow registry: 7 rules (AAOI, WDC x2, LITE, DAL, EL, TWLO); tracked universe
+19 names (13 live + SPY benchmark + 5 shadow symbols). Near-duplicates with
+overlap=1.0 against already-registered strategies are correctly *not*
+registered - replication is not a loophole for restating the same signal.

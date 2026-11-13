@@ -45,7 +45,7 @@ def research_symbol(
     if df.empty or len(df) < 400:
         return {"symbol": symbol, "qualified": False, "reason": "insufficient_history", "bars": int(len(df))}
 
-    features = indicators.build_features(df)
+    features = indicators.build_features(df, store.read_benchmark())
     px = features["close"]
     lab_cfg = settings["labeling"]
     labels_df = labeling.forward_labels(

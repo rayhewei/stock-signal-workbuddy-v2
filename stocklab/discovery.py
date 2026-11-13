@@ -133,6 +133,11 @@ TRIGGERS_BULL: list[tuple[str, Pred, str]] = [
     ("macd_up", Pred("macd_hist", "gt", 0.0), "MACD histogram positive"),
     ("st_up", Pred("st_dir", "gt", 0.0), "Supertrend up"),
     ("gap_up", Pred("gap", "gt", 0.015), "gap up on the open"),
+    # 2026-11-13 catalogue expansion: risk-adjusted, streak and cross-sectional setups.
+    ("rs_lag", Pred("rs_spy63", "lt", -0.05), "63d relative strength 5pp behind SPY"),
+    ("streak_down", Pred("down_streak", "gt", 3.0), "4+ consecutive down closes"),
+    ("riskadj_drop", Pred("atr_norm_roc5", "lt", -2.0), "5d selloff worth 2 ATRs, risk-adjusted"),
+    ("squeeze_low", Pred("bb_width_rank252", "lt", 0.1), "Bollinger width in its bottom decile (squeeze)"),
 ]
 
 CONFIRMS_BULL: list[tuple[str, Pred, str]] = [
@@ -141,13 +146,18 @@ CONFIRMS_BULL: list[tuple[str, Pred, str]] = [
     ("adx_trend", Pred("adx14", "gt", 25.0), "directional trend strength"),
     ("calm", Pred("rvol_rank", "lt", 0.5), "realised vol in the lower half of the year"),
     ("obv_up", Pred("obv_slope", "gt", 0.0), "OBV slope positive"),
+    # 2026-11-13 catalogue expansion.
+    ("rs_turn", Pred("rs_spy21", "gt", 0.0), "21d relative strength ahead of SPY"),
+    ("vol_building", Pred("vol_trend", "gt", 0.1), "20d average volume building"),
+    ("coupled", Pred("corr_spy63", "gt", 0.5), "63d correlation with SPY above 0.5"),
+    ("rvol_quiet", Pred("rvol_pct63", "lt", 0.3), "realised vol low vs the last quarter"),
 ]
 
 # Confirmation context splits in two. ADX, volume expansion and volatility rank
 # are direction-agnostic: a trending, high-volume tape confirms a short as much
 # as a long, so mirroring them (`adx14 < 20`, `vol_ratio < 1.2`) would encode a
 # claim nobody makes. Only the trend/flow confirmations have a sign to flip.
-NEUTRAL_CONFIRMS = {"vol_spike", "adx_trend", "calm"}
+NEUTRAL_CONFIRMS = {"vol_spike", "adx_trend", "calm", "coupled", "vol_building"}
 
 _MIRROR = {"gt": "lt", "lt": "gt"}
 
@@ -168,6 +178,12 @@ _LEVEL_MIRROR: dict[str, Any] = {
     # near the 52-week low mirrors to near the 52-week high - a different feature
     "dist_lo252": lambda p: Pred("dist_hi252", "gt", -0.03),
     "dist_hi252": lambda p: Pred("dist_lo252", "lt", 0.03),
+    # streaks mirror onto each other: consecutive down closes <-> consecutive up closes
+    "down_streak": lambda p: Pred("up_streak", "gt", 3.0),
+    "up_streak": lambda p: Pred("down_streak", "gt", 3.0),
+    # percentile-regime features mirror across the scale
+    "bb_width_rank252": lambda p: Pred("bb_width_rank252", "gt", 0.9) if p.op == "lt" else Pred("bb_width_rank252", "lt", 0.1),
+    "rvol_pct63": lambda p: Pred("rvol_pct63", "gt", 0.7) if p.op == "lt" else Pred("rvol_pct63", "lt", 0.3),
 }
 
 
@@ -235,7 +251,7 @@ def catalogue() -> list[Rule]:
     return uniq
 
 
-def generate_rules(n_two_way: int = 80, n_three_way: int = 40, seed: int = DEFAULT_SEED) -> list[Rule]:
+def generate_rules(n_two_way: int = 216, n_three_way: int = 864, seed: int = DEFAULT_SEED) -> list[Rule]:
     """Seeded sample of the catalogue: reproducible, bounded, auditable.
 
     A random subset (not the full catalogue) keeps the multiplicity burden
@@ -289,13 +305,80 @@ def benjamini_hochberg(pvals: list[float], q: float = FDR_Q) -> list[bool]:
 
 
 # --------------------------------------------------------------------------- #
+# cross-symbol replication: a rule validated on correlated names at once
+# --------------------------------------------------------------------------- #
+REPLICATION_MIN_SYMBOLS = 2
+REPLICATION_MIN_CORR = 0.5
+
+
+def _ret_series(symbol: str, cache: dict[str, pd.Series]) -> pd.Series | None:
+    if symbol in cache:
+        return cache[symbol]
+    try:
+        df = store.read_daily(symbol)
+        s = pd.Series(df["close"].to_numpy(dtype=float), index=df["date"].to_numpy()) if len(df) else None
+    except Exception:  # noqa: BLE001 - a missing bar file disqualifies, not kills
+        s = None
+    cache[symbol] = s
+    return s
+
+
+def _replication_channel(gate_passers: list[dict[str, Any]]) -> list[dict[str, Any]]:
+    """Group gate-passing tests by rule; flag rules that pass on >=2 symbols
+    whose daily returns correlate >= REPLICATION_MIN_CORR.
+
+    Returns one row per (rule, cluster): the largest correlated clique found by
+    greedy pairing, not all subsets - good enough for evidence, cheap to audit.
+    """
+    by_rule: dict[str, list[dict[str, Any]]] = {}
+    for t in gate_passers:
+        by_rule.setdefault(t["rule_id"], []).append(t)
+
+    cache: dict[str, pd.Series | None] = {}
+    groups: list[dict[str, Any]] = []
+    for rule_id, ts in by_rule.items():
+        if len(ts) < REPLICATION_MIN_SYMBOLS:
+            continue
+        best_syms: list[str] = []
+        best_corr = -1.0
+        syms = [t["symbol"] for t in ts]
+        for i in range(len(syms)):
+            a = _ret_series(syms[i], cache)
+            if a is None:
+                continue
+            for j in range(i + 1, len(syms)):
+                b = _ret_series(syms[j], cache)
+                if b is None:
+                    continue
+                joined = pd.concat([a, b], axis=1, join="inner").pct_change().dropna()
+                if len(joined) < 100:
+                    continue
+                corr = float(joined.iloc[:, 0].corr(joined.iloc[:, 1]))
+                if corr > best_corr:
+                    best_corr = corr
+                    best_syms = [syms[i], syms[j]]
+        if best_syms and best_corr >= REPLICATION_MIN_CORR:
+            stats = {t["symbol"]: {"n": t["n"], "precision": round(t["precision"], 4), "wilson_lb": round(t["wilson_lb"], 4)}
+                     for t in ts if t["symbol"] in best_syms}
+            groups.append({
+                "rule_id": rule_id,
+                "symbols": best_syms,
+                "pair_corr": round(best_corr, 3),
+                "per_symbol": stats,
+                "combined_n": sum(v["n"] for v in stats.values()),
+            })
+    groups.sort(key=lambda g: (-g["combined_n"], g["rule_id"]))
+    return groups
+
+
+# --------------------------------------------------------------------------- #
 # per-symbol evaluation
 # --------------------------------------------------------------------------- #
 def _prepare(symbol: str, settings: dict[str, Any]) -> tuple[pd.DataFrame, dict[str, np.ndarray], dict[str, float]] | None:
     df = store.read_daily(symbol)
     if df.empty or len(df) < 400:
         return None
-    feats = indicators.build_features(df)
+    feats = indicators.build_features(df, store.read_benchmark())
     lab_cfg = settings["labeling"]
     labels_df = labeling.forward_labels(
         feats["close"],
@@ -428,8 +511,8 @@ def _existing_default_signals(feats: pd.DataFrame) -> list[np.ndarray]:
 def discover(
     symbols: list[str] | None = None,
     seed: int = DEFAULT_SEED,
-    n_two_way: int = 80,
-    n_three_way: int = 40,
+    n_two_way: int = 216,
+    n_three_way: int = 864,
     q: float = FDR_Q,
     register: bool = True,
     verbose: bool = True,
@@ -504,6 +587,22 @@ def discover(
         if t["novel"]:
             survivors.append(t)
 
+    # --- cross-symbol replication channel (2026-11-13) ---
+    # A rule that clears every gate on TWO symbols whose daily returns move
+    # together (corr >= 0.5) has been validated on independent samples from the
+    # same economic regime - the strongest evidence this pipeline can produce
+    # without waiting for live time. Replicated rules may shadow even when they
+    # duplicate a hand-written family (novel=False): the replication itself is
+    # the new information.
+    gate_passers = [t for t in tests if t.get("passed_all") and not t.get("duplicate_signal")]
+    replicated_groups = _replication_channel(gate_passers)
+    replicated_keys = {(g["rule_id"], s) for g in replicated_groups for s in g["symbols"]}
+    for t in gate_passers:
+        if (t["rule_id"], t["symbol"]) in replicated_keys:
+            t["replicated"] = True
+            if not t.get("novel"):
+                survivors.append(t)
+
     survivors.sort(key=lambda t: (t["wilson_lb"], t["precision"], t["n"]), reverse=True)
 
     def _per_symbol_best() -> list[dict[str, Any]]:
@@ -556,7 +655,9 @@ def discover(
         "fdr_q": q,
         "fdr_significant": int(sum(1 for t in tests if t.get("fdr_significant"))),
         "passed_all_gates": int(sum(1 for t in tests if t.get("passed_all"))),
-        "novel_survivors": len(survivors),
+        "novel_survivors": sum(1 for s in survivors if s.get("novel")),
+        "replicated_survivors": sum(1 for s in survivors if s.get("replicated")),
+        "survivors_total": len(survivors),
         "survivors": survivors,
         "per_symbol_best": _per_symbol_best(),
         "near_duplicates": [
@@ -564,6 +665,7 @@ def discover(
             for t in tests
             if t.get("passed_all") and not t.get("novel")
         ],
+        "replicated": replicated_groups,
         "top_rejected": sorted(
             [t for t in tests if not t.get("passed_all")],
             key=lambda t: t["wilson_lb"],
@@ -582,13 +684,14 @@ def discover(
 
     store.log_line(
         f"discover: rules={len(rules)} symbols={len(prep)} tests={len(tests)} "
-        f"fdr={report['fdr_significant']} gates={report['passed_all_gates']} novel={len(survivors)}"
+        f"fdr={report['fdr_significant']} gates={report['passed_all_gates']} "
+        f"novel={report['novel_survivors']} replicated={report['replicated_survivors']}"
     )
     if verbose:
         print(
             f"discover: {len(rules)} rules x {len(prep)} symbols = {len(tests)} tests | "
             f"FDR-significant {report['fdr_significant']} | gates {report['passed_all_gates']} | "
-            f"novel survivors {len(survivors)}"
+            f"survivors {len(survivors)} (novel {report['novel_survivors']}, replicated-only {report['replicated_survivors']})"
         )
         for t in survivors[:5]:
             print(
@@ -638,6 +741,7 @@ def register_shadow(survivors: list[dict[str, Any]], run_at: str, max_new: int =
                 "p_value": t["p_value"],
                 "fold_consistency": t["fold_consistency"],
                 "overlap_existing": t["overlap_existing"],
+                "replicated": bool(t.get("replicated")),
             },
             "live": {"signals": 0, "resolved": 0, "hits": 0, "precision": None, "wilson_lb": None},
         }
@@ -675,7 +779,7 @@ def shadow_scan(day: str | None = None) -> dict[str, Any]:
             continue
         if df.empty or len(df) < 260:
             continue
-        feats = indicators.build_features(df)
+        feats = indicators.build_features(df, store.read_benchmark())
         sig = Rule.from_dict(entry["rule"]).signal(feats)
         if len(sig) < 2:
             continue
