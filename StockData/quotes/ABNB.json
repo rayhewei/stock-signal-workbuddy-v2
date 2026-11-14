@@ -2,15 +2,15 @@
   "symbol": "ABNB",
   "market_status": "Closed",
   "regular": {
-    "last": 181.13,
-    "net_change": NaN,
-    "change_pct": NaN,
-    "volume": 4394792.0,
-    "as_of": "Nov 12, 2026",
+    "last": 186.78,
+    "net_change": 5.65,
+    "change_pct": 0.031200000000000002,
+    "volume": 4975187.0,
+    "as_of": "Nov 13, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": NaN,
-  "fetched_at_utc": "2026-11-13T02:30:48.812638+00:00",
+  "previous_close": 181.13,
+  "fetched_at_utc": "2026-11-14T02:10:02.217907+00:00",
   "source": "nasdaq_info"
 }

@@ -1,0 +1,16 @@
+{
+  "symbol": "LITE",
+  "market_status": "Closed",
+  "regular": {
+    "last": 596.62,
+    "net_change": -28.03,
+    "change_pct": -0.0449,
+    "volume": 3614081.0,
+    "as_of": "Nov 13, 2026",
+    "real_time": false
+  },
+  "extended": null,
+  "previous_close": 624.65,
+  "fetched_at_utc": "2026-11-14T02:10:34.769023+00:00",
+  "source": "nasdaq_info"
+}
