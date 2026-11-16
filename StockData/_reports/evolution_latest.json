@@ -10,7 +10,7 @@
     "rejected": [
       {
         "symbol": "TSLA",
-        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound"
       },
       {
         "symbol": "NVDA",
@@ -18,15 +18,11 @@
       },
       {
         "symbol": "AMD",
-        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
-      },
-      {
-        "symbol": "MU",
-        "reason": "failed:min_oos_precision,min_wilson_lower_bound"
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound,param_stability"
       },
       {
         "symbol": "SMCI",
-        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound"
       },
       {
         "symbol": "COIN",
@@ -34,14 +30,18 @@
       },
       {
         "symbol": "MSTR",
-        "reason": "failed:min_oos_precision,min_wilson_lower_bound"
+        "reason": "failed:min_wilson_lower_bound"
       },
       {
         "symbol": "PLTR",
-        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound"
       },
       {
         "symbol": "SOFI",
+        "reason": "failed:min_wilson_lower_bound,param_stability"
+      },
+      {
+        "symbol": "RIVN",
         "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
       }
     ]
