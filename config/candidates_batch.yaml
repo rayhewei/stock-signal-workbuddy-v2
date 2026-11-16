@@ -22,6 +22,7 @@ symbols:
   - AGNC
   - AI
   - AIG
+  - AKAM
   - ALB
   - ALGN
   - ALT
@@ -35,6 +36,7 @@ symbols:
   - ANF
   - ANVS
   - APA
+  - APH
   - APLD
   - APO
   - APP
@@ -50,6 +52,7 @@ symbols:
   - AVAV
   - AVGO
   - AXP
+  - AXTI
   - B
   - BA
   - BABA
@@ -76,6 +79,7 @@ symbols:
   - BTU
   - BUD
   - BURL
+  - BW
   - BX
   - BYND
   - C
@@ -152,6 +156,7 @@ symbols:
   - EA
   - EBAY
   - EH
+  - EIX
   - EL
   - ELF
   - EMR
@@ -172,6 +177,7 @@ symbols:
   - FHN
   - FIS
   - FISV
+  - FLO
   - FOXA
   - FSLR
   - FSLY
@@ -183,9 +189,11 @@ symbols:
   - GD
   - GDDY
   - GE
+  - GEN
   - GEO
   - GILD
   - GLW
+  - GLXY
   - GM
   - GME
   - GNRC
@@ -216,6 +224,7 @@ symbols:
   - HWM
   - IBKR
   - IBM
+  - IBRX
   - INO
   - INOD
   - INTC
@@ -230,10 +239,12 @@ symbols:
   - JMIA
   - JNJ
   - JPM
+  - KEEL
   - KEY
   - KGC
   - KHC
   - KKR
+  - KLAC
   - KMB
   - KMI
   - KO
@@ -267,6 +278,7 @@ symbols:
   - MANU
   - MAR
   - MARA
+  - MAT
   - MCD
   - MCHP
   - MCK
@@ -282,6 +294,7 @@ symbols:
   - MO
   - MOS
   - MP
+  - MPT
   - MPW
   - MRK
   - MRNA
@@ -294,6 +307,7 @@ symbols:
   - MU
   - MVIS
   - NAK
+  - NBIS
   - NCLH
   - NEE
   - NEM
@@ -316,8 +330,10 @@ symbols:
   - NVO
   - NVTS
   - NXPI
+  - O
   - OKTA
   - "ON"
+  - ONDS
   - OPEN
   - ORCL
   - OXY
@@ -339,6 +355,7 @@ symbols:
   - PLUG
   - PM
   - PNC
+  - POET
   - PPG
   - PSKY
   - PSX
@@ -346,8 +363,10 @@ symbols:
   - PYPL
   - QCOM
   - QS
+  - QUBT
   - RANI
   - RBLX
+  - RCAT
   - RCL
   - REGN
   - REPL
@@ -365,6 +384,7 @@ symbols:
   - SAP
   - SATS
   - SAVA
+  - SBET
   - SBUX
   - SCHW
   - SE
@@ -376,6 +396,7 @@ symbols:
   - SIG
   - SIRI
   - SLB
+  - SLS
   - SMCI
   - SMMT
   - SNAP
@@ -390,6 +411,7 @@ symbols:
   - SPOT
   - SRPT
   - STLA
+  - STM
   - STX
   - STZ
   - SU
@@ -403,6 +425,7 @@ symbols:
   - TIGR
   - TJX
   - TLRY
+  - TMC
   - TMO
   - TMUS
   - TPR
@@ -452,6 +475,7 @@ symbols:
   - WMT
   - WOOF
   - WPM
+  - WULF
   - WWR
   - WYNN
   - XOM
