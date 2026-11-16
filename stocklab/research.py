@@ -33,6 +33,40 @@ def null_precision(bull_share: float, bull_rate: float, bear_rate: float) -> flo
     return max(1e-9, bull_share * bull_rate + (1 - bull_share) * bear_rate)
 
 
+def assign_category(oos: dict[str, Any], fast_days: int, min_success: float) -> dict[str, Any]:
+    """Split a qualified stock's OOS record into speed categories.
+
+    FAST  - the +-15% target is reached within `fast_days` trading days on
+            more than `min_success` of all resolved OOS signals.
+    SLOW  - the target is reached in (fast_days, horizon) trading days on
+            more than `min_success` of all resolved OOS signals.
+    None  - neither bucket clears the bar; the stock stays qualified but
+            unclassified (notifications fall back to overall precision).
+
+    Rates use ALL resolved signals as the denominator, so fast_rate +
+    slow_rate <= precision and the two categories are mutually exclusive.
+    """
+    n = int(oos.get("n", 0) or 0)
+    fast_rate = float(oos.get("fast_rate", 0.0) or 0.0)
+    slow_rate = float(oos.get("slow_rate", 0.0) or 0.0)
+    name = None
+    if n > 0 and fast_rate > min_success:
+        name = "fast"
+    elif n > 0 and slow_rate > min_success:
+        name = "slow"
+    return {
+        "name": name,
+        "fast_days": int(fast_days),
+        "min_success": float(min_success),
+        "fast_hits": int(oos.get("fast_hits", 0) or 0),
+        "slow_hits": int(oos.get("slow_hits", 0) or 0),
+        "fast_rate": round(fast_rate, 4),
+        "slow_rate": round(slow_rate, 4),
+        "median_days_fast": oos.get("median_days_fast"),
+        "median_days_slow": oos.get("median_days_slow"),
+    }
+
+
 def research_symbol(
     symbol: str,
     df: pd.DataFrame | None = None,
@@ -92,6 +126,7 @@ def research_symbol(
             bundles[spec.name] = combos
 
     val = settings["validation"]
+    fast_days = int(lab_cfg.get("category_fast_days", 21))
     results = backtest.walk_forward_select(
         bundles,
         labels,
@@ -104,6 +139,7 @@ def research_symbol(
         min_train=int(val["min_train_bars"]),
         min_train_events=4,
         blocked=blocked,
+        fast_days=fast_days,
     )
     # Strategy *combinations*: top-K from distinct families, required to agree.
     family_of = {s.name: s.family for s in strategies.SPECS}
@@ -123,6 +159,7 @@ def research_symbol(
                 min_train=int(val["min_train_bars"]),
                 min_train_events=4,
                 blocked=blocked,
+                fast_days=fast_days,
             )
         )
     except Exception as exc:  # noqa: BLE001
@@ -163,6 +200,9 @@ def research_symbol(
             "in_sample_best": best.in_sample_best,
             "gates": {k: {"pass": v[0], "value": v[1]} for k, v in gates.items()},
             "folds": best.folds,
+            "category": assign_category(
+                oos, fast_days, float(lab_cfg.get("category_min_success", 0.80))
+            ),
         }
 
     runner_up = []
@@ -248,6 +288,7 @@ def build_registry(results: dict[str, Any], existing: dict[str, Any] | None = No
             "oos": b["oos"],
             "lift": b["lift"],
             "param_stability": b["param_stability"],
+            "category": b.get("category"),
             "verdict": r["verdict"],
             "period": r["period"],
             "label_stats": r["label_stats"],

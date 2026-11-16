@@ -62,6 +62,7 @@ def score_events(
     lo: int = 0,
     hi: int | None = None,
     blocked: np.ndarray | None = None,
+    fast_days: int = 21,
 ) -> dict:
     """Score events restricted to bars in [lo, hi). Unresolved labels are dropped.
 
@@ -69,6 +70,11 @@ def score_events(
     sits in a blackout window - offline mirror of the live rule that a new
     stance is never announced there. An excluded event is not evidence in
     either direction: not a hit, not a miss, not even a sample.
+
+    `fast_days` splits HITS by resolution speed: days_to_target <= fast_days
+    is FAST, (fast_days, horizon] is SLOW. Misses belong to neither bucket;
+    rates are computed against all resolved signals so fast_rate + slow_rate
+    <= precision.
     """
     hi = len(labels) if hi is None else hi
     keep = (idx >= lo) & (idx < hi)
@@ -94,6 +100,12 @@ def score_events(
     hit_mask = np.sign(y) == dir_k
     non_none = y != 0
 
+    # Speed buckets: how quickly did the winning trades reach +-15%?
+    fast_mask = hit_mask & (dtt <= fast_days)
+    slow_mask = hit_mask & (dtt > fast_days)
+    fast_hits = int(np.sum(fast_mask))
+    slow_hits = int(np.sum(slow_mask))
+
     return {
         "n": n,
         "hits": hits,
@@ -104,6 +116,12 @@ def score_events(
         "avg_days_to_target": float(np.nanmean(dtt[hit_mask])) if hit_mask.any() else float("nan"),
         "bull_share": float(np.mean(dir_k > 0)),
         "direction_accuracy_excl_none": float(np.sum(np.sign(y[non_none]) == dir_k[non_none]) / max(1, int(non_none.sum()))),
+        "fast_hits": fast_hits,
+        "slow_hits": slow_hits,
+        "fast_rate": fast_hits / n,
+        "slow_rate": slow_hits / n,
+        "median_days_fast": float(np.median(dtt[fast_mask])) if fast_hits else float("nan"),
+        "median_days_slow": float(np.median(dtt[slow_mask])) if slow_hits else float("nan"),
     }
 
 
@@ -168,6 +186,7 @@ def walk_forward_select(
     min_train: int = 300,
     min_train_events: int = 4,
     blocked: np.ndarray | None = None,
+    fast_days: int = 21,
 ) -> dict[str, WalkForwardResult]:
     """Nested purged walk-forward with in-fold parameter selection.
 
@@ -194,7 +213,7 @@ def walk_forward_select(
         for (train_end, t_start, t_end) in folds:
             best_key, best_score = None, None
             for sig_key, (idx, dirs) in events.items():
-                tr = score_events(idx, dirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, 0, train_end, blocked)
+                tr = score_events(idx, dirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, 0, train_end, blocked, fast_days)
                 if tr["n"] < min_train_events:
                     continue
                 score = (tr["precision"], tr["n"])
@@ -203,7 +222,7 @@ def walk_forward_select(
             if best_key is None:
                 continue
             idx, dirs = events[best_key]
-            te = score_events(idx, dirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, t_start, t_end, blocked)
+            te = score_events(idx, dirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, t_start, t_end, blocked, fast_days)
             keep = (idx >= t_start) & (idx < t_end) & ~np.isnan(labels[idx])
             if blocked is not None:
                 keep &= ~blocked[idx]
@@ -225,12 +244,12 @@ def walk_forward_select(
 
         oi = np.array(pooled_idx, dtype=int)
         od = np.array(pooled_dir, dtype=float)
-        pooled = score_events(oi, od, labels, fwd_end, fwd_max, fwd_min, days_to_target, blocked=blocked)
+        pooled = score_events(oi, od, labels, fwd_end, fwd_max, fwd_min, days_to_target, blocked=blocked, fast_days=fast_days)
 
         # In-sample reference: best precision achievable on the FULL sample.
         is_best = {"precision": 0.0, "n": 0, "params": None}
         for sig_key, (idx, dirs) in events.items():
-            full = score_events(idx, dirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, blocked=blocked)
+            full = score_events(idx, dirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, blocked=blocked, fast_days=fast_days)
             if full["n"] >= min_train_events and full["precision"] > is_best["precision"]:
                 is_best = {"precision": round(float(full["precision"]), 4), "n": int(full["n"]), "params": combos[sig_key]["params"]}
 
@@ -292,6 +311,7 @@ def walk_forward_ensemble(
     min_train: int = 300,
     min_train_events: int = 4,
     blocked: np.ndarray | None = None,
+    fast_days: int = 21,
 ) -> dict[str, WalkForwardResult]:
     """Ensemble selected *inside* each fold.
 
@@ -322,7 +342,7 @@ def walk_forward_ensemble(
         for (train_end, t_start, t_end) in folds:
             ranked: list[tuple[float, int, str]] = []
             for sig_key, (idx, dirs) in ev_cache.items():
-                tr = score_events(idx, dirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, 0, train_end, blocked)
+                tr = score_events(idx, dirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, 0, train_end, blocked, fast_days)
                 if tr["n"] >= min_train_events:
                     ranked.append((tr["precision"], tr["n"], sig_key))
             ranked.sort(reverse=True)
@@ -343,7 +363,7 @@ def walk_forward_ensemble(
 
             combined = _combine([sig_cache[c] for c in chosen])
             cidx, cdirs = extract_events(combined)
-            te = score_events(cidx, cdirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, t_start, t_end, blocked)
+            te = score_events(cidx, cdirs, labels, fwd_end, fwd_max, fwd_min, days_to_target, t_start, t_end, blocked, fast_days)
             keep = (cidx >= t_start) & (cidx < t_end) & ~np.isnan(labels[cidx])
             if blocked is not None:
                 keep &= ~blocked[cidx]
@@ -363,7 +383,7 @@ def walk_forward_ensemble(
             continue
         oi = np.array(pooled_idx, dtype=int)
         od = np.array(pooled_dir, dtype=float)
-        pooled = score_events(oi, od, labels, fwd_end, fwd_max, fwd_min, days_to_target, blocked=blocked)
+        pooled = score_events(oi, od, labels, fwd_end, fwd_max, fwd_min, days_to_target, blocked=blocked, fast_days=fast_days)
         modal = max(set(picks), key=picks.count) if picks else None
         stability = picks.count(modal) / len(picks) if picks else 0.0
         members = []

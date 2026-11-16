@@ -230,6 +230,16 @@ def build_signal_message(alerts: list[dict], session: str, meta: dict[str, Any])
                 f"|  21d {_fmt_pct(a.get('roc21'))}",
             ]
         )
+        # Speed category: symbol, direction and start date are already on the
+        # first line; this adds the expected time-to-target in trading days
+        # and the category's historical success rate.
+        if a.get("category"):
+            med = a.get("category_median_days")
+            med_txt = f"typically ~{med:.0f} trading days" if med == med and med else "timing varies"
+            lines.append(
+                f":zap: *{a['category'].upper()}* \u2014 \u00b115% in {a.get('category_window', '?')}  "
+                f"|  {med_txt}  |  category success rate {_fmt_pct_u(a.get('category_success_rate'))}"
+            )
         if a.get("note"):
             lines.append(f"_{a['note']}_")
         # Upcoming report date: the one event most likely to end or gap this

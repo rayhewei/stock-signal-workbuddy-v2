@@ -20,6 +20,13 @@ labeling:
   # If BOTH are reached inside the horizon the bar is AMBIGUOUS and excluded from
   # training, because the outcome depended on exit timing, not on direction.
   direction_rule: "first_touch"   # first_touch | endpoint
+  # Speed categories for qualified stocks. A hit resolving within fast_days
+  # trading days is FAST; one resolving in (fast_days, horizon) is SLOW. A
+  # stock earns a category when that bucket's share of OOS signals exceeds
+  # category_min_success (hits counted against ALL resolved signals, so the
+  # two categories are mutually exclusive by construction).
+  category_fast_days: 21
+  category_min_success: 0.80
 
 validation:
   # Purged walk-forward. Embargo must be >= label horizon or the training set

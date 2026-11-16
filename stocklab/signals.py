@@ -159,6 +159,24 @@ def evaluate_entry(
     oos = entry.get("oos") or {}
     avg_days = oos.get("avg_days_to_target") or 15
 
+    # Speed category: how quickly does this stock's edge typically pay out?
+    # FAST hits +-15% within the fast window (<= category_fast_days trading
+    # days) at >category_min_success; SLOW needs the rest of the horizon.
+    cat = entry.get("category") or {}
+    category = cat.get("name")
+    if category == "fast":
+        category_success_rate = cat.get("fast_rate")
+        category_median_days = cat.get("median_days_fast")
+        category_window = f"<= {cat.get('fast_days', 21)} trading days"
+    elif category == "slow":
+        category_success_rate = cat.get("slow_rate")
+        category_median_days = cat.get("median_days_slow")
+        category_window = "> 21 trading days (within 33)"
+    else:
+        category_success_rate = None
+        category_median_days = None
+        category_window = None
+
     ref = price if np.isfinite(price) else float(feats["close"].iloc[-1])
     target = ref * (1 + direction * thr)
     stop = ref * (1 - direction * 2.0 * atr_pct)
@@ -208,6 +226,10 @@ def evaluate_entry(
         "wilson_lb": (oos.get("wilson_lb") or 0.0),
         "lift": entry.get("lift", 0.0),
         "expected_days_to_target": avg_days,
+        "category": category,
+        "category_success_rate": category_success_rate,
+        "category_median_days": category_median_days,
+        "category_window": category_window,
         "roc21": round(float(feats["roc21"].iloc[-1]), 4) if np.isfinite(feats["roc21"].iloc[-1]) else None,
         "next_earnings": upcoming_report,
         "note": note,
