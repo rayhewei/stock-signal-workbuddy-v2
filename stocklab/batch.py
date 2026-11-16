@@ -163,12 +163,21 @@ def _screen_one(sym: str) -> dict[str, Any]:
 
     y = lab["label"].to_numpy(dtype=float)
     idx = np.flatnonzero(~np.isnan(y) & (y != 0))
+    # An episode is a distinct directional move: a new one starts when the
+    # label FLIPS sign or when labeled bars are separated by more than the
+    # horizon. Sign matters - a +15% leg followed by a -15% leg is two
+    # episodes, not one. Without the sign rule a long horizon with a high
+    # base rate merges the whole series into a single "episode" and screens
+    # out exactly the volatile names the lab hunts.
     episodes = 0
     last = -99
+    last_sign = 0
     for i in idx:
-        if i - last > horizon:
+        s = 1 if y[i] > 0 else -1
+        if i - last > horizon or s != last_sign:
             episodes += 1
         last = i
+        last_sign = s
 
     ret21 = feats["close"].pct_change(21).dropna()
     # dollar volume comes from the RAW frame: build_features output has only
