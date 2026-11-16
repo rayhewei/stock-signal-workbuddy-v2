@@ -13,8 +13,8 @@ market:
   postclose_notify: "17:00"
 
 labeling:
-  # ">= 15% price change in one month"
-  horizon_days: 21          # ~1 trading month
+  # ">= 15% price change in 33 trading days"
+  horizon_days: 33          # ~6-7 trading weeks
   move_threshold: 0.15      # 15%
   # A bar is bullish if the forward path reaches +15%; bearish if it reaches -15%.
   # If BOTH are reached inside the horizon the bar is AMBIGUOUS and excluded from
@@ -25,7 +25,7 @@ validation:
   # Purged walk-forward. Embargo must be >= label horizon or the training set
   # leaks the future into the test set.
   n_folds: 5
-  embargo_days: 21
+  embargo_days: 33
   min_train_bars: 300
   # A symbol only qualifies if OUT-OF-SAMPLE evidence clears all of these.
   min_oos_signals: 8
