@@ -47,7 +47,41 @@
         "fast_rate": 0.7391304347826086,
         "slow_rate": 0.0,
         "median_days_fast": 6.0,
-        "median_days_slow": NaN
+        "median_days_slow": NaN,
+        "categories": {
+          "turbo": {
+            "hits": 11,
+            "rate": 0.4783,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 16,
+            "rate": 0.6957,
+            "median_days": 5.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 17,
+            "rate": 0.7391,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.087,
+            "median_days": 29.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "null_precision": 0.4643,
       "lift": 1.592,
@@ -114,14 +148,40 @@
       ],
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 17,
-        "slow_hits": 0,
-        "fast_rate": 0.7391,
-        "slow_rate": 0.0,
-        "median_days_fast": 6.0,
-        "median_days_slow": NaN
+        "cats": {
+          "turbo": {
+            "hits": 11,
+            "rate": 0.4783,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 16,
+            "rate": 0.6957,
+            "median_days": 5.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 17,
+            "rate": 0.7391,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.087,
+            "median_days": 29.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       }
     },
     "runner_up": [
@@ -161,6 +221,229 @@
       "best_in_sample_precision": 0.75,
       "in_sample_n": 16,
       "best_out_of_sample_precision": 0.7391,
+      "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
+    }
+  },
+  "RIOT": {
+    "symbol": "RIOT",
+    "qualified": true,
+    "verdict": "qualified",
+    "bars": 1255,
+    "period": [
+      "2021-11-15",
+      "2026-11-13"
+    ],
+    "label_stats": {
+      "resolved": 1222,
+      "bull": 618,
+      "bear": 572,
+      "none": 32,
+      "bull_rate": 0.5057,
+      "bear_rate": 0.4681,
+      "base_rate_any": 0.9738,
+      "avg_days_to_target": 9.86
+    },
+    "strategies_tested": 14,
+    "param_sets_tested": 88,
+    "strategies_with_enough_oos": 15,
+    "earnings_blackout": {
+      "enabled": true,
+      "bars_masked": 62,
+      "share_of_bars": 0.0494
+    },
+    "best": {
+      "strategy": "keltner_breakout",
+      "params": {
+        "n": 10
+      },
+      "oos": {
+        "n": 16,
+        "hits": 13,
+        "precision": 0.8125,
+        "wilson_lb": 0.5699064013154177,
+        "avg_signed_return": 0.12767432267171447,
+        "avg_signed_excursion": 0.2794100149961487,
+        "avg_days_to_target": 9.846153846153847,
+        "bull_share": 0.5625,
+        "direction_accuracy_excl_none": 0.8125,
+        "fast_hits": 13,
+        "slow_hits": 0,
+        "fast_rate": 0.8125,
+        "slow_rate": 0.0,
+        "median_days_fast": 5.0,
+        "median_days_slow": NaN,
+        "categories": {
+          "turbo": {
+            "hits": 8,
+            "rate": 0.5,
+            "median_days": 4.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 9,
+            "rate": 0.5625,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 13,
+            "rate": 0.8125,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
+      },
+      "null_precision": 0.4893,
+      "lift": 1.661,
+      "param_stability": 1.0,
+      "in_sample_best": {
+        "precision": 0.8182,
+        "n": 22,
+        "params": {
+          "n": 10
+        }
+      },
+      "gates": {
+        "min_oos_signals": {
+          "pass": true,
+          "value": 16
+        },
+        "min_oos_precision": {
+          "pass": true,
+          "value": 0.8125
+        },
+        "min_wilson_lower_bound": {
+          "pass": true,
+          "value": 0.5699
+        },
+        "min_lift_vs_base_rate": {
+          "pass": true,
+          "value": 1.661
+        },
+        "param_stability": {
+          "pass": true,
+          "value": 1.0
+        }
+      },
+      "folds": [
+        {
+          "train_n": 6,
+          "train_precision": 0.833,
+          "test_n": 5,
+          "test_precision": 1.0,
+          "chosen": "{\"n\":10}"
+        },
+        {
+          "train_n": 10,
+          "train_precision": 0.9,
+          "test_n": 3,
+          "test_precision": 0.667,
+          "chosen": "{\"n\":10}"
+        },
+        {
+          "train_n": 14,
+          "train_precision": 0.857,
+          "test_n": 3,
+          "test_precision": 1.0,
+          "chosen": "{\"n\":10}"
+        },
+        {
+          "train_n": 16,
+          "train_precision": 0.875,
+          "test_n": 5,
+          "test_precision": 0.6,
+          "chosen": "{\"n\":10}"
+        }
+      ],
+      "category": {
+        "name": "fast",
+        "cats": {
+          "turbo": {
+            "hits": 8,
+            "rate": 0.5,
+            "median_days": 4.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 9,
+            "rate": 0.5625,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 13,
+            "rate": 0.8125,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
+      }
+    },
+    "runner_up": [
+      {
+        "strategy": "squeeze_breakout",
+        "params": {
+          "squeeze_pct": 0.2,
+          "lookback": 5
+        },
+        "precision": 0.6923,
+        "n": 13,
+        "wilson_lb": 0.4237
+      },
+      {
+        "strategy": "macd_trend",
+        "params": {
+          "fast": 20,
+          "slow": 50,
+          "signal": 9,
+          "adx_filter": 20
+        },
+        "precision": 0.5938,
+        "n": 32,
+        "wilson_lb": 0.4226
+      },
+      {
+        "strategy": "gap_momentum",
+        "params": {
+          "gap": 0.02
+        },
+        "precision": 0.4775,
+        "n": 222,
+        "wilson_lb": 0.4127
+      }
+    ],
+    "overfit_gap": {
+      "best_in_sample_precision": 0.8182,
+      "in_sample_n": 22,
+      "best_out_of_sample_precision": 0.8125,
       "note": "In-sample maxima are what a '100% accuracy' claim would quote. They do not survive walk-forward."
     }
   },
@@ -211,7 +494,41 @@
         "fast_rate": 0.6666666666666666,
         "slow_rate": 0.0,
         "median_days_fast": 7.5,
-        "median_days_slow": NaN
+        "median_days_slow": NaN,
+        "categories": {
+          "turbo": {
+            "hits": 9,
+            "rate": 0.375,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 12,
+            "rate": 0.5,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 16,
+            "rate": 0.6667,
+            "median_days": 7.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "null_precision": 0.4886,
       "lift": 1.364,
@@ -277,14 +594,40 @@
       ],
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 16,
-        "slow_hits": 0,
-        "fast_rate": 0.6667,
-        "slow_rate": 0.0,
-        "median_days_fast": 7.5,
-        "median_days_slow": NaN
+        "cats": {
+          "turbo": {
+            "hits": 9,
+            "rate": 0.375,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 12,
+            "rate": 0.5,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 16,
+            "rate": 0.6667,
+            "median_days": 7.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       }
     },
     "runner_up": [
@@ -310,8 +653,8 @@
       {
         "strategy": "donchian_breakout",
         "params": {
-          "n": 55,
-          "trend_filter": 1
+          "n": 20,
+          "trend_filter": 0
         },
         "precision": 0.6087,
         "n": 23,

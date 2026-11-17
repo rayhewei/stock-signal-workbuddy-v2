@@ -108,20 +108,80 @@
         "fast_rate": 0.7391304347826086,
         "slow_rate": 0.0,
         "median_days_fast": 6.0,
-        "median_days_slow": NaN
+        "median_days_slow": NaN,
+        "categories": {
+          "turbo": {
+            "hits": 11,
+            "rate": 0.4783,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 16,
+            "rate": 0.6957,
+            "median_days": 5.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 17,
+            "rate": 0.7391,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.087,
+            "median_days": 29.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.592,
       "param_stability": 0.75,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 17,
-        "slow_hits": 0,
-        "fast_rate": 0.7391,
-        "slow_rate": 0.0,
-        "median_days_fast": 6.0,
-        "median_days_slow": NaN
+        "cats": {
+          "turbo": {
+            "hits": 11,
+            "rate": 0.4783,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 16,
+            "rate": 0.6957,
+            "median_days": 5.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 17,
+            "rate": 0.7391,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.087,
+            "median_days": 29.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -138,7 +198,7 @@
         "base_rate_any": 0.9292,
         "avg_days_to_target": 9.86
       },
-      "research_run_at": "2026-11-16T11:03:14+00:00",
+      "research_run_at": "2026-11-17T01:10:00+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -459,20 +519,80 @@
         "fast_rate": 0.6666666666666666,
         "slow_rate": 0.0,
         "median_days_fast": 7.5,
-        "median_days_slow": NaN
+        "median_days_slow": NaN,
+        "categories": {
+          "turbo": {
+            "hits": 9,
+            "rate": 0.375,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 12,
+            "rate": 0.5,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 16,
+            "rate": 0.6667,
+            "median_days": 7.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.364,
       "param_stability": 1.0,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 16,
-        "slow_hits": 0,
-        "fast_rate": 0.6667,
-        "slow_rate": 0.0,
-        "median_days_fast": 7.5,
-        "median_days_slow": NaN
+        "cats": {
+          "turbo": {
+            "hits": 9,
+            "rate": 0.375,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 12,
+            "rate": 0.5,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 16,
+            "rate": 0.6667,
+            "median_days": 7.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -489,7 +609,7 @@
         "base_rate_any": 0.9729,
         "avg_days_to_target": 8.87
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -601,20 +721,80 @@
         "fast_rate": 0.6,
         "slow_rate": 0.2,
         "median_days_fast": 4.0,
-        "median_days_slow": 27.5
+        "median_days_slow": 27.5,
+        "categories": {
+          "turbo": {
+            "hits": 5,
+            "rate": 0.5,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 4,
+            "rate": 0.4,
+            "median_days": 3.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 6,
+            "rate": 0.6,
+            "median_days": 4.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.2,
+            "median_days": 27.5,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.649,
       "param_stability": 1.0,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 6,
-        "slow_hits": 2,
-        "fast_rate": 0.6,
-        "slow_rate": 0.2,
-        "median_days_fast": 4.0,
-        "median_days_slow": 27.5
+        "cats": {
+          "turbo": {
+            "hits": 5,
+            "rate": 0.5,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 4,
+            "rate": 0.4,
+            "median_days": 3.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 6,
+            "rate": 0.6,
+            "median_days": 4.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.2,
+            "median_days": 27.5,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -631,7 +811,7 @@
         "base_rate_any": 0.9705,
         "avg_days_to_target": 8.39
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -659,20 +839,80 @@
         "fast_rate": 0.7142857142857143,
         "slow_rate": 0.047619047619047616,
         "median_days_fast": 8.0,
-        "median_days_slow": 26.0
+        "median_days_slow": 26.0,
+        "categories": {
+          "turbo": {
+            "hits": 8,
+            "rate": 0.381,
+            "median_days": 4.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 14,
+            "rate": 0.6667,
+            "median_days": 7.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 15,
+            "rate": 0.7143,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.0476,
+            "median_days": 26.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.53,
       "param_stability": 1.0,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 15,
-        "slow_hits": 1,
-        "fast_rate": 0.7143,
-        "slow_rate": 0.0476,
-        "median_days_fast": 8.0,
-        "median_days_slow": 26.0
+        "cats": {
+          "turbo": {
+            "hits": 8,
+            "rate": 0.381,
+            "median_days": 4.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 14,
+            "rate": 0.6667,
+            "median_days": 7.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 15,
+            "rate": 0.7143,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.0476,
+            "median_days": 26.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -689,7 +929,7 @@
         "base_rate_any": 0.9959,
         "avg_days_to_target": 7.69
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -717,20 +957,80 @@
         "fast_rate": 0.7777777777777778,
         "slow_rate": 0.0,
         "median_days_fast": 7.0,
-        "median_days_slow": NaN
+        "median_days_slow": NaN,
+        "categories": {
+          "turbo": {
+            "hits": 4,
+            "rate": 0.4444,
+            "median_days": 2.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 6,
+            "rate": 0.6667,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 7,
+            "rate": 0.7778,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.642,
       "param_stability": 1.0,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 7,
-        "slow_hits": 0,
-        "fast_rate": 0.7778,
-        "slow_rate": 0.0,
-        "median_days_fast": 7.0,
-        "median_days_slow": NaN
+        "cats": {
+          "turbo": {
+            "hits": 4,
+            "rate": 0.4444,
+            "median_days": 2.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 6,
+            "rate": 0.6667,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 7,
+            "rate": 0.7778,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -747,7 +1047,7 @@
         "base_rate_any": 0.9484,
         "avg_days_to_target": 8.56
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -775,20 +1075,80 @@
         "fast_rate": 0.8125,
         "slow_rate": 0.0,
         "median_days_fast": 5.0,
-        "median_days_slow": NaN
+        "median_days_slow": NaN,
+        "categories": {
+          "turbo": {
+            "hits": 8,
+            "rate": 0.5,
+            "median_days": 4.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 9,
+            "rate": 0.5625,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 13,
+            "rate": 0.8125,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.661,
       "param_stability": 1.0,
       "category": {
         "name": "fast",
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 13,
-        "slow_hits": 0,
-        "fast_rate": 0.8125,
-        "slow_rate": 0.0,
-        "median_days_fast": 5.0,
-        "median_days_slow": NaN
+        "cats": {
+          "turbo": {
+            "hits": 8,
+            "rate": 0.5,
+            "median_days": 4.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 9,
+            "rate": 0.5625,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 13,
+            "rate": 0.8125,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -805,7 +1165,7 @@
         "base_rate_any": 0.9738,
         "avg_days_to_target": 9.86
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -833,20 +1193,80 @@
         "fast_rate": 0.6,
         "slow_rate": 0.2,
         "median_days_fast": 3.0,
-        "median_days_slow": 24.5
+        "median_days_slow": 24.5,
+        "categories": {
+          "turbo": {
+            "hits": 5,
+            "rate": 0.5,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 5,
+            "rate": 0.5,
+            "median_days": 3.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 6,
+            "rate": 0.6,
+            "median_days": 3.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.2,
+            "median_days": 24.5,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.36,
       "param_stability": 0.75,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 6,
-        "slow_hits": 2,
-        "fast_rate": 0.6,
-        "slow_rate": 0.2,
-        "median_days_fast": 3.0,
-        "median_days_slow": 24.5
+        "cats": {
+          "turbo": {
+            "hits": 5,
+            "rate": 0.5,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 5,
+            "rate": 0.5,
+            "median_days": 3.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 6,
+            "rate": 0.6,
+            "median_days": 3.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.2,
+            "median_days": 24.5,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -863,7 +1283,7 @@
         "base_rate_any": 0.9624,
         "avg_days_to_target": 10.21
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -874,8 +1294,8 @@
       "status": "active",
       "strategy": "volume_thrust",
       "params": {
-        "move": 0.08,
-        "vol_mult": 2.0
+        "move": 0.03,
+        "vol_mult": 3.0
       },
       "oos": {
         "n": 26,
@@ -892,20 +1312,80 @@
         "fast_rate": 0.5769230769230769,
         "slow_rate": 0.07692307692307693,
         "median_days_fast": 4.0,
-        "median_days_slow": 30.0
+        "median_days_slow": 30.0,
+        "categories": {
+          "turbo": {
+            "hits": 11,
+            "rate": 0.4231,
+            "median_days": 2.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 16,
+            "rate": 0.6154,
+            "median_days": 4.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 18,
+            "rate": 0.6923,
+            "median_days": 5.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 3,
+            "rate": 0.1154,
+            "median_days": 29.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.489,
       "param_stability": 0.5,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 15,
-        "slow_hits": 2,
-        "fast_rate": 0.5769,
-        "slow_rate": 0.0769,
-        "median_days_fast": 4.0,
-        "median_days_slow": 30.0
+        "cats": {
+          "turbo": {
+            "hits": 11,
+            "rate": 0.4231,
+            "median_days": 2.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 16,
+            "rate": 0.6154,
+            "median_days": 4.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 18,
+            "rate": 0.6923,
+            "median_days": 5.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 3,
+            "rate": 0.1154,
+            "median_days": 29.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -922,7 +1402,7 @@
         "base_rate_any": 0.8863,
         "avg_days_to_target": 11.23
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -952,20 +1432,80 @@
         "fast_rate": 0.5714285714285714,
         "slow_rate": 0.14285714285714285,
         "median_days_fast": 6.5,
-        "median_days_slow": 27.0
+        "median_days_slow": 27.0,
+        "categories": {
+          "turbo": {
+            "hits": 6,
+            "rate": 0.2857,
+            "median_days": 2.5,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 8,
+            "rate": 0.381,
+            "median_days": 5.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 13,
+            "rate": 0.619,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 3,
+            "rate": 0.1429,
+            "median_days": 27.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.397,
       "param_stability": 0.5,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 12,
-        "slow_hits": 3,
-        "fast_rate": 0.5714,
-        "slow_rate": 0.1429,
-        "median_days_fast": 6.5,
-        "median_days_slow": 27.0
+        "cats": {
+          "turbo": {
+            "hits": 6,
+            "rate": 0.2857,
+            "median_days": 2.5,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 8,
+            "rate": 0.381,
+            "median_days": 5.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 13,
+            "rate": 0.619,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 3,
+            "rate": 0.1429,
+            "median_days": 27.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -982,7 +1522,7 @@
         "base_rate_any": 0.9935,
         "avg_days_to_target": 8.87
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1011,20 +1551,80 @@
         "fast_rate": 0.6666666666666666,
         "slow_rate": 0.1111111111111111,
         "median_days_fast": 10.0,
-        "median_days_slow": 24.0
+        "median_days_slow": 24.0,
+        "categories": {
+          "turbo": {
+            "hits": 3,
+            "rate": 0.3333,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 6,
+            "rate": 0.6667,
+            "median_days": 8.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 7,
+            "rate": 0.7778,
+            "median_days": 9.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.1111,
+            "median_days": 24.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.61,
       "param_stability": 1.0,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 6,
-        "slow_hits": 1,
-        "fast_rate": 0.6667,
-        "slow_rate": 0.1111,
-        "median_days_fast": 10.0,
-        "median_days_slow": 24.0
+        "cats": {
+          "turbo": {
+            "hits": 3,
+            "rate": 0.3333,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 6,
+            "rate": 0.6667,
+            "median_days": 8.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 7,
+            "rate": 0.7778,
+            "median_days": 9.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.1111,
+            "median_days": 24.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1041,7 +1641,7 @@
         "base_rate_any": 0.9763,
         "avg_days_to_target": 9.26
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1070,20 +1670,80 @@
         "fast_rate": 0.7777777777777778,
         "slow_rate": 0.0,
         "median_days_fast": 2.0,
-        "median_days_slow": NaN
+        "median_days_slow": NaN,
+        "categories": {
+          "turbo": {
+            "hits": 4,
+            "rate": 0.4444,
+            "median_days": 1.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 6,
+            "rate": 0.6667,
+            "median_days": 1.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 7,
+            "rate": 0.7778,
+            "median_days": 2.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.588,
       "param_stability": 0.667,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 7,
-        "slow_hits": 0,
-        "fast_rate": 0.7778,
-        "slow_rate": 0.0,
-        "median_days_fast": 2.0,
-        "median_days_slow": NaN
+        "cats": {
+          "turbo": {
+            "hits": 4,
+            "rate": 0.4444,
+            "median_days": 1.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 6,
+            "rate": 0.6667,
+            "median_days": 1.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 7,
+            "rate": 0.7778,
+            "median_days": 2.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1100,7 +1760,7 @@
         "base_rate_any": 0.9847,
         "avg_days_to_target": 7.22
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1131,20 +1791,80 @@
         "fast_rate": 0.5294117647058824,
         "slow_rate": 0.08823529411764706,
         "median_days_fast": 6.0,
-        "median_days_slow": 26.0
+        "median_days_slow": 26.0,
+        "categories": {
+          "turbo": {
+            "hits": 12,
+            "rate": 0.3529,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 16,
+            "rate": 0.4706,
+            "median_days": 5.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 18,
+            "rate": 0.5294,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 4,
+            "rate": 0.1176,
+            "median_days": 26.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.382,
       "param_stability": 0.75,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 18,
-        "slow_hits": 3,
-        "fast_rate": 0.5294,
-        "slow_rate": 0.0882,
-        "median_days_fast": 6.0,
-        "median_days_slow": 26.0
+        "cats": {
+          "turbo": {
+            "hits": 12,
+            "rate": 0.3529,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 16,
+            "rate": 0.4706,
+            "median_days": 5.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 18,
+            "rate": 0.5294,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 4,
+            "rate": 0.1176,
+            "median_days": 26.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1161,7 +1881,7 @@
         "base_rate_any": 0.8936,
         "avg_days_to_target": 10.95
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1189,20 +1909,80 @@
         "fast_rate": 0.631578947368421,
         "slow_rate": 0.05263157894736842,
         "median_days_fast": 8.0,
-        "median_days_slow": 23.0
+        "median_days_slow": 23.0,
+        "categories": {
+          "turbo": {
+            "hits": 7,
+            "rate": 0.3684,
+            "median_days": 4.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 11,
+            "rate": 0.5789,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 12,
+            "rate": 0.6316,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.1053,
+            "median_days": 24.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.401,
       "param_stability": 0.5,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 12,
-        "slow_hits": 1,
-        "fast_rate": 0.6316,
-        "slow_rate": 0.0526,
-        "median_days_fast": 8.0,
-        "median_days_slow": 23.0
+        "cats": {
+          "turbo": {
+            "hits": 7,
+            "rate": 0.3684,
+            "median_days": 4.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 11,
+            "rate": 0.5789,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 12,
+            "rate": 0.6316,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.1053,
+            "median_days": 24.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1219,7 +1999,7 @@
         "base_rate_any": 0.9711,
         "avg_days_to_target": 10.19
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1248,20 +2028,80 @@
         "fast_rate": 0.68,
         "slow_rate": 0.04,
         "median_days_fast": 5.0,
-        "median_days_slow": 23.0
+        "median_days_slow": 23.0,
+        "categories": {
+          "turbo": {
+            "hits": 11,
+            "rate": 0.44,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 17,
+            "rate": 0.68,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 17,
+            "rate": 0.68,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.04,
+            "median_days": 23.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.5,
       "param_stability": 1.0,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 17,
-        "slow_hits": 1,
-        "fast_rate": 0.68,
-        "slow_rate": 0.04,
-        "median_days_fast": 5.0,
-        "median_days_slow": 23.0
+        "cats": {
+          "turbo": {
+            "hits": 11,
+            "rate": 0.44,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 17,
+            "rate": 0.68,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 17,
+            "rate": 0.68,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.04,
+            "median_days": 23.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1278,7 +2118,7 @@
         "base_rate_any": 0.9583,
         "avg_days_to_target": 10.11
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1306,20 +2146,80 @@
         "fast_rate": 0.6666666666666666,
         "slow_rate": 0.06666666666666667,
         "median_days_fast": 12.0,
-        "median_days_slow": 24.0
+        "median_days_slow": 24.0,
+        "categories": {
+          "turbo": {
+            "hits": 1,
+            "rate": 0.0667,
+            "median_days": 4.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 6,
+            "rate": 0.4,
+            "median_days": 8.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 11,
+            "rate": 0.7333,
+            "median_days": 15.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.0667,
+            "median_days": 24.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.543,
       "param_stability": 0.5,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 10,
-        "slow_hits": 1,
-        "fast_rate": 0.6667,
-        "slow_rate": 0.0667,
-        "median_days_fast": 12.0,
-        "median_days_slow": 24.0
+        "cats": {
+          "turbo": {
+            "hits": 1,
+            "rate": 0.0667,
+            "median_days": 4.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 6,
+            "rate": 0.4,
+            "median_days": 8.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 11,
+            "rate": 0.7333,
+            "median_days": 15.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.0667,
+            "median_days": 24.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1336,7 +2236,7 @@
         "base_rate_any": 0.9517,
         "avg_days_to_target": 10.97
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1366,20 +2266,80 @@
         "fast_rate": 0.7777777777777778,
         "slow_rate": 0.0,
         "median_days_fast": 8.0,
-        "median_days_slow": NaN
+        "median_days_slow": NaN,
+        "categories": {
+          "turbo": {
+            "hits": 1,
+            "rate": 0.1111,
+            "median_days": 2.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 6,
+            "rate": 0.6667,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 7,
+            "rate": 0.7778,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.87,
       "param_stability": 0.75,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 7,
-        "slow_hits": 0,
-        "fast_rate": 0.7778,
-        "slow_rate": 0.0,
-        "median_days_fast": 8.0,
-        "median_days_slow": NaN
+        "cats": {
+          "turbo": {
+            "hits": 1,
+            "rate": 0.1111,
+            "median_days": 2.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 6,
+            "rate": 0.6667,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 7,
+            "rate": 0.7778,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1396,7 +2356,7 @@
         "base_rate_any": 0.9198,
         "avg_days_to_target": 12.01
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1424,20 +2384,80 @@
         "fast_rate": 0.5483870967741935,
         "slow_rate": 0.0967741935483871,
         "median_days_fast": 9.0,
-        "median_days_slow": 22.0
+        "median_days_slow": 22.0,
+        "categories": {
+          "turbo": {
+            "hits": 9,
+            "rate": 0.2903,
+            "median_days": 4.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 15,
+            "rate": 0.4839,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 19,
+            "rate": 0.6129,
+            "median_days": 10.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 3,
+            "rate": 0.0968,
+            "median_days": 22.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.389,
       "param_stability": 1.0,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 17,
-        "slow_hits": 3,
-        "fast_rate": 0.5484,
-        "slow_rate": 0.0968,
-        "median_days_fast": 9.0,
-        "median_days_slow": 22.0
+        "cats": {
+          "turbo": {
+            "hits": 9,
+            "rate": 0.2903,
+            "median_days": 4.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 15,
+            "rate": 0.4839,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 19,
+            "rate": 0.6129,
+            "median_days": 10.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 3,
+            "rate": 0.0968,
+            "median_days": 22.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1454,7 +2474,7 @@
         "base_rate_any": 0.9329,
         "avg_days_to_target": 11.63
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1483,20 +2503,80 @@
         "fast_rate": 0.7368421052631579,
         "slow_rate": 0.0,
         "median_days_fast": 8.0,
-        "median_days_slow": NaN
+        "median_days_slow": NaN,
+        "categories": {
+          "turbo": {
+            "hits": 7,
+            "rate": 0.3684,
+            "median_days": 2.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 13,
+            "rate": 0.6842,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 14,
+            "rate": 0.7368,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.547,
       "param_stability": 1.0,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 14,
-        "slow_hits": 0,
-        "fast_rate": 0.7368,
-        "slow_rate": 0.0,
-        "median_days_fast": 8.0,
-        "median_days_slow": NaN
+        "cats": {
+          "turbo": {
+            "hits": 7,
+            "rate": 0.3684,
+            "median_days": 2.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 13,
+            "rate": 0.6842,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 14,
+            "rate": 0.7368,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1513,7 +2593,7 @@
         "base_rate_any": 0.9574,
         "avg_days_to_target": 10.05
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1543,20 +2623,80 @@
         "fast_rate": 0.6666666666666666,
         "slow_rate": 0.08333333333333333,
         "median_days_fast": 6.0,
-        "median_days_slow": 22.0
+        "median_days_slow": 22.0,
+        "categories": {
+          "turbo": {
+            "hits": 4,
+            "rate": 0.3333,
+            "median_days": 2.5,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 9,
+            "rate": 0.75,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 9,
+            "rate": 0.75,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.1667,
+            "median_days": 23.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.696,
       "param_stability": 0.75,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 8,
-        "slow_hits": 1,
-        "fast_rate": 0.6667,
-        "slow_rate": 0.0833,
-        "median_days_fast": 6.0,
-        "median_days_slow": 22.0
+        "cats": {
+          "turbo": {
+            "hits": 4,
+            "rate": 0.3333,
+            "median_days": 2.5,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 9,
+            "rate": 0.75,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 9,
+            "rate": 0.75,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.1667,
+            "median_days": 23.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1573,7 +2713,7 @@
         "base_rate_any": 0.901,
         "avg_days_to_target": 12.08
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1603,20 +2743,80 @@
         "fast_rate": 0.4666666666666667,
         "slow_rate": 0.26666666666666666,
         "median_days_fast": 10.0,
-        "median_days_slow": 30.0
+        "median_days_slow": 30.0,
+        "categories": {
+          "turbo": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 4,
+            "rate": 0.2667,
+            "median_days": 8.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 7,
+            "rate": 0.4667,
+            "median_days": 10.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 4,
+            "rate": 0.2667,
+            "median_days": 30.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.637,
       "param_stability": 1.0,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 7,
-        "slow_hits": 4,
-        "fast_rate": 0.4667,
-        "slow_rate": 0.2667,
-        "median_days_fast": 10.0,
-        "median_days_slow": 30.0
+        "cats": {
+          "turbo": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 4,
+            "rate": 0.2667,
+            "median_days": 8.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 7,
+            "rate": 0.4667,
+            "median_days": 10.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 4,
+            "rate": 0.2667,
+            "median_days": 30.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1633,7 +2833,7 @@
         "base_rate_any": 0.8944,
         "avg_days_to_target": 13.06
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1663,20 +2863,80 @@
         "fast_rate": 0.5,
         "slow_rate": 0.2777777777777778,
         "median_days_fast": 8.0,
-        "median_days_slow": 23.0
+        "median_days_slow": 23.0,
+        "categories": {
+          "turbo": {
+            "hits": 5,
+            "rate": 0.2778,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 8,
+            "rate": 0.4444,
+            "median_days": 7.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 9,
+            "rate": 0.5,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 5,
+            "rate": 0.2778,
+            "median_days": 23.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.668,
       "param_stability": 1.0,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 9,
-        "slow_hits": 5,
-        "fast_rate": 0.5,
-        "slow_rate": 0.2778,
-        "median_days_fast": 8.0,
-        "median_days_slow": 23.0
+        "cats": {
+          "turbo": {
+            "hits": 5,
+            "rate": 0.2778,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 8,
+            "rate": 0.4444,
+            "median_days": 7.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 9,
+            "rate": 0.5,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 5,
+            "rate": 0.2778,
+            "median_days": 23.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1693,7 +2953,7 @@
         "base_rate_any": 0.9264,
         "avg_days_to_target": 12.42
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1721,20 +2981,80 @@
         "fast_rate": 0.7647058823529411,
         "slow_rate": 0.0,
         "median_days_fast": 6.0,
-        "median_days_slow": NaN
+        "median_days_slow": NaN,
+        "categories": {
+          "turbo": {
+            "hits": 8,
+            "rate": 0.4706,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 13,
+            "rate": 0.7647,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 13,
+            "rate": 0.7647,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.568,
       "param_stability": 1.0,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 13,
-        "slow_hits": 0,
-        "fast_rate": 0.7647,
-        "slow_rate": 0.0,
-        "median_days_fast": 6.0,
-        "median_days_slow": NaN
+        "cats": {
+          "turbo": {
+            "hits": 8,
+            "rate": 0.4706,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 13,
+            "rate": 0.7647,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 13,
+            "rate": 0.7647,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1751,7 +3071,7 @@
         "base_rate_any": 0.8347,
         "avg_days_to_target": 13.57
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1782,20 +3102,80 @@
         "fast_rate": 0.7777777777777778,
         "slow_rate": 0.0,
         "median_days_fast": 1.0,
-        "median_days_slow": NaN
+        "median_days_slow": NaN,
+        "categories": {
+          "turbo": {
+            "hits": 4,
+            "rate": 0.4444,
+            "median_days": 1.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 7,
+            "rate": 0.7778,
+            "median_days": 1.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 7,
+            "rate": 0.7778,
+            "median_days": 1.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.566,
       "param_stability": 1.0,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 7,
-        "slow_hits": 0,
-        "fast_rate": 0.7778,
-        "slow_rate": 0.0,
-        "median_days_fast": 1.0,
-        "median_days_slow": NaN
+        "cats": {
+          "turbo": {
+            "hits": 4,
+            "rate": 0.4444,
+            "median_days": 1.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 7,
+            "rate": 0.7778,
+            "median_days": 1.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 7,
+            "rate": 0.7778,
+            "median_days": 1.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1812,7 +3192,7 @@
         "base_rate_any": 1.0,
         "avg_days_to_target": 6.08
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1823,7 +3203,7 @@
       "status": "active",
       "strategy": "gap_momentum",
       "params": {
-        "gap": 0.04
+        "gap": 0.06
       },
       "oos": {
         "n": 27,
@@ -1840,20 +3220,80 @@
         "fast_rate": 0.6666666666666666,
         "slow_rate": 0.0,
         "median_days_fast": 8.0,
-        "median_days_slow": NaN
+        "median_days_slow": NaN,
+        "categories": {
+          "turbo": {
+            "hits": 10,
+            "rate": 0.3704,
+            "median_days": 4.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 15,
+            "rate": 0.5556,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 18,
+            "rate": 0.6667,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.448,
       "param_stability": 0.5,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 18,
-        "slow_hits": 0,
-        "fast_rate": 0.6667,
-        "slow_rate": 0.0,
-        "median_days_fast": 8.0,
-        "median_days_slow": NaN
+        "cats": {
+          "turbo": {
+            "hits": 10,
+            "rate": 0.3704,
+            "median_days": 4.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 15,
+            "rate": 0.5556,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 18,
+            "rate": 0.6667,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1870,7 +3310,7 @@
         "base_rate_any": 0.9419,
         "avg_days_to_target": 11.25
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1899,20 +3339,80 @@
         "fast_rate": 0.6,
         "slow_rate": 0.03333333333333333,
         "median_days_fast": 5.0,
-        "median_days_slow": 28.0
+        "median_days_slow": 28.0,
+        "categories": {
+          "turbo": {
+            "hits": 11,
+            "rate": 0.3667,
+            "median_days": 2.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 16,
+            "rate": 0.5333,
+            "median_days": 4.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 18,
+            "rate": 0.6,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 3,
+            "rate": 0.1,
+            "median_days": 28.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.449,
       "param_stability": 1.0,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 18,
-        "slow_hits": 1,
-        "fast_rate": 0.6,
-        "slow_rate": 0.0333,
-        "median_days_fast": 5.0,
-        "median_days_slow": 28.0
+        "cats": {
+          "turbo": {
+            "hits": 11,
+            "rate": 0.3667,
+            "median_days": 2.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 16,
+            "rate": 0.5333,
+            "median_days": 4.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 18,
+            "rate": 0.6,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 3,
+            "rate": 0.1,
+            "median_days": 28.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1929,7 +3429,7 @@
         "base_rate_any": 0.8886,
         "avg_days_to_target": 13.6
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1957,20 +3457,80 @@
         "fast_rate": 0.6666666666666666,
         "slow_rate": 0.08333333333333333,
         "median_days_fast": 13.0,
-        "median_days_slow": 23.0
+        "median_days_slow": 23.0,
+        "categories": {
+          "turbo": {
+            "hits": 2,
+            "rate": 0.1667,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 6,
+            "rate": 0.5,
+            "median_days": 10.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 8,
+            "rate": 0.6667,
+            "median_days": 13.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.0833,
+            "median_days": 23.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.794,
       "param_stability": 1.0,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 8,
-        "slow_hits": 1,
-        "fast_rate": 0.6667,
-        "slow_rate": 0.0833,
-        "median_days_fast": 13.0,
-        "median_days_slow": 23.0
+        "cats": {
+          "turbo": {
+            "hits": 2,
+            "rate": 0.1667,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 6,
+            "rate": 0.5,
+            "median_days": 10.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 8,
+            "rate": 0.6667,
+            "median_days": 13.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.0833,
+            "median_days": 23.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -1987,7 +3547,7 @@
         "base_rate_any": 0.8363,
         "avg_days_to_target": 14.61
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -2015,20 +3575,80 @@
         "fast_rate": 0.6,
         "slow_rate": 0.2,
         "median_days_fast": 9.0,
-        "median_days_slow": 29.5
+        "median_days_slow": 29.5,
+        "categories": {
+          "turbo": {
+            "hits": 2,
+            "rate": 0.2,
+            "median_days": 3.5,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 4,
+            "rate": 0.4,
+            "median_days": 6.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 6,
+            "rate": 0.6,
+            "median_days": 9.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.2,
+            "median_days": 29.5,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.865,
       "param_stability": 1.0,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 6,
-        "slow_hits": 2,
-        "fast_rate": 0.6,
-        "slow_rate": 0.2,
-        "median_days_fast": 9.0,
-        "median_days_slow": 29.5
+        "cats": {
+          "turbo": {
+            "hits": 2,
+            "rate": 0.2,
+            "median_days": 3.5,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 4,
+            "rate": 0.4,
+            "median_days": 6.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 6,
+            "rate": 0.6,
+            "median_days": 9.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.2,
+            "median_days": 29.5,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -2045,7 +3665,7 @@
         "base_rate_any": 0.8151,
         "avg_days_to_target": 13.74
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -2074,20 +3694,80 @@
         "fast_rate": 0.42857142857142855,
         "slow_rate": 0.2857142857142857,
         "median_days_fast": 10.0,
-        "median_days_slow": 26.0
+        "median_days_slow": 26.0,
+        "categories": {
+          "turbo": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 5,
+            "rate": 0.3571,
+            "median_days": 10.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 6,
+            "rate": 0.4286,
+            "median_days": 10.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 4,
+            "rate": 0.2857,
+            "median_days": 26.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.726,
       "param_stability": 0.75,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 6,
-        "slow_hits": 4,
-        "fast_rate": 0.4286,
-        "slow_rate": 0.2857,
-        "median_days_fast": 10.0,
-        "median_days_slow": 26.0
+        "cats": {
+          "turbo": {
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 5,
+            "rate": 0.3571,
+            "median_days": 10.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 6,
+            "rate": 0.4286,
+            "median_days": 10.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 4,
+            "rate": 0.2857,
+            "median_days": 26.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -2104,7 +3784,7 @@
         "base_rate_any": 0.8437,
         "avg_days_to_target": 15.82
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -2115,7 +3795,7 @@
       "status": "active",
       "strategy": "zscore_meanrev",
       "params": {
-        "z": 2.0
+        "z": 1.5
       },
       "oos": {
         "n": 15,
@@ -2132,20 +3812,80 @@
         "fast_rate": 0.6,
         "slow_rate": 0.13333333333333333,
         "median_days_fast": 10.0,
-        "median_days_slow": 25.5
+        "median_days_slow": 25.5,
+        "categories": {
+          "turbo": {
+            "hits": 6,
+            "rate": 0.4,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 8,
+            "rate": 0.5333,
+            "median_days": 8.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 9,
+            "rate": 0.6,
+            "median_days": 10.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.1333,
+            "median_days": 25.5,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 1.407,
       "param_stability": 0.5,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 9,
-        "slow_hits": 2,
-        "fast_rate": 0.6,
-        "slow_rate": 0.1333,
-        "median_days_fast": 10.0,
-        "median_days_slow": 25.5
+        "cats": {
+          "turbo": {
+            "hits": 6,
+            "rate": 0.4,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 8,
+            "rate": 0.5333,
+            "median_days": 8.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 9,
+            "rate": 0.6,
+            "median_days": 10.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.1333,
+            "median_days": 25.5,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -2162,7 +3902,7 @@
         "base_rate_any": 0.82,
         "avg_days_to_target": 15.19
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -2191,20 +3931,80 @@
         "fast_rate": 0.5555555555555556,
         "slow_rate": 0.2222222222222222,
         "median_days_fast": 7.0,
-        "median_days_slow": 32.0
+        "median_days_slow": 32.0,
+        "categories": {
+          "turbo": {
+            "hits": 3,
+            "rate": 0.3333,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 5,
+            "rate": 0.5556,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 5,
+            "rate": 0.5556,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.2222,
+            "median_days": 32.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "lift": 2.353,
       "param_stability": 0.75,
       "category": {
         "name": null,
-        "fast_days": 21,
-        "min_success": 0.8,
-        "fast_hits": 5,
-        "slow_hits": 2,
-        "fast_rate": 0.5556,
-        "slow_rate": 0.2222,
-        "median_days_fast": 7.0,
-        "median_days_slow": 32.0
+        "cats": {
+          "turbo": {
+            "hits": 3,
+            "rate": 0.3333,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 5,
+            "rate": 0.5556,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 5,
+            "rate": 0.5556,
+            "median_days": 7.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 2,
+            "rate": 0.2222,
+            "median_days": 32.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
       },
       "verdict": "qualified",
       "period": [
@@ -2221,7 +4021,7 @@
         "base_rate_any": 0.653,
         "avg_days_to_target": 17.63
       },
-      "research_run_at": "2026-11-16T11:02:54+00:00",
+      "research_run_at": "2026-11-17T01:09:49+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -2229,5 +4029,5 @@
       }
     }
   },
-  "updated_at_utc": "2026-11-16T11:03:14+00:00"
+  "updated_at_utc": "2026-11-17T01:10:00+00:00"
 }

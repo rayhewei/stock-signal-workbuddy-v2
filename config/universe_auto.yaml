@@ -6,7 +6,7 @@ symbols:
       fast: 8
       slow: 34
       trend_filter: 0
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:50+00:00'
     strategy: ema_cross
     tier: promoted
     wilson_lb: 0.5478
@@ -25,7 +25,7 @@ symbols:
     params:
       lookback: 10
       squeeze_pct: 0.2
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:49+00:00'
     strategy: squeeze_breakout
     tier: promoted
     wilson_lb: 0.4526
@@ -35,7 +35,7 @@ symbols:
     params:
       move: 0.08
       vol_mult: 2.0
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:49+00:00'
     strategy: volume_thrust
     tier: promoted
     wilson_lb: 0.5242
@@ -43,9 +43,9 @@ symbols:
     lift: 1.489
     oos_precision: 0.6538
     params:
-      move: 0.08
-      vol_mult: 2.0
-    promoted_at: '2026-11-16T11:02:54+00:00'
+      move: 0.03
+      vol_mult: 3.0
+    promoted_at: '2026-11-17T01:09:49+00:00'
     strategy: volume_thrust
     tier: promoted
     wilson_lb: 0.4622
@@ -54,7 +54,7 @@ symbols:
     oos_precision: 0.6452
     params:
       z: 1.5
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:50+00:00'
     strategy: zscore_meanrev
     tier: promoted
     wilson_lb: 0.4695
@@ -65,7 +65,7 @@ symbols:
       hi: 70
       lo: 25
       trend_filter: 0
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:49+00:00'
     strategy: rsi_reversal
     tier: promoted
     wilson_lb: 0.4526
@@ -74,7 +74,7 @@ symbols:
     oos_precision: 0.75
     params:
       adx: 20
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:50+00:00'
     strategy: adx_trend
     tier: promoted
     wilson_lb: 0.4677
@@ -83,7 +83,7 @@ symbols:
     oos_precision: 0.8
     params:
       adx: 20
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:50+00:00'
     strategy: adx_trend
     tier: promoted
     wilson_lb: 0.4902
@@ -92,7 +92,7 @@ symbols:
     oos_precision: 0.7619
     params:
       k: 3.0
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:49+00:00'
     strategy: supertrend
     tier: promoted
     wilson_lb: 0.5491
@@ -102,7 +102,7 @@ symbols:
     params:
       move: 0.02
       mult: 2.0
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:50+00:00'
     strategy: range_expansion
     tier: promoted
     wilson_lb: 0.5121
@@ -113,7 +113,7 @@ symbols:
       fast: 20
       slow: 50
       trend_filter: 1
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:49+00:00'
     strategy: ema_cross
     tier: promoted
     wilson_lb: 0.5004
@@ -123,7 +123,7 @@ symbols:
     params:
       lookback: 5
       squeeze_pct: 0.3
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:49+00:00'
     strategy: squeeze_breakout
     tier: promoted
     wilson_lb: 0.4526
@@ -132,7 +132,7 @@ symbols:
     oos_precision: 0.7333
     params:
       calm: 0.6
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:49+00:00'
     strategy: vol_regime_momentum
     tier: promoted
     wilson_lb: 0.4805
@@ -141,7 +141,7 @@ symbols:
     oos_precision: 0.6667
     params:
       k: 3.0
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:49+00:00'
     strategy: supertrend
     tier: promoted
     wilson_lb: 0.4671
@@ -153,7 +153,7 @@ symbols:
       fast: 20
       signal: 9
       slow: 26
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:50+00:00'
     strategy: macd_trend
     tier: promoted
     wilson_lb: 0.4526
@@ -171,7 +171,7 @@ symbols:
     oos_precision: 0.7647
     params:
       z: 1.5
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:50+00:00'
     strategy: zscore_meanrev
     tier: promoted
     wilson_lb: 0.5274
@@ -179,8 +179,8 @@ symbols:
     lift: 1.448
     oos_precision: 0.6667
     params:
-      gap: 0.04
-    promoted_at: '2026-11-16T11:02:54+00:00'
+      gap: 0.06
+    promoted_at: '2026-11-17T01:09:50+00:00'
     strategy: gap_momentum
     tier: promoted
     wilson_lb: 0.4782
@@ -190,7 +190,7 @@ symbols:
     params:
       move: 0.02
       mult: 2.0
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:50+00:00'
     strategy: range_expansion
     tier: promoted
     wilson_lb: 0.4551
@@ -199,7 +199,7 @@ symbols:
     oos_precision: 0.7778
     params:
       calm: 0.4
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:49+00:00'
     strategy: vol_regime_momentum
     tier: promoted
     wilson_lb: 0.4526
@@ -208,7 +208,7 @@ symbols:
     oos_precision: 0.8125
     params:
       n: 10
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:49+00:00'
     strategy: keltner_breakout
     tier: promoted
     wilson_lb: 0.5699
@@ -217,7 +217,7 @@ symbols:
     oos_precision: 0.8
     params:
       z: 2.5
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:49+00:00'
     strategy: zscore_meanrev
     tier: promoted
     wilson_lb: 0.4902
@@ -228,7 +228,7 @@ symbols:
       fast: 20
       slow: 34
       trend_filter: 1
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:50+00:00'
     strategy: ema_cross
     tier: promoted
     wilson_lb: 0.4677
@@ -240,7 +240,7 @@ symbols:
       fast: 12
       signal: 9
       slow: 50
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:49+00:00'
     strategy: macd_trend
     tier: promoted
     wilson_lb: 0.4504
@@ -250,7 +250,7 @@ symbols:
     params:
       lookback: 10
       squeeze_pct: 0.3
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:49+00:00'
     strategy: squeeze_breakout
     tier: promoted
     wilson_lb: 0.4902
@@ -260,7 +260,7 @@ symbols:
     params:
       n: 20
       trend_filter: 0
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:50+00:00'
     strategy: donchian_breakout
     tier: promoted
     wilson_lb: 0.4535
@@ -269,7 +269,7 @@ symbols:
     oos_precision: 0.6842
     params:
       calm: 0.6
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:49+00:00'
     strategy: vol_regime_momentum
     tier: promoted
     wilson_lb: 0.4601
@@ -280,7 +280,7 @@ symbols:
       fast: 12
       slow: 34
       trend_filter: 0
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:50+00:00'
     strategy: ema_cross
     tier: promoted
     wilson_lb: 0.4805
@@ -290,7 +290,7 @@ symbols:
     params:
       move: 0.05
       vol_mult: 2.0
-    promoted_at: '2026-11-16T11:02:54+00:00'
+    promoted_at: '2026-11-17T01:09:50+00:00'
     strategy: volume_thrust
     tier: promoted
     wilson_lb: 0.4526
@@ -298,8 +298,8 @@ symbols:
     lift: 1.407
     oos_precision: 0.7333
     params:
-      z: 2.0
-    promoted_at: '2026-11-16T11:02:54+00:00'
+      z: 1.5
+    promoted_at: '2026-11-17T01:09:50+00:00'
     strategy: zscore_meanrev
     tier: promoted
     wilson_lb: 0.4805
