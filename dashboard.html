@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>StockUsaV2 — 多 Agent 美股监控系统 Dashboard</title>
+<style>
+  :root {
+    --bg: #ffffff; --panel: #f6f8fa; --border: #d0d7de;
+    --text: #1f2328; --muted: #57606a; --dim: #6e7681;
+    --accent: #0969da; --good: #1a7f37; --warn: #9a6700; --bad: #cf222e;
+    --up: #cf222e; --down: #1a7f37;
+    --gold: #9a6700; --purple: #8250df; --teal: #1b7c83;
+  }
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  body { background: var(--bg); color: var(--text);
+    font-family: -apple-system, "Segoe UI", "Microsoft YaHei", "PingFang SC", sans-serif;
+    font-size: 14px; line-height: 1.6; padding: 28px 32px 48px; }
+  .wrap { max-width: 1280px; margin: 0 auto; }
+  h1 { font-size: 22px; font-weight: 700; letter-spacing: .5px; }
+  h2 { font-size: 16px; font-weight: 700; margin: 0 0 12px; color: var(--accent);
+       display: flex; align-items: center; gap: 8px; }
+  h2 .n { color: var(--dim); font-weight: 400; font-size: 12px; }
+  .sub { color: var(--muted); font-size: 12.5px; margin-top: 4px; }
+  header { display: flex; justify-content: space-between; align-items: flex-end;
+           border-bottom: 1px solid var(--border); padding-bottom: 18px; margin-bottom: 24px; flex-wrap: wrap; gap: 12px; }
+  .pills { display: flex; gap: 8px; flex-wrap: wrap; }
+  .pill { font-size: 11.5px; padding: 3px 10px; border-radius: 20px;
+          border: 1px solid var(--border); color: var(--muted); background: var(--panel); }
+  .pill b { color: var(--good); font-weight: 600; }
+  section { margin-bottom: 30px; }
+  .cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); gap: 14px; }
+  .card { background: var(--panel); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; }
+  .catcard { border-top: 3px solid var(--accent); }
+  .catcard .name { font-size: 15px; font-weight: 800; letter-spacing: 1px; }
+  .catcard .def { color: var(--muted); font-size: 11.5px; margin: 2px 0 8px; }
+  .catcard .cnt { font-size: 34px; font-weight: 800; color: var(--accent); line-height: 1.1; }
+  .catcard .members { margin-top: 8px; font-size: 12px; }
+  .catcard .members .m { font-family: ui-monospace, Consolas, monospace; font-weight: 700; }
+  .catcard .aspirant { color: var(--dim); font-size: 11.5px; margin-top: 8px;
+          border-top: 1px dashed var(--border); padding-top: 6px; }
+  .metric { display: flex; justify-content: space-between; font-size: 13px; padding: 2px 0; }
+  .metric .k { color: var(--muted); }
+  .num-up { color: var(--up); font-weight: 700; }
+  table { width: 100%; border-collapse: collapse; font-size: 13px; }
+  th { text-align: left; color: var(--muted); font-weight: 600; font-size: 11.5px;
+       padding: 8px 10px; border-bottom: 1px solid var(--border); white-space: nowrap; }
+  td { padding: 8px 10px; border-bottom: 1px solid #eaeef2; white-space: nowrap; }
+  tr:hover td { background: #eef1f5; }
+  .tag { font-size: 10.5px; padding: 1px 8px; border-radius: 10px; font-weight: 700; }
+  .tag.active { background: rgba(207,34,46,.10); color: var(--up); border: 1px solid rgba(207,34,46,.45); }
+  .tag.watch { background: rgba(154,103,0,.10); color: var(--warn); border: 1px solid rgba(154,103,0,.45); }
+  .tag.shadow { background: rgba(130,80,223,.10); color: var(--purple); border: 1px solid rgba(130,80,223,.45); }
+  .tag.ok { background: rgba(26,127,55,.10); color: var(--good); border: 1px solid rgba(26,127,55,.45); }
+  .tag.turbo { background: rgba(207,34,46,.12); color: var(--bad); border: 1px solid rgba(207,34,46,.5); }
+  .tag.rapid { background: rgba(146,64,14,.12); color: #9a4500; border: 1px solid rgba(146,64,14,.5); }
+  .tag.fast { background: rgba(154,103,0,.12); color: var(--warn); border: 1px solid rgba(154,103,0,.5); }
+  .tag.slow { background: rgba(27,124,131,.12); color: var(--teal); border: 1px solid rgba(27,124,131,.5); }
+  .tag.none { background: rgba(110,118,129,.10); color: var(--dim); border: 1px solid rgba(110,118,129,.4); }
+  .mono { font-family: ui-monospace, Consolas, monospace; }
+  .grid2 { display: grid; grid-template-columns: 1.2fr 1fr; gap: 14px; }
+  @media (max-width: 900px) { .grid2 { grid-template-columns: 1fr; } }
+  .kv { display: flex; justify-content: space-between; padding: 6px 0; border-bottom: 1px dashed #eaeef2; font-size: 13px; }
+  .kv:last-child { border-bottom: none; }
+  .kv .k { color: var(--muted); }
+  .big { font-size: 24px; font-weight: 800; color: var(--accent); }
+  .note { color: var(--dim); font-size: 12px; margin-top: 10px; line-height: 1.7;
+          border-top: 1px dashed var(--border); padding-top: 10px; }
+  .flow { overflow-x: auto; }
+  .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
+  .dot.g { background: var(--good); } .dot.y { background: var(--warn); } .dot.b { background: var(--dim); }
+</style>
+</head>
+<body>
+<div class="wrap">
+
+<header>
+  <div>
+    <h1>StockUsaV2 · 多 Agent 美股监控系统</h1>
+    <div class="sub">rayhewei/stock-signal-workbuddy-v2 · 静态快照生成于 2026-11-17 01:36 UTC（python scripts/build_dashboard.py）</div>
+  </div>
+  <div class="pills"><span class="pill">合格股 <b>30</b> 只</span><span class="pill">速度类别 <b>4</b> 类 + 未分类</span><span class="pill">Shadow <b>9</b> 条</span><span class="pill">财报镜像 <b>ON</b></span><span class="pill">K线数据 <b>至 2026-11-13</b></span></div>
+</header>
+
+
+<section>
+  <h2>① 各速度类别的合格股数量<span class="n">标签定义：±15% / 33 个交易日 · 类别取第一个达标者（严格优先级）</span></h2>
+  <div class="cards"><div class="card catcard"><div class="name">TURBO</div><div class="def">±11% 于 ≤5 个交易日内到达 · 成功率 &gt;90%</div><div class="cnt">0</div><div class="sub">只合格股</div><div class="aspirant">尚无达标 · 最接近 <b class="mono">RIOT</b> 50.0%</div></div><div class="card catcard"><div class="name">RAPID</div><div class="def">±15% 于 ≤15 个交易日内到达 · 成功率 &gt;90%</div><div class="cnt">0</div><div class="sub">只合格股</div><div class="aspirant">尚无达标 · 最接近 <b class="mono">MSTU</b> 77.8%</div></div><div class="card catcard"><div class="name">FAST</div><div class="def">±15% 于 ≤21 个交易日内到达 · 成功率 &gt;80%</div><div class="cnt">1</div><div class="sub">只合格股</div><div class="members"><div><span class="m">RIOT</span> — 81.2% · 中位 5d</div></div></div><div class="card catcard"><div class="name">SLOW</div><div class="def">±15% 于 22-33 个交易日内到达 · 成功率 &gt;80%</div><div class="cnt">0</div><div class="sub">只合格股</div><div class="aspirant">尚无达标 · 最接近 <b class="mono">TDOC</b> 28.6%</div></div><div class="card catcard" style="border-top-color:var(--dim)"><div class="name">未分类</div><div class="def">合格（过全部 5 道研究门槛）但未过任何类别线</div><div class="cnt">29</div><div class="sub">只合格股</div></div></div>
+  <div class="note">类别成功率 = 该类别的命中数 ÷ 全部已解析 OOS 信号（不是只除以命中数），因此类别成功率永远不会超过整体精确度，四个类别口径可比。
+  分母含未命中信号，所以 90% 的 turbo/rapid 门槛远比看起来严格——它要求几乎每一次信号都在极速窗口内兑现。</div>
+</section>
+
+<section>
+  <h2>② 合格股全表（30 只 active）<span class="n">数据截至 2026-11-13 · 类别成功率/中位天数来自该股当前类别的 OOS 统计，未分类显示 —</span></h2>
+  <div class="card" style="padding:6px 10px">
+  <table>
+    <tr><th>Symbol</th><th>类别</th><th>入选策略</th><th>OOS 精确度</th><th>n</th><th>Wilson LB</th><th>lift</th><th>类别成功率</th><th>中位天数</th><th>最新bar</th><th>下次财报</th></tr>
+    <tr><td class="mono"><b>AAOI</b></td><td><span class="tag none">未分类</span></td><td class="mono">donchian_breakout</td><td class="num-up">73.9%</td><td>23</td><td>53.5%</td><td>1.59</td><td>—</td><td>—</td><td>11-13 · $49.89</td><td>—</td></tr><tr><td class="mono"><b>ACHR</b></td><td><span class="tag none">未分类</span></td><td class="mono">ema_cross</td><td class="num-up">77.8%</td><td>18</td><td>54.8%</td><td>1.67</td><td>—</td><td>—</td><td>11-13 · $4.03</td><td>—</td></tr><tr><td class="mono"><b>ASST</b></td><td><span class="tag none">未分类</span></td><td class="mono">squeeze_breakout</td><td class="num-up">77.8%</td><td>9</td><td>45.3%</td><td>1.59</td><td>—</td><td>—</td><td>11-13 · $21.36</td><td>—</td></tr><tr><td class="mono"><b>ASTS</b></td><td><span class="tag none">未分类</span></td><td class="mono">volume_thrust</td><td class="num-up">72.0%</td><td>25</td><td>52.4%</td><td>1.50</td><td>—</td><td>—</td><td>11-13 · $32.60</td><td>—</td></tr><tr><td class="mono"><b>AXTI</b></td><td><span class="tag none">未分类</span></td><td class="mono">volume_thrust</td><td class="num-up">65.4%</td><td>26</td><td>46.2%</td><td>1.49</td><td>—</td><td>—</td><td>11-13 · $41.84</td><td>—</td></tr><tr><td class="mono"><b>BE</b></td><td><span class="tag none">未分类</span></td><td class="mono">zscore_meanrev</td><td class="num-up">64.5%</td><td>31</td><td>46.9%</td><td>1.39</td><td>—</td><td>—</td><td>11-13 · $191.99</td><td>—</td></tr><tr><td class="mono"><b>CHPT</b></td><td><span class="tag none">未分类</span></td><td class="mono">rsi_reversal</td><td class="num-up">77.8%</td><td>9</td><td>45.3%</td><td>1.87</td><td>—</td><td>—</td><td>11-13 · $11.67</td><td>—</td></tr><tr><td class="mono"><b>COHR</b></td><td><span class="tag none">未分类</span></td><td class="mono">adx_trend</td><td class="num-up">75.0%</td><td>12</td><td>46.8%</td><td>1.79</td><td>—</td><td>—</td><td>11-13 · $218.15</td><td>—</td></tr><tr><td class="mono"><b>ENPH</b></td><td><span class="tag none">未分类</span></td><td class="mono">adx_trend</td><td class="num-up">80.0%</td><td>10</td><td>49.0%</td><td>1.86</td><td>—</td><td>—</td><td>11-13 · $26.07</td><td>—</td></tr><tr><td class="mono"><b>EOSE</b></td><td><span class="tag none">未分类</span></td><td class="mono">supertrend</td><td class="num-up">76.2%</td><td>21</td><td>54.9%</td><td>1.53</td><td>—</td><td>—</td><td>11-13 · $1.91</td><td>—</td></tr><tr><td class="mono"><b>HIVE</b></td><td><span class="tag none">未分类</span></td><td class="mono">range_expansion</td><td class="num-up">73.7%</td><td>19</td><td>51.2%</td><td>1.55</td><td>—</td><td>—</td><td>11-13 · $1.57</td><td>—</td></tr><tr><td class="mono"><b>HUT</b></td><td><span class="tag none">未分类</span></td><td class="mono">ema_cross</td><td class="num-up">71.4%</td><td>21</td><td>50.0%</td><td>1.40</td><td>—</td><td>—</td><td>11-13 · $57.57</td><td>—</td></tr><tr><td class="mono"><b>KEEL</b></td><td><span class="tag none">未分类</span></td><td class="mono">squeeze_breakout</td><td class="num-up">77.8%</td><td>9</td><td>45.3%</td><td>1.61</td><td>—</td><td>—</td><td>11-13 · $1.86</td><td>—</td></tr><tr><td class="mono"><b>KOPN</b></td><td><span class="tag none">未分类</span></td><td class="mono">vol_regime_momentum</td><td class="num-up">73.3%</td><td>15</td><td>48.0%</td><td>1.54</td><td>—</td><td>—</td><td>11-13 · $3.24</td><td>—</td></tr><tr><td class="mono"><b>MARA</b></td><td><span class="tag none">未分类</span></td><td class="mono">supertrend</td><td class="num-up">66.7%</td><td>24</td><td>46.7%</td><td>1.36</td><td>—</td><td>—</td><td>11-13 · $6.99</td><td>—</td></tr><tr><td class="mono"><b>MSTU</b></td><td><span class="tag none">未分类</span></td><td class="mono">macd_trend</td><td class="num-up">77.8%</td><td>9</td><td>45.3%</td><td>1.57</td><td>—</td><td>—</td><td>11-13 · $19.15</td><td>—</td></tr><tr><td class="mono"><b>NAK</b></td><td><span class="tag none">未分类</span></td><td class="mono">zscore_meanrev</td><td class="num-up">76.5%</td><td>17</td><td>52.7%</td><td>1.57</td><td>—</td><td>—</td><td>11-13 · $0.53</td><td>—</td></tr><tr><td class="mono"><b>PCT</b></td><td><span class="tag none">未分类</span></td><td class="mono">gap_momentum</td><td class="num-up">66.7%</td><td>27</td><td>47.8%</td><td>1.45</td><td>—</td><td>—</td><td>11-13 · $1.71</td><td>—</td></tr><tr><td class="mono"><b>REPL</b></td><td><span class="tag none">未分类</span></td><td class="mono">range_expansion</td><td class="num-up">63.3%</td><td>30</td><td>45.5%</td><td>1.45</td><td>—</td><td>—</td><td>11-13 · $21.89</td><td>—</td></tr><tr><td class="mono"><b>RGTI</b></td><td><span class="tag none">未分类</span></td><td class="mono">vol_regime_momentum</td><td class="num-up">77.8%</td><td>9</td><td>45.3%</td><td>1.64</td><td>—</td><td>—</td><td>11-13 · $9.62</td><td>—</td></tr><tr><td class="mono"><b>RIOT</b></td><td><span class="tag fast">FAST</span></td><td class="mono">keltner_breakout</td><td class="num-up">81.2%</td><td>16</td><td>57.0%</td><td>1.66</td><td>81.2%</td><td>5d</td><td>11-13 · $17.52</td><td>—</td></tr><tr><td class="mono"><b>SBET</b></td><td><span class="tag none">未分类</span></td><td class="mono">zscore_meanrev</td><td class="num-up">80.0%</td><td>10</td><td>49.0%</td><td>1.36</td><td>—</td><td>—</td><td>11-13 · $5.61</td><td>—</td></tr><tr><td class="mono"><b>SEDG</b></td><td><span class="tag none">未分类</span></td><td class="mono">ema_cross</td><td class="num-up">75.0%</td><td>12</td><td>46.8%</td><td>1.70</td><td>—</td><td>—</td><td>11-13 · $23.85</td><td>—</td></tr><tr><td class="mono"><b>SLS</b></td><td><span class="tag none">未分类</span></td><td class="mono">macd_trend</td><td class="num-up">61.8%</td><td>34</td><td>45.0%</td><td>1.38</td><td>—</td><td>—</td><td>11-13 · $7.86</td><td>—</td></tr><tr><td class="mono"><b>SOXL</b></td><td><span class="tag none">未分类</span></td><td class="mono">squeeze_breakout</td><td class="num-up">80.0%</td><td>10</td><td>49.0%</td><td>1.65</td><td>—</td><td>—</td><td>11-13 · $58.32</td><td>—</td></tr><tr><td class="mono"><b>TDOC</b></td><td><span class="tag none">未分类</span></td><td class="mono">donchian_breakout</td><td class="num-up">71.4%</td><td>14</td><td>45.4%</td><td>1.73</td><td>—</td><td>—</td><td>11-13 · $8.80</td><td>—</td></tr><tr><td class="mono"><b>TSLL</b></td><td><span class="tag none">未分类</span></td><td class="mono">vol_regime_momentum</td><td class="num-up">68.4%</td><td>19</td><td>46.0%</td><td>1.40</td><td>—</td><td>—</td><td>11-13 · $10.37</td><td>—</td></tr><tr><td class="mono"><b>U</b></td><td><span class="tag none">未分类</span></td><td class="mono">ema_cross</td><td class="num-up">73.3%</td><td>15</td><td>48.0%</td><td>1.64</td><td>—</td><td>—</td><td>11-13 · $52.81</td><td>—</td></tr><tr><td class="mono"><b>VFC</b></td><td><span class="tag none">未分类</span></td><td class="mono">volume_thrust</td><td class="num-up">77.8%</td><td>9</td><td>45.3%</td><td>2.35</td><td>—</td><td>—</td><td>11-13 · $20.68</td><td>—</td></tr><tr><td class="mono"><b>VRT</b></td><td><span class="tag none">未分类</span></td><td class="mono">zscore_meanrev</td><td class="num-up">73.3%</td><td>15</td><td>48.0%</td><td>1.41</td><td>—</td><td>—</td><td>11-13 · $202.07</td><td>—</td></tr>
+  </table>
+  <div class="note">另有多只 watch 状态候选（11 只）在注册表中跟踪，未过全部门槛不发告警。类别归属由周日 evolve 用最新数据重判——小样本股票（n&lt;15）的类别可能随数据延长而变化。</div>
+  </div>
+</section>
+
+<section>
+  <h2>③ 研究漏斗与每股搜索量<span class="n">同一搜索网格应用于每一只候选</span></h2>
+  <div class="grid2">
+    <div class="card">
+      <div class="kv"><span class="k">候选池</span><span><b class="big">552</b> 个标的（含 ETF）</span></div>
+      <div class="kv"><span class="k">流动性筛选后可行</span><span><b class="big">489</b> 只（≥8 episodes · $5M 日均成交）</span></div>
+      <div class="kv"><span class="k">完整 walk-forward 研究</span><span><b class="big">489</b> 只已研究</span></div>
+      <div class="kv"><span class="k">合格（active）</span><span><b class="big">30</b> 只 · 过全部 5 道硬门</span></div>
+      <div class="kv"><span class="k">验证协议</span><span>嵌套 purged walk-forward · 5 折 · 33 日禁运期</span></div>
+      <div class="kv"><span class="k">手写策略</span><span>15 个策略 · 91 个参数组 / 每股 · Top-K 集成（K=2,3）</span></div>
+      <div class="kv"><span class="k">自主发现规则目录</span><span><b class="big">1080</b> 条 / 每股（触发 12 × 确认 9 组合）</span></div>
+      <div class="note" style="border-top:none;padding-top:4px">最近一轮周度发现（2026-11-16T02:32 UTC）：1080 规则 × 注册名单 → 3971 个可检验假设（财报 bar 剔除后）→ 49 个 BH-FDR q=0.10 显著 → 7 个过全部门槛入 shadow。</div>
+    </div>
+    <div class="card">
+      <div class="kv"><span class="k">标签定义</span><span>±15% · 33 个交易日 · first-touch</span></div>
+      <div class="kv"><span class="k">速度类别（严格优先级）</span><span>turbo → rapid → fast → slow</span></div>
+      <div class="kv"><span class="k">合格硬门</span><span>n≥8 · 精确度≥60.0% · Wilson LB≥45.0%</span></div>
+      <div class="kv"><span class="k">　</span><span>lift≥1.35 · fold 一致性≥0.40</span></div>
+      <div class="kv"><span class="k">财报镜像</span><span>ON · 财报 bar 从统计与告警中剔除</span></div>
+      <div class="kv"><span class="k">shadow 晋升</span><span>≥8 live 信号 · 精确度≥60% · &lt;45% 退役</span></div>
+      <div class="note" style="border-top:none;padding-top:4px">多重检验校正：BH-FDR q=0.10 在发现层全局执行一次；跨 symbol 复制通道允许同一规则在 ≥2 只高相关股票上过门后进入 shadow。</div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <h2>④ Shadow 观察层（9 条规则）<span class="n">统计提名 · 不发告警 · 只有活时间能晋升</span></h2>
+  <div class="card" style="padding:6px 10px">
+  <table>
+    <tr><th>Symbol</th><th>状态</th><th>规则</th><th>发现层精确度</th><th>n</th><th>Wilson LB</th><th>live 证据</th></tr>
+    <tr><td class="mono"><b>WDC</b></td><td><span class="tag shadow">shadow</span></td><td class="mono">disc_52ce95314d</td><td class="num-up">100.0%</td><td>16</td><td>80.6%</td><td>0 信号 · 0 命中</td></tr><tr><td class="mono"><b>ANET</b></td><td><span class="tag shadow">shadow</span></td><td class="mono">disc_65a4533036</td><td class="num-up">88.9%</td><td>9</td><td>56.5%</td><td>0 信号 · 0 命中</td></tr><tr><td class="mono"><b>WDC</b></td><td><span class="tag shadow">shadow</span></td><td class="mono">disc_de7af1cc64</td><td class="num-up">84.2%</td><td>19</td><td>62.4%</td><td>0 信号 · 0 命中</td></tr><tr><td class="mono"><b>LITE</b></td><td><span class="tag shadow">shadow</span></td><td class="mono">disc_de7af1cc64</td><td class="num-up">83.3%</td><td>18</td><td>60.8%</td><td>0 信号 · 0 命中</td></tr><tr><td class="mono"><b>ANET</b></td><td><span class="tag shadow">shadow</span></td><td class="mono">disc_7f9ddcdcf1</td><td class="num-up">81.8%</td><td>11</td><td>52.3%</td><td>0 信号 · 0 命中</td></tr><tr><td class="mono"><b>DAL</b></td><td><span class="tag shadow">shadow</span></td><td class="mono">disc_4a84aacd05</td><td class="num-up">76.9%</td><td>13</td><td>49.7%</td><td>0 信号 · 0 命中</td></tr><tr><td class="mono"><b>EL</b></td><td><span class="tag shadow">shadow</span></td><td class="mono">disc_3845989305</td><td class="num-up">75.0%</td><td>12</td><td>46.8%</td><td>0 信号 · 0 命中</td></tr><tr><td class="mono"><b>AAOI</b></td><td><span class="tag shadow">shadow</span></td><td class="mono">disc_ee53b3a55b</td><td class="num-up">71.8%</td><td>39</td><td>56.2%</td><td>0 信号 · 0 命中</td></tr><tr><td class="mono"><b>TWLO</b></td><td><span class="tag shadow">shadow</span></td><td class="mono">disc_1f779297e5</td><td class="num-up">64.3%</td><td>28</td><td>45.8%</td><td>0 信号 · 0 命中</td></tr>
+  </table>
+  <div class="note">Shadow 规则统计再好也<b>不发告警</b>——需 ≥8 个已解析 live 信号且精确度 ≥60% 才可晋升，&lt;45% 自动退役。</div>
+  </div>
+</section>
+
+<section>
+  <h2>⑤ Agent 协作结构<span class="n">全部运行于 GitHub Actions · 数据以 git 版本化为唯一真相源</span></h2>
+  <div class="card flow">
+  <svg viewBox="0 0 1180 430" width="100%" style="min-width:900px">
+    <defs>
+      <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+        <path d="M 0 0 L 10 5 L 0 10 z" fill="#57606a"/>
+      </marker>
+    </defs>
+    <rect x="8" y="8" width="1164" height="414" rx="12" fill="none" stroke="#d0d7de" stroke-dasharray="6 5"/>
+    <text x="24" y="30" fill="#57606a" font-size="12">GitHub Actions（宿主 · 无人值守调度）</text>
+    <rect x="470" y="52" width="240" height="58" rx="8" fill="#f6f8fa" stroke="#0969da" stroke-width="1.5"/>
+    <text x="590" y="76" fill="#0969da" font-size="13" font-weight="700" text-anchor="middle">StockData · git 数据仓库</text>
+    <text x="590" y="96" fill="#57606a" font-size="10.5" text-anchor="middle">OHLCV · quotes · 财报日历 · 信号档案</text>
+    <rect x="140" y="52" width="240" height="58" rx="8" fill="#f6f8fa" stroke="#1a7f37" stroke-width="1.5"/>
+    <text x="260" y="76" fill="#1a7f37" font-size="13" font-weight="700" text-anchor="middle">① Ingest Agent</text>
+    <text x="260" y="96" fill="#57606a" font-size="10.5" text-anchor="middle">每日 22:00 UTC · 双源抓取 · 断路器</text>
+    <line x1="380" y1="81" x2="470" y2="81" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="20" y="120" width="130" height="44" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="85" y="146" fill="#57606a" font-size="10.5" text-anchor="middle">Nasdaq / SA 行情</text>
+    <line x1="85" y1="164" x2="200" y2="110" stroke="#d0d7de" stroke-width="1.2" marker-end="url(#arr)"/>
+    <rect x="170" y="120" width="110" height="44" rx="6" fill="#ffffff" stroke="#d0d7de"/>
+    <text x="225" y="146" fill="#57606a" font-size="10.5" text-anchor="middle">财报日历 API</text>
+    <line x1="225" y1="120" x2="230" y2="110" stroke="#d0d7de" stroke-width="1.2"/>
+    <rect x="470" y="150" width="150" height="52" rx="8" fill="#f6f8fa" stroke="#9a6700" stroke-width="1.5"/>
+    <text x="545" y="172" fill="#9a6700" font-size="12" font-weight="700" text-anchor="middle">② Screen Agent</text>
+    <text x="545" y="190" fill="#57606a" font-size="10" text-anchor="middle">552 候选 → 489 可行</text>
+    <line x1="545" y1="110" x2="545" y2="150" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="660" y="150" width="180" height="52" rx="8" fill="#f6f8fa" stroke="#0969da" stroke-width="1.5"/>
+    <text x="750" y="172" fill="#0969da" font-size="12" font-weight="700" text-anchor="middle">③ Research Agent</text>
+    <text x="750" y="190" fill="#57606a" font-size="10" text-anchor="middle">15 策略 × 91 组 · 4 速度类别</text>
+    <line x1="620" y1="176" x2="660" y2="176" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="880" y="150" width="190" height="52" rx="8" fill="#f6f8fa" stroke="#8250df" stroke-width="1.5"/>
+    <text x="975" y="172" fill="#8250df" font-size="12" font-weight="700" text-anchor="middle">④ Discovery Agent</text>
+    <text x="975" y="190" fill="#57606a" font-size="10" text-anchor="middle">1080 规则 · FDR · 自主发现</text>
+    <line x1="840" y1="176" x2="880" y2="176" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="880" y="240" width="190" height="52" rx="8" fill="#f6f8fa" stroke="#8250df" stroke-width="1.2" stroke-dasharray="5 4"/>
+    <text x="975" y="262" fill="#8250df" font-size="12" font-weight="700" text-anchor="middle">Shadow 注册表</text>
+    <text x="975" y="280" fill="#57606a" font-size="10" text-anchor="middle">统计提名 · 不发告警</text>
+    <line x1="975" y1="202" x2="975" y2="240" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="620" y="240" width="200" height="52" rx="8" fill="#f6f8fa" stroke="#cf222e" stroke-width="1.5"/>
+    <text x="720" y="262" fill="#cf222e" font-size="12" font-weight="700" text-anchor="middle">策略注册表 (Registry)</text>
+    <text x="720" y="280" fill="#57606a" font-size="10" text-anchor="middle">研究 ⇄ 线上信号的契约</text>
+    <line x1="750" y1="202" x2="750" y2="240" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="880" y1="266" x2="820" y2="266" stroke="#8250df" stroke-width="1.2" stroke-dasharray="5 4" marker-end="url(#arr)"/>
+    <text x="850" y="258" fill="#57606a" font-size="9.5" text-anchor="middle">晋升需 live 证据</text>
+    <rect x="470" y="330" width="200" height="60" rx="8" fill="#f6f8fa" stroke="#1a7f37" stroke-width="1.5"/>
+    <text x="570" y="352" fill="#1a7f37" font-size="12" font-weight="700" text-anchor="middle">⑤ Signal Agent</text>
+    <text x="570" y="370" fill="#57606a" font-size="10" text-anchor="middle">15:00 / 17:00 ET · blackout · 类别标注</text>
+    <line x1="700" y1="292" x2="620" y2="340" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <line x1="545" y1="110" x2="545" y2="330" stroke="#57606a" stroke-width="1.2" opacity="0.5"/>
+    <line x1="545" y1="330" x2="470" y2="355" stroke="#57606a" stroke-width="1.2" opacity="0.5" marker-end="url(#arr)"/>
+    <rect x="200" y="330" width="170" height="60" rx="8" fill="#f6f8fa" stroke="#9a6700" stroke-width="1.5"/>
+    <text x="285" y="352" fill="#9a6700" font-size="12" font-weight="700" text-anchor="middle">Slack DM</text>
+    <text x="285" y="370" fill="#57606a" font-size="10" text-anchor="middle">新趋势 · 起始日 · 速度类别</text>
+    <line x1="470" y1="360" x2="370" y2="360" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
+    <rect x="760" y="330" width="240" height="60" rx="8" fill="#f6f8fa" stroke="#1b7c83" stroke-width="1.5"/>
+    <text x="880" y="352" fill="#1b7c83" font-size="12" font-weight="700" text-anchor="middle">⑥ Evolve Agent（每周日 23:00 UTC）</text>
+    <text x="880" y="370" fill="#57606a" font-size="10" text-anchor="middle">live 审计 · 降级 · 晋升 · 重研究</text>
+    <line x1="880" y1="330" x2="880" y2="292" stroke="#1b7c83" stroke-width="1.2" marker-end="url(#arr)"/>
+    <line x1="760" y1="360" x2="670" y2="360" stroke="#1b7c83" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#arr)"/>
+    <text x="715" y="352" fill="#57606a" font-size="9.5" text-anchor="middle">审计告警绩效</text>
+  </svg>
+</div>
+</section>
+
+<section>
+  <h2>⑥ 各 Agent 的 LLM 使用<span class="n">如实披露：运行时零 LLM</span></h2>
+  <div class="card" style="padding:6px 10px">
+  <table>
+    <tr><th>Agent</th><th>运行时 LLM</th><th>实现</th><th>说明</th></tr>
+    <tr><td>① Ingest</td><td><span class="tag ok">无 · 确定性代码</span></td><td class="mono">stocklab/sources.py</td><td>双源 HTTP 抓取 + 断路器 + 数据完整性校验</td></tr><tr><td>② Screen</td><td><span class="tag ok">无 · 确定性代码</span></td><td class="mono">stocklab/batch.py</td><td>可行性筛选（bar 数 / 流动性 / 事件率）</td></tr><tr><td>③ Research</td><td><span class="tag ok">无 · 确定性代码</span></td><td class="mono">stocklab/backtest.py</td><td>嵌套 walk-forward + 速度类别统计，逐字节可复现</td></tr><tr><td>④ Discovery</td><td><span class="tag ok">无 · 确定性代码</span></td><td class="mono">stocklab/discovery.py</td><td>组合 DSL 枚举 + 精确二项检验 + BH-FDR</td></tr><tr><td>⑤ Signal</td><td><span class="tag ok">无 · 确定性代码</span></td><td class="mono">stocklab/signals.py</td><td>规则求值 + 财报 blackout 闸门 + 类别标注</td></tr><tr><td>⑥ Evolve</td><td><span class="tag ok">无 · 确定性代码</span></td><td class="mono">stocklab/evolution.py</td><td>live 绩效审计 + 升降级 + 发现层调度</td></tr>
+    <tr><td>开发监督者</td><td><span class="tag shadow">LLM（本助手）</span></td><td class="mono">设计 / 维护会话</td><td>唯一使用 LLM 的环节：系统设计、代码修改、口径决策。<b>不在运行时</b>，不参与每日信号决策</td></tr>
+  </table>
+  <div class="note">设计动机：金融决策链路里每个数字都要可复现、可审计。确定性代码 + git 版本化数据 = 同一仓库状态逐字节复现同一研究结论。</div>
+  </div>
+</section>
+
+<section>
+  <h2>⑦ Agent 当前动态<span class="n">快照时刻：2026-11-16 20:36 ET · K 线数据至 2026-11-13</span></h2>
+  <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
+    <div class="card">
+      <div><span class="dot b"></span><b>Ingest Agent</b> — 每日 22:00 UTC 收盘后抓取</div>
+      <div class="sub" style="margin:6px 0 4px">跟踪标的 K 线齐平至 2026-11-13；每个交易日的 bar 当晚入库并提交回仓库（合格股 + shadow 股 + SPY 基准白名单）</div>
+    </div>
+    <div class="card">
+      <div><span class="dot g"></span><b>Signal Agent</b> — 每交易日 15:00 / 17:00 ET 两轮</div>
+      <div class="sub" style="margin:6px 0 4px">新趋势告警经 Slack DM 送达，含股票代码、方向、趋势起始日、⚡ 速度类别（阈值 / 窗口 / 中位天数 / 类别成功率）；财报 blackout 闸门始终开启</div>
+    </div>
+    <div class="card">
+      <div><span class="dot g"></span><b>Shadow Agent</b> — 每日随 postclose 积累 live 证据</div>
+      <div class="sub" style="margin:6px 0 4px">9 条 shadow 规则在真实盘面验证中——统计提名，只有活时间能晋升</div>
+    </div>
+    <div class="card">
+      <div><span class="dot b"></span><b>Evolve Agent</b> — 每周日 23:00 UTC</div>
+      <div class="sub" style="margin:6px 0 4px">审计 live 绩效、重研究活跃股（含速度类别重判）、升降级注册表、跑发现层（1080 规则 × 注册名单）</div>
+    </div>
+    <div class="card">
+      <div><span class="dot y"></span><b>速度类别观察</b> — 90% 门槛暂无达标者</div>
+      <div class="sub" style="margin:6px 0 4px">turbo/rapid 的最接近者见①区卡片。随着新数据到达，周日 evolve 会重判全部 30 只 active 股的类别归属</div>
+    </div>
+    <div class="card">
+      <div><span class="dot g"></span><b>数据新鲜度</b> — 合格股 30/30 K 线齐平</div>
+      <div class="sub" style="margin:6px 0 4px">研究层最近一次全量重跑：489 只 · 本快照 2026-11-17 01:36 UTC 生成</div>
+    </div>
+  </div>
+</section>
+
+<footer class="sub" style="border-top:1px solid var(--border);padding-top:14px">
+  合格门槛（全部 5 道硬门）：OOS n≥8 · 精确度≥60.0% · Wilson 95% 下界≥45.0% · lift≥1.35 · fold 一致性≥0.40，且 BH-FDR q=0.10 显著 · 财报 bar 从统计与告警中剔除（镜像口径）。目标：识别 ±15% / 33 交易日级别行情；类别与精确度均为 OOS 估计而非保证。静态快照页面 —— 数据截至 2026-11-17 01:36 UTC。
+</footer>
+
+</div>
+</body>
+</html>
