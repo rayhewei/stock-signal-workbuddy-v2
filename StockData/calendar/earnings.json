@@ -8,6 +8,13 @@
     "time": "not-supplied"
    }
   ],
+  "CHPT": [
+   {
+    "date": "2026-12-03",
+    "fiscal": "Oct/2026",
+    "time": "not-supplied"
+   }
+  ],
   "CIEN": [
    {
     "date": "2026-12-10",
@@ -15,9 +22,9 @@
     "time": "not-supplied"
    }
   ],
-  "MARA": [
+  "KOPN": [
    {
-    "date": "2026-11-09",
+    "date": "2026-11-10",
     "fiscal": "Sep/2026",
     "time": "not-supplied"
    }
@@ -28,11 +35,32 @@
     "fiscal": "Nov/2026",
     "time": "not-supplied"
    }
+  ],
+  "NAK": [
+   {
+    "date": "2026-11-12",
+    "fiscal": "Sep/2026",
+    "time": "not-supplied"
+   }
+  ],
+  "RGTI": [
+   {
+    "date": "2026-11-10",
+    "fiscal": "Sep/2026",
+    "time": "not-supplied"
+   }
+  ],
+  "SLS": [
+   {
+    "date": "2026-11-12",
+    "fiscal": "Sep/2026",
+    "time": "not-supplied"
+   }
   ]
  },
  "scan_window": {
-  "from": "2026-11-07",
-  "to": "2027-01-13"
+  "from": "2026-11-10",
+  "to": "2027-01-16"
  },
- "updated_at_utc": "2026-11-14T02:12:25+00:00"
+ "updated_at_utc": "2026-11-17T04:30:09+00:00"
 }
