@@ -82,6 +82,39 @@ def forward_labels(
     return out
 
 
+def days_to_move(
+    close: pd.Series,
+    threshold: float,
+    horizon: int,
+) -> tuple[np.ndarray, np.ndarray]:
+    """Bars until +threshold / -threshold is first touched within `horizon`.
+
+    Two direction-specific arrays, computed independently of the label
+    outcome: a bar where price later fell -15% first still records when the
+    +11% side was touched, because speed categories ask "how fast does the
+    FAVOURABLE side pay", not "was the trade a hit". NaN = never touched
+    inside the window (including the unresolved tail of the series).
+    """
+    px = close.to_numpy(dtype=float)
+    n = len(px)
+    up = np.full(n, np.nan)
+    dn = np.full(n, np.nan)
+    for i in range(n):
+        j_end = i + horizon
+        if j_end >= n:
+            continue  # unresolved tail
+        if not np.isfinite(px[i]) or px[i] <= 0:
+            continue
+        rel = px[i + 1 : j_end + 1] / px[i] - 1.0
+        hu = np.where(rel >= threshold)[0]
+        hd = np.where(rel <= -threshold)[0]
+        if hu.size:
+            up[i] = hu[0] + 1
+        if hd.size:
+            dn[i] = hd[0] + 1
+    return up, dn
+
+
 def label_summary(labels: pd.DataFrame) -> dict:
     res = labels[labels["resolved"] == 1]
     if res.empty:

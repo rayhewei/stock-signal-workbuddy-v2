@@ -231,13 +231,15 @@ def build_signal_message(alerts: list[dict], session: str, meta: dict[str, Any])
             ]
         )
         # Speed category: symbol, direction and start date are already on the
-        # first line; this adds the expected time-to-target in trading days
-        # and the category's historical success rate.
+        # first line; this adds the category's own target (e.g. +-11%), its
+        # day window, the typical time-to-target in trading days and the
+        # category's historical success rate.
         if a.get("category"):
             med = a.get("category_median_days")
             med_txt = f"typically ~{med:.0f} trading days" if med == med and med else "timing varies"
+            mv = a.get("category_move") or 0.15
             lines.append(
-                f":zap: *{a['category'].upper()}* \u2014 \u00b115% in {a.get('category_window', '?')}  "
+                f":zap: *{a['category'].upper()}* \u2014 \u00b1{mv * 100:.0f}% in {a.get('category_window', '?')}  "
                 f"|  {med_txt}  |  category success rate {_fmt_pct_u(a.get('category_success_rate'))}"
             )
         if a.get("note"):

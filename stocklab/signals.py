@@ -160,22 +160,27 @@ def evaluate_entry(
     avg_days = oos.get("avg_days_to_target") or 15
 
     # Speed category: how quickly does this stock's edge typically pay out?
-    # FAST hits +-15% within the fast window (<= category_fast_days trading
-    # days) at >category_min_success; SLOW needs the rest of the horizon.
+    # The registry carries the FIRST configured category the stock cleared -
+    # turbo (+-11% within 5 trading days), rapid (+-15% within 15), fast
+    # (+-15% within 21) or slow (22-33) - each with its own success bar.
     cat = entry.get("category") or {}
     category = cat.get("name")
-    if category == "fast":
-        category_success_rate = cat.get("fast_rate")
-        category_median_days = cat.get("median_days_fast")
-        category_window = f"<= {cat.get('fast_days', 21)} trading days"
-    elif category == "slow":
-        category_success_rate = cat.get("slow_rate")
-        category_median_days = cat.get("median_days_slow")
-        category_window = "> 21 trading days (within 33)"
-    else:
-        category_success_rate = None
-        category_median_days = None
-        category_window = None
+    category_success_rate = None
+    category_median_days = None
+    category_window = None
+    category_move = None
+    if category:
+        info = (cat.get("cats") or {}).get(category) or {}
+        category_success_rate = info.get("rate")
+        category_median_days = info.get("median_days")
+        category_move = info.get("move")
+        max_d = info.get("max_days")
+        min_d = info.get("min_days")
+        if max_d:
+            if min_d and min_d > 1:
+                category_window = f"{min_d}-{max_d} trading days"
+            else:
+                category_window = f"<= {max_d} trading days"
 
     ref = price if np.isfinite(price) else float(feats["close"].iloc[-1])
     target = ref * (1 + direction * thr)
@@ -230,6 +235,7 @@ def evaluate_entry(
         "category_success_rate": category_success_rate,
         "category_median_days": category_median_days,
         "category_window": category_window,
+        "category_move": category_move,
         "roc21": round(float(feats["roc21"].iloc[-1]), 4) if np.isfinite(feats["roc21"].iloc[-1]) else None,
         "next_earnings": upcoming_report,
         "note": note,

@@ -33,38 +33,50 @@ def null_precision(bull_share: float, bull_rate: float, bear_rate: float) -> flo
     return max(1e-9, bull_share * bull_rate + (1 - bull_share) * bear_rate)
 
 
-def assign_category(oos: dict[str, Any], fast_days: int, min_success: float) -> dict[str, Any]:
-    """Split a qualified stock's OOS record into speed categories.
+def category_specs(settings: dict[str, Any]) -> list[dict[str, Any]]:
+    """Normalised speed-category specs, in config order (order = priority).
 
-    FAST  - the +-15% target is reached within `fast_days` trading days on
-            more than `min_success` of all resolved OOS signals.
-    SLOW  - the target is reached in (fast_days, horizon) trading days on
-            more than `min_success` of all resolved OOS signals.
-    None  - neither bucket clears the bar; the stock stays qualified but
-            unclassified (notifications fall back to overall precision).
-
-    Rates use ALL resolved signals as the denominator, so fast_rate +
-    slow_rate <= precision and the two categories are mutually exclusive.
+    Example (settings.yaml `labeling.categories`):
+      turbo - +-11% within 5 trading days, success > 90%
+      rapid - +-15% within 15 trading days, success > 90%
+      fast  - +-15% within 21 trading days, success > 80%
+      slow  - +-15% in 22-33 trading days, success > 80%
     """
+    out: list[dict[str, Any]] = []
+    for raw in (settings["labeling"].get("categories") or []):
+        out.append(
+            {
+                "name": str(raw["name"]),
+                "move_threshold": float(raw["move_threshold"]),
+                "max_days": int(raw["max_days"]),
+                "min_days": int(raw.get("min_days") or 1),
+                "min_success": float(raw["min_success"]),
+            }
+        )
+    return out
+
+
+def assign_category(oos: dict[str, Any], specs: list[dict[str, Any]]) -> dict[str, Any]:
+    """Assign the FIRST configured category whose success bar the stock clears.
+
+    `oos["categories"]` carries per-category stats from score_events: hits,
+    rate (hits / ALL resolved signals) and median trading days to target.
+    A stock earns `name` when that category's rate strictly exceeds its
+    min_success; spec order is the priority, so a turbo stock is never
+    reported as merely fast. None = qualified but unclassified.
+
+    Rates use ALL resolved signals as the denominator, so a category rate can
+    never exceed overall precision and categories stay comparable.
+    """
+    cats = oos.get("categories") or {}
     n = int(oos.get("n", 0) or 0)
-    fast_rate = float(oos.get("fast_rate", 0.0) or 0.0)
-    slow_rate = float(oos.get("slow_rate", 0.0) or 0.0)
     name = None
-    if n > 0 and fast_rate > min_success:
-        name = "fast"
-    elif n > 0 and slow_rate > min_success:
-        name = "slow"
-    return {
-        "name": name,
-        "fast_days": int(fast_days),
-        "min_success": float(min_success),
-        "fast_hits": int(oos.get("fast_hits", 0) or 0),
-        "slow_hits": int(oos.get("slow_hits", 0) or 0),
-        "fast_rate": round(fast_rate, 4),
-        "slow_rate": round(slow_rate, 4),
-        "median_days_fast": oos.get("median_days_fast"),
-        "median_days_slow": oos.get("median_days_slow"),
-    }
+    for spec in specs:
+        c = cats.get(spec["name"])
+        if c and n > 0 and float(c.get("rate", 0.0)) > spec["min_success"]:
+            name = spec["name"]
+            break
+    return {"name": name, "cats": cats}
 
 
 def research_symbol(
@@ -93,6 +105,21 @@ def research_symbol(
     fwd_max = labels_df["fwd_max"].to_numpy(dtype=float)
     fwd_min = labels_df["fwd_min"].to_numpy(dtype=float)
     dtt = labels_df["days_to_target"].to_numpy(dtype=float)
+
+    # Speed categories: per-spec, direction-aware days-to-threshold arrays.
+    # Distinct thresholds (e.g. 0.11 and 0.15) are computed once each, then
+    # stacked into cat_dtt[spec, bar, {up, dn}] for score_events.
+    cat_specs = category_specs(settings)
+    cat_dtt: np.ndarray | None = None
+    if cat_specs:
+        horizon = int(lab_cfg["horizon_days"])
+        days_cache: dict[float, tuple[np.ndarray, np.ndarray]] = {}
+        cat_dtt = np.full((len(cat_specs), len(labels), 2), np.nan)
+        for ci, spec in enumerate(cat_specs):
+            thr = spec["move_threshold"]
+            if thr not in days_cache:
+                days_cache[thr] = labeling.days_to_move(px, thr, horizon)
+            cat_dtt[ci, :, 0], cat_dtt[ci, :, 1] = days_cache[thr]
 
     # Earnings blackout, offline mirror. Live never announces a new stance on a
     # report bar, so a research event triggered there is not evidence: excluding
@@ -126,7 +153,7 @@ def research_symbol(
             bundles[spec.name] = combos
 
     val = settings["validation"]
-    fast_days = int(lab_cfg.get("category_fast_days", 21))
+    fast_days = 21  # legacy diagnostic split; classification uses cat_specs
     results = backtest.walk_forward_select(
         bundles,
         labels,
@@ -140,6 +167,8 @@ def research_symbol(
         min_train_events=4,
         blocked=blocked,
         fast_days=fast_days,
+        cat_specs=cat_specs or None,
+        cat_dtt=cat_dtt,
     )
     # Strategy *combinations*: top-K from distinct families, required to agree.
     family_of = {s.name: s.family for s in strategies.SPECS}
@@ -160,6 +189,8 @@ def research_symbol(
                 min_train_events=4,
                 blocked=blocked,
                 fast_days=fast_days,
+                cat_specs=cat_specs or None,
+                cat_dtt=cat_dtt,
             )
         )
     except Exception as exc:  # noqa: BLE001
@@ -200,9 +231,7 @@ def research_symbol(
             "in_sample_best": best.in_sample_best,
             "gates": {k: {"pass": v[0], "value": v[1]} for k, v in gates.items()},
             "folds": best.folds,
-            "category": assign_category(
-                oos, fast_days, float(lab_cfg.get("category_min_success", 0.80))
-            ),
+            "category": assign_category(oos, cat_specs),
         }
 
     runner_up = []
