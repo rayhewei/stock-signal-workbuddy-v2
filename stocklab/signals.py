@@ -180,7 +180,7 @@ def evaluate_entry(
             if min_d and min_d > 1:
                 category_window = f"{min_d}-{max_d} trading days"
             else:
-                category_window = f"<= {max_d} trading days"
+                category_window = f"\u2264 {max_d} trading days"
 
     ref = price if np.isfinite(price) else float(feats["close"].iloc[-1])
     target = ref * (1 + direction * thr)
@@ -200,6 +200,49 @@ def evaluate_entry(
         trend_start_price = round(sp, 4) if sp is not None else None
         if sp and ref and np.isfinite(ref):
             trend_move_pct = round((ref - sp) / sp, 4)
+
+    # ---- expected resolution -------------------------------------------------
+    # "When should this trend be done?" Two estimates, best first:
+    #   * classified stock -> the median time-to-target of its own category
+    #     (only hits that resolved inside that category's window);
+    #   * everything else  -> the mean days-to-target across all OOS hits.
+    # Success rate follows the same precedence: a category's own hit rate when
+    # the stock earned a category, otherwise the overall OOS precision. Both
+    # rates use all resolved signals as the denominator, so they are directly
+    # comparable - and the source is reported so the number is never ambiguous.
+    expected_days = None
+    expected_days_source = None
+    success_rate = oos.get("precision")
+    success_rate_source = "oos"
+    if category and category_median_days is not None and category_median_days == category_median_days:
+        expected_days = int(round(float(category_median_days)))
+        expected_days_source = "category"
+        success_rate = category_success_rate
+        success_rate_source = category
+    elif avg_days and avg_days == avg_days:
+        expected_days = int(round(float(avg_days)))
+        expected_days_source = "oos"
+
+    expected_end = None
+    expected_end_passed = False
+    deadline_end = None
+    if trend_start and expected_days:
+        from . import tradingcal
+
+        start_d = dt.date.fromisoformat(trend_start)
+        known = df["date"].tolist()
+        expected_end = str(tradingcal.shift(start_d, expected_days, known))
+        # Older trends outlive the estimate routinely; the date is then a fact
+        # about the past, and the notification must not read like a forecast.
+        if day is not None:
+            expected_end_passed = expected_end < day.isoformat()
+        # A category promises the move *inside* a window; the window's far edge
+        # is the date after which the claim is void, not merely late.
+        if category:
+            win = (cat.get("cats") or {}).get(category) or {}
+            max_days = win.get("max_days")
+            if max_days:
+                deadline_end = str(tradingcal.shift(start_d, int(max_days), known))
 
     note = None if entry.get("status") == "active" else "unvalidated: research gates not fully met"
     if blackout is not None:
@@ -228,9 +271,17 @@ def evaluate_entry(
         "params": entry.get("params"),
         "oos_precision": (oos.get("precision") or 0.0),
         "oos_n": oos.get("n", 0),
+        "oos_hits": oos.get("hits", 0),
         "wilson_lb": (oos.get("wilson_lb") or 0.0),
         "lift": entry.get("lift", 0.0),
         "expected_days_to_target": avg_days,
+        "expected_days": expected_days,
+        "expected_days_source": expected_days_source,
+        "expected_end": expected_end,
+        "expected_end_passed": expected_end_passed,
+        "deadline_end": deadline_end,
+        "success_rate": success_rate,
+        "success_rate_source": success_rate_source,
         "category": category,
         "category_success_rate": category_success_rate,
         "category_median_days": category_median_days,

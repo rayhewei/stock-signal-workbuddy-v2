@@ -176,6 +176,46 @@ def _fmt_pct_u(x: float | None) -> str:
     return f"{x * 100:.1f}%"
 
 
+def _trend_line(a: dict) -> str | None:
+    """The six facts a trader needs before acting, on one line.
+
+    symbol + direction are line 1; this line carries the rest: trend start
+    date, expected end date, expected duration in trading days (with elapsed
+    progress) and the success rate with its sample size.
+    """
+    if not a.get("direction"):
+        return None
+    parts: list[str] = []
+    if a.get("trend_start"):
+        parts.append(f"start *{a['trend_start']}*")
+    if a.get("expected_end"):
+        mark = " (passed)" if a.get("expected_end_passed") else ""
+        parts.append(f"est. end *{a['expected_end']}*{mark}")
+    days = a.get("expected_days")
+    if days:
+        elapsed = a.get("trend_days")
+        if elapsed == 0:
+            prog = "started today"
+        elif elapsed is None:
+            prog = None
+        elif elapsed > days:
+            prog = f"day {elapsed}, {elapsed - days}d past estimate"
+        else:
+            prog = f"day {elapsed} of {days}"
+        parts.append(f"*{days} trading days*" + (f" ({prog})" if prog else ""))
+    rate = a.get("success_rate")
+    if rate is not None and rate == rate:
+        src = a.get("success_rate_source")
+        if src and src != "oos":
+            parts.append(f"success *{_fmt_pct_u(rate)}* ({str(src).upper()} category)")
+        else:
+            parts.append(
+                f"success *{_fmt_pct_u(rate)}* "
+                f"({a.get('oos_hits', 0)}/{a.get('oos_n', 0)} OOS)"
+            )
+    return "  \u00b7  ".join(parts) if parts else None
+
+
 def build_signal_message(alerts: list[dict], session: str, meta: dict[str, Any]) -> tuple[str, list[dict]]:
     """Operator-grade digest. Numbers first, prose last."""
     now_et = dt.datetime.now(dt.timezone.utc).astimezone(dt.timezone(dt.timedelta(hours=-5)))
@@ -204,44 +244,49 @@ def build_signal_message(alerts: list[dict], session: str, meta: dict[str, Any])
         # the operator sees WHAT was withheld and WHY, instead of wondering.
         if not a.get("is_new") and a.get("blackout"):
             flag = "\u23F8 "
-        # When did this stance begin? "since DATE (Nd)" - the single most useful
-        # fact about a trend besides its direction, and new signals start today.
-        since = ""
-        if a.get("trend_start"):
-            if a.get("trend_days") == 0:
-                since = "  |  started *today*"
-            else:
-                since = f"  |  since *{a['trend_start']}* ({a.get('trend_days', '?')}d)"
-        lines = [
-            f"{flag}*{a['symbol']}*  {_dir_icon(a['direction'])}{since}",
-            f"`{a['strategy']}`  |  price {a['price']:.2f}  |  day {_fmt_pct(a.get('change_pct'))}",
-        ]
+        lines = [f"{flag}*{a['symbol']}*  {_dir_icon(a['direction'])}"]
+        trend = _trend_line(a)
+        if trend:
+            lines.append(trend)
+        lines.append(
+            f"`{a['strategy']}`  |  price {a['price']:.2f}  |  day {_fmt_pct(a.get('change_pct'))}"
+        )
         if a.get("trend_start_price"):
             lines.append(
                 f"trend start {a['trend_start_price']:.2f} \u2192 now {a['price']:.2f} "
                 f"({_fmt_pct(a.get('trend_move_pct'))} since start)"
             )
+        # The trend line already states the rate this stock is judged by. When
+        # that rate IS the OOS precision, repeat only the sample and error
+        # bounds here instead of printing the same percentage twice.
+        p = a.get("oos_precision") or 0.0
+        shown = a.get("success_rate")
+        if shown is not None and shown == shown and abs(p - shown) < 1e-9:
+            oos_head = f"OOS hits {a.get('oos_hits', 0)}/{a.get('oos_n', 0)}"
+        else:
+            oos_head = f"OOS precision {_fmt_pct_u(p)} (n={a.get('oos_n', 0)})"
         lines.extend(
             [
                 f"target {_fmt_pct(a.get('target_pct', 0.15))} \u2192 {a['target_price']:.2f}  "
                 f"|  stop {a['stop_price']:.2f}  |  ATR {a.get('atr_pct', 0) * 100:.1f}%",
-                f"OOS precision {_fmt_pct_u(a.get('oos_precision'))} "
-                f"(n={a.get('oos_n', 0)}, LB {_fmt_pct_u(a.get('wilson_lb'))}, lift {a.get('lift', 0):.2f}x)  "
+                f"{oos_head}  "
+                f"(LB {_fmt_pct_u(a.get('wilson_lb'))}, lift {a.get('lift', 0):.2f}x)  "
                 f"|  21d {_fmt_pct(a.get('roc21'))}",
             ]
         )
-        # Speed category: symbol, direction and start date are already on the
-        # first line; this adds the category's own target (e.g. +-11%), its
-        # day window, the typical time-to-target in trading days and the
-        # category's historical success rate.
+        # Category: its own target/window plus the date the claim expires. The
+        # rate itself is already on the trend line, so it is not repeated here.
         if a.get("category"):
             med = a.get("category_median_days")
             med_txt = f"typically ~{med:.0f} trading days" if med == med and med else "timing varies"
             mv = a.get("category_move") or 0.15
-            lines.append(
-                f":zap: *{a['category'].upper()}* \u2014 \u00b1{mv * 100:.0f}% in {a.get('category_window', '?')}  "
-                f"|  {med_txt}  |  category success rate {_fmt_pct_u(a.get('category_success_rate'))}"
+            line = (
+                f":zap: *{a['category'].upper()}* \u2014 \u00b1{mv * 100:.0f}% in "
+                f"{a.get('category_window', '?')}  |  {med_txt}"
             )
+            if a.get("deadline_end"):
+                line += f"  |  window closes {a['deadline_end']}"
+            lines.append(line)
         if a.get("note"):
             lines.append(f"_{a['note']}_")
         # Upcoming report date: the one event most likely to end or gap this

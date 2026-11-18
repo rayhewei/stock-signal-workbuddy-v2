@@ -105,8 +105,29 @@ Slack opens the DM automatically — no channel invite, no scope beyond
    `config/settings.yaml: slack.dm_user_id`). To capture it automatically, run
    `SLACK_APP_TOKEN=xapp-… python scripts/slack_pair.py` and DM the bot once.
 
-### Channel delivery (opt-in)
+### Message format
 
+Every alert answers the same six questions on two lines, so a signal can be
+acted on without scrolling:
+
+```
+🆕 RIOT  🟥 ▲ BULLISH
+start 2026-11-09 · est. end 2026-11-16 · 5 trading days (day 4 of 5) · success 81.2% (FAST category)
+```
+
+| Field | Source |
+|---|---|
+| Symbol | registry key |
+| Trend type | current stance (`bullish` / `bearish`) |
+| Trend start date | first bar of the contiguous same-direction run |
+| Expected end date | start + expected trading days, projected on the NYSE calendar (`timeguard`); historical dates are taken from the instrument's own bars |
+| Number of trading days | category median time-to-target for a classified stock, otherwise the mean days-to-target across OOS hits; the elapsed day is shown alongside (`day 4 of 5`, `3d past estimate`, `(passed)`) |
+| Success rate | the category's own hit rate when the stock earned a category, otherwise overall OOS precision (`17/23 OOS`); both use all resolved signals as the denominator |
+
+Supporting lines below carry strategy, price, target/stop, ATR, Wilson lower
+bound, lift and the upcoming earnings date.
+
+### Channel delivery (opt-in)
 Set `SLACK_CHANNEL_ID` or `SLACK_CHANNEL_NAME` and the bot posts to that channel
 instead. The bot must be a member of the channel — run
 `/invite @stocksignalworkbuddyv` in it. A wrong or missing destination fails the

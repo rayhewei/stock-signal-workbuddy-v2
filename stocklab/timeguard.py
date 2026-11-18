@@ -18,16 +18,19 @@ from zoneinfo import ZoneInfo
 ET = ZoneInfo("America/New_York")
 
 # Algorithmic US market holidays - no hardcoded table to go stale.
+# Values are (rule, observed_on_saturday). Saturday observance is NOT uniform:
+# a Saturday New Year's Day leaves the market open on the preceding Friday,
+# while every other Saturday holiday is observed on that Friday.
 _US_HOLIDAY_RULES = {
-    "new_year": lambda y: dt.date(y, 1, 1),
-    "mlk": lambda y: _nth_weekday(y, 1, 0, 3),          # 3rd Monday of January
-    "presidents": lambda y: _nth_weekday(y, 2, 0, 3),   # 3rd Monday of February
-    "memorial": lambda y: _last_weekday(y, 5, 0),       # last Monday of May
-    "juneteenth": lambda y: dt.date(y, 6, 19),
-    "independence": lambda y: dt.date(y, 7, 4),
-    "labor": lambda y: _nth_weekday(y, 9, 0, 1),        # 1st Monday of September
-    "thanksgiving": lambda y: _nth_weekday(y, 11, 3, 4),  # 4th Thursday of November
-    "christmas": lambda y: dt.date(y, 12, 25),
+    "new_year": (lambda y: dt.date(y, 1, 1), False),
+    "mlk": (lambda y: _nth_weekday(y, 1, 0, 3), True),          # 3rd Monday of January
+    "presidents": (lambda y: _nth_weekday(y, 2, 0, 3), True),   # 3rd Monday of February
+    "memorial": (lambda y: _last_weekday(y, 5, 0), True),       # last Monday of May
+    "juneteenth": (lambda y: dt.date(y, 6, 19), True),          # NYSE holiday from 2022
+    "independence": (lambda y: dt.date(y, 7, 4), True),
+    "labor": (lambda y: _nth_weekday(y, 9, 0, 1), True),        # 1st Monday of September
+    "thanksgiving": (lambda y: _nth_weekday(y, 11, 3, 4), True),  # 4th Thursday of November
+    "christmas": (lambda y: dt.date(y, 12, 25), True),
 }
 
 
@@ -45,22 +48,28 @@ def _last_weekday(year: int, month: int, weekday: int) -> dt.date:
     return d - dt.timedelta(days=(d.weekday() - weekday) % 7)
 
 
-def _observed(d: dt.date) -> dt.date:
+def _observed(d: dt.date, saturday_friday: bool = True) -> dt.date | None:
     """Saturday holidays observed Friday; Sunday holidays observed Monday."""
     if d.weekday() == 5:
-        return d - dt.timedelta(days=1)
+        return d - dt.timedelta(days=1) if saturday_friday else None
     if d.weekday() == 6:
         return d + dt.timedelta(days=1)
     return d
 
 
 def market_holidays(year: int) -> set[dt.date]:
-    out = set()
-    for rule in _US_HOLIDAY_RULES.values():
+    out: set[dt.date] = set()
+    for name, (rule, sat_fri) in _US_HOLIDAY_RULES.items():
         try:
-            out.add(_observed(rule(year)))
+            day = rule(year)
         except Exception:  # noqa: BLE001
             continue
+        # Juneteenth only became an exchange holiday in 2022.
+        if name == "juneteenth" and year < 2022:
+            continue
+        observed = _observed(day, sat_fri)
+        if observed:
+            out.add(observed)
     # Good Friday: markets closed. Approximated via Easter computus.
     out.add(_good_friday(year))
     return out
