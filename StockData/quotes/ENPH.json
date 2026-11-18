@@ -2,15 +2,15 @@
   "symbol": "ENPH",
   "market_status": "Closed",
   "regular": {
-    "last": 26.07,
-    "net_change": -0.71,
-    "change_pct": -0.0265,
-    "volume": 3822388.0,
-    "as_of": "Nov 13, 2026",
+    "last": 23.06,
+    "net_change": -1.89,
+    "change_pct": -0.0758,
+    "volume": 6553374.0,
+    "as_of": "Nov 17, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 26.78,
-  "fetched_at_utc": "2026-11-17T04:26:00.476502+00:00",
+  "previous_close": 24.95,
+  "fetched_at_utc": "2026-11-18T03:32:52.137734+00:00",
   "source": "nasdaq_info"
 }

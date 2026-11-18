@@ -2,15 +2,15 @@
   "symbol": "ABAT",
   "market_status": "Closed",
   "regular": {
-    "last": 1.13,
-    "net_change": -0.11,
-    "change_pct": -0.08869999999999999,
-    "volume": 5575394.0,
-    "as_of": "Nov 13, 2026",
+    "last": 1.025,
+    "net_change": -0.105,
+    "change_pct": -0.0929,
+    "volume": 4913675.0,
+    "as_of": "Nov 16, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 1.24,
-  "fetched_at_utc": "2026-11-17T04:24:58.987021+00:00",
+  "previous_close": 1.13,
+  "fetched_at_utc": "2026-11-18T03:31:46.714596+00:00",
   "source": "nasdaq_info"
 }
