@@ -376,6 +376,7 @@ CSS = """
   .refreshstatus { font-size: 11.5px; color: var(--muted); }
   .refreshstatus.ok { color: var(--good); }
   .refreshstatus.err { color: var(--bad); }
+  .refreshstatus.warn { color: var(--warn); }
   .livetag { font-size: 10px; font-weight: 800; letter-spacing: .6px; color: #ffffff;
     background: var(--good); border-radius: 4px; padding: 1px 6px; vertical-align: middle; }
   .tag.bull { background: rgba(207,34,46,.10); color: var(--up); border: 1px solid rgba(207,34,46,.45); }
@@ -513,14 +514,24 @@ TRENDS_JS = r"""
     if (busy) return;
     busy = true; spin(true); setStatus(manual ? '正在刷新…' : '正在加载最新趋势…', '');
     var s = document.createElement('script');
-    function done(ok, msg) {
+    function done(ok, msg, kind) {
       try { s.remove(); } catch (e) {}
-      busy = false; spin(false); setStatus(msg, ok ? 'ok' : 'err');
+      busy = false; spin(false); setStatus(msg, kind || (ok ? 'ok' : 'err'));
     }
     s.onload = function () {
       try {
-        apply(window.__STOCKLAB_TRENDS__);
-        done(true, '已更新 · ' + new Date().toLocaleTimeString('zh-CN', { hour12: false }));
+        var d = window.__STOCKLAB_TRENDS__;
+        apply(d);
+        var msg = '已更新 · ' + new Date().toLocaleTimeString('zh-CN', { hour12: false });
+        var gen = Date.parse(d && d.generated_at);
+        var ageH = isFinite(gen) ? (Date.now() - gen) / 3600000 : 0;
+        // A published copy goes stale until it is re-published. Say so instead
+        // of letting a static snapshot read as live data.
+        if (ageH > 36) {
+          done(true, '数据源 ' + Math.round(ageH) + ' 小时前生成 · 线上可能待重新发布', 'warn');
+        } else {
+          done(true, msg);
+        }
       } catch (e) { done(false, '数据解析失败 · 显示构建时快照'); }
     };
     s.onerror = function () {
