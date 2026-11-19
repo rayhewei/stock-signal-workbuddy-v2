@@ -14,13 +14,17 @@ DAILY_DIR = DATA_DIR / "daily"
 INTRADAY_DIR = DATA_DIR / "intraday"
 QUOTE_DIR = DATA_DIR / "quotes"
 SIGNAL_DIR = DATA_DIR / "signals"
+# (trading day, session) idempotency markers live in a *subdirectory* on
+# purpose: evolution._load_signal_logs() globs SIGNAL_DIR/*.json and must never
+# mistake a marker for a published signal payload.
+RUN_DIR = SIGNAL_DIR / "_runs"
 
 MANIFEST = DATA_DIR / "manifest.json"
 REGISTRY = CONFIG_DIR / "strategy_registry.json"
 
 
 def ensure_dirs() -> None:
-    for d in (DATA_DIR, DAILY_DIR, INTRADAY_DIR, QUOTE_DIR, SIGNAL_DIR, REPORT_DIR, CACHE_DIR):
+    for d in (DATA_DIR, DAILY_DIR, INTRADAY_DIR, QUOTE_DIR, SIGNAL_DIR, RUN_DIR, REPORT_DIR, CACHE_DIR):
         d.mkdir(parents=True, exist_ok=True)
 
 

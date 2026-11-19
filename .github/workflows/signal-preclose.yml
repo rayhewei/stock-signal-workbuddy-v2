@@ -1,15 +1,22 @@
 name: signal-preclose
 
-# Fires one hour before the US close (15:00 ET).
+# Fires about one hour before the US close (15:00 ET).
 #
-# Cron is UTC-only and has no DST awareness, so both offsets are scheduled and the
-# in-process guard exits unless the exchange clock is genuinely near 15:00 ET.
-# Result: one no-op run per day, and an on-time alert all year.
+# Cron is UTC-only and has no DST awareness, so both offsets are scheduled.
+# GitHub routinely delays jobs queued at the top of the hour by several hours,
+# therefore:
+#   * minutes are deliberately off the hour (7 / 17) to avoid the global
+#     scheduling peak, and
+#   * the in-process guard no longer enforces a tight clock window. It
+#     attributes the run to its trading day, and a (day, session) marker under
+#     StockData/signals/_runs/ de-duplicates the two DST crons.
+# Result: one alert per session even when the run lands hours late, instead of
+# the silent green no-op caused by the old +/-30 minute window.
 
 on:
   schedule:
-    - cron: "0 19 * * 1-5"   # 15:00 ET during EDT (Mar-Nov)
-    - cron: "0 20 * * 1-5"   # 15:00 ET during EST (Nov-Mar)
+    - cron: "7 19 * * 1-5"    # 15:07 ET during EDT (Mar-Nov)
+    - cron: "17 20 * * 1-5"   # 15:17 ET during EST (Nov-Mar)
   workflow_dispatch:
 
 permissions:
@@ -28,7 +35,7 @@ jobs:
       SLACK_DM_USER_ID: ${{ secrets.SLACK_DM_USER_ID }}
       SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
       TZ: America/New_York
-      # Manual runs bypass the clock guard; scheduled runs respect it.
+      # Manual runs bypass the duplicate-day check and force a fresh run.
       STOCKLAB_SKIP_GUARD: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
@@ -46,6 +53,7 @@ jobs:
         run: |
           git config user.name "stocklab-bot"
           git config user.email "stocklab-bot@users.noreply.github.com"
+          # Includes signals/_runs/ markers so the later DST cron sees this run.
           git add -A StockData config/discovery_shadow.yaml
           if git diff --cached --quiet; then
             echo "No signal changes."

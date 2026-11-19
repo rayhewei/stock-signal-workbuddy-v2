@@ -63,8 +63,13 @@ python -m stocklab.cli evolve                 # audit + scout
 | `signal-postclose` | 17:00 | alert 1h after close |
 | `evolve` | Sundays | audit, demote, scout, re-research |
 
-Both signal workflows schedule two UTC crons and guard on the exchange clock, because
-GitHub cron has no DST awareness.
+Both signal workflows schedule two UTC crons (one per DST offset), at minutes off
+the hour to avoid GitHub's top-of-hour queue. The guard no longer enforces a tight
+clock window — GitHub `schedule` runs can land hours late. It attributes the run to
+its trading day, and a `(trading day, session)` marker under
+`StockData/signals/_runs/` stops the second cron from sending a duplicate DM.
+Times above are planned ET times; `clock_et` in each signal payload records the
+actual arrival. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Configuration
 

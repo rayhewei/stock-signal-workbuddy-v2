@@ -5,12 +5,14 @@ Storage contract (other agents depend on this):
   StockData/daily/<SYM>.csv       same rows, human/diff friendly
   StockData/quotes/<SYM>.json     latest snapshot incl. extended-hours price
   StockData/signals/YYYY-MM-DD.json  every signal emitted that day
+  StockData/signals/_runs/<DAY>_<SESSION>.json  idempotency marker (not a signal)
   StockData/manifest.json         per-symbol freshness + provenance + health
 """
 from __future__ import annotations
 
 import datetime as dt
 import json
+from pathlib import Path
 from typing import Any
 
 import pandas as pd
@@ -100,6 +102,40 @@ def read_quote(symbol: str) -> dict[str, Any] | None:
 def write_signals(day: str, payload: dict[str, Any]) -> None:
     paths.ensure_dirs()
     (paths.SIGNAL_DIR / f"{day}.json").write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+
+
+# --------------------------------------------------------------------------- #
+# Run markers: de-duplicate the two DST cron entries per session.
+# --------------------------------------------------------------------------- #
+def _run_marker_path(day: str, session: str) -> Path:
+    return paths.RUN_DIR / f"{day}_{session}.json"
+
+
+def has_session_run(day: str, session: str) -> bool:
+    """True if this (trading day, session) already produced a signal run."""
+    return _run_marker_path(day, session).exists()
+
+
+def mark_session_run(day: str, session: str, result: dict[str, Any]) -> None:
+    """Record a completed run so the second DST cron cannot send a duplicate DM.
+
+    Deliberately stores no ``alerts``: even if a future consumer accidentally
+    globs this directory, it cannot mistake a marker for a signal payload. A
+    failed Slack delivery is recorded but not retried automatically, which
+    avoids double-posting when a retry races a partial success.
+    """
+    paths.ensure_dirs()
+    marker = {
+        "trading_day_et": day,
+        "session": session,
+        "ran_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "tracked": result.get("tracked", 0),
+        "new_signals": result.get("new_signals", 0),
+        "slack": result.get("slack", {}),
+    }
+    _run_marker_path(day, session).write_text(
+        json.dumps(marker, indent=2, default=str), encoding="utf-8"
+    )
 
 
 def read_registry() -> dict[str, Any]:

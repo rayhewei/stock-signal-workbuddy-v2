@@ -1,12 +1,16 @@
 name: signal-postclose
 
-# Fires one hour after the US close (17:00 ET), using the settled regular-session
-# bar and the live extended-hours price.
+# Fires about one hour after the US close (17:00 ET), using the settled
+# regular-session bar and the live extended-hours price.
+#
+# Cron is UTC-only; both DST offsets are scheduled. Minutes are off the hour to
+# avoid GitHub's top-of-hour queue, the guard tolerates multi-hour schedule
+# delays, and a (trading day, session) marker de-duplicates the two crons.
 
 on:
   schedule:
-    - cron: "0 21 * * 1-5"   # 17:00 ET during EDT
-    - cron: "0 22 * * 1-5"   # 17:00 ET during EST
+    - cron: "27 21 * * 1-5"   # 17:27 ET during EDT
+    - cron: "37 22 * * 1-5"   # 17:37 ET during EST
   workflow_dispatch:
 
 permissions:
@@ -25,6 +29,7 @@ jobs:
       SLACK_DM_USER_ID: ${{ secrets.SLACK_DM_USER_ID }}
       SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
       TZ: America/New_York
+      # Manual runs bypass the duplicate-day check and force a fresh run.
       STOCKLAB_SKIP_GUARD: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
     steps:
       - uses: actions/checkout@v4
@@ -42,6 +47,7 @@ jobs:
         run: |
           git config user.name "stocklab-bot"
           git config user.email "stocklab-bot@users.noreply.github.com"
+          # Includes signals/_runs/ markers so the later DST cron sees this run.
           git add -A StockData config/discovery_shadow.yaml
           if git diff --cached --quiet; then
             echo "No signal changes."

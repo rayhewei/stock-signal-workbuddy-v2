@@ -67,23 +67,39 @@ Provenance for all of this is written to `manifest.json` (`spine`, `filled_from`
 filled from Nasdaq, which is why the series starts 2021-01-04 rather than the
 stockanalysis window boundary.
 
-## Scheduling and daylight saving
+## Scheduling, daylight saving and GitHub queue delays
 
-GitHub Actions cron is fixed UTC and does not follow US DST. A job at `0 19 * * 1-5`
-fires at 15:00 ET in summer and 14:00 ET in winter — the alert silently drifts an hour.
+GitHub Actions cron is fixed UTC and does not follow US DST, so a job at 19:00 UTC
+fires at 15:00 ET in summer and 14:00 ET in winter. Worse, `schedule` is a queue,
+not a real-time trigger: GitHub documents that jobs queued at the top of the hour
+are delayed under high load, and in this repo they consistently landed **3–6 hours
+late** (19:49–23:24 ET).
 
-Fix: **schedule both offsets and guard on the exchange clock.**
+The original fix — schedule both DST offsets and gate on a tight 15:00/17:00
+±30 min exchange-clock window — turned every delayed run into a silent green
+no-op. `cmd_signal` returned normally, so CI reported `success` while no signal
+file and no Slack DM were produced for six consecutive trading days.
 
-| Workflow | Crons (UTC) | Guard |
+Current design: **off-hour crons + trading-day attribution + (day, session)
+idempotency.**
+
+| Workflow | Crons (UTC) | Gate |
 |---|---|---|
-| `signal-preclose` | `0 19`, `0 20` | run only if 15:00±30m ET |
-| `signal-postclose` | `0 21`, `0 22` | run only if 17:00±30m ET |
+| `signal-preclose` | `7 19`, `17 20` | trading day + run marker |
+| `signal-postclose` | `27 21`, `37 22` | trading day + run marker |
 | `daily-ingest` | `0 22` | none |
 | `evolve` | `0 23 * * 0` | none |
 
-`timeguard.py` computes US market holidays algorithmically (including Good Friday via
-computus), so no hardcoded holiday table goes stale each January. One of the two daily
-signal runs is always a no-op; manual `workflow_dispatch` bypasses the guard.
+Minutes are deliberately off the hour to avoid GitHub's scheduling peak.
+`timeguard.guard()` no longer enforces a clock window: it attributes the run to
+its trading session (a delayed job landing after midnight or on a holiday still
+belongs to the most recent session that traded) and refuses only pre-market or
+badly stale arrivals. `stocklab/cli.py` then checks
+`StockData/signals/_runs/<DAY>_<SESSION>.json`; the first run for a session
+writes the marker and the second DST cron skips it instead of sending a duplicate
+DM. Manual `workflow_dispatch` sets `STOCKLAB_SKIP_GUARD=1` to force a fresh run
+and rewrite the marker. The signal payload records `clock_et` and
+`schedule_lag_days` so a late run stays visible in the audit trail.
 
 ## Pre-close vs post-close semantics
 
@@ -97,6 +113,10 @@ signal runs is always a no-op; manual `workflow_dispatch` bypasses the guard.
 The provisional bar anchors its open at the prior close. A flat bar would zero out
 range, gap and volatility features and blind roughly half the strategy library.
 
+These are the *intended* times. A delayed `preclose` run may execute after the
+close; the payload's `clock_et` records the real arrival, and the provisional-bar
+interpretation should be read with that lag in mind.
+
 ## Failure modes and behaviour
 
 | Failure | Behaviour |
@@ -105,6 +125,7 @@ range, gap and volatility features and blind roughly half the strategy library.
 | All sources fail for a symbol | Symbol keeps last committed data; `source_health` records it |
 | Quote endpoint stalls | 8-way concurrent fetch, 10s timeout, falls back to cached quote |
 | Slack token/scope wrong | Signal still written to `StockData/signals/`; failure recorded in the run payload |
+| GitHub schedule run arrives hours late | Attributed to the correct trading day; still one signal and one DM |
 | No active symbols | Job exits cleanly with `reason: empty_registry` |
 | Data integrity warning | `verify` reports, ingest still commits, evolution does not promote |
 

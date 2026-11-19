@@ -1,13 +1,22 @@
-"""Market clock and scheduling guards.
+"""Market clock, trading-day attribution and scheduling guards.
 
-GitHub Actions cron is fixed UTC and has no concept of US daylight saving. A job
-scheduled at 19:00 UTC fires at 15:00 ET in summer and 14:00 ET in winter - so a
-"one hour before the close" alert silently drifts an hour for half the year.
+GitHub Actions cron is fixed UTC, has no notion of US daylight saving, and is
+*not* a real-time scheduler: jobs queued at the top of the hour are routinely
+delayed by several hours (GitHub documents this explicitly). We therefore
+schedule each session twice - one UTC offset per DST half-year - and keep the
+guard deliberately tolerant:
 
-The fix used here: schedule each job twice (once for each UTC offset) and let the
-guard exit unless the *exchange* clock is actually at the intended time. The cost
-is one no-op run per day; the benefit is that the alert lands at the right time
-year-round, including across DST transitions.
+  * the guard attributes a run to the trading session it belongs to (a run that
+    lands after midnight, on a weekend, or on a holiday still belongs to the
+    session that most recently traded), and
+  * the CLI layer refuses to run the same (trading day, session) twice, which is
+    what actually de-duplicates the two DST crons.
+
+The old +/-30 minute clock window was removed. Combined with multi-hour schedule
+delays it made *every* scheduled run a silent no-op: ``cmd_signal`` returned a
+normal exit code, so CI stayed green while no signal file and no Slack message
+were produced for weeks. Timing now comes from cron; correctness comes from the
+run marker.
 """
 from __future__ import annotations
 
@@ -101,23 +110,76 @@ def now_et() -> dt.datetime:
     return dt.datetime.now(ET)
 
 
+# A delayed run more than this far from its session is stale; refuse it rather
+# than publishing signals against prices that are no longer actionable. NYSE
+# never closes for 4+ consecutive weekdays, so this only fires on broken cron.
+_MAX_CATCHUP_DAYS = 4
+
+# Lower bound per session. It filters the *off-season* DST cron when GitHub is
+# on time (in EST the EDT cron arrives ~14:07 / ~16:27 ET, too early). When a
+# run is delayed past the bound both crons qualify, so the run marker - not the
+# clock - decides which one actually delivers.
+_EARLIEST = {
+    "preclose": dt.time(14, 30),
+    "postclose": dt.time(16, 30),
+}
+
+
+def bypassed() -> bool:
+    """True when a manual / workflow_dispatch run asked to skip the guard."""
+    return os.environ.get("STOCKLAB_SKIP_GUARD", "").lower() in {"1", "true", "yes"}
+
+
+def trading_day_for_run(now: dt.datetime | None = None) -> dt.date:
+    """The trading session a run belongs to, tolerating multi-hour delays.
+
+    A run normally lands in the evening ET of its own session. When GitHub
+    delays a job past midnight, or into a weekend/holiday, the run still belongs
+    to the most recent session that actually traded - not to the runner's
+    calendar date. Both the signal payload and the idempotency marker use this
+    day, so they cannot disagree.
+    """
+    now = now or now_et()
+    day = now.date()
+    for _ in range(10):
+        if is_trading_day(day):
+            return day
+        day -= dt.timedelta(days=1)
+    raise RuntimeError("no trading day found within 10 days")
+
+
 def in_window(hhmm: str, tolerance_min: int = 30, now: dt.datetime | None = None) -> bool:
+    """Ad-hoc clock check. Kept for tooling/tests; the scheduled guard no longer
+    uses it because GitHub schedule delays make any tight window unreliable."""
     now = now or now_et()
     h, m = (int(x) for x in hhmm.split(":"))
     target = now.replace(hour=h, minute=m, second=0, microsecond=0)
     return abs((now - target).total_seconds()) / 60.0 <= tolerance_min
 
 
-def guard(session: str) -> tuple[bool, str]:
-    """Return (should_run, reason). Bypass with STOCKLAB_SKIP_GUARD=1."""
-    if os.environ.get("STOCKLAB_SKIP_GUARD", "").lower() in {"1", "true", "yes"}:
+def guard(session: str, now: dt.datetime | None = None) -> tuple[bool, str]:
+    """Return (should_run, reason) for a scheduled signal session.
+
+    Deliberately tolerant of clock drift: cron decides *when*, and the
+    (trading day, session) run marker decides *whether*. Only a pre-session
+    arrival or a session so stale that its prices are no longer actionable can
+    refuse a run. The bound is anchored on the *attributed trading day*, so a
+    delayed run landing after midnight is not mistaken for an early one.
+    """
+    if bypassed():
         return True, "guard bypassed by STOCKLAB_SKIP_GUARD"
-    now = now_et()
-    if not is_trading_day(now.date()):
-        return False, f"{now.date()} is not a US trading day"
-    target = {"preclose": "15:00", "postclose": "17:00"}.get(session)
-    if not target:
-        return True, "no guard for session"
-    if in_window(target, tolerance_min=30, now=now):
-        return True, f"within window around {target} ET (now {now:%H:%M})"
-    return False, f"outside window {target} ET (now {now:%H:%M})"
+    # Accept an explicit clock so the caller can derive the trading day from
+    # the exact same instant (they must never disagree at a midnight boundary).
+    now = now or now_et()
+    day = trading_day_for_run(now)
+    lag = (now.date() - day).days
+    earliest = _EARLIEST.get(session, dt.time(9, 30))
+    anchor = dt.datetime.combine(day, earliest, tzinfo=ET)
+    if now < anchor:
+        return False, f"too early for {session}: before {earliest:%H:%M} ET on {day} (now {now:%Y-%m-%d %H:%M} ET)"
+    if lag > _MAX_CATCHUP_DAYS:
+        return False, f"trading day {day} is {lag}d stale (now {now:%Y-%m-%d %H:%M} ET)"
+    return True, (
+        f"trading day {day} (now {now:%Y-%m-%d %H:%M} ET, lag {lag}d); "
+        "schedule-driven, no clock window"
+    )

@@ -1,4 +1,4 @@
-"""Trading-calendar arithmetic and the Slack trend line built on top of it."""
+"""Trading-calendar arithmetic, the Slack trend line and scheduling guards."""
 from __future__ import annotations
 
 import datetime as dt
@@ -145,3 +145,144 @@ def test_trend_line_prefers_the_category_rate():
 
 def test_flat_stance_has_no_trend_line():
     assert slack._trend_line(_alert(direction=0)) is None
+
+
+# --------------------------------------------------------------------------- #
+# scheduling guard: GitHub delays top-of-hour crons by hours, so the guard must
+# attribute a run to its trading day instead of gating on a tight clock window.
+# --------------------------------------------------------------------------- #
+def _et(y: int, m: int, d: int, hh: int, mm: int) -> dt.datetime:
+    return dt.datetime(y, m, d, hh, mm, tzinfo=timeguard.ET)
+
+
+def test_trading_day_for_run_keeps_late_evening_in_its_own_session():
+    # Wed 2026-11-18, 19:49 ET: the exact delay that used to be a silent no-op.
+    assert timeguard.trading_day_for_run(_et(2026, 11, 18, 19, 49)) == D(2026, 11, 18)
+    assert timeguard.trading_day_for_run(_et(2026, 11, 17, 22, 31)) == D(2026, 11, 17)
+
+
+def test_trading_day_for_run_rolls_weekend_and_holiday_back():
+    # A delayed Friday job landing after midnight Saturday ET still belongs to Friday.
+    assert timeguard.trading_day_for_run(_et(2026, 11, 21, 0, 30)) == D(2026, 11, 20)
+    # Thanksgiving Thursday 2026-11-26 is closed -> Wednesday the 25th.
+    assert timeguard.trading_day_for_run(_et(2026, 11, 26, 20, 0)) == D(2026, 11, 25)
+
+
+def test_guard_accepts_multi_hour_schedule_delay(monkeypatch):
+    monkeypatch.delenv("STOCKLAB_SKIP_GUARD", raising=False)
+    monkeypatch.setattr(timeguard, "now_et", lambda: _et(2026, 11, 18, 19, 49))
+    ok, reason = timeguard.guard("preclose")
+    assert ok and "2026-11-18" in reason
+    # The old +/-30 minute window would have refused this run.
+    assert not timeguard.in_window("15:00", 30, now=_et(2026, 11, 18, 19, 49))
+
+    monkeypatch.setattr(timeguard, "now_et", lambda: _et(2026, 11, 17, 22, 31))
+    ok, reason = timeguard.guard("postclose")
+    assert ok and "2026-11-17" in reason
+
+
+def test_guard_still_refuses_premarket_arrival(monkeypatch):
+    monkeypatch.delenv("STOCKLAB_SKIP_GUARD", raising=False)
+    monkeypatch.setattr(timeguard, "now_et", lambda: _et(2026, 11, 18, 8, 0))
+    ok, reason = timeguard.guard("preclose")
+    assert not ok and "too early" in reason
+
+
+def test_guard_filters_the_off_season_dst_cron_when_github_is_on_time(monkeypatch):
+    monkeypatch.delenv("STOCKLAB_SKIP_GUARD", raising=False)
+    # EST: the EDT cron (19:07 UTC) lands 14:07 ET, too early for preclose.
+    monkeypatch.setattr(timeguard, "now_et", lambda: _et(2026, 11, 18, 14, 7))
+    ok, reason = timeguard.guard("preclose")
+    assert not ok and "too early" in reason
+    # The EST cron (20:17 UTC) lands 15:17 ET and is allowed.
+    monkeypatch.setattr(timeguard, "now_et", lambda: _et(2026, 11, 18, 15, 17))
+    assert timeguard.guard("preclose")[0]
+    # postclose: 16:27 ET (EDT cron in EST) is too early, 17:37 ET is fine.
+    monkeypatch.setattr(timeguard, "now_et", lambda: _et(2026, 11, 18, 16, 27))
+    assert not timeguard.guard("postclose")[0]
+    monkeypatch.setattr(timeguard, "now_et", lambda: _et(2026, 11, 18, 17, 37))
+    assert timeguard.guard("postclose")[0]
+
+
+def test_guard_does_not_mistake_a_post_midnight_catchup_for_an_early_run(monkeypatch):
+    monkeypatch.delenv("STOCKLAB_SKIP_GUARD", raising=False)
+    # Sat 00:30 ET belongs to Friday's session; the anchor is Friday, so this
+    # must not be rejected as "too early".
+    monkeypatch.setattr(timeguard, "now_et", lambda: _et(2026, 11, 21, 0, 30))
+    ok, reason = timeguard.guard("postclose")
+    assert ok and "2026-11-20" in reason
+
+
+def test_guard_bypass_is_explicit(monkeypatch):
+    monkeypatch.setenv("STOCKLAB_SKIP_GUARD", "1")
+    assert timeguard.bypassed()
+    ok, reason = timeguard.guard("postclose")
+    assert ok and "bypassed" in reason
+
+
+def test_today_et_uses_the_delay_tolerant_calendar(monkeypatch):
+    from stocklab import signals
+
+    monkeypatch.setattr(timeguard, "now_et", lambda: _et(2026, 11, 18, 19, 49))
+    assert signals._today_et() == D(2026, 11, 18)
+
+
+# --------------------------------------------------------------------------- #
+# (trading day, session) run markers de-duplicate the two DST crons
+# --------------------------------------------------------------------------- #
+def _isolate_signal_dirs(tmp_path, monkeypatch):
+    from stocklab import evolution, paths
+
+    sig = tmp_path / "signals"
+    monkeypatch.setattr(paths, "SIGNAL_DIR", sig)
+    monkeypatch.setattr(paths, "RUN_DIR", sig / "_runs")
+    monkeypatch.setattr(evolution, "SIGNAL_DIR", sig)
+    return sig
+
+
+def test_run_marker_is_per_day_and_per_session(tmp_path, monkeypatch):
+    from stocklab import evolution, store
+
+    _isolate_signal_dirs(tmp_path, monkeypatch)
+    assert not store.has_session_run("2026-11-18", "preclose")
+    store.mark_session_run(
+        "2026-11-18", "preclose",
+        {"tracked": 30, "new_signals": 1, "slack": {"ok": True}},
+    )
+    assert store.has_session_run("2026-11-18", "preclose")
+    assert not store.has_session_run("2026-11-18", "postclose")
+    assert not store.has_session_run("2026-11-19", "preclose")
+    # Markers live in a subdirectory and carry no `alerts`: the audit scan of
+    # SIGNAL_DIR/*.json must not see them as published signal payloads.
+    assert evolution._load_signal_logs() == []
+
+
+def test_cli_skips_the_second_cron_but_manual_dispatch_forces_a_rerun(tmp_path, monkeypatch):
+    import argparse
+
+    from stocklab import cli, signals, store, timeguard
+
+    _isolate_signal_dirs(tmp_path, monkeypatch)
+    monkeypatch.setattr(timeguard, "now_et", lambda: _et(2026, 11, 18, 19, 49))
+    monkeypatch.delenv("STOCKLAB_SKIP_GUARD", raising=False)
+    calls: list[tuple] = []
+
+    def fake_run(*args, **kwargs):
+        calls.append((args, kwargs))
+        return {"tracked": 30, "new_signals": 1, "alerts": [], "slack": {"ok": True}}
+
+    monkeypatch.setattr(signals, "run", fake_run)
+    args = argparse.Namespace(session="preclose", guard=True, dry_run=False, no_refresh=True)
+
+    first = cli.cmd_signal(args)
+    assert len(calls) == 1 and calls[0][1]["day"] == D(2026, 11, 18)
+    assert first["tracked"] == 30
+    assert store.has_session_run("2026-11-18", "preclose")
+
+    second = cli.cmd_signal(args)
+    assert second.get("skipped") and "already ran" in second["reason"]
+    assert len(calls) == 1  # no second Slack DM
+
+    monkeypatch.setenv("STOCKLAB_SKIP_GUARD", "1")
+    third = cli.cmd_signal(args)
+    assert len(calls) == 2 and not third.get("skipped")

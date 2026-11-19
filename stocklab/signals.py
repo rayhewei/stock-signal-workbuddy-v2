@@ -21,14 +21,17 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from . import indicators, sources, store, strategies
+from . import indicators, sources, store, strategies, timeguard
 from .research import load_settings
-
-ET = dt.timezone(dt.timedelta(hours=-5))
 
 
 def _today_et() -> dt.date:
-    return dt.datetime.now(dt.timezone.utc).astimezone(ET).date()
+    """Attribute this run to its trading session (DST-aware, delay-tolerant).
+
+    ``timeguard`` is the single source of truth for the exchange calendar; the
+    old fixed UTC-5 offset drifted by an hour every summer.
+    """
+    return timeguard.trading_day_for_run()
 
 
 def _live_price(quote: dict[str, Any] | None, prefer_extended: bool) -> dict[str, Any]:
@@ -303,7 +306,13 @@ def _fetch_quote_safe(sym: str) -> tuple[str, dict[str, Any] | None, str]:
         return sym, None, f"{type(exc).__name__}"
 
 
-def run(session: str, settings: dict[str, Any] | None = None, refresh: bool = True, dry_run: bool = False) -> dict[str, Any]:
+def run(
+    session: str,
+    settings: dict[str, Any] | None = None,
+    refresh: bool = True,
+    dry_run: bool = False,
+    day: dt.date | None = None,
+) -> dict[str, Any]:
     from concurrent.futures import ThreadPoolExecutor
 
     settings = settings or load_settings()
@@ -311,7 +320,9 @@ def run(session: str, settings: dict[str, Any] | None = None, refresh: bool = Tr
     alerts: list[dict[str, Any]] = []
     registry = store.read_registry()
     entries = {k: v for k, v in (registry.get("symbols") or {}).items() if v.get("status") in {"active", "watch"}}
-    today = _today_et()
+    # CLI passes the guard-attributed day so the payload and the run marker can
+    # never disagree about which session this run belongs to.
+    today = day or _today_et()
 
     if not entries:
         store.log_line("signal: registry has no active/watch symbols - run `research` first")
@@ -368,9 +379,14 @@ def run(session: str, settings: dict[str, Any] | None = None, refresh: bool = Tr
     except Exception as exc:  # noqa: BLE001
         shadow_stats = {"error": f"{type(exc).__name__}: {exc}"}
 
+    clock = timeguard.now_et()
     payload = {
         "session": session,
         "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        # Record the real clock too: schedule delays of several hours are normal
+        # on GitHub, and the audit trail should show when a run actually landed.
+        "clock_et": clock.isoformat(timespec="seconds"),
+        "schedule_lag_days": (clock.date() - today).days,
         "trading_day_et": today.isoformat(),
         "new_signals": len(new_alerts),
         "tracked": len(alerts),

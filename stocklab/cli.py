@@ -127,14 +127,38 @@ def cmd_research(args: argparse.Namespace) -> dict[str, Any]:
 
 def cmd_signal(args: argparse.Namespace) -> dict[str, Any]:
     settings = research.load_settings()
-    if getattr(args, "guard", False):
+    guarded = getattr(args, "guard", False)
+    day = None
+    if guarded:
         from . import timeguard
 
-        ok, reason = timeguard.guard(args.session)
+        now = timeguard.now_et()
+        ok, reason = timeguard.guard(args.session, now=now)
         store.log_line(f"guard[{args.session}]: {reason}")
         if not ok:
             return {"skipped": True, "reason": reason, "session": args.session}
-    return signals.run(args.session, settings, refresh=not args.no_refresh, dry_run=args.dry_run)
+        day = timeguard.trading_day_for_run(now)
+        # Both DST cron entries fire every day and the clock guard no longer
+        # filters one out, so the marker is what prevents a duplicate DM.
+        # Manual dispatch bypasses this check (and rewrites the marker below).
+        if not timeguard.bypassed() and store.has_session_run(day.isoformat(), args.session):
+            reason = f"already ran {args.session} for trading day {day}"
+            store.log_line(f"guard[{args.session}]: {reason}")
+            return {
+                "skipped": True,
+                "reason": reason,
+                "session": args.session,
+                "trading_day_et": day.isoformat(),
+            }
+    result = signals.run(
+        args.session, settings,
+        refresh=not args.no_refresh, dry_run=args.dry_run, day=day,
+    )
+    if guarded and not args.dry_run and not result.get("reason"):
+        # `reason` is only set on the empty-registry early return; do not mark a
+        # run that never produced signals, so it can be retried.
+        store.mark_session_run(day.isoformat(), args.session, result)
+    return result
 
 
 def cmd_evolve(args: argparse.Namespace) -> dict[str, Any]:
@@ -261,7 +285,7 @@ def main(argv: list[str] | None = None) -> int:
     ps.add_argument("--session", choices=["preclose", "postclose"], required=True)
     ps.add_argument("--dry-run", action="store_true")
     ps.add_argument("--no-refresh", action="store_true")
-    ps.add_argument("--guard", action="store_true", help="exit unless the exchange clock is at the target time")
+    ps.add_argument("--guard", action="store_true", help="attribute the run to a trading day and skip duplicate (day, session) runs")
     ps.set_defaults(func=cmd_signal)
 
     pe = sub.add_parser("evolve", help="audit live performance and scout new symbols")
