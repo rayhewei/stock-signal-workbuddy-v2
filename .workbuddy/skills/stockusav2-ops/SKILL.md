@@ -1,0 +1,70 @@
+---
+name: stockusav2-ops
+description: 运维、排查、修改与发布 StockUsaV2 美股信号系统（工作区 D:/Software/WorkBuddy/StockUsaV2，GitHub 仓库 rayhewei/stock-signal-workbuddy-v2）时使用。涵盖 GitHub Actions signal job 空跑诊断、guard 与幂等标记、git 传输层被代理阻断时经 REST API 推送提交、重建并发布 dashboard、测试与端到端验证、Slack DM 六要素、合格股与每日新趋势口径。当用户询问该项目的 CI 状态、信号没发到 Slack、dashboard 更新或发布、重跑批处理、类别与成功率定义，或要求把工作沉淀为长期记忆时使用。关键词：StockUsaV2、stocklab、signal job、guard、dashboard、Slack DM、gh_push、每日新趋势、合格股、earnings blackout。
+agent_created: true
+---
+
+# StockUsaV2 运维手册
+
+对 `D:/Software/WorkBuddy/StockUsaV2` 做运维、排查、改动与发布前，先按本手册确认环境与固定路径。产品语义、历史事故、API 配方分别放在 `references/`，避免每次重新推导。
+
+## 固定环境
+
+| 项 | 值 |
+| --- | --- |
+| Python（含 numpy / pandas / scipy / requests / pytest） | `/c/Users/rayhe/.workbuddy/binaries/python/envs/default/Scripts/python` |
+| GitHub PAT | 项目根 `.gh_pat.tmp`（不入库，绝不写死到文件） |
+| `gh` CLI | 未安装；查 CI 一律用 GitHub REST API |
+| git 传输层 | `github.com` 走本地代理会 CONNECT 502 / schannel 断连；`api.github.com` 正常 |
+| 推送方式 | `scripts/gh_push.py --from HEAD~1`（叠加到远端当前 HEAD、tree 校验不丢文件） |
+| 无头 Chrome | `/c/Program Files/Google/Chrome/Application/chrome.exe` |
+| 时间 / 日历 | `stocklab/timeguard.py` 是唯一来源；勿另写 NYSE 假日表 |
+
+始终用绝对路径调用上面那个 Python；系统 `python` 缺科学计算依赖，`pytest` 会直接失败。
+
+## 流程 1 — 诊断「signal job 停了 / Slack 没发」
+
+1. 运行 `<SKILL_DIR>/scripts/ci_status.py`，读 workflows 启用状态、最近 signal runs 以及 "Generate and send" 步骤耗时。**CI 全绿 ≠ 在干活**：该步骤耗时 0–2 秒即为空跑嫌疑。
+2. 空跑时追加 `--logs <RUN_ID>` 看 guard 输出，并对照 `references/incidents.md` 的「整点 cron + 硬窗口 guard」事故。
+3. 核对 `StockData/signals/` 最新档案日期与 `signals/_runs/` 的 `(交易日, session)` 标记。数据由 `daily-ingest` 更新（无 guard），所以「数据在涨、信号没有」是典型症状。
+4. 检查 secrets `SLACK_BOT_TOKEN` / `SLACK_DM_USER_ID` 是否存在；`SLACK_CHANNEL_ID` 未配置属正常（代码默认走 DM）。
+5. 需要端到端确认时，用 REST API 对 workflow id 发 `dispatches`（手动触发带 `STOCKLAB_SKIP_GUARD=1`，只验证投递链路，**不检验 guard 逻辑**），再读 job 日志里的 `session=... tracked=... new=... slack=...`。
+
+## 流程 2 — 修改后推送到 GitHub
+
+1. `git add` 明确列出改动文件，commit 信息写清「为什么」而非只写「改了什么」。
+2. 先 `git fetch origin main` 试一次；失败不要重试各种 SSL/HTTP 参数浪费时间，直接走下一步。
+3. 用 PAT + REST API 读远端 main 的 sha 和最新 commit message，确认远端 bot 提交（`data: daily ingest ...`）没碰本次改动的文件。
+4. 执行 `scripts/gh_push.py --from HEAD~1`，确认输出里 tree 文件数校验通过。
+5. 回读远端 `contents/<file>?ref=main` 验证关键改动（cron、代码标记）确实生效。
+
+## 流程 3 — 重建并发布 dashboard
+
+1. 若远端有本地缺失的信号档案，先从 `/contents/StockData/signals/YYYY-MM-DD.json?ref=main` 拉回本地，否则趋势源不完整。
+2. `python scripts/build_dashboard.py` → 产出 `dashboard.html`、`dashboard_snapshot.json`、`dashboard_trends.js/.json` 及 `dashboard_site/` 镜像。
+3. 提交上述全部产物；CI 里 `signal-preclose` / `signal-postclose` 已在 signal 步骤后自动重建并提交，日常无需手动。
+4. **线上是静态上传快照**：用户说「发布 / 同步 / 上线」时，用「发布为应用」能力上传 `dashboard_site/` 并复用原 `applicationId`；不重新发布，线上永远读构建时的同源数据文件。页面在数据源超过 36 小时会自行提示「线上可能待重新发布」。
+
+## 流程 4 — 每次改动的验证清单
+
+- `python -m pytest tests/ -q`（当前基线 81 passed）
+- `python -m compileall -q stocklab/ scripts/`
+- 若改了生成出的 JS：抽出 `<script>` 内容存临时文件后 `node --check`
+- 若改了页面：无头 Chrome `--headless=new --dump-dom "file:///D:/Software/WorkBuddy/StockUsaV2/dashboard_site/dashboard.html"`，grep `refresh-status` 与表格行确认 JS 真的重绘；必要时 `--screenshot` 看布局
+- 如实区分「手动 dispatch 验证了什么」与「哪些只由单测覆盖」，不要把 CI 全绿说成端到端通过
+
+## 语义速查（用户反复追问的口径）
+
+- **Earnings blackout**：财报日前 1 交易日 + 当天 + 后 1 交易日；只抑制**新趋势发布**，不阻止已有趋势结束；研究层 mirror 同语义。
+- **速度类别**（配置驱动、strictest-first）：TURBO ±11% ≤5d >90%；RAPID ±15% ≤15d >90%；FAST ±15% ≤21d >80%；SLOW ±15% 22–33d >80%；其余未分类。
+- **Slack DM 六要素**（硬性）：symbol、bullish/bearish、start date、expected end date、trading days、success rate。
+- **成功率口径**：有速度类别取类别成功率，否则取 OOS precision；展示时注明来源。
+- **Dashboard 新趋势**：只收 `active` 股、最新信号档案里仍成立、14 自然日回看，按 `(symbol, stance, trend_start)` 去重；用 `<script>` 标签而非 `fetch`，保证 `file://` 也能自动刷新。
+- **guard**：不用 ±30min 硬窗口，判定「归属交易日 + session 最早时刻下界」；`(交易日, session)` marker 给双 DST cron 去重；cron 必须避开整点。
+
+## 附带资源
+
+- `references/incidents.md` — 四次真实事故的根因与修复决策（空跑、episode 计数、假日边界、推送删库）
+- `references/api-recipes.md` — GitHub REST API 配方（ workflow / runs / jobs / logs / dispatch / contents / secrets），含日志下载的鉴权坑
+- `scripts/ci_status.py` — 一键 CI 概览与日志过滤
+- 项目长期记忆：`.workbuddy/memory/MEMORY.md`；每日流水账：`.workbuddy/memory/YYYY-MM-DD.md`

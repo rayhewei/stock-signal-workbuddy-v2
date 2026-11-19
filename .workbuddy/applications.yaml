@@ -1,0 +1,3 @@
+applications:
+  - name: StockUsaV2 监控看板
+    locator: wbapp_wlfcdiOAA3BmiZfoFUsjrS

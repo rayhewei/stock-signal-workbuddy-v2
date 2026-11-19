@@ -1,0 +1,58 @@
+# 事故复盘与关键决策
+
+从 `.workbuddy/memory/2026-11-10.md` ~ `2026-11-19.md` 提炼。排查同类问题前先读这里，避免重复推导。
+
+## 1. signal job「全绿空跑」导致 6 个交易日无信号、无 Slack DM（11-12 ~ 11-18）
+
+**症状**：用户发现 `StockData/signals/*.json` 只到 11-11，但 `daily-ingest` 每天照常提交数据；怀疑 signal workflow 停了。
+
+**实测**：4 个 workflow 全是 `active`；11-12 起 21 次 schedule run **全部 success**；但 "Generate and send ..." 步骤耗时只有 0–2 秒。日志：
+
+```
+guard[preclose]: outside window 15:00 ET (now 19:49)
+guard[postclose]: outside window 17:00 ET (now 22:31)
+```
+
+**根因链**：4 个 cron 都写在整点（`0 19/20/21/22 * * 1-5`）。GitHub 官方说明整点是高负载期，schedule 会延迟；实测晚 3–6 小时，有的跨过 UTC 日界（所以周六也出现 run）。执行时 ET 已是 19:49–23:24，而 `timeguard.guard()` 用 `in_window(target, tolerance_min=30)` 硬窗口；`cmd_signal` 在 guard 失败时 `return {"skipped": True}`，**退出码 0** → step / Commit / job 全绿，既不写信号文件也不调 Slack。Slack 链路本身是好的（11-11 手动跑 `slack=True` 成功，两个 secret 都在）。
+
+**修复（方案 1，commit `a2396574`）**：
+- cron 挪离整点：`7 19` / `17 20`（preclose）、`27 21` / `37 22`（postclose）
+- guard 改为「交易归属日 + session 最早时刻下界」（preclose 14:30 / postclose 16:30 ET），去掉上界；新增 `trading_day_for_run()` 把延迟到周末/跨午夜的运行归属最近交易日，`_MAX_CATCHUP_DAYS=4` 防陈旧价格
+- `signals/_runs/` 增加 `(交易日, session)` 幂等标记，给双 DST cron 去重；放子目录是为了不被 `evolution` 的信号日志扫描误读
+- `signals.run(day=...)` 接受归属交易日；payload 增 `clock_et` / `schedule_lag_days` 供审计；顺手把原先固定 UTC-5 的日历统一到 `timeguard`（修掉夏季 1 小时漂移）
+- 手动 dispatch 设 `STOCKLAB_SKIP_GUARD=1` 强制重跑并重写标记
+
+**教训**：不要用「精确时钟窗口」去兜「不可靠的调度器」；用幂等标记决定「是否跑过」，用日历决定「算哪一天」。CI 的 `success` 不代表业务动作发生。
+
+## 2. 33 交易日标签下 episode 计数失效（11-16）
+
+标签改为 15% / 33 trading days 后，`batch.py` 合并 episode 只看间隔、不看方向；33 日窗口内 base rate ~97%，几乎所有 bar 被合并成 1 个 episode（MARA=1），高波动股被误杀，feasible 只有 140。
+
+**修复**：「间隔 > horizon **或方向翻转**」即开启新 episode。修复后 MARA 160 / WDC 48 / MU 66，feasible 140 → 489，最终 30 active。
+
+## 3. `timeguard` 两个假日边界错误（11-18）
+
+为 Slack 六要素新增 `tradingcal.shift()` 时曾自写一份假日表，后发现 `timeguard.py` 早有 `market_holidays` / `is_trading_day`，改为复用并修掉两个真实 bug：
+- 元旦逢周六时 NYSE **不在**前一个周五休市（其他周六假日才是），旧实现会把 12/31 误判为非交易日而跳过 CI
+- Juneteenth 自 2022 才成为交易所假日，旧实现对 2021 也生效
+
+**约定**：`timeguard.py` 是唯一日历来源。
+
+## 4. `gh_push.py` 删除条目崩溃 / 误删仓库文件
+
+GitHub Git Data API 的 tree 条目，删除文件必须给 `sha: None`；初版对 D 条目仍调 `read_bytes()` 导致崩溃。另有一次 `git add StockData/daily/` 误删 `LITE.csv` / `TWLO.csv`，从远端恢复。
+
+**约定**：`diff --name-status` 分类 A/M/D；推送后核对输出里的 tree 文件数；删除敏感，先确认远端 sha。
+
+## 5. 环境类坑（跨会话反复出现）
+
+- `gh` CLI 未安装 → PAT + REST API
+- `github.com` 本地代理 CONNECT 502 / schannel 断连，但 `api.github.com` 通 → `scripts/gh_push.py`
+- 下载 job 日志时 Azure SAS 重定向**必须禁用自动重定向并去掉 Authorization 头**，否则 401
+- Yahoo / Stooq 从该 IP 被 403 / JS proof-of-work 拦；Nasdaq `/quote/{sym}/info` 偶发 30s 卡顿 → 8 路并发 + 缓存
+- Slack app `stocksignalworkbuddyv` 只有 `chat:write`；DM 曾因 Messages Tab 未开启返回 `messages_tab_disabled`（需 app owner 在 api.slack.com 开启，11-11 已解决）
+- 后台启动器偶发 `Argument list too long` 导致批处理被跳过；重跑前用 `find ... -name "*.json" -delete` 清旧报告，dry-run 写出的 `quotes/*.json` 会阻塞 rebase
+
+## 6. 数据疑点（未结案）
+
+SLS 2026-11-17 单日 7.47 → 19.15（+156%），成交量 8M → 121M，OHLC 自洽，像真实消息面跳空；但 `quotes/SLS.json`（11-18 03:34 UTC 抓）仍显示 as_of 11-16 / last 7.47。该 bullish 信号由单日事件驱动，风险偏高，展示时不要当成稳定趋势。

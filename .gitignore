@@ -4,6 +4,10 @@
 *.pem
 *.key
 secrets.json
+.gh_pat.tmp
+
+# --- local skill build artifacts (regenerable via package_skill.py) ---
+.workbuddy/skills/_dist/
 
 # --- python ---
 __pycache__/
