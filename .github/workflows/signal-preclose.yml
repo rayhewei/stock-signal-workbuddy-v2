@@ -48,13 +48,21 @@ jobs:
       - name: Generate and send pre-close signals
         run: python -m stocklab.cli signal --session preclose --guard
 
+      # Same rebuild as postclose, so the trend feed also picks up a stance that
+      # flips intraday. Postclose overwrites it with the settled bar later.
+      - name: Rebuild dashboard and trend feed
+        if: always()
+        continue-on-error: true
+        run: python scripts/build_dashboard.py
+
       - name: Commit signal log
         if: always()
         run: |
           git config user.name "stocklab-bot"
           git config user.email "stocklab-bot@users.noreply.github.com"
-          # Includes signals/_runs/ markers so the later DST cron sees this run.
-          git add -A StockData config/discovery_shadow.yaml
+          # Includes signals/_runs/ markers so the later DST cron sees this run,
+          # and the regenerated dashboard + trend feed for the published page.
+          git add -A StockData config/discovery_shadow.yaml dashboard.html dashboard_snapshot.json dashboard_trends.json dashboard_trends.js dashboard_site/
           if git diff --cached --quiet; then
             echo "No signal changes."
           else

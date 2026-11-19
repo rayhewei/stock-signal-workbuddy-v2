@@ -1,21 +1,27 @@
 """Regenerate dashboard.html (+ dashboard_snapshot.json) from live repo state.
 
-Static snapshot by design: the page carries the numbers of the moment it was
-built, together with the timestamp, so it can never silently drift from the
-data. Run:
+The bulk of the page is a static snapshot: it carries the numbers of the moment
+it was built, together with the timestamp, so it can never silently drift from
+the data. The one exception is the "daily new trends" feed, which is emitted as a
+separate dashboard_trends.js/.json pair and re-read by the page on load, on a
+timer, and on the manual Refresh button. Keeping the feed in its own file means
+CI can refresh just the trends every day without re-rendering the whole report.
 
     python scripts/build_dashboard.py
 
 Reads: config/strategy_registry.json, config/settings.yaml,
 config/discovery_shadow.yaml, StockData/_reports/**, StockData/daily/*,
-StockData/calendar/earnings.json. Writes dashboard.html and
-dashboard_snapshot.json next to the repo root.
+StockData/signals/*.json, StockData/calendar/earnings.json.
+Writes dashboard.html, dashboard_snapshot.json, dashboard_trends.json and
+dashboard_trends.js next to the repo root, plus copies into dashboard_site/
+(the directory that gets published).
 """
 from __future__ import annotations
 
 import datetime as dt
 import html
 import json
+import re
 import sys
 from pathlib import Path
 
@@ -29,6 +35,14 @@ from stocklab.research import category_specs, load_settings
 
 ROOT = Path(__file__).resolve().parents[1]
 SNAPSHOT_AT = dt.datetime.now(dt.timezone.utc)
+SITE_DIR = ROOT / "dashboard_site"
+
+# A "new trend" is a directional stance whose trend_start falls inside this
+# rolling window, measured back from the newest signal artifact. Calibrated to
+# comfortably cover a full 33-trading-day labelling horizon plus slack, while
+# keeping the feed short enough to read at a glance.
+TREND_LOOKBACK_DAYS = 14
+_SIGNAL_FILE_RE = re.compile(r"^\d{4}-\d{2}-\d{2}\.json$")
 
 
 def esc(x) -> str:
@@ -43,6 +57,109 @@ def pct(x, signed: bool = False) -> str:
 
 def fmt_day(d) -> str:
     return f"{d:%m-%d}" if d else "—"
+
+
+# --------------------------------------------------------------------------- #
+# daily new-trend feed
+# --------------------------------------------------------------------------- #
+def collect_trends() -> dict:
+    """Aggregate recently started trends from the committed signal artifacts.
+
+    Every `signal` run writes StockData/signals/YYYY-MM-DD.json containing all
+    tracked alerts, each with stance / trend_start / success_rate. A trend that
+    starts on day X therefore appears in every later artifact until it ends, so
+    de-duplicating by (symbol, stance, trend_start) reconstructs the full set
+    without needing a separate trend database. `identified_on` is the first day
+    the system ever recorded it (the flip day when `is_new` was set).
+
+    Two filters keep the feed meaningful: only qualified (active) stocks, and
+    only trends still present in the newest artifact (a flipped stance is gone).
+    Gaps are tolerated - the signal workflow was silent for several days in Nov
+    2026, so trends that began during the outage are first recorded in the next
+    successful artifact rather than being lost.
+    """
+    sig_dir = ROOT / "StockData" / "signals"
+    artifacts: list[tuple[str, dict]] = []
+    for p in sorted(sig_dir.glob("*.json")):
+        if not _SIGNAL_FILE_RE.match(p.name):
+            continue
+        try:
+            obj = json.loads(p.read_text(encoding="utf-8"))
+        except (OSError, json.JSONDecodeError):
+            continue
+        artifacts.append((str(obj.get("trading_day_et") or p.stem), obj))
+    artifacts.sort(key=lambda x: x[0])
+
+    latest = artifacts[-1][0] if artifacts else None
+    # Only qualified (active) stocks may surface as a "new trend": watch-tier
+    # stances are context, never announcements, and carry an explicit
+    # "unvalidated" note in the artifact.
+    registry = store.read_registry()
+    active = {sym for sym, e in (registry.get("symbols") or {}).items() if e.get("status") == "active"}
+    merged: dict[tuple[str, str, str], dict] = {}
+    for day, obj in artifacts:
+        for a in obj.get("alerts") or []:
+            if str(a["symbol"]) not in active:
+                continue
+            if not a.get("direction") or a.get("stance") not in {"bullish", "bearish"}:
+                continue
+            start = a.get("trend_start")
+            if not start:
+                continue
+            try:
+                dt.date.fromisoformat(start)
+            except (TypeError, ValueError):
+                continue
+            key = (str(a["symbol"]), a["stance"], start)
+            rec = merged.get(key)
+            if rec is None:
+                rec = {
+                    "symbol": str(a["symbol"]),
+                    "stance": a["stance"],
+                    "trend_start": start,
+                    "identified_on": day,
+                    "flagged_new": bool(a.get("is_new")),
+                    "last_seen": day,
+                }
+                merged[key] = rec
+            else:
+                rec["last_seen"] = max(rec["last_seen"], day)
+                rec["identified_on"] = min(rec["identified_on"], day)
+                if a.get("is_new"):
+                    rec["flagged_new"] = True
+            # The newest artifact carries the current research estimates.
+            rec.update(
+                {
+                    "success_rate": a.get("success_rate"),
+                    "success_rate_source": a.get("success_rate_source"),
+                    "category": a.get("category"),
+                    "expected_days": a.get("expected_days"),
+                    "expected_end": a.get("expected_end"),
+                    "trend_days": a.get("trend_days"),
+                }
+            )
+
+    ref = dt.date.fromisoformat(latest) if latest else SNAPSHOT_AT.date()
+    cutoff = ref - dt.timedelta(days=TREND_LOOKBACK_DAYS)
+    # A trend that has already flipped to flat is gone from the newest artifact;
+    # keeping it would show a stale stance as if it were still live.
+    trends = [
+        r
+        for r in merged.values()
+        if r["last_seen"] == latest and dt.date.fromisoformat(r["trend_start"]) >= cutoff
+    ]
+    trends.sort(key=lambda r: (r["trend_start"], r["identified_on"], r["symbol"]), reverse=True)
+
+    return {
+        "generated_at": SNAPSHOT_AT.isoformat(timespec="seconds"),
+        "as_of": latest,
+        "lookback_days": TREND_LOOKBACK_DAYS,
+        "signal_files": len(artifacts),
+        "latest_run_new_count": sum(1 for r in trends if r["identified_on"] == latest),
+        "flagged_new_count": sum(1 for r in trends if r["flagged_new"]),
+        "count": len(trends),
+        "trends": trends,
+    }
 
 
 # --------------------------------------------------------------------------- #
@@ -172,6 +289,7 @@ def collect() -> dict:
             "passed_all_gates": len(discovery.get("passed_all_gates") or []) if isinstance(discovery.get("passed_all_gates"), list) else discovery.get("passed_all_gates"),
         },
         "data_last": data_last.isoformat() if data_last else None,
+        "trends_feed": collect_trends(),
     }
 
 
@@ -243,6 +361,29 @@ CSS = """
   .flow { overflow-x: auto; }
   .dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; margin-right: 6px; }
   .dot.g { background: var(--good); } .dot.y { background: var(--warn); } .dot.b { background: var(--dim); }
+  /* ---- daily new-trend feed + manual refresh ---- */
+  .headtools { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; }
+  .refreshrow { display: flex; align-items: center; gap: 8px; }
+  button.refresh { cursor: pointer; font: inherit; font-size: 12.5px; font-weight: 600;
+    color: var(--accent); background: #ffffff; border: 1px solid var(--accent);
+    border-radius: 8px; padding: 5px 13px; display: inline-flex; align-items: center; gap: 6px;
+    transition: background .15s, color .15s; }
+  button.refresh:hover:not(:disabled) { background: var(--accent); color: #ffffff; }
+  button.refresh:disabled { opacity: .55; cursor: default; }
+  .refreshicon { display: inline-block; font-size: 15px; line-height: 1; }
+  .refreshicon.spin { animation: spin .8s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  .refreshstatus { font-size: 11.5px; color: var(--muted); }
+  .refreshstatus.ok { color: var(--good); }
+  .refreshstatus.err { color: var(--bad); }
+  .livetag { font-size: 10px; font-weight: 800; letter-spacing: .6px; color: #ffffff;
+    background: var(--good); border-radius: 4px; padding: 1px 6px; vertical-align: middle; }
+  .tag.bull { background: rgba(207,34,46,.10); color: var(--up); border: 1px solid rgba(207,34,46,.45); }
+  .tag.bear { background: rgba(26,127,55,.10); color: var(--down); border: 1px solid rgba(26,127,55,.45); }
+  .newbadge { font-size: 9.5px; font-weight: 800; color: #ffffff; background: var(--bad);
+    border-radius: 4px; padding: 1px 5px; margin-left: 6px; }
+  .trendmeta { color: var(--dim); font-size: 11.5px; padding: 8px 10px 2px; }
+  td.empty { text-align: center; color: var(--dim); padding: 18px 10px; }
 """
 
 CAT_META = {
@@ -257,6 +398,167 @@ def cat_tag(name: str | None) -> str:
     cls = name if name in ("turbo", "rapid", "fast", "slow") else "none"
     label = name.upper() if name else "未分类"
     return f'<span class="tag {cls}">{esc(label)}</span>'
+
+
+# --------------------------------------------------------------------------- #
+# daily new-trend feed: server-rendered first paint + client-side refresh
+# --------------------------------------------------------------------------- #
+def trend_row_html(t: dict, as_of: str | None) -> str:
+    dir_tag = (
+        '<span class="tag bull">BULLISH 看涨</span>'
+        if t["stance"] == "bullish"
+        else '<span class="tag bear">BEARISH 看跌</span>'
+    )
+    src = t.get("success_rate_source")
+    if src and src != "oos":
+        src_txt = f"{str(src).upper()} 类别"
+    elif src == "oos":
+        src_txt = "OOS 精确度"
+    else:
+        src_txt = ""
+    rate = pct(t.get("success_rate"))
+    rate_html = f'{rate}<span class="sub" style="font-size:10.5px"> {esc(src_txt)}</span>' if src_txt else rate
+    new = '<span class="newbadge">NEW</span>' if t.get("identified_on") and t["identified_on"] == as_of else ""
+    exp = t.get("expected_end")
+    exp_html = ""
+    if exp:
+        late = bool(as_of) and exp < as_of
+        exp_html = (
+            f' <span class="mono" style="font-size:11px;color:var(--dim)">预估结束 {esc(exp)}</span>'
+            + (' <span style="font-size:10.5px;color:var(--warn)">已超预估</span>' if late else "")
+        )
+    return (
+        f'<tr><td class="mono"><b>{esc(t["symbol"])}</b>{new}</td>'
+        f"<td>{dir_tag}</td>"
+        f'<td class="mono">{esc(t["trend_start"])}{exp_html}</td>'
+        f"<td><b>{rate_html}</b></td>"
+        f'<td class="mono">{esc(t.get("identified_on"))}</td>'
+        f"<td>{cat_tag(t.get('category'))}</td></tr>"
+    )
+
+
+def trends_meta(feed: dict) -> str:
+    return (
+        f'信号截至 {esc(feed["as_of"] or "n/a")} · 共 {feed["count"]} 个趋势 · '
+        f'本轮新增 {feed["latest_run_new_count"]} 个 · 数据源生成于 '
+        f'{esc(feed["generated_at"][:16].replace("T", " "))} UTC · 扫描 {feed["signal_files"]} 个信号档案'
+    )
+
+
+# A classic script-tag feed rather than fetch(): it works when the page is opened
+# straight from disk (file://), where fetch() of a sibling JSON is blocked by
+# CORS. Every refresh injects a fresh <script> with a cache-busting query.
+TRENDS_JS = r"""
+(function () {
+  var AUTO_MS = 5 * 60 * 1000;
+  var busy = false;
+  function esc(s) {
+    return String(s == null ? '' : s)
+      .replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;')
+      .replace(/"/g, '&quot;').replace(/'/g, '&#39;');
+  }
+  function setStatus(msg, kind) {
+    var el = document.getElementById('refresh-status');
+    if (el) { el.textContent = msg; el.className = 'refresh-status' + (kind ? ' ' + kind : ''); }
+  }
+  function spin(on) {
+    var i = document.getElementById('refresh-icon');
+    if (i) { if (on) i.classList.add('spin'); else i.classList.remove('spin'); }
+    var b = document.getElementById('refresh-btn');
+    if (b) b.disabled = on;
+  }
+  function rateCell(t) {
+    if (t.success_rate == null) return '—';
+    var src = t.success_rate_source;
+    var lab = (!src || src === 'oos') ? 'OOS 精确度' : esc(String(src).toUpperCase()) + ' 类别';
+    return (t.success_rate * 100).toFixed(1) + '% <span class="sub" style="font-size:10.5px">' + lab + '</span>';
+  }
+  function catCell(t) {
+    if (!t.category) return '<span class="tag none">未分类</span>';
+    var c = String(t.category);
+    var cls = ['turbo', 'rapid', 'fast', 'slow'].indexOf(c) >= 0 ? c : 'none';
+    return '<span class="tag ' + cls + '">' + esc(c.toUpperCase()) + '</span>';
+  }
+  function row(t, asOf) {
+    var dirTag = t.stance === 'bullish'
+      ? '<span class="tag bull">BULLISH 看涨</span>'
+      : '<span class="tag bear">BEARISH 看跌</span>';
+    var nw = (t.identified_on && t.identified_on === asOf) ? '<span class="newbadge">NEW</span>' : '';
+    var exp = t.expected_end
+      ? ' <span class="mono" style="font-size:11px;color:var(--dim)">预估结束 ' + esc(t.expected_end) + '</span>'
+        + ((asOf && t.expected_end < asOf) ? ' <span style="font-size:10.5px;color:var(--warn)">已超预估</span>' : '')
+      : '';
+    return '<tr><td class="mono"><b>' + esc(t.symbol) + '</b>' + nw + '</td>'
+      + '<td>' + dirTag + '</td>'
+      + '<td class="mono">' + esc(t.trend_start) + exp + '</td>'
+      + '<td><b>' + rateCell(t) + '</b></td>'
+      + '<td class="mono">' + esc(t.identified_on) + '</td>'
+      + '<td>' + catCell(t) + '</td></tr>';
+  }
+  function apply(d) {
+    if (!d || !Array.isArray(d.trends)) throw new Error('bad payload');
+    var body = document.getElementById('trends-body');
+    if (body) body.innerHTML = d.trends.length
+      ? d.trends.map(function (t) { return row(t, d.as_of); }).join('')
+      : '<tr><td colspan="6" class="empty">最近 ' + d.lookback_days + ' 天没有新识别的趋势</td></tr>';
+    var meta = document.getElementById('trends-meta');
+    if (meta) meta.textContent = '信号截至 ' + (d.as_of || 'n/a')
+      + ' · 共 ' + d.count + ' 个趋势 · 本轮新增 ' + d.latest_run_new_count
+      + ' 个 · 数据源生成于 ' + String(d.generated_at || '').slice(0, 16).replace('T', ' ')
+      + ' UTC · 扫描 ' + d.signal_files + ' 个信号档案';
+    var pill = document.getElementById('trend-pill');
+    if (pill) pill.textContent = d.count;
+  }
+  function load(manual) {
+    if (busy) return;
+    busy = true; spin(true); setStatus(manual ? '正在刷新…' : '正在加载最新趋势…', '');
+    var s = document.createElement('script');
+    function done(ok, msg) {
+      try { s.remove(); } catch (e) {}
+      busy = false; spin(false); setStatus(msg, ok ? 'ok' : 'err');
+    }
+    s.onload = function () {
+      try {
+        apply(window.__STOCKLAB_TRENDS__);
+        done(true, '已更新 · ' + new Date().toLocaleTimeString('zh-CN', { hour12: false }));
+      } catch (e) { done(false, '数据解析失败 · 显示构建时快照'); }
+    };
+    s.onerror = function () {
+      done(false, (manual ? '刷新失败' : '自动刷新不可用') + ' · 显示构建时快照');
+    };
+    s.src = 'dashboard_trends.js?_=' + Date.now();
+    document.head.appendChild(s);
+  }
+  window.refreshTrends = load;
+  window.addEventListener('DOMContentLoaded', function () {
+    load(false);
+    setInterval(function () { if (!document.hidden) load(false); }, AUTO_MS);
+  });
+  document.addEventListener('visibilitychange', function () { if (!document.hidden) load(false); });
+})();
+"""
+
+
+def render_trends_section(D: dict) -> str:
+    feed = D["trends_feed"]
+    rows = "".join(trend_row_html(t, feed["as_of"]) for t in feed["trends"])
+    if not rows:
+        rows = f'<tr><td colspan="6" class="empty">最近 {feed["lookback_days"]} 天没有新识别的趋势</td></tr>'
+    return f"""
+<section>
+  <h2>每日新趋势 <span class="livetag">LIVE</span><span class="n">股票代码 · 方向 · 趋势起始日 · 成功率 · 加载/定时/手动自动更新</span></h2>
+  <div class="card" style="padding:6px 10px 10px">
+  <table>
+    <tr><th>Symbol</th><th>方向</th><th>趋势起始日</th><th>成功率</th><th>识别日</th><th>速度类别</th></tr>
+    <tbody id="trends-body">{rows}</tbody>
+  </table>
+  <div class="trendmeta" id="trends-meta">{trends_meta(feed)}</div>
+  </div>
+  <div class="note">「新趋势」= 合格股（active）在信号档案 <span class="mono">StockData/signals/*.json</span> 中最近 {feed['lookback_days']} 个自然日内起始、且在最新一轮信号里仍然成立的 bullish / bearish 立场，按（股票、方向、起始日）去重，按起始日倒序。
+  已翻转为 flat 或降为 watch 的立场不会显示。<b>识别日</b>是系统首次记录该趋势的交易日；<b>成功率</b>在该股已归入速度类别时取类别成功率，否则取 OOS 精确度（表内注明口径）。
+  数据源为同目录的 <span class="mono">dashboard_trends.js</span>：页面加载时自动读取一次，之后每 5 分钟、且切回标签页时自动刷新，顶部「刷新」按钮可随时手动拉取。
+  CI 每轮 signal 运行后重建本页与数据源，因此每个交易日的新趋势会自动出现；若数据源读取失败，页面保留构建时快照并在按钮旁给出提示。</div>
+</section>"""
 
 
 def render_category_section(D: dict) -> str:
@@ -534,9 +836,11 @@ def render_status(D: dict) -> str:
 
 
 def build_html(D: dict) -> str:
+    feed = D["trends_feed"]
     pills = (
         f'<span class="pill">合格股 <b>{D["active_count"]}</b> 只</span>'
         f'<span class="pill">速度类别 <b>4</b> 类 + 未分类</span>'
+        f'<span class="pill">近{feed["lookback_days"]}日新趋势 <b id="trend-pill">{feed["count"]}</b> 个</span>'
         f'<span class="pill">Shadow <b>{len(D["shadow"])}</b> 条</span>'
         f'<span class="pill">财报镜像 <b>ON</b></span>'
         f'<span class="pill">K线数据 <b>至 {D["data_last"] or "n/a"}</b></span>'
@@ -547,7 +851,8 @@ def build_html(D: dict) -> str:
         f"Wilson 95% 下界≥{pct(g.get('min_wilson_lower_bound'))} · lift≥{g.get('min_lift_vs_base_rate', 1.35)} · "
         f"fold 一致性≥0.40，且 BH-FDR q=0.10 显著 · 财报 bar 从统计与告警中剔除（镜像口径）。"
         f"目标：识别 ±{D['labeling']['move_threshold']*100:.0f}% / {D['labeling']['horizon_days']} 交易日级别行情；"
-        f"类别与精确度均为 OOS 估计而非保证。静态快照页面 —— 数据截至 {SNAPSHOT_AT:%Y-%m-%d %H:%M} UTC。"
+        f"类别与精确度均为 OOS 估计而非保证。研究层为静态快照 —— 数据截至 {SNAPSHOT_AT:%Y-%m-%d %H:%M} UTC；"
+        f"「每日新趋势」区块由 CI 每轮 signal 后重建，并在页面加载 / 定时 / 点击顶部刷新时重新读取数据源。"
     )
     return f"""<!DOCTYPE html>
 <html lang="zh-CN">
@@ -565,9 +870,19 @@ def build_html(D: dict) -> str:
     <h1>StockUsaV2 · 多 Agent 美股监控系统</h1>
     <div class="sub">rayhewei/stock-signal-workbuddy-v2 · 静态快照生成于 {SNAPSHOT_AT:%Y-%m-%d %H:%M} UTC（python scripts/build_dashboard.py）</div>
   </div>
-  <div class="pills">{pills}</div>
+  <div class="headtools">
+    <div class="refreshrow">
+      <button class="refresh" id="refresh-btn" type="button" onclick="refreshTrends(true)"
+              title="重新读取 dashboard_trends.js，更新下方新趋势表">
+        <span class="refreshicon" id="refresh-icon">&#8635;</span> 刷新
+      </button>
+      <span class="refreshstatus" id="refresh-status">准备加载…</span>
+    </div>
+    <div class="pills">{pills}</div>
+  </div>
 </header>
 
+{render_trends_section(D)}
 {render_category_section(D)}
 {render_active_table(D)}
 {render_funnel(D)}
@@ -581,6 +896,7 @@ def build_html(D: dict) -> str:
 </footer>
 
 </div>
+<script>{TRENDS_JS}</script>
 </body>
 </html>
 """
@@ -588,11 +904,30 @@ def build_html(D: dict) -> str:
 
 def main() -> None:
     D = collect()
+    feed = D["trends_feed"]
+    feed_json = json.dumps(feed, indent=1, ensure_ascii=False, default=str)
+    feed_js = "window.__STOCKLAB_TRENDS__ = " + feed_json + ";\n"
+
     (ROOT / "dashboard_snapshot.json").write_text(
         json.dumps(D, indent=1, default=str, ensure_ascii=False), encoding="utf-8"
     )
-    (ROOT / "dashboard.html").write_text(build_html(D), encoding="utf-8", newline="\n")
-    print(f"dashboard.html written: {D['active_count']} active, buckets={ {k if k else 'unclassified': len(v) for k, v in D['buckets'].items()} }")
+    html_text = build_html(D)
+    (ROOT / "dashboard.html").write_text(html_text, encoding="utf-8", newline="\n")
+    (ROOT / "dashboard_trends.json").write_text(feed_json, encoding="utf-8", newline="\n")
+    (ROOT / "dashboard_trends.js").write_text(feed_js, encoding="utf-8", newline="\n")
+
+    # dashboard_site/ is the directory published to the share link. Keep its
+    # copy byte-identical so a re-publish ships the same page and the same feed.
+    SITE_DIR.mkdir(parents=True, exist_ok=True)
+    (SITE_DIR / "dashboard.html").write_text(html_text, encoding="utf-8", newline="\n")
+    (SITE_DIR / "dashboard_trends.json").write_text(feed_json, encoding="utf-8", newline="\n")
+    (SITE_DIR / "dashboard_trends.js").write_text(feed_js, encoding="utf-8", newline="\n")
+
+    print(
+        f"dashboard.html written: {D['active_count']} active, "
+        f"buckets={ {k if k else 'unclassified': len(v) for k, v in D['buckets'].items()} }, "
+        f"trends={feed['count']} (new in latest run {feed['latest_run_new_count']}, as of {feed['as_of']})"
+    )
 
 
 if __name__ == "__main__":

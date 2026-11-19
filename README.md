@@ -36,6 +36,8 @@ example of a rule that scores **80% in-sample and 28.6% out-of-sample**.
   with purged embargo, pooled out-of-sample scoring.
 * **Signal engine** — stance transitions only, so a trend is announced once.
 * **Slack notifications** — 15:00 ET and 17:00 ET, DST-correct, holiday-aware.
+* **Dashboard** — `dashboard.html` rebuilt by CI after every signal run, with a
+  self-refreshing "daily new trends" table (`dashboard_trends.js`).
 * **GitHub Actions** — daily ingest, two daily signal runs, weekly evolution.
 * **Self-evolution** — audits published signals against outcomes, demotes decaying
   rules, scouts new symbols with the same gates.
@@ -70,6 +72,33 @@ its trading day, and a `(trading day, session)` marker under
 `StockData/signals/_runs/` stops the second cron from sending a duplicate DM.
 Times above are planned ET times; `clock_et` in each signal payload records the
 actual arrival. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+
+## Dashboard
+
+`python scripts/build_dashboard.py` regenerates `dashboard.html`,
+`dashboard_snapshot.json` and the trend feed (`dashboard_trends.js` /
+`dashboard_trends.json`), and mirrors them into `dashboard_site/` — the directory
+that gets published. Both signal workflows run it after the signal step and commit
+the result, so the page tracks the pipeline without a manual rebuild.
+
+The **每日新趋势** table answers "what started, when, and how reliable is it":
+
+| Column | Source |
+|---|---|
+| Symbol | `alerts[].symbol` |
+| Direction | `alerts[].stance` (`bullish` / `bearish`) |
+| Trend start date | `alerts[].trend_start` (first bar of the contiguous run) |
+| Success rate | category hit rate when the stock earned a speed category, otherwise OOS precision — the cell names which |
+| Identified on | first trading day an artifact recorded the trend |
+| Speed category | `turbo` / `rapid` / `fast` / `slow`, or 未分类 |
+
+Rows are qualified (`active`) stocks only, de-duplicated by
+`(symbol, stance, trend_start)`, limited to trends that started inside the rolling
+14-day lookback, and dropped once the stance flips to flat. The page reads the feed
+on load, every 5 minutes, on tab focus, and via the **刷新** button in the header;
+if the feed cannot be read it falls back to the build-time snapshot and says so.
+`dashboard_trends.js` is a script tag rather than a `fetch` so the page still
+auto-updates when opened straight from disk.
 
 ## Configuration
 

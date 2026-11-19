@@ -42,13 +42,22 @@ jobs:
       - name: Generate and send post-close signals
         run: python -m stocklab.cli signal --session postclose --guard
 
+      # Rebuilds dashboard.html plus the daily-new-trend feed read by its
+      # Refresh button. Tolerated to fail: the Slack DM matters more than the
+      # page, and the next run will simply try again.
+      - name: Rebuild dashboard and trend feed
+        if: always()
+        continue-on-error: true
+        run: python scripts/build_dashboard.py
+
       - name: Commit signal log
         if: always()
         run: |
           git config user.name "stocklab-bot"
           git config user.email "stocklab-bot@users.noreply.github.com"
-          # Includes signals/_runs/ markers so the later DST cron sees this run.
-          git add -A StockData config/discovery_shadow.yaml
+          # Includes signals/_runs/ markers so the later DST cron sees this run,
+          # and the regenerated dashboard + trend feed for the published page.
+          git add -A StockData config/discovery_shadow.yaml dashboard.html dashboard_snapshot.json dashboard_trends.json dashboard_trends.js dashboard_site/
           if git diff --cached --quiet; then
             echo "No signal changes."
           else
