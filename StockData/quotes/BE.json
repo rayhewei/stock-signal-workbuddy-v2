@@ -2,15 +2,15 @@
   "symbol": "BE",
   "market_status": "Closed",
   "regular": {
-    "last": 177.34,
-    "net_change": -14.65,
-    "change_pct": -0.07629999999999999,
-    "volume": 12859672.0,
-    "as_of": "Nov 16, 2026",
+    "last": 173.46,
+    "net_change": -3.82,
+    "change_pct": -0.0215,
+    "volume": 15119485.0,
+    "as_of": "Nov 17, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 191.99,
-  "fetched_at_utc": "2026-11-18T03:32:37.538655+00:00",
+  "previous_close": 177.28,
+  "fetched_at_utc": "2026-11-19T03:05:47.119823+00:00",
   "source": "nasdaq_info"
 }

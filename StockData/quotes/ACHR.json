@@ -2,15 +2,15 @@
   "symbol": "ACHR",
   "market_status": "Closed",
   "regular": {
-    "last": 3.735,
-    "net_change": -0.295,
-    "change_pct": -0.0732,
-    "volume": 34367564.0,
-    "as_of": "Nov 16, 2026",
+    "last": 3.52,
+    "net_change": -0.22,
+    "change_pct": -0.0588,
+    "volume": 36732665.0,
+    "as_of": "Nov 17, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 4.03,
-  "fetched_at_utc": "2026-11-18T03:32:11.559143+00:00",
+  "previous_close": 3.74,
+  "fetched_at_utc": "2026-11-19T03:05:25.186398+00:00",
   "source": "nasdaq_info"
 }

@@ -2,15 +2,15 @@
   "symbol": "RIOT",
   "market_status": "Closed",
   "regular": {
-    "last": 17.06,
-    "net_change": -0.46,
-    "change_pct": -0.0263,
-    "volume": 15426796.0,
-    "as_of": "Nov 16, 2026",
+    "last": 17.05,
+    "net_change": -0.01,
+    "change_pct": -0.0006,
+    "volume": 17977843.0,
+    "as_of": "Nov 17, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 17.52,
-  "fetched_at_utc": "2026-11-18T03:34:02.001355+00:00",
+  "previous_close": 17.060000000000002,
+  "fetched_at_utc": "2026-11-19T03:07:06.483052+00:00",
   "source": "nasdaq_info"
 }

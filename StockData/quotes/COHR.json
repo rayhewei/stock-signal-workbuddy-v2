@@ -2,15 +2,15 @@
   "symbol": "COHR",
   "market_status": "Closed",
   "regular": {
-    "last": 203.4,
-    "net_change": -14.75,
-    "change_pct": -0.0676,
-    "volume": 7388601.0,
-    "as_of": "Nov 16, 2026",
+    "last": 210.94,
+    "net_change": 7.51,
+    "change_pct": 0.0369,
+    "volume": 10848210.0,
+    "as_of": "Nov 17, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 218.15,
-  "fetched_at_utc": "2026-11-18T03:32:47.312954+00:00",
+  "previous_close": 203.43,
+  "fetched_at_utc": "2026-11-19T03:05:54.871532+00:00",
   "source": "nasdaq_info"
 }

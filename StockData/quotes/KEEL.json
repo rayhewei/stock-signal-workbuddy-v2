@@ -2,15 +2,15 @@
   "symbol": "KEEL",
   "market_status": "Closed",
   "regular": {
-    "last": 1.74,
-    "net_change": -0.12,
-    "change_pct": -0.0645,
-    "volume": 17588531.0,
-    "as_of": "Nov 16, 2026",
+    "last": 1.77,
+    "net_change": 0.02,
+    "change_pct": 0.011399999999999999,
+    "volume": 29610100.0,
+    "as_of": "Nov 18, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 1.8599999999999999,
-  "fetched_at_utc": "2026-11-18T03:33:12.025435+00:00",
+  "previous_close": 1.75,
+  "fetched_at_utc": "2026-11-19T03:06:15.274022+00:00",
   "source": "nasdaq_info"
 }
