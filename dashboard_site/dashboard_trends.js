@@ -1,5 +1,5 @@
 window.__STOCKLAB_TRENDS__ = {
- "generated_at": "2026-11-20T01:47:21+00:00",
+ "generated_at": "2026-11-20T02:29:54+00:00",
  "as_of": "2026-11-19",
  "lookback_days": 14,
  "signal_files": 4,
@@ -19,7 +19,7 @@ window.__STOCKLAB_TRENDS__ = {
    "category": null,
    "expected_days": 10,
    "expected_end": "2026-12-02",
-   "trend_days": 2
+   "trend_days": 1
   },
   {
    "symbol": "MSTU",
@@ -33,7 +33,7 @@ window.__STOCKLAB_TRENDS__ = {
    "category": null,
    "expected_days": 4,
    "expected_end": "2026-11-20",
-   "trend_days": 3
+   "trend_days": 2
   },
   {
    "symbol": "RIOT",
@@ -47,7 +47,7 @@ window.__STOCKLAB_TRENDS__ = {
    "category": "fast",
    "expected_days": 5,
    "expected_end": "2026-11-16",
-   "trend_days": 8
+   "trend_days": 7
   },
   {
    "symbol": "U",
@@ -61,7 +61,7 @@ window.__STOCKLAB_TRENDS__ = {
    "category": null,
    "expected_days": 18,
    "expected_end": "2026-12-02",
-   "trend_days": 10
+   "trend_days": 9
   }
  ]
 };

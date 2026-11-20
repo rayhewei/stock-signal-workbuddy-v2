@@ -2,15 +2,15 @@
   "symbol": "ANET",
   "market_status": "Closed",
   "regular": {
-    "last": 189.71,
-    "net_change": -4.23,
-    "change_pct": -0.0218,
+    "last": 193.965,
+    "net_change": 7.545,
+    "change_pct": 0.0405,
     "volume": 7260802.0,
     "as_of": "Nov 18, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 193.94,
-  "fetched_at_utc": "2026-11-20T01:12:39.122181+00:00",
+  "previous_close": 186.42000000000002,
+  "fetched_at_utc": "2026-11-20T02:26:26.589225+00:00",
   "source": "nasdaq_info"
 }

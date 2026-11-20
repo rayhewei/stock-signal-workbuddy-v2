@@ -1,23 +1,16 @@
 {
   "symbol": "SOXL",
-  "market_status": "After-Hours",
+  "market_status": "Closed",
   "regular": {
-    "last": 43.1308,
-    "net_change": -2.1692,
-    "change_pct": -0.0479,
-    "volume": 329046208.877612,
-    "as_of": "Nov 19, 2026 7:49 PM ET",
-    "real_time": true
-  },
-  "extended": {
     "last": 45.3,
     "net_change": -3.96,
     "change_pct": -0.08039999999999999,
-    "volume": NaN,
-    "as_of": "Closed at Nov 19, 2026 4:00 PM ET",
-    "real_time": false
+    "volume": 330046318.273088,
+    "as_of": "Nov 19, 2026",
+    "real_time": true
   },
-  "previous_close": 45.3,
-  "fetched_at_utc": "2026-11-20T01:12:39.501462+00:00",
+  "extended": null,
+  "previous_close": 49.26,
+  "fetched_at_utc": "2026-11-20T02:26:32.208372+00:00",
   "source": "nasdaq_info"
 }

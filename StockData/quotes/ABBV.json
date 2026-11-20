@@ -2,15 +2,15 @@
   "symbol": "ABBV",
   "market_status": "Closed",
   "regular": {
-    "last": 283.51,
-    "net_change": -2.5,
-    "change_pct": -0.0087,
+    "last": 285.99,
+    "net_change": -6.83,
+    "change_pct": -0.0233,
     "volume": 4842258.0,
     "as_of": "Nov 18, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 286.01,
-  "fetched_at_utc": "2026-11-20T01:12:36.379489+00:00",
+  "previous_close": 292.82,
+  "fetched_at_utc": "2026-11-20T02:26:26.922994+00:00",
   "source": "nasdaq_info"
 }

@@ -2,15 +2,15 @@
   "symbol": "NAK",
   "market_status": "Closed",
   "regular": {
-    "last": 0.5103,
-    "net_change": -0.0597,
-    "change_pct": -0.1047,
+    "last": 0.5694,
+    "net_change": -0.0004,
+    "change_pct": -0.0007000000000000001,
     "volume": 5798161.0,
     "as_of": "Nov 18, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 0.57,
-  "fetched_at_utc": "2026-11-20T01:12:46.871469+00:00",
+  "previous_close": 0.5698,
+  "fetched_at_utc": "2026-11-20T02:26:34.915185+00:00",
   "source": "nasdaq_info"
 }

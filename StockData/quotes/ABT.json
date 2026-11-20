@@ -2,15 +2,15 @@
   "symbol": "ABT",
   "market_status": "Closed",
   "regular": {
-    "last": 103.965,
-    "net_change": -0.515,
-    "change_pct": -0.0049,
+    "last": 104.49,
+    "net_change": -0.22,
+    "change_pct": -0.0021,
     "volume": 7605008.0,
     "as_of": "Nov 18, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 104.48,
-  "fetched_at_utc": "2026-11-20T01:12:37.350300+00:00",
+  "previous_close": 104.71,
+  "fetched_at_utc": "2026-11-20T02:26:25.997509+00:00",
   "source": "nasdaq_info"
 }
