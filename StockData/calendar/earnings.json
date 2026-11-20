@@ -1,13 +1,6 @@
 {
  "days_failed": [],
  "earnings": {
-  "ABAT": [
-   {
-    "date": "2026-11-12",
-    "fiscal": "Sep/2026",
-    "time": "not-supplied"
-   }
-  ],
   "CHPT": [
    {
     "date": "2026-12-03",
@@ -42,18 +35,11 @@
     "fiscal": "Sep/2026",
     "time": "not-supplied"
    }
-  ],
-  "SLS": [
-   {
-    "date": "2026-11-12",
-    "fiscal": "Sep/2026",
-    "time": "not-supplied"
-   }
   ]
  },
  "scan_window": {
-  "from": "2026-11-12",
-  "to": "2027-01-18"
+  "from": "2026-11-13",
+  "to": "2027-01-19"
  },
- "updated_at_utc": "2026-11-19T03:10:12+00:00"
+ "updated_at_utc": "2026-11-20T03:01:26+00:00"
 }

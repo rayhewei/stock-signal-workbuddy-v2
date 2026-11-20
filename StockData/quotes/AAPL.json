@@ -2,15 +2,15 @@
   "symbol": "AAPL",
   "market_status": "Closed",
   "regular": {
-    "last": 349.21,
-    "net_change": -3.24,
-    "change_pct": -0.0092,
-    "volume": 40906860.0,
-    "as_of": "Nov 19, 2026",
+    "last": 352.45,
+    "net_change": 0.54,
+    "change_pct": 0.0015,
+    "volume": 34209928.0,
+    "as_of": "Nov 18, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 352.45,
-  "fetched_at_utc": "2026-11-20T02:26:25.154213+00:00",
+  "previous_close": 351.90999999999997,
+  "fetched_at_utc": "2026-11-20T02:56:01.308230+00:00",
   "source": "nasdaq_info"
 }

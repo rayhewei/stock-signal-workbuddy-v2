@@ -2,15 +2,15 @@
   "symbol": "VFC",
   "market_status": "Closed",
   "regular": {
-    "last": 20.955,
-    "net_change": 0.615,
-    "change_pct": 0.0302,
-    "volume": 8623913.0,
-    "as_of": "Nov 18, 2026",
+    "last": 19.935,
+    "net_change": -1.025,
+    "change_pct": -0.0489,
+    "volume": 12397806.0,
+    "as_of": "Nov 19, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 20.34,
-  "fetched_at_utc": "2026-11-20T02:26:38.699569+00:00",
+  "previous_close": 20.959999999999997,
+  "fetched_at_utc": "2026-11-20T02:59:08.603717+00:00",
   "source": "nasdaq_info"
 }
