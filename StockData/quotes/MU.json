@@ -2,15 +2,15 @@
   "symbol": "MU",
   "market_status": "Closed",
   "regular": {
-    "last": 712.42,
-    "net_change": -6.6,
-    "change_pct": -0.0092,
-    "volume": 33502563.0,
-    "as_of": "Nov 17, 2026",
+    "last": 705.27,
+    "net_change": -7.15,
+    "change_pct": -0.01,
+    "volume": 27515558.0,
+    "as_of": "Nov 18, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 719.02,
-  "fetched_at_utc": "2026-11-19T03:21:26.980884+00:00",
+  "previous_close": 712.42,
+  "fetched_at_utc": "2026-11-20T01:12:38.539061+00:00",
   "source": "nasdaq_info"
 }

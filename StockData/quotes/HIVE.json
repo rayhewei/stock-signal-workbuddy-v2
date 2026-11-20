@@ -2,15 +2,15 @@
   "symbol": "HIVE",
   "market_status": "Closed",
   "regular": {
-    "last": 1.43,
-    "net_change": -0.03,
-    "change_pct": -0.020499999999999997,
-    "volume": 9723606.0,
-    "as_of": "Nov 17, 2026",
+    "last": 1.35,
+    "net_change": -0.06,
+    "change_pct": -0.0426,
+    "volume": 6471045.0,
+    "as_of": "Nov 18, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 1.46,
-  "fetched_at_utc": "2026-11-19T03:21:31.989742+00:00",
+  "previous_close": 1.4100000000000001,
+  "fetched_at_utc": "2026-11-20T01:12:45.462172+00:00",
   "source": "nasdaq_info"
 }

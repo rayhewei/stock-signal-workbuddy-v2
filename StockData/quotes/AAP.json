@@ -2,15 +2,15 @@
   "symbol": "AAP",
   "market_status": "Closed",
   "regular": {
-    "last": 44.1,
-    "net_change": -0.62,
-    "change_pct": -0.0139,
-    "volume": 1204994.0,
-    "as_of": "Nov 17, 2026",
+    "last": 45.245,
+    "net_change": -0.975,
+    "change_pct": -0.021099999999999997,
+    "volume": 1345128.0,
+    "as_of": "Nov 18, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 44.72,
-  "fetched_at_utc": "2026-11-19T03:21:22.920216+00:00",
+  "previous_close": 46.22,
+  "fetched_at_utc": "2026-11-20T01:12:34.410962+00:00",
   "source": "nasdaq_info"
 }
