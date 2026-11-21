@@ -1,16 +1,23 @@
 {
   "symbol": "ASST",
-  "market_status": "Closed",
+  "market_status": "After-Hours",
   "regular": {
-    "last": 17.15,
-    "net_change": -0.94,
-    "change_pct": -0.052000000000000005,
-    "volume": 7026388.0,
-    "as_of": "Nov 18, 2026",
+    "last": 14.9,
+    "net_change": 0.39,
+    "change_pct": 0.0269,
+    "volume": 14115634.043157,
+    "as_of": "Nov 20, 2026 7:46 PM ET",
+    "real_time": true
+  },
+  "extended": {
+    "last": 14.51,
+    "net_change": -2.1,
+    "change_pct": -0.1264,
+    "volume": NaN,
+    "as_of": "Closed at Nov 20, 2026 4:00 PM ET",
     "real_time": false
   },
-  "extended": null,
-  "previous_close": 18.09,
-  "fetched_at_utc": "2026-11-20T02:56:45.287927+00:00",
+  "previous_close": 14.51,
+  "fetched_at_utc": "2026-11-21T00:46:08.085377+00:00",
   "source": "nasdaq_info"
 }

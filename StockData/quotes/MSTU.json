@@ -1,16 +1,23 @@
 {
   "symbol": "MSTU",
-  "market_status": "Closed",
+  "market_status": "After-Hours",
   "regular": {
-    "last": 12.31,
-    "net_change": -1.84,
-    "change_pct": -0.13,
-    "volume": 7280288.0,
-    "as_of": "Nov 18, 2026",
+    "last": 9.4,
+    "net_change": 0.41,
+    "change_pct": 0.045599999999999995,
+    "volume": 7967049.36677,
+    "as_of": "Nov 20, 2026 7:46 PM ET",
+    "real_time": true
+  },
+  "extended": {
+    "last": 8.99,
+    "net_change": -2.17,
+    "change_pct": -0.19440000000000002,
+    "volume": NaN,
+    "as_of": "Closed at Nov 20, 2026 4:00 PM ET",
     "real_time": false
   },
-  "extended": null,
-  "previous_close": 14.15,
-  "fetched_at_utc": "2026-11-20T02:57:52.453171+00:00",
+  "previous_close": 8.99,
+  "fetched_at_utc": "2026-11-21T00:46:15.160695+00:00",
   "source": "nasdaq_info"
 }

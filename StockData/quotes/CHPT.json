@@ -1,16 +1,23 @@
 {
   "symbol": "CHPT",
-  "market_status": "Closed",
+  "market_status": "After-Hours",
   "regular": {
-    "last": 9.615,
-    "net_change": -0.415,
-    "change_pct": -0.0414,
-    "volume": 577492.0,
-    "as_of": "Nov 19, 2026",
+    "last": 8.83,
+    "net_change": 0.095,
+    "change_pct": 0.0109,
+    "volume": 921385.545737,
+    "as_of": "Nov 20, 2026 7:46 PM ET",
+    "real_time": true
+  },
+  "extended": {
+    "last": 8.735,
+    "net_change": -0.895,
+    "change_pct": -0.0929,
+    "volume": NaN,
+    "as_of": "Closed at Nov 20, 2026 4:00 PM ET",
     "real_time": false
   },
-  "extended": null,
-  "previous_close": 10.03,
-  "fetched_at_utc": "2026-11-20T02:57:03.873226+00:00",
+  "previous_close": 8.735,
+  "fetched_at_utc": "2026-11-21T00:46:12.239722+00:00",
   "source": "nasdaq_info"
 }

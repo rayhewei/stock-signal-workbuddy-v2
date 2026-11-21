@@ -1,16 +1,23 @@
 {
   "symbol": "AAL",
-  "market_status": "Closed",
+  "market_status": "After-Hours",
   "regular": {
-    "last": 13.01,
-    "net_change": 0.09,
-    "change_pct": 0.006999999999999999,
-    "volume": 47981069.0,
-    "as_of": "Nov 18, 2026",
+    "last": 12.1138,
+    "net_change": 0.2138,
+    "change_pct": 0.018000000000000002,
+    "volume": 71097930.969227,
+    "as_of": "Nov 20, 2026 7:46 PM ET",
+    "real_time": true
+  },
+  "extended": {
+    "last": 11.9,
+    "net_change": -0.82,
+    "change_pct": -0.0645,
+    "volume": NaN,
+    "as_of": "Closed at Nov 20, 2026 4:00 PM ET",
     "real_time": false
   },
-  "extended": null,
-  "previous_close": 12.92,
-  "fetched_at_utc": "2026-11-20T02:55:46.270111+00:00",
+  "previous_close": 11.899999999999999,
+  "fetched_at_utc": "2026-11-21T00:46:01.101930+00:00",
   "source": "nasdaq_info"
 }

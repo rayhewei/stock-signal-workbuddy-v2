@@ -1,16 +1,23 @@
 {
   "symbol": "REPL",
-  "market_status": "Closed",
+  "market_status": "After-Hours",
   "regular": {
-    "last": 19.81,
-    "net_change": 0.12,
-    "change_pct": 0.0060999999999999995,
-    "volume": 2130116.0,
-    "as_of": "Nov 18, 2026",
+    "last": 19.0,
+    "net_change": -0.07,
+    "change_pct": -0.0037,
+    "volume": 1964424.919224,
+    "as_of": "Nov 20, 2026 7:46 PM ET",
+    "real_time": true
+  },
+  "extended": {
+    "last": 19.07,
+    "net_change": -0.16,
+    "change_pct": -0.0083,
+    "volume": NaN,
+    "as_of": "Closed at Nov 20, 2026 4:00 PM ET",
     "real_time": false
   },
-  "extended": null,
-  "previous_close": 19.689999999999998,
-  "fetched_at_utc": "2026-11-20T02:58:11.296485+00:00",
+  "previous_close": 19.07,
+  "fetched_at_utc": "2026-11-21T00:46:14.725735+00:00",
   "source": "nasdaq_info"
 }

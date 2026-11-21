@@ -1,16 +1,23 @@
 {
   "symbol": "TSLL",
-  "market_status": "Closed",
+  "market_status": "After-Hours",
   "regular": {
-    "last": 9.53,
-    "net_change": -0.47,
-    "change_pct": -0.047,
-    "volume": 38387109.0,
-    "as_of": "Nov 19, 2026",
+    "last": 8.3001,
+    "net_change": 0.2301,
+    "change_pct": 0.0285,
+    "volume": 46156223.684134,
+    "as_of": "Nov 20, 2026 7:45 PM ET",
+    "real_time": true
+  },
+  "extended": {
+    "last": 8.07,
+    "net_change": -1.46,
+    "change_pct": -0.1532,
+    "volume": NaN,
+    "as_of": "Closed at Nov 20, 2026 4:00 PM ET",
     "real_time": false
   },
-  "extended": null,
-  "previous_close": 10.0,
-  "fetched_at_utc": "2026-11-20T02:59:00.039474+00:00",
+  "previous_close": 8.07,
+  "fetched_at_utc": "2026-11-21T00:46:14.552846+00:00",
   "source": "nasdaq_info"
 }

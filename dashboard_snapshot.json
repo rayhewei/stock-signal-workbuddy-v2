@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-20T03:41+00:00",
+ "generated_at": "2026-11-21T00:46+00:00",
  "labeling": {
   "horizon_days": 33,
   "move_threshold": 0.15
@@ -1587,13 +1587,13 @@
  },
  "data_last": "2026-11-19",
  "trends_feed": {
-  "generated_at": "2026-11-20T03:41:36+00:00",
-  "as_of": "2026-11-19",
+  "generated_at": "2026-11-21T00:46:21+00:00",
+  "as_of": "2026-11-20",
   "lookback_days": 14,
-  "signal_files": 4,
+  "signal_files": 5,
   "latest_run_new_count": 0,
   "flagged_new_count": 0,
-  "count": 4,
+  "count": 3,
   "trends": [
    {
     "symbol": "SLS",
@@ -1601,13 +1601,13 @@
     "trend_start": "2026-11-17",
     "identified_on": "2026-11-18",
     "flagged_new": false,
-    "last_seen": "2026-11-19",
+    "last_seen": "2026-11-20",
     "success_rate": 0.6176470588235294,
     "success_rate_source": "oos",
     "category": null,
     "expected_days": 10,
     "expected_end": "2026-12-02",
-    "trend_days": 1
+    "trend_days": 3
    },
    {
     "symbol": "MSTU",
@@ -1615,13 +1615,13 @@
     "trend_start": "2026-11-16",
     "identified_on": "2026-11-18",
     "flagged_new": false,
-    "last_seen": "2026-11-19",
+    "last_seen": "2026-11-20",
     "success_rate": 0.7777777777777778,
     "success_rate_source": "oos",
     "category": null,
     "expected_days": 4,
     "expected_end": "2026-11-20",
-    "trend_days": 2
+    "trend_days": 4
    },
    {
     "symbol": "RIOT",
@@ -1629,26 +1629,12 @@
     "trend_start": "2026-11-09",
     "identified_on": "2026-11-18",
     "flagged_new": false,
-    "last_seen": "2026-11-19",
+    "last_seen": "2026-11-20",
     "success_rate": 0.8125,
     "success_rate_source": "fast",
     "category": "fast",
     "expected_days": 5,
     "expected_end": "2026-11-16",
-    "trend_days": 7
-   },
-   {
-    "symbol": "U",
-    "stance": "bullish",
-    "trend_start": "2026-11-05",
-    "identified_on": "2026-11-18",
-    "flagged_new": false,
-    "last_seen": "2026-11-19",
-    "success_rate": 0.7333333333333333,
-    "success_rate_source": "oos",
-    "category": null,
-    "expected_days": 18,
-    "expected_end": "2026-12-02",
     "trend_days": 9
    }
   ]
