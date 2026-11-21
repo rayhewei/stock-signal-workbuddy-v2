@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-21T02:38+00:00",
+ "generated_at": "2026-11-21T03:25+00:00",
  "labeling": {
   "horizon_days": 33,
   "move_threshold": 0.15
@@ -139,8 +139,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 39.46,
+   "last_day": "2026-11-20",
+   "last_px": 32.93000030517578,
    "next_earnings": null
   },
   {
@@ -185,8 +185,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 3.2,
+   "last_day": "2026-11-20",
+   "last_px": 2.91,
    "next_earnings": null
   },
   {
@@ -231,8 +231,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 16.61,
+   "last_day": "2026-11-20",
+   "last_px": 14.51,
    "next_earnings": null
   },
   {
@@ -277,8 +277,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 25.55,
+   "last_day": "2026-11-20",
+   "last_px": 23.27,
    "next_earnings": null
   },
   {
@@ -323,8 +323,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 34.84,
+   "last_day": "2026-11-20",
+   "last_px": 30.57,
    "next_earnings": null
   },
   {
@@ -369,8 +369,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 168.11,
+   "last_day": "2026-11-20",
+   "last_px": 142.39,
    "next_earnings": null
   },
   {
@@ -415,8 +415,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 9.63,
+   "last_day": "2026-11-20",
+   "last_px": 8.72,
    "next_earnings": "2026-12-03"
   },
   {
@@ -461,8 +461,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 214.94,
+   "last_day": "2026-11-20",
+   "last_px": 187.22,
    "next_earnings": null
   },
   {
@@ -507,8 +507,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 21.98,
+   "last_day": "2026-11-20",
+   "last_px": 19.63,
    "next_earnings": null
   },
   {
@@ -553,8 +553,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 1.36,
+   "last_day": "2026-11-20",
+   "last_px": 1.19,
    "next_earnings": null
   },
   {
@@ -599,8 +599,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 1.35,
+   "last_day": "2026-11-20",
+   "last_px": 1.155,
    "next_earnings": null
   },
   {
@@ -645,8 +645,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 55.8,
+   "last_day": "2026-11-20",
+   "last_px": 45.95,
    "next_earnings": null
   },
   {
@@ -691,8 +691,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 1.71,
+   "last_day": "2026-11-20",
+   "last_px": 1.375,
    "next_earnings": null
   },
   {
@@ -737,8 +737,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 2.84,
+   "last_day": "2026-11-20",
+   "last_px": 2.575,
    "next_earnings": null
   },
   {
@@ -783,8 +783,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 6.245,
+   "last_day": "2026-11-20",
+   "last_px": 5.085,
    "next_earnings": null
   },
   {
@@ -829,8 +829,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 11.16,
+   "last_day": "2026-11-20",
+   "last_px": 8.96,
    "next_earnings": null
   },
   {
@@ -875,8 +875,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 0.5103,
+   "last_day": "2026-11-20",
+   "last_px": 0.4152,
    "next_earnings": null
   },
   {
@@ -921,8 +921,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 1.75,
+   "last_day": "2026-11-20",
+   "last_px": 1.575,
    "next_earnings": null
   },
   {
@@ -967,8 +967,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 19.23,
+   "last_day": "2026-11-20",
+   "last_px": 19.07,
    "next_earnings": null
   },
   {
@@ -1013,8 +1013,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 8.06,
+   "last_day": "2026-11-20",
+   "last_px": 7.16,
    "next_earnings": null
   },
   {
@@ -1059,8 +1059,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 17.73,
+   "last_day": "2026-11-20",
+   "last_px": 16.23,
    "next_earnings": null
   },
   {
@@ -1105,8 +1105,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 4.93,
+   "last_day": "2026-11-20",
+   "last_px": 4.48,
    "next_earnings": null
   },
   {
@@ -1151,8 +1151,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 20.33,
+   "last_day": "2026-11-20",
+   "last_px": 18.27,
    "next_earnings": null
   },
   {
@@ -1197,8 +1197,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 14.86,
+   "last_day": "2026-11-20",
+   "last_px": 13.66,
    "next_earnings": null
   },
   {
@@ -1243,8 +1243,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 45.3,
+   "last_day": "2026-11-20",
+   "last_px": 30.88,
    "next_earnings": null
   },
   {
@@ -1289,8 +1289,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 7.79,
+   "last_day": "2026-11-20",
+   "last_px": 7.45,
    "next_earnings": null
   },
   {
@@ -1335,8 +1335,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 9.53,
+   "last_day": "2026-11-20",
+   "last_px": 8.07,
    "next_earnings": null
   },
   {
@@ -1381,8 +1381,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 46.7,
+   "last_day": "2026-11-20",
+   "last_px": 44.75,
    "next_earnings": null
   },
   {
@@ -1427,8 +1427,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 19.93,
+   "last_day": "2026-11-20",
+   "last_px": 19.3,
    "next_earnings": null
   },
   {
@@ -1473,8 +1473,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-19",
-   "last_px": 184.99,
+   "last_day": "2026-11-20",
+   "last_px": 166.24,
    "next_earnings": null
   }
  ],
@@ -1585,9 +1585,9 @@
   "fdr_significant": 49,
   "passed_all_gates": 7
  },
- "data_last": "2026-11-19",
+ "data_last": "2026-11-20",
  "trends_feed": {
-  "generated_at": "2026-11-21T02:38:23+00:00",
+  "generated_at": "2026-11-21T03:25:40+00:00",
   "as_of": "2026-11-20",
   "lookback_days": 14,
   "signal_files": 5,
