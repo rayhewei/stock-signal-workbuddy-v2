@@ -5,7 +5,7 @@
    {
     "date": "2026-12-03",
     "fiscal": "Oct/2026",
-    "time": "not-supplied"
+    "time": "after-hours"
    }
   ],
   "CIEN": [
@@ -38,8 +38,8 @@
   ]
  },
  "scan_window": {
-  "from": "2026-11-13",
-  "to": "2027-01-19"
+  "from": "2026-11-14",
+  "to": "2027-01-20"
  },
- "updated_at_utc": "2026-11-20T03:01:26+00:00"
+ "updated_at_utc": "2026-11-21T03:09:13+00:00"
 }
