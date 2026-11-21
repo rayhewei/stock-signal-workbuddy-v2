@@ -1,23 +1,16 @@
 {
   "symbol": "AAP",
-  "market_status": "After-Hours",
+  "market_status": "Closed",
   "regular": {
-    "last": 45.04,
-    "net_change": -0.025,
-    "change_pct": -0.0006,
-    "volume": 2700833.274861,
-    "as_of": "Nov 20, 2026 7:46 PM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 45.065,
-    "net_change": -0.145,
-    "change_pct": -0.0032,
-    "volume": NaN,
-    "as_of": "Closed at Nov 20, 2026 4:00 PM ET",
+    "last": 45.245,
+    "net_change": -0.975,
+    "change_pct": -0.021099999999999997,
+    "volume": 1280708.0,
+    "as_of": "Nov 19, 2026",
     "real_time": false
   },
-  "previous_close": 45.065,
-  "fetched_at_utc": "2026-11-21T00:46:01.832620+00:00",
+  "extended": null,
+  "previous_close": 46.22,
+  "fetched_at_utc": "2026-11-21T02:35:19.964641+00:00",
   "source": "nasdaq_info"
 }

@@ -1,23 +1,16 @@
 {
   "symbol": "SEDG",
-  "market_status": "After-Hours",
+  "market_status": "Closed",
   "regular": {
-    "last": 18.41,
-    "net_change": 0.14,
-    "change_pct": 0.0077,
-    "volume": 4021749.562895,
-    "as_of": "Nov 20, 2026 7:46 PM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 18.27,
-    "net_change": -2.06,
-    "change_pct": -0.1013,
-    "volume": NaN,
-    "as_of": "Closed at Nov 20, 2026 4:00 PM ET",
+    "last": 20.33,
+    "net_change": -0.68,
+    "change_pct": -0.032400000000000005,
+    "volume": 2358476.0,
+    "as_of": "Nov 19, 2026",
     "real_time": false
   },
-  "previous_close": 18.27,
-  "fetched_at_utc": "2026-11-21T00:46:12.252577+00:00",
+  "extended": null,
+  "previous_close": 21.009999999999998,
+  "fetched_at_utc": "2026-11-21T02:35:29.786758+00:00",
   "source": "nasdaq_info"
 }

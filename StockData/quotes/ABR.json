@@ -1,23 +1,16 @@
 {
   "symbol": "ABR",
-  "market_status": "After-Hours",
+  "market_status": "Closed",
   "regular": {
-    "last": 1.06,
-    "net_change": 0.02,
-    "change_pct": 0.0192,
-    "volume": 8327390.826837,
-    "as_of": "Nov 20, 2026 7:46 PM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 1.04,
-    "net_change": -0.07,
-    "change_pct": -0.06309999999999999,
-    "volume": NaN,
-    "as_of": "Closed at Nov 20, 2026 4:00 PM ET",
+    "last": 1.105,
+    "net_change": -0.055,
+    "change_pct": -0.047400000000000005,
+    "volume": 5546964.0,
+    "as_of": "Nov 19, 2026",
     "real_time": false
   },
-  "previous_close": 1.04,
-  "fetched_at_utc": "2026-11-21T00:46:03.541219+00:00",
+  "extended": null,
+  "previous_close": 1.16,
+  "fetched_at_utc": "2026-11-21T02:35:23.903746+00:00",
   "source": "nasdaq_info"
 }
