@@ -146,7 +146,7 @@ acted on without scrolling:
 
 ```
 🆕 RIOT  🟥 ▲ BULLISH
-start 2026-11-09 · est. end 2026-11-16 · 5 trading days (day 4 of 5) · success 81.2% (FAST category)
+start 2026-11-09 · est. end 2026-11-16 · 5 trading days (day 4 of 5) · success 81.2% (FAST category) · target $20.31 (+15% from start)
 ```
 
 | Field | Source |
@@ -157,9 +157,12 @@ start 2026-11-09 · est. end 2026-11-16 · 5 trading days (day 4 of 5) · succes
 | Expected end date | start + expected trading days, projected on the NYSE calendar (`timeguard`); historical dates are taken from the instrument's own bars |
 | Number of trading days | category median time-to-target for a classified stock, otherwise the mean days-to-target across OOS hits; the elapsed day is shown alongside (`day 4 of 5`, `3d past estimate`, `(passed)`) |
 | Success rate | the category's own hit rate when the stock earned a category, otherwise overall OOS precision (`17/23 OOS`); both use all resolved signals as the denominator |
+| Target price | `trend_start_price × (1 ± category move)` — ±11% for TURBO, ±15% otherwise. Fixed for the life of the trend; the dashboard shows start price, current price, distance to target and a `已达标` marker |
 
-Supporting lines below carry strategy, price, target/stop, ATR, Wilson lower
-bound, lift and the upcoming earnings date.
+Supporting lines below carry strategy, price, the **rolling** take-profit/stop pair
+off today's price (`rolling target ... (from now)` — a different level from the
+fixed trend target above), ATR, Wilson lower bound, lift and the upcoming
+earnings date.
 
 ### Channel delivery (opt-in)
 Set `SLACK_CHANNEL_ID` or `SLACK_CHANNEL_NAME` and the bot posts to that channel

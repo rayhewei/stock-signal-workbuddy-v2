@@ -204,6 +204,18 @@ def evaluate_entry(
         if sp and ref and np.isfinite(ref):
             trend_move_pct = round((ref - sp) / sp, 4)
 
+    # Trend target: a fixed price level anchored at the START of the run. The
+    # successful-episode move (11% for TURBO, 15% otherwise) is measured from
+    # the entry bar, so unlike the rolling target_price/stop pair - which are
+    # recomputed off today's price every session - this level stays constant
+    # for the life of the trend and can show real progress toward it.
+    move = float(category_move) if category_move else thr
+    trend_target_price = None
+    trend_target_pct = None
+    if direction != 0 and trend_start_price:
+        trend_target_pct = round(move, 4)
+        trend_target_price = round(trend_start_price * (1 + direction * move), 4)
+
     # ---- expected resolution -------------------------------------------------
     # "When should this trend be done?" Two estimates, best first:
     #   * classified stock -> the median time-to-target of its own category
@@ -264,6 +276,8 @@ def evaluate_entry(
         "trend_days": trend_days,
         "trend_start_price": trend_start_price,
         "trend_move_pct": trend_move_pct,
+        "trend_target_price": trend_target_price,
+        "trend_target_pct": trend_target_pct,
         "price": round(ref, 4),
         "change_pct": None if change_pct != change_pct else round(change_pct, 4),
         "target_price": round(target, 4),

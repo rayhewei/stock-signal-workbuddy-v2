@@ -176,12 +176,36 @@ def _fmt_pct_u(x: float | None) -> str:
     return f"{x * 100:.1f}%"
 
 
+def _money(x: float | None) -> str:
+    if x is None or x != x:
+        return "n/a"
+    return f"${float(x):,.2f}"
+
+
+def _trend_target(a: dict) -> float | None:
+    """Fixed target anchored at the trend start.
+
+    Older artifacts (and unit-test fixtures) may not carry the precomputed
+    level; derive it from the start price and the applicable move threshold.
+    """
+    tp = a.get("trend_target_price")
+    if tp is not None and tp == tp:
+        return float(tp)
+    sp = a.get("trend_start_price")
+    mv = a.get("category_move") or a.get("trend_target_pct") or a.get("target_pct")
+    if not sp or not mv or not a.get("direction"):
+        return None
+    sign = 1 if a["direction"] > 0 else -1
+    return float(sp) * (1 + sign * float(mv))
+
+
 def _trend_line(a: dict) -> str | None:
-    """The six facts a trader needs before acting, on one line.
+    """The facts a trader needs before acting, on one line.
 
     symbol + direction are line 1; this line carries the rest: trend start
     date, expected end date, expected duration in trading days (with elapsed
-    progress) and the success rate with its sample size.
+    progress), the success rate with its sample size, and the fixed target
+    price anchored at the trend's start bar.
     """
     if not a.get("direction"):
         return None
@@ -213,6 +237,11 @@ def _trend_line(a: dict) -> str | None:
                 f"success *{_fmt_pct_u(rate)}* "
                 f"({a.get('oos_hits', 0)}/{a.get('oos_n', 0)} OOS)"
             )
+    tp = _trend_target(a)
+    if tp is not None:
+        mv = a.get("category_move") or a.get("trend_target_pct") or a.get("target_pct") or 0.15
+        sign = "+" if a["direction"] > 0 else "\u2212"
+        parts.append(f"target *{_money(tp)}* ({sign}{float(mv) * 100:.0f}% from start)")
     return "  \u00b7  ".join(parts) if parts else None
 
 
@@ -265,10 +294,15 @@ def build_signal_message(alerts: list[dict], session: str, meta: dict[str, Any])
             oos_head = f"OOS hits {a.get('oos_hits', 0)}/{a.get('oos_n', 0)}"
         else:
             oos_head = f"OOS precision {_fmt_pct_u(p)} (n={a.get('oos_n', 0)})"
+        # The trend line above carries the FIXED target from the start bar.
+        # This line is the rolling take-profit/stop pair off TODAY's price;
+        # label it so the two levels are never confused with each other.
+        dir_sign = 1 if a.get("direction", 0) > 0 else -1
+        rolling_pct = (a.get("target_pct") or 0.15) * dir_sign
         lines.extend(
             [
-                f"target {_fmt_pct(a.get('target_pct', 0.15))} \u2192 {a['target_price']:.2f}  "
-                f"|  stop {a['stop_price']:.2f}  |  ATR {a.get('atr_pct', 0) * 100:.1f}%",
+                f"rolling target {_fmt_pct(rolling_pct)} \u2192 {_money(a.get('target_price'))} (from now)  "
+                f"|  stop {_money(a.get('stop_price'))}  |  ATR {a.get('atr_pct', 0) * 100:.1f}%",
                 f"{oos_head}  "
                 f"(LB {_fmt_pct_u(a.get('wilson_lb'))}, lift {a.get('lift', 0):.2f}x)  "
                 f"|  21d {_fmt_pct(a.get('roc21'))}",

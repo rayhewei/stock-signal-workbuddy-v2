@@ -17,10 +17,26 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1] / "scripts"))
 import build_dashboard as bd  # noqa: E402
 
 
-def _alert(symbol, stance, start, *, is_new=False, rate=0.75, src="oos", cat=None, end=None):
+def _alert(
+    symbol,
+    stance,
+    start,
+    *,
+    is_new=False,
+    rate=0.75,
+    src="oos",
+    cat=None,
+    end=None,
+    start_price=20.0,
+    price=21.0,
+    target_price=None,
+    target_pct=0.15,
+    category_move=None,
+):
+    sign = 1 if stance == "bullish" else -1 if stance == "bearish" else 0
     return {
         "symbol": symbol,
-        "direction": 1 if stance == "bullish" else -1 if stance == "bearish" else 0,
+        "direction": sign,
         "stance": stance,
         "is_new": is_new,
         "trend_start": start,
@@ -28,7 +44,13 @@ def _alert(symbol, stance, start, *, is_new=False, rate=0.75, src="oos", cat=Non
         "success_rate": rate,
         "success_rate_source": src,
         "category": cat,
+        "category_move": category_move,
         "expected_end": end,
+        "trend_start_price": start_price,
+        "price": price,
+        "trend_target_price": target_price,
+        "trend_target_pct": None if target_price is None else target_pct,
+        "target_pct": target_pct,
     }
 
 
@@ -170,3 +192,84 @@ def test_trend_row_marks_direction_and_new_badge():
     assert "NEW" not in bear
     assert "未分类" in bear
     assert "已超预估" in bear
+
+
+# --------------------------------------------------------------------------- #
+# target price column
+# --------------------------------------------------------------------------- #
+def test_collect_trends_derives_fixed_target_from_start_price(sandbox):
+    _write(sandbox, "2026-11-18", [_alert("AAA", "bullish", "2026-11-18")])
+
+    t = bd.collect_trends()["trends"][0]
+
+    assert t["trend_target_price"] == 23.0  # 20.00 * 1.15, anchored at the start
+    assert t["price"] == 21.0
+
+
+def test_collect_trends_uses_category_move_for_turbo(sandbox):
+    _write(
+        sandbox,
+        "2026-11-18",
+        [_alert("AAA", "bullish", "2026-11-18", cat="turbo", category_move=0.11)],
+    )
+
+    t = bd.collect_trends()["trends"][0]
+
+    assert t["trend_target_price"] == 22.2  # 20.00 * 1.11, not the default 1.15
+
+
+def test_collect_trends_bearish_target_sits_below_the_start(sandbox):
+    _write(sandbox, "2026-11-18", [_alert("BBB", "bearish", "2026-11-18")])
+
+    assert bd.collect_trends()["trends"][0]["trend_target_price"] == 17.0
+
+
+def test_collect_trends_prefers_the_explicit_target_field(sandbox):
+    _write(
+        sandbox,
+        "2026-11-18",
+        [_alert("AAA", "bullish", "2026-11-18", target_price=29.99)],
+    )
+
+    assert bd.collect_trends()["trends"][0]["trend_target_price"] == 29.99
+
+
+def test_trend_row_shows_target_price_and_distance():
+    html = bd.trend_row_html(
+        {
+            "symbol": "AAA",
+            "stance": "bullish",
+            "trend_start": "2026-11-18",
+            "identified_on": "2026-11-18",
+            "success_rate": 0.8,
+            "success_rate_source": "oos",
+            "category": None,
+            "trend_target_price": 23.0,
+            "trend_start_price": 20.0,
+            "price": 21.0,
+        },
+        "2026-11-18",
+    )
+    assert "$23.00" in html
+    assert "起始 $20.00" in html and "现价 $21.00" in html
+    assert "距现价 +9.5%" in html
+
+
+def test_trend_row_marks_a_target_already_reached():
+    html = bd.trend_row_html(
+        {
+            "symbol": "AAA",
+            "stance": "bullish",
+            "trend_start": "2026-11-18",
+            "identified_on": "2026-11-18",
+            "success_rate": 0.8,
+            "success_rate_source": "oos",
+            "category": None,
+            "trend_target_price": 23.0,
+            "trend_start_price": 20.0,
+            "price": 24.0,
+        },
+        "2026-11-18",
+    )
+    assert "已达标" in html
+    assert "距现价" not in html

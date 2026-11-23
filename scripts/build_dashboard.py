@@ -133,9 +133,15 @@ def collect_trends() -> dict:
                     "success_rate": a.get("success_rate"),
                     "success_rate_source": a.get("success_rate_source"),
                     "category": a.get("category"),
+                    "category_move": a.get("category_move"),
                     "expected_days": a.get("expected_days"),
                     "expected_end": a.get("expected_end"),
                     "trend_days": a.get("trend_days"),
+                    "trend_start_price": a.get("trend_start_price"),
+                    "price": a.get("price"),
+                    "trend_target_price": a.get("trend_target_price"),
+                    "trend_target_pct": a.get("trend_target_pct"),
+                    "target_pct": a.get("target_pct"),
                 }
             )
 
@@ -148,6 +154,20 @@ def collect_trends() -> dict:
         for r in merged.values()
         if r["last_seen"] == latest and dt.date.fromisoformat(r["trend_start"]) >= cutoff
     ]
+    # Older artifacts predate the fixed target field. Derive it from the start
+    # price so the whole lookback window is populated without replaying history.
+    for r in trends:
+        tp = r.get("trend_target_price")
+        if tp is not None and tp == tp:
+            r["trend_target_price"] = float(tp)
+            continue
+        sp = r.get("trend_start_price")
+        mv = r.get("category_move") or r.get("trend_target_pct") or r.get("target_pct") or 0.15
+        if not sp or not mv:
+            r["trend_target_price"] = None
+            continue
+        sign = 1 if r["stance"] == "bullish" else -1
+        r["trend_target_price"] = round(float(sp) * (1 + sign * float(mv)), 4)
     trends.sort(key=lambda r: (r["trend_start"], r["identified_on"], r["symbol"]), reverse=True)
 
     return {
@@ -428,10 +448,33 @@ def trend_row_html(t: dict, as_of: str | None) -> str:
             f' <span class="mono" style="font-size:11px;color:var(--dim)">预估结束 {esc(exp)}</span>'
             + (' <span style="font-size:10.5px;color:var(--warn)">已超预估</span>' if late else "")
         )
+    # Fixed target anchored at the trend start, plus the context needed to
+    # judge progress: start price, current price and distance to the level.
+    tp = t.get("trend_target_price")
+    if tp is None or tp != tp:
+        target_html = '<span class="sub">n/a</span>'
+    else:
+        bits = []
+        if t.get("trend_start_price"):
+            bits.append(f"起始 ${float(t['trend_start_price']):,.2f}")
+        if t.get("price"):
+            bits.append(f"现价 ${float(t['price']):,.2f}")
+        gap = ""
+        px = t.get("price")
+        if px and px == px and float(px) > 0:
+            g = (float(tp) - float(px)) / float(px)
+            hit = g <= 0 if t["stance"] == "bullish" else g >= 0
+            gap = "已达标" if hit else f"距现价 {g * 100:+.1f}%"
+        meta = " · ".join(bits + ([gap] if gap else []))
+        target_html = (
+            f'<b class="mono">${float(tp):,.2f}</b>'
+            f'<div class="sub" style="font-size:10.5px">{esc(meta)}</div>'
+        )
     return (
         f'<tr><td class="mono"><b>{esc(t["symbol"])}</b>{new}</td>'
         f"<td>{dir_tag}</td>"
         f'<td class="mono">{esc(t["trend_start"])}{exp_html}</td>'
+        f"<td>{target_html}</td>"
         f"<td><b>{rate_html}</b></td>"
         f'<td class="mono">{esc(t.get("identified_on"))}</td>'
         f"<td>{cat_tag(t.get('category'))}</td></tr>"
@@ -480,6 +523,26 @@ TRENDS_JS = r"""
     var cls = ['turbo', 'rapid', 'fast', 'slow'].indexOf(c) >= 0 ? c : 'none';
     return '<span class="tag ' + cls + '">' + esc(c.toUpperCase()) + '</span>';
   }
+  function money(x) {
+    return (x == null || isNaN(x)) ? 'n/a'
+      : '$' + Number(x).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+  }
+  function targetCell(t) {
+    var tp = t.trend_target_price;
+    if (tp == null || isNaN(tp)) return '<span class="sub">n/a</span>';
+    var bits = [];
+    if (t.trend_start_price) bits.push('起始 ' + money(t.trend_start_price));
+    if (t.price) bits.push('现价 ' + money(t.price));
+    var px = t.price, gap = '';
+    if (px && !isNaN(px) && Number(px) > 0) {
+      var g = (Number(tp) - Number(px)) / Number(px);
+      var hit = (t.stance === 'bullish') ? g <= 0 : g >= 0;
+      gap = hit ? '已达标' : '距现价 ' + (g >= 0 ? '+' : '') + (g * 100).toFixed(1) + '%';
+    }
+    var meta = bits.concat(gap ? [gap] : []).join(' · ');
+    return '<b class="mono">' + money(tp) + '</b>'
+      + '<div class="sub" style="font-size:10.5px">' + esc(meta) + '</div>';
+  }
   function row(t, asOf) {
     var dirTag = t.stance === 'bullish'
       ? '<span class="tag bull">BULLISH 看涨</span>'
@@ -492,6 +555,7 @@ TRENDS_JS = r"""
     return '<tr><td class="mono"><b>' + esc(t.symbol) + '</b>' + nw + '</td>'
       + '<td>' + dirTag + '</td>'
       + '<td class="mono">' + esc(t.trend_start) + exp + '</td>'
+      + '<td>' + targetCell(t) + '</td>'
       + '<td><b>' + rateCell(t) + '</b></td>'
       + '<td class="mono">' + esc(t.identified_on) + '</td>'
       + '<td>' + catCell(t) + '</td></tr>';
@@ -501,7 +565,7 @@ TRENDS_JS = r"""
     var body = document.getElementById('trends-body');
     if (body) body.innerHTML = d.trends.length
       ? d.trends.map(function (t) { return row(t, d.as_of); }).join('')
-      : '<tr><td colspan="6" class="empty">最近 ' + d.lookback_days + ' 天没有新识别的趋势</td></tr>';
+      : '<tr><td colspan="7" class="empty">最近 ' + d.lookback_days + ' 天没有新识别的趋势</td></tr>';
     var meta = document.getElementById('trends-meta');
     if (meta) meta.textContent = '信号截至 ' + (d.as_of || 'n/a')
       + ' · 共 ' + d.count + ' 个趋势 · 本轮新增 ' + d.latest_run_new_count
@@ -554,19 +618,20 @@ def render_trends_section(D: dict) -> str:
     feed = D["trends_feed"]
     rows = "".join(trend_row_html(t, feed["as_of"]) for t in feed["trends"])
     if not rows:
-        rows = f'<tr><td colspan="6" class="empty">最近 {feed["lookback_days"]} 天没有新识别的趋势</td></tr>'
+        rows = f'<tr><td colspan="7" class="empty">最近 {feed["lookback_days"]} 天没有新识别的趋势</td></tr>'
     return f"""
 <section>
-  <h2>每日新趋势 <span class="livetag">LIVE</span><span class="n">股票代码 · 方向 · 趋势起始日 · 成功率 · 加载/定时/手动自动更新</span></h2>
+  <h2>每日新趋势 <span class="livetag">LIVE</span><span class="n">股票代码 · 方向 · 趋势起始日 · 目标价 · 成功率 · 加载/定时/手动自动更新</span></h2>
   <div class="card" style="padding:6px 10px 10px">
   <table>
-    <tr><th>Symbol</th><th>方向</th><th>趋势起始日</th><th>成功率</th><th>识别日</th><th>速度类别</th></tr>
+    <tr><th>Symbol</th><th>方向</th><th>趋势起始日</th><th>目标价</th><th>成功率</th><th>识别日</th><th>速度类别</th></tr>
     <tbody id="trends-body">{rows}</tbody>
   </table>
   <div class="trendmeta" id="trends-meta">{trends_meta(feed)}</div>
   </div>
   <div class="note">「新趋势」= 合格股（active）在信号档案 <span class="mono">StockData/signals/*.json</span> 中最近 {feed['lookback_days']} 个自然日内起始、且在最新一轮信号里仍然成立的 bullish / bearish 立场，按（股票、方向、起始日）去重，按起始日倒序。
   已翻转为 flat 或降为 watch 的立场不会显示。<b>识别日</b>是系统首次记录该趋势的交易日；<b>成功率</b>在该股已归入速度类别时取类别成功率，否则取 OOS 精确度（表内注明口径）。
+  <b>目标价</b> = 趋势起始价 × (1 ± 类别幅度)（TURBO ±11%，其余 ±15%），是整个趋势期间固定的目标位；单元格小字给出起始价、现价与距现价的百分比，已达标的标注「已达标」。它与 Slack 消息里从当日现价计算的「rolling target」止盈位不是同一个数。
   数据源为同目录的 <span class="mono">dashboard_trends.js</span>：页面加载时自动读取一次，之后每 5 分钟、且切回标签页时自动刷新，顶部「刷新」按钮可随时手动拉取。
   CI 每轮 signal 运行后重建本页与数据源，因此每个交易日的新趋势会自动出现；若数据源读取失败，页面保留构建时快照并在按钮旁给出提示。</div>
 </section>"""

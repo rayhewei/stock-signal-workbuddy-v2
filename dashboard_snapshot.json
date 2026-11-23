@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-21T03:25+00:00",
+ "generated_at": "2026-11-23T00:07+00:00",
  "labeling": {
   "horizon_days": 33,
   "move_threshold": 0.15
@@ -139,8 +139,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 32.93000030517578,
+   "last_day": "2026-11-17",
+   "last_px": 45.22,
    "next_earnings": null
   },
   {
@@ -185,8 +185,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 2.91,
+   "last_day": "2026-11-17",
+   "last_px": 3.52,
    "next_earnings": null
   },
   {
@@ -231,8 +231,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 14.51,
+   "last_day": "2026-11-17",
+   "last_px": 18.09,
    "next_earnings": null
   },
   {
@@ -277,8 +277,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 23.27,
+   "last_day": "2026-11-17",
+   "last_px": 27.59,
    "next_earnings": null
   },
   {
@@ -323,8 +323,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 30.57,
+   "last_day": "2026-11-17",
+   "last_px": 36.42,
    "next_earnings": null
   },
   {
@@ -369,8 +369,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 142.39,
+   "last_day": "2026-11-17",
+   "last_px": 173.46,
    "next_earnings": null
   },
   {
@@ -415,8 +415,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 8.72,
+   "last_day": "2026-11-17",
+   "last_px": 9.91,
    "next_earnings": "2026-12-03"
   },
   {
@@ -461,8 +461,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 187.22,
+   "last_day": "2026-11-17",
+   "last_px": 210.86,
    "next_earnings": null
   },
   {
@@ -507,8 +507,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 19.63,
+   "last_day": "2026-11-17",
+   "last_px": 23.06,
    "next_earnings": null
   },
   {
@@ -553,8 +553,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 1.19,
+   "last_day": "2026-11-17",
+   "last_px": 1.49,
    "next_earnings": null
   },
   {
@@ -599,8 +599,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 1.155,
+   "last_day": "2026-11-17",
+   "last_px": 1.43,
    "next_earnings": null
   },
   {
@@ -645,8 +645,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 45.95,
+   "last_day": "2026-11-17",
+   "last_px": 53.97,
    "next_earnings": null
   },
   {
@@ -691,8 +691,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 1.375,
+   "last_day": "2026-11-17",
+   "last_px": 1.75,
    "next_earnings": null
   },
   {
@@ -737,8 +737,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 2.575,
+   "last_day": "2026-11-17",
+   "last_px": 3.03,
    "next_earnings": null
   },
   {
@@ -783,8 +783,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 5.085,
+   "last_day": "2026-11-17",
+   "last_px": 6.42,
    "next_earnings": null
   },
   {
@@ -829,8 +829,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 8.96,
+   "last_day": "2026-11-17",
+   "last_px": 14.15,
    "next_earnings": null
   },
   {
@@ -875,8 +875,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 0.4152,
+   "last_day": "2026-11-17",
+   "last_px": 0.5698,
    "next_earnings": null
   },
   {
@@ -921,8 +921,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 1.575,
+   "last_day": "2026-11-17",
+   "last_px": 1.78,
    "next_earnings": null
   },
   {
@@ -967,8 +967,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 19.07,
+   "last_day": "2026-11-17",
+   "last_px": 19.69,
    "next_earnings": null
   },
   {
@@ -1013,8 +1013,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 7.16,
+   "last_day": "2026-11-17",
+   "last_px": 8.46,
    "next_earnings": null
   },
   {
@@ -1059,8 +1059,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 16.23,
+   "last_day": "2026-11-17",
+   "last_px": 17.05,
    "next_earnings": null
   },
   {
@@ -1105,8 +1105,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 4.48,
+   "last_day": "2026-11-17",
+   "last_px": 5.12,
    "next_earnings": null
   },
   {
@@ -1151,8 +1151,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 18.27,
+   "last_day": "2026-11-17",
+   "last_px": 21.72,
    "next_earnings": null
   },
   {
@@ -1197,8 +1197,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 13.66,
+   "last_day": "2026-11-17",
+   "last_px": 19.15,
    "next_earnings": null
   },
   {
@@ -1243,8 +1243,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 30.88,
+   "last_day": "2026-11-17",
+   "last_px": 49.07,
    "next_earnings": null
   },
   {
@@ -1289,8 +1289,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 7.45,
+   "last_day": "2026-11-17",
+   "last_px": 8.49,
    "next_earnings": null
   },
   {
@@ -1335,8 +1335,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 8.07,
+   "last_day": "2026-11-17",
+   "last_px": 9.81,
    "next_earnings": null
   },
   {
@@ -1381,8 +1381,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 44.75,
+   "last_day": "2026-11-17",
+   "last_px": 50.36,
    "next_earnings": null
   },
   {
@@ -1427,8 +1427,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 19.3,
+   "last_day": "2026-11-17",
+   "last_px": 20.34,
    "next_earnings": null
   },
   {
@@ -1473,8 +1473,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-20",
-   "last_px": 166.24,
+   "last_day": "2026-11-17",
+   "last_px": 190.37,
    "next_earnings": null
   }
  ],
@@ -1573,11 +1573,11 @@
   }
  ],
  "screen": {
-  "feasible": null,
-  "total": null
+  "feasible": 489,
+  "total": 552
  },
  "candidates": 552,
- "batch_examined": 0,
+ "batch_examined": 489,
  "discovery": {
   "generated_at": "2026-11-16T02:32:18+00:00",
   "rules_tested": 1080,
@@ -1585,9 +1585,9 @@
   "fdr_significant": 49,
   "passed_all_gates": 7
  },
- "data_last": "2026-11-20",
+ "data_last": "2026-11-17",
  "trends_feed": {
-  "generated_at": "2026-11-21T03:25:40+00:00",
+  "generated_at": "2026-11-23T00:07:35+00:00",
   "as_of": "2026-11-20",
   "lookback_days": 14,
   "signal_files": 5,
@@ -1605,9 +1605,15 @@
     "success_rate": 0.6176470588235294,
     "success_rate_source": "oos",
     "category": null,
+    "category_move": null,
     "expected_days": 10,
     "expected_end": "2026-12-02",
-    "trend_days": 2
+    "trend_days": 2,
+    "trend_start_price": 19.15,
+    "price": 13.66,
+    "trend_target_price": 22.0225,
+    "trend_target_pct": null,
+    "target_pct": 0.15
    },
    {
     "symbol": "MSTU",
@@ -1619,9 +1625,15 @@
     "success_rate": 0.7777777777777778,
     "success_rate_source": "oos",
     "category": null,
+    "category_move": null,
     "expected_days": 4,
     "expected_end": "2026-11-20",
-    "trend_days": 3
+    "trend_days": 3,
+    "trend_start_price": 16.19,
+    "price": 11.15,
+    "trend_target_price": 13.7615,
+    "trend_target_pct": null,
+    "target_pct": 0.15
    },
    {
     "symbol": "RIOT",
@@ -1633,9 +1645,15 @@
     "success_rate": 0.8125,
     "success_rate_source": "fast",
     "category": "fast",
+    "category_move": 0.15,
     "expected_days": 5,
     "expected_end": "2026-11-16",
-    "trend_days": 8
+    "trend_days": 8,
+    "trend_start_price": 17.66,
+    "price": 17.73,
+    "trend_target_price": 20.309,
+    "trend_target_pct": null,
+    "target_pct": 0.15
    }
   ]
  }

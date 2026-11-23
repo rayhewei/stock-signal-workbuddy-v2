@@ -27,7 +27,9 @@
 - **Earnings blackout**：财报日前 1 交易日 + 当天 + 后 1 交易日；只抑制**新趋势发布**，不阻止已有趋势结束；研究层 mirror 同语义
 - **速度类别**（配置驱动、strictest-first）：TURBO ±11% ≤5d >90%；RAPID ±15% ≤15d >90%；FAST ±15% ≤21d >80%；SLOW ±15% 22–33d >80%；其余未分类
 - **趋势字段**：`trend_start` / `trend_days` / `expected_end` / `success_rate`（有类别取类别成功率，否则取 OOS precision）
-- **Slack DM 六要素**（硬性）：symbol、bullish/bearish、start date、expected end date、trading days、success rate
+- **目标价**（2026-11-23 新增）：`trend_target_price` = `trend_start_price × (1 ± 类别幅度)`（TURBO ±11%，其余 ±15%），锚定趋势起始 bar、整个趋势期间固定；与 `target_price`（从当日现价算的滚动止盈位，Slack 标 `rolling target ... (from now)`）不是同一个数；历史档案无该字段时由起始价现场推导
+- **Slack DM 七要素**（硬性）：symbol、bullish/bearish、start date、expected end date、trading days、success rate、target price
+- **Dashboard 趋势表**：7 列，目标价列显示固定目标 + 起始价/现价/距现价%/已达标
 - **Dashboard 新趋势**：只收 `active` 股、最新信号档案里仍成立、14 自然日回看，按 `(symbol, stance, trend_start)` 去重；用 `<script>` 标签而非 fetch，保证 `file://` 也能自动刷新
 
 ## CI / 调度

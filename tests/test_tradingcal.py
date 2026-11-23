@@ -76,6 +76,9 @@ def _alert(**over):
         "change_pct": 0.021,
         "target_price": 32.66,
         "target_pct": 0.15,
+        "trend_target_price": 30.015,
+        "trend_target_pct": 0.15,
+        "category_move": None,
         "stop_price": 26.9,
         "atr_pct": 0.052,
         "strategy": "donchian_breakout",
@@ -95,13 +98,38 @@ def _alert(**over):
     return base
 
 
-def test_trend_line_carries_all_six_facts():
+def test_trend_line_carries_all_facts_including_target():
     line = slack._trend_line(_alert())
     assert "start *2026-11-10*" in line
     assert "est. end *2026-11-18*" in line
     assert "6 trading days" in line
     assert "73.9%" in line
     assert "17/23 OOS" in line
+    assert "target *$30.02*" in line
+    assert "+15% from start" in line
+
+
+def test_trend_line_derives_target_for_older_artifacts():
+    # Artifacts written before the field existed only carry the start price.
+    line = slack._trend_line(_alert(trend_target_price=None, trend_target_pct=None))
+    assert "target *$30.02*" in line
+
+
+def test_bearish_target_is_lower_and_uses_a_minus_sign():
+    bear = _alert(direction=-1, stance="bearish", trend_target_price=22.185)
+    line = slack._trend_line(bear)
+    assert "target *$22.18*" in line
+    assert "\u221215% from start" in line
+
+
+def test_signal_message_labels_the_rolling_target_separately():
+    _, blocks = slack.build_signal_message([_alert()], "postclose", {})
+    text = "\n".join(
+        b.get("text", {}).get("text", "") for b in blocks if b.get("type") == "section"
+    )
+    assert "target *$30.02*" in text          # fixed trend target
+    assert "rolling target +15.0%" in text   # off today's price
+    assert "from now" in text
 
 
 def test_trend_line_reports_progress_and_overrun():

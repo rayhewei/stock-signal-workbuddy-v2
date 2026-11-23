@@ -57,7 +57,8 @@ agent_created: true
 
 - **Earnings blackout**：财报日前 1 交易日 + 当天 + 后 1 交易日；只抑制**新趋势发布**，不阻止已有趋势结束；研究层 mirror 同语义。
 - **速度类别**（配置驱动、strictest-first）：TURBO ±11% ≤5d >90%；RAPID ±15% ≤15d >90%；FAST ±15% ≤21d >80%；SLOW ±15% 22–33d >80%；其余未分类。
-- **Slack DM 六要素**（硬性）：symbol、bullish/bearish、start date、expected end date、trading days、success rate。
+- **Slack DM 七要素**（硬性）：symbol、bullish/bearish、start date、expected end date、trading days、success rate、target price。
+- **目标价（两种，勿混淆）**：`trend_target_price` = `trend_start_price × (1 ± 类别幅度)`（TURBO ±11%，其余 ±15%），锚定起始 bar、趋势期间固定，是 Slack 核心行 `target ... (from start)` 与看板「目标价」列用的那个；`target_price` = 当日现价 ×(1 ± 15%)，是滚动止盈位，Slack 标 `rolling target ... (from now)`。旧信号档案没有 `trend_target_price`，由起始价现场推导。
 - **成功率口径**：有速度类别取类别成功率，否则取 OOS precision；展示时注明来源。
 - **Dashboard 新趋势**：只收 `active` 股、最新信号档案里仍成立、14 自然日回看，按 `(symbol, stance, trend_start)` 去重；用 `<script>` 标签而非 `fetch`，保证 `file://` 也能自动刷新。
 - **guard**：不用 ±30min 硬窗口，判定「归属交易日 + session 最早时刻下界」；`(交易日, session)` marker 给双 DST cron 去重；cron 必须避开整点。
