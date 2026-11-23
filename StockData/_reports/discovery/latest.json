@@ -1,202 +1,212 @@
 {
- "generated_at": "2026-11-16T02:32:18+00:00",
+ "generated_at": "2026-11-23T03:28:33+00:00",
  "seed": 20261111,
  "rules_tested": 1080,
- "symbols_tested": 13,
- "hypotheses": 3971,
+ "symbols_tested": 41,
+ "hypotheses": 13175,
  "fdr_q": 0.1,
- "fdr_significant": 49,
- "passed_all_gates": 7,
+ "fdr_significant": 11,
+ "passed_all_gates": 10,
  "novel_survivors": 3,
  "replicated_survivors": 0,
  "survivors_total": 3,
  "survivors": [
   {
-   "rule_id": "disc_65a4533036",
+   "rule_id": "disc_481539207c",
    "rule": {
-    "id": "disc_65a4533036",
+    "id": "disc_481539207c",
     "side": 1,
     "predicates": [
+     {
+      "f": "corr_spy63",
+      "op": "gt",
+      "v": 0.5
+     },
      {
       "f": "roc5",
       "op": "lt",
       "v": -0.06
      },
      {
-      "f": "vol_ratio",
+      "f": "vol_trend",
       "op": "gt",
-      "v": 1.8
+      "v": 0.1
      }
     ],
-    "rationale": "5d selloff, confirmed by volume 1.8x its 20d average"
+    "rationale": "5d selloff, with 20d average volume building and 63d correlation with SPY above 0.5"
    },
-   "sig_hash": "925fa26dc29a",
-   "n": 9,
-   "hits": 8,
-   "precision": 0.8889,
-   "wilson_lb": 0.565,
-   "lift": 3.669,
-   "p_value": 8.389390823694082e-05,
-   "null_precision": 0.2423,
-   "fold_consistency": 0.75,
+   "sig_hash": "8b6dd69006f9",
+   "n": 16,
+   "hits": 16,
+   "precision": 1.0,
+   "wilson_lb": 0.8064,
+   "lift": 1.957,
+   "p_value": 2.1681738156712212e-05,
+   "null_precision": 0.5111,
+   "fold_consistency": 1.0,
    "folds": [
     {
-     "train_n": 4,
-     "train_precision": 0.25,
-     "test_n": 2,
+     "train_n": 5,
+     "train_precision": 0.6,
+     "test_n": 3,
      "test_precision": 1.0,
      "chosen": "{}"
     },
     {
-     "train_n": 5,
-     "train_precision": 0.4,
+     "train_n": 9,
+     "train_precision": 0.556,
+     "test_n": 0,
+     "test_precision": 0.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 10,
+     "train_precision": 0.6,
+     "test_n": 11,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 21,
+     "train_precision": 0.81,
+     "test_n": 2,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 3,
+   "symbol": "RIOT",
+   "fdr_significant": true,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 16
+    },
+    "min_oos_precision": {
+     "pass": true,
+     "value": 1.0
+    },
+    "min_wilson_lower_bound": {
+     "pass": true,
+     "value": 0.8064
+    },
+    "min_lift_vs_base_rate": {
+     "pass": true,
+     "value": 1.957
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 1.0
+    },
+    "fdr_significant": {
+     "pass": true,
+     "value": 2.2e-05
+    }
+   },
+   "passed_all": true,
+   "overlap_existing": 0.8,
+   "novel": true
+  },
+  {
+   "rule_id": "disc_647520b9d7",
+   "rule": {
+    "id": "disc_647520b9d7",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "corr_spy63",
+      "op": "gt",
+      "v": 0.5
+     },
+     {
+      "f": "gap",
+      "op": "gt",
+      "v": 0.015
+     },
+     {
+      "f": "vol_trend",
+      "op": "gt",
+      "v": 0.1
+     }
+    ],
+    "rationale": "gap up on the open, with 20d average volume building and 63d correlation with SPY above 0.5"
+   },
+   "sig_hash": "138fe3bd0be9",
+   "n": 20,
+   "hits": 19,
+   "precision": 0.95,
+   "wilson_lb": 0.7639,
+   "lift": 2.029,
+   "p_value": 6.076927473622283e-06,
+   "null_precision": 0.4682,
+   "fold_consistency": 1.0,
+   "folds": [
+    {
+     "train_n": 8,
+     "train_precision": 0.5,
      "test_n": 1,
      "test_precision": 1.0,
      "chosen": "{}"
     },
     {
-     "train_n": 7,
-     "train_precision": 0.571,
-     "test_n": 5,
+     "train_n": 9,
+     "train_precision": 0.444,
+     "test_n": 7,
      "test_precision": 1.0,
      "chosen": "{}"
     },
     {
      "train_n": 12,
-     "train_precision": 0.75,
-     "test_n": 1,
-     "test_precision": 0.0,
-     "chosen": "{}"
-    }
-   ],
-   "folds_hit": 4,
-   "symbol": "ANET",
-   "fdr_significant": true,
-   "gates": {
-    "min_oos_signals": {
-     "pass": true,
-     "value": 9
-    },
-    "min_oos_precision": {
-     "pass": true,
-     "value": 0.8889
-    },
-    "min_wilson_lower_bound": {
-     "pass": true,
-     "value": 0.565
-    },
-    "min_lift_vs_base_rate": {
-     "pass": true,
-     "value": 3.669
-    },
-    "fold_consistency": {
-     "pass": true,
-     "value": 0.75
-    },
-    "fdr_significant": {
-     "pass": true,
-     "value": 8.4e-05
-    }
-   },
-   "passed_all": true,
-   "overlap_existing": 0.0,
-   "novel": true
-  },
-  {
-   "rule_id": "disc_ee53b3a55b",
-   "rule": {
-    "id": "disc_ee53b3a55b",
-    "side": 1,
-    "predicates": [
-     {
-      "f": "adx14",
-      "op": "gt",
-      "v": 25.0
-     },
-     {
-      "f": "roc5",
-      "op": "lt",
-      "v": -0.06
-     }
-    ],
-    "rationale": "5d selloff, confirmed by directional trend strength"
-   },
-   "sig_hash": "8c472be2a6a1",
-   "n": 39,
-   "hits": 28,
-   "precision": 0.7179,
-   "wilson_lb": 0.5622,
-   "lift": 1.638,
-   "p_value": 0.000384443824053714,
-   "null_precision": 0.4384,
-   "fold_consistency": 0.75,
-   "folds": [
-    {
-     "train_n": 16,
-     "train_precision": 0.312,
-     "test_n": 13,
-     "test_precision": 0.615,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 28,
-     "train_precision": 0.429,
-     "test_n": 8,
-     "test_precision": 0.75,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 35,
-     "train_precision": 0.486,
-     "test_n": 6,
-     "test_precision": 0.333,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 42,
-     "train_precision": 0.476,
-     "test_n": 12,
+     "train_precision": 0.583,
+     "test_n": 3,
      "test_precision": 1.0,
      "chosen": "{}"
+    },
+    {
+     "train_n": 20,
+     "train_precision": 0.75,
+     "test_n": 9,
+     "test_precision": 0.889,
+     "chosen": "{}"
     }
    ],
    "folds_hit": 4,
-   "symbol": "AAOI",
+   "symbol": "KOPN",
    "fdr_significant": true,
    "gates": {
     "min_oos_signals": {
      "pass": true,
-     "value": 39
+     "value": 20
     },
     "min_oos_precision": {
      "pass": true,
-     "value": 0.7179
+     "value": 0.95
     },
     "min_wilson_lower_bound": {
      "pass": true,
-     "value": 0.5622
+     "value": 0.7639
     },
     "min_lift_vs_base_rate": {
      "pass": true,
-     "value": 1.638
+     "value": 2.029
     },
     "fold_consistency": {
      "pass": true,
-     "value": 0.75
+     "value": 1.0
     },
     "fdr_significant": {
      "pass": true,
-     "value": 0.000384
+     "value": 6e-06
     }
    },
    "passed_all": true,
-   "overlap_existing": 0.688,
+   "overlap_existing": 0.739,
    "novel": true
   },
   {
-   "rule_id": "disc_7f9ddcdcf1",
+   "rule_id": "disc_0c76b0dbeb",
    "rule": {
-    "id": "disc_7f9ddcdcf1",
+    "id": "disc_0c76b0dbeb",
     "side": 1,
     "predicates": [
      {
@@ -205,54 +215,47 @@
       "v": -1.5
      },
      {
-      "f": "vol_ratio",
-      "op": "gt",
-      "v": 1.8
+      "f": "rvol_pct63",
+      "op": "lt",
+      "v": 0.3
      }
     ],
-    "rationale": "20d z-score stretched below, confirmed by volume 1.8x its 20d average"
+    "rationale": "20d z-score stretched below, confirmed by realised vol low vs the last quarter"
    },
-   "sig_hash": "3bd82c2f06db",
+   "sig_hash": "7d95ccd29b28",
    "n": 11,
    "hits": 9,
    "precision": 0.8182,
    "wilson_lb": 0.523,
-   "lift": 3.377,
-   "p_value": 9.687689961700723e-05,
-   "null_precision": 0.2423,
-   "fold_consistency": 0.75,
+   "lift": 3.905,
+   "p_value": 2.816950741032747e-05,
+   "null_precision": 0.2095,
+   "fold_consistency": 1.0,
    "folds": [
     {
      "train_n": 4,
      "train_precision": 0.25,
      "test_n": 3,
-     "test_precision": 1.0,
+     "test_precision": 0.333,
      "chosen": "{}"
     },
     {
-     "train_n": 6,
-     "train_precision": 0.5,
+     "train_n": 7,
+     "train_precision": 0.286,
      "test_n": 2,
-     "test_precision": 0.5,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 9,
-     "train_precision": 0.556,
-     "test_n": 5,
      "test_precision": 1.0,
      "chosen": "{}"
     },
     {
-     "train_n": 14,
-     "train_precision": 0.714,
-     "test_n": 1,
-     "test_precision": 0.0,
+     "train_n": 10,
+     "train_precision": 0.5,
+     "test_n": 6,
+     "test_precision": 1.0,
      "chosen": "{}"
     }
    ],
-   "folds_hit": 4,
-   "symbol": "ANET",
+   "folds_hit": 3,
+   "symbol": "AAP",
    "fdr_significant": true,
    "gates": {
     "min_oos_signals": {
@@ -269,23 +272,166 @@
     },
     "min_lift_vs_base_rate": {
      "pass": true,
-     "value": 3.377
+     "value": 3.905
     },
     "fold_consistency": {
      "pass": true,
-     "value": 0.75
+     "value": 1.0
     },
     "fdr_significant": {
      "pass": true,
-     "value": 9.7e-05
+     "value": 2.8e-05
     }
    },
    "passed_all": true,
-   "overlap_existing": 0.0,
+   "overlap_existing": 0.306,
    "novel": true
   }
  ],
  "per_symbol_best": [
+  {
+   "symbol": "RIOT",
+   "rule_id": "disc_481539207c",
+   "side": 1,
+   "predicates": [
+    "corr_spy63>0.5",
+    "roc5<-0.06",
+    "vol_trend>0.1"
+   ],
+   "n": 16,
+   "precision": 1.0,
+   "wilson_lb": 0.8064,
+   "lift": 1.957,
+   "p_value": 2.1681738156712212e-05,
+   "fold_consistency": 1.0,
+   "fdr_significant": true,
+   "passed_all": true
+  },
+  {
+   "symbol": "KOPN",
+   "rule_id": "disc_647520b9d7",
+   "side": 1,
+   "predicates": [
+    "corr_spy63>0.5",
+    "gap>0.015",
+    "vol_trend>0.1"
+   ],
+   "n": 20,
+   "precision": 0.95,
+   "wilson_lb": 0.7639,
+   "lift": 2.029,
+   "p_value": 6.076927473622283e-06,
+   "fold_consistency": 1.0,
+   "fdr_significant": true,
+   "passed_all": true
+  },
+  {
+   "symbol": "VRT",
+   "rule_id": "disc_dbe0bb5802",
+   "side": 1,
+   "predicates": [
+    "adx14>25",
+    "macd_hist>0",
+    "rvol_pct63<0.3"
+   ],
+   "n": 12,
+   "precision": 1.0,
+   "wilson_lb": 0.7575,
+   "lift": 2.089,
+   "p_value": 0.0001444349619427617,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "SLS",
+   "rule_id": "disc_b0b130bfca",
+   "side": 1,
+   "predicates": [
+    "bb_pos<0.05",
+    "rvol_pct63<0.3"
+   ],
+   "n": 11,
+   "precision": 1.0,
+   "wilson_lb": 0.7412,
+   "lift": 1.978,
+   "p_value": 0.0005507224227346134,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "MARA",
+   "rule_id": "disc_3979718d7b",
+   "side": 1,
+   "predicates": [
+    "obv_slope>0",
+    "rs_spy63<-0.05",
+    "vol_ratio>1.8"
+   ],
+   "n": 10,
+   "precision": 1.0,
+   "wilson_lb": 0.7225,
+   "lift": 1.959,
+   "p_value": 0.0011997939209044091,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "HIVE",
+   "rule_id": "disc_0db1760172",
+   "side": 1,
+   "predicates": [
+    "obv_slope>0",
+    "st_dir>0",
+    "vol_trend>0.1"
+   ],
+   "n": 21,
+   "precision": 0.9048,
+   "wilson_lb": 0.7109,
+   "lift": 1.843,
+   "p_value": 8.090008879010671e-05,
+   "fold_consistency": 1.0,
+   "fdr_significant": true,
+   "passed_all": true
+  },
+  {
+   "symbol": "HUT",
+   "rule_id": "disc_de7af1cc64",
+   "side": 1,
+   "predicates": [
+    "adx14>25",
+    "gap>0.015",
+    "rvol_rank<0.5"
+   ],
+   "n": 25,
+   "precision": 0.88,
+   "wilson_lb": 0.7004,
+   "lift": 1.452,
+   "p_value": 0.0028216159454414248,
+   "fold_consistency": 0.5,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "RGTI",
+   "rule_id": "disc_89d9ca4444",
+   "side": 1,
+   "predicates": [
+    "gap>0.015",
+    "rvol_rank<0.5",
+    "vol_trend>0.1"
+   ],
+   "n": 14,
+   "precision": 0.9286,
+   "wilson_lb": 0.6853,
+   "lift": 2.133,
+   "p_value": 0.000168540841105328,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
   {
    "symbol": "AAOI",
    "rule_id": "disc_3b2211bdc7",
@@ -298,26 +444,8 @@
    "n": 8,
    "precision": 1.0,
    "wilson_lb": 0.6756,
-   "lift": 2.281,
-   "p_value": 0.0013644711698239632,
-   "fold_consistency": 1.0,
-   "fdr_significant": false,
-   "passed_all": false
-  },
-  {
-   "symbol": "ABAT",
-   "rule_id": "disc_e1149c2248",
-   "side": -1,
-   "predicates": [
-    "above200<0.5",
-    "corr_spy63>0.5",
-    "gap<-0.015"
-   ],
-   "n": 22,
-   "precision": 0.7727,
-   "wilson_lb": 0.5656,
-   "lift": 1.588,
-   "p_value": 0.005978666193723011,
+   "lift": 2.188,
+   "p_value": 0.0019058546246216992,
    "fold_consistency": 1.0,
    "fdr_significant": false,
    "passed_all": false
@@ -330,186 +458,564 @@
     "roc5<-0.06",
     "vol_ratio>1.8"
    ],
-   "n": 9,
-   "precision": 0.8889,
-   "wilson_lb": 0.565,
-   "lift": 3.669,
-   "p_value": 8.389390823694082e-05,
-   "fold_consistency": 0.75,
+   "n": 8,
+   "precision": 1.0,
+   "wilson_lb": 0.6756,
+   "lift": 2.498,
+   "p_value": 0.0006606212668260715,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "SEDG",
+   "rule_id": "disc_91f578a0dd",
+   "side": -1,
+   "predicates": [
+    "adx14>25",
+    "bb_pos>0.95"
+   ],
+   "n": 8,
+   "precision": 1.0,
+   "wilson_lb": 0.6756,
+   "lift": 2.075,
+   "p_value": 0.0029132402786717078,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "COHR",
+   "rule_id": "disc_f628c4c3f3",
+   "side": 1,
+   "predicates": [
+    "corr_spy63>0.5",
+    "gap>0.015",
+    "rvol_rank<0.5"
+   ],
+   "n": 31,
+   "precision": 0.8387,
+   "wilson_lb": 0.6737,
+   "lift": 1.72,
+   "p_value": 5.623445229879952e-05,
+   "fold_consistency": 1.0,
    "fdr_significant": true,
    "passed_all": true
   },
   {
-   "symbol": "MARA",
-   "rule_id": "disc_a579988377",
+   "symbol": "U",
+   "rule_id": "disc_839d2b2ee3",
    "side": 1,
    "predicates": [
-    "bb_width_rank252<0.1",
-    "obv_slope>0"
+    "rs_spy21>0",
+    "st_dir>0",
+    "vol_trend>0.1"
    ],
-   "n": 8,
-   "precision": 0.875,
-   "wilson_lb": 0.5291,
-   "lift": 1.883,
-   "p_value": 0.022184357453869832,
+   "n": 18,
+   "precision": 0.8889,
+   "wilson_lb": 0.672,
+   "lift": 1.993,
+   "p_value": 0.0001269005467463488,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "ASTS",
+   "rule_id": "disc_89d9ca4444",
+   "side": 1,
+   "predicates": [
+    "gap>0.015",
+    "rvol_rank<0.5",
+    "vol_trend>0.1"
+   ],
+   "n": 13,
+   "precision": 0.9231,
+   "wilson_lb": 0.6669,
+   "lift": 1.929,
+   "p_value": 0.0010481356318262321,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "BE",
+   "rule_id": "disc_0a053d3d0c",
+   "side": 1,
+   "predicates": [
+    "above200>0",
+    "adx14>25",
+    "macd_hist>0"
+   ],
+   "n": 13,
+   "precision": 0.9231,
+   "wilson_lb": 0.6669,
+   "lift": 2.092,
+   "p_value": 0.0004192108418998331,
+   "fold_consistency": 0.75,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "ENPH",
+   "rule_id": "disc_541e10f626",
+   "side": -1,
+   "predicates": [
+    "obv_slope<0",
+    "roc5>0.06",
+    "rvol_pct63>0.7"
+   ],
+   "n": 13,
+   "precision": 0.9231,
+   "wilson_lb": 0.6669,
+   "lift": 1.836,
+   "p_value": 0.0018186605049883178,
+   "fold_consistency": 0.667,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "AXTI",
+   "rule_id": "disc_2f621e8dd4",
+   "side": 1,
+   "predicates": [
+    "above200>0",
+    "obv_slope>0",
+    "roc5<-0.06"
+   ],
+   "n": 21,
+   "precision": 0.8571,
+   "wilson_lb": 0.6536,
+   "lift": 2.029,
+   "p_value": 5.2997556540556195e-05,
+   "fold_consistency": 1.0,
+   "fdr_significant": true,
+   "passed_all": true
+  },
+  {
+   "symbol": "EOSE",
+   "rule_id": "disc_0b66cf0944",
+   "side": 1,
+   "predicates": [
+    "above200>0",
+    "macd_hist>0",
+    "rvol_pct63<0.3"
+   ],
+   "n": 12,
+   "precision": 0.9167,
+   "wilson_lb": 0.6461,
+   "lift": 2.042,
+   "p_value": 0.0010509518875639766,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "PCT",
+   "rule_id": "disc_facd7b7cac",
+   "side": 1,
+   "predicates": [
+    "obv_slope>0",
+    "roc5<-0.06",
+    "vol_trend>0.1"
+   ],
+   "n": 12,
+   "precision": 0.9167,
+   "wilson_lb": 0.6461,
+   "lift": 2.258,
+   "p_value": 0.0003712774604207175,
+   "fold_consistency": 0.75,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "REPL",
+   "rule_id": "disc_bc80c89dbf",
+   "side": 1,
+   "predicates": [
+    "adx14>25",
+    "rs_spy63<-0.05",
+    "vol_ratio>1.8"
+   ],
+   "n": 12,
+   "precision": 0.9167,
+   "wilson_lb": 0.6461,
+   "lift": 2.384,
+   "p_value": 0.00021101277569001,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "SOXL",
+   "rule_id": "disc_a3c99724c2",
+   "side": 1,
+   "predicates": [
+    "above200>0",
+    "macd_hist>0",
+    "rvol_rank<0.5"
+   ],
+   "n": 23,
+   "precision": 0.8261,
+   "wilson_lb": 0.6286,
+   "lift": 1.563,
+   "p_value": 0.003016138729981963,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "ABAT",
+   "rule_id": "disc_3d364c3a78",
+   "side": -1,
+   "predicates": [
+    "above200<0.5",
+    "rs_spy21<0",
+    "st_dir<0"
+   ],
+   "n": 19,
+   "precision": 0.8421,
+   "wilson_lb": 0.6243,
+   "lift": 1.511,
+   "p_value": 0.009158250801369703,
+   "fold_consistency": 0.75,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "NAK",
+   "rule_id": "disc_a58018b59f",
+   "side": 1,
+   "predicates": [
+    "rs_spy21>0",
+    "rs_spy63<-0.05",
+    "rvol_rank<0.5"
+   ],
+   "n": 19,
+   "precision": 0.8421,
+   "wilson_lb": 0.6243,
+   "lift": 1.713,
+   "p_value": 0.0017677897778846765,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "TSLL",
+   "rule_id": "disc_83fa822de1",
+   "side": -1,
+   "predicates": [
+    "corr_spy63>0.5",
+    "macd_hist<0"
+   ],
+   "n": 19,
+   "precision": 0.8421,
+   "wilson_lb": 0.6243,
+   "lift": 1.559,
+   "p_value": 0.006122737591485124,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "CHPT",
+   "rule_id": "disc_eb5f52ba11",
+   "side": -1,
+   "predicates": [
+    "rs_spy21<0",
+    "rs_spy63>0.05"
+   ],
+   "n": 11,
+   "precision": 0.9091,
+   "wilson_lb": 0.6226,
+   "lift": 1.548,
+   "p_value": 0.02495476605664913,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "ASST",
+   "rule_id": "disc_3ea355a427",
+   "side": 1,
+   "predicates": [
+    "obv_slope>0",
+    "rs_spy63<-0.05",
+    "rvol_rank<0.5"
+   ],
+   "n": 18,
+   "precision": 0.8333,
+   "wilson_lb": 0.6078,
+   "lift": 1.781,
+   "p_value": 0.0016445307578562957,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "KEEL",
+   "rule_id": "disc_764bbb43ab",
+   "side": 1,
+   "predicates": [
+    "macd_hist>0",
+    "obv_slope>0",
+    "vol_trend>0.1"
+   ],
+   "n": 28,
+   "precision": 0.7857,
+   "wilson_lb": 0.6046,
+   "lift": 1.778,
+   "p_value": 0.0002232223069738413,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "AAP",
+   "rule_id": "disc_c7260aca48",
+   "side": -1,
+   "predicates": [
+    "rs_spy21<0",
+    "rs_spy63>0.05",
+    "rvol_rank<0.5"
+   ],
+   "n": 14,
+   "precision": 0.8571,
+   "wilson_lb": 0.6006,
+   "lift": 2.706,
+   "p_value": 4.644193144118889e-05,
+   "fold_consistency": 1.0,
+   "fdr_significant": true,
+   "passed_all": true
+  },
+  {
+   "symbol": "MSTU",
+   "rule_id": "disc_ce1f285ace",
+   "side": 1,
+   "predicates": [
+    "macd_hist>0",
+    "rs_spy21>0",
+    "vol_trend>0.1"
+   ],
+   "n": 10,
+   "precision": 0.9,
+   "wilson_lb": 0.5958,
+   "lift": 1.935,
+   "p_value": 0.005910528217925892,
    "fold_consistency": 1.0,
    "fdr_significant": false,
    "passed_all": false
   },
   {
    "symbol": "MU",
-   "rule_id": "disc_013bc4d563",
+   "rule_id": "disc_a8fc57937c",
+   "side": 1,
+   "predicates": [
+    "above200>0",
+    "adx14>25",
+    "roc5<-0.06"
+   ],
+   "n": 10,
+   "precision": 0.9,
+   "wilson_lb": 0.5958,
+   "lift": 2.271,
+   "p_value": 0.0015511380631332693,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "ACHR",
+   "rule_id": "disc_771544af30",
+   "side": 1,
+   "predicates": [
+    "corr_spy63>0.5",
+    "roc5<-0.06",
+    "rvol_pct63<0.3"
+   ],
+   "n": 13,
+   "precision": 0.8462,
+   "wilson_lb": 0.5776,
+   "lift": 2.131,
+   "p_value": 0.0012212685129963361,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "SBET",
+   "rule_id": "disc_486d957fe6",
    "side": -1,
    "predicates": [
-    "above200<0.5",
-    "rs_spy63>0.05"
+    "roc5>0.06",
+    "rvol_rank<0.5"
+   ],
+   "n": 36,
+   "precision": 0.7222,
+   "wilson_lb": 0.5601,
+   "lift": 1.278,
+   "p_value": 0.039293695419216554,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "AAL",
+   "rule_id": "disc_4a84aacd05",
+   "side": 1,
+   "predicates": [
+    "corr_spy63>0.5",
+    "obv_slope>0",
+    "rs_spy63<-0.05"
+   ],
+   "n": 21,
+   "precision": 0.7619,
+   "wilson_lb": 0.5491,
+   "lift": 2.221,
+   "p_value": 0.00010723609305683419,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
+   "passed_all": false
+  },
+  {
+   "symbol": "TDOC",
+   "rule_id": "disc_1423adeada",
+   "side": 1,
+   "predicates": [
+    "gap>0.015",
+    "obv_slope>0",
+    "rvol_pct63<0.3"
    ],
    "n": 8,
    "precision": 0.875,
    "wilson_lb": 0.5291,
-   "lift": 5.726,
-   "p_value": 1.3477886074802495e-05,
-   "fold_consistency": 0.5,
-   "fdr_significant": true,
+   "lift": 2.572,
+   "p_value": 0.002963249909366684,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
    "passed_all": false
   },
   {
-   "symbol": "AAP",
-   "rule_id": "disc_e36417d479",
+   "symbol": "VFC",
+   "rule_id": "disc_6747ad94ed",
    "side": -1,
    "predicates": [
-    "obv_slope<0",
     "rs_spy21<0",
-    "rs_spy63>0.05"
+    "st_dir<0",
+    "vol_ratio>1.8"
    ],
-   "n": 14,
-   "precision": 0.7143,
-   "wilson_lb": 0.4535,
-   "lift": 3.579,
-   "p_value": 4.521667697347562e-05,
+   "n": 12,
+   "precision": 0.75,
+   "wilson_lb": 0.4677,
+   "lift": 2.378,
+   "p_value": 0.002507695081863073,
    "fold_consistency": 1.0,
-   "fdr_significant": true,
-   "passed_all": true
+   "fdr_significant": false,
+   "passed_all": false
   },
   {
    "symbol": "AA",
-   "rule_id": "disc_6c7426e74d",
+   "rule_id": "disc_1f779297e5",
    "side": 1,
    "predicates": [
-    "bb_width_rank252<0.1",
+    "above200>0",
+    "gap>0.015",
     "rs_spy21>0"
    ],
-   "n": 15,
-   "precision": 0.6667,
-   "wilson_lb": 0.4171,
-   "lift": 2.053,
-   "p_value": 0.006926575640588011,
-   "fold_consistency": 0.667,
+   "n": 48,
+   "precision": 0.6042,
+   "wilson_lb": 0.4631,
+   "lift": 1.298,
+   "p_value": 0.03736050293438688,
+   "fold_consistency": 0.5,
    "fdr_significant": false,
    "passed_all": false
   },
   {
    "symbol": "ABR",
-   "rule_id": "disc_63eed6f5fd",
-   "side": -1,
+   "rule_id": "disc_2472307eda",
+   "side": 1,
    "predicates": [
-    "rs_spy21<0",
-    "rvol_pct63>0.7",
-    "st_dir<0"
+    "corr_spy63>0.5",
+    "dist_lo252<0.03",
+    "obv_slope>0"
    ],
    "n": 15,
-   "precision": 0.6,
-   "wilson_lb": 0.3575,
-   "lift": 4.402,
-   "p_value": 3.716773228993808e-05,
-   "fold_consistency": 0.75,
+   "precision": 0.6667,
+   "wilson_lb": 0.4171,
+   "lift": 3.467,
+   "p_value": 7.975666299954776e-05,
+   "fold_consistency": 1.0,
    "fdr_significant": true,
    "passed_all": false
   },
   {
-   "symbol": "AAL",
-   "rule_id": "disc_d94527873c",
-   "side": 1,
-   "predicates": [
-    "corr_spy63>0.5",
-    "roc5<-0.06"
-   ],
-   "n": 18,
-   "precision": 0.5556,
-   "wilson_lb": 0.3372,
-   "lift": 2.242,
-   "p_value": 0.00506423534212002,
-   "fold_consistency": 1.0,
-   "fdr_significant": false,
-   "passed_all": false
-  },
-  {
    "symbol": "ABNB",
-   "rule_id": "disc_c8041bc1ff",
+   "rule_id": "disc_dc92a468f8",
    "side": 1,
    "predicates": [
-    "above200>0",
+    "adx14>25",
+    "obv_slope>0",
     "rs_spy63<-0.05"
    ],
-   "n": 20,
-   "precision": 0.35,
-   "wilson_lb": 0.1812,
-   "lift": 1.83,
-   "p_value": 0.07107032197843198,
+   "n": 11,
+   "precision": 0.6364,
+   "wilson_lb": 0.3538,
+   "lift": 2.145,
+   "p_value": 0.020316013356541884,
    "fold_consistency": 0.75,
    "fdr_significant": false,
    "passed_all": false
   },
   {
    "symbol": "ABBV",
-   "rule_id": "disc_f7ba45652e",
-   "side": -1,
+   "rule_id": "disc_4b9ae2b8fd",
+   "side": 1,
    "predicates": [
-    "macd_hist<0",
-    "rvol_rank<0.5",
-    "vol_trend>0.1"
+    "rs_spy63<-0.05",
+    "rvol_pct63<0.3",
+    "rvol_rank<0.5"
    ],
-   "n": 8,
-   "precision": 0.375,
-   "wilson_lb": 0.1368,
-   "lift": 21.802,
-   "p_value": 0.0002670722203893237,
-   "fold_consistency": 0.5,
-   "fdr_significant": true,
+   "n": 16,
+   "precision": 0.4375,
+   "wilson_lb": 0.231,
+   "lift": 3.882,
+   "p_value": 0.0010451932247890713,
+   "fold_consistency": 1.0,
+   "fdr_significant": false,
    "passed_all": false
   },
   {
    "symbol": "AAPL",
-   "rule_id": "disc_35bb71b8a9",
-   "side": -1,
+   "rule_id": "disc_8f17c57508",
+   "side": 1,
    "predicates": [
-    "corr_spy63>0.5",
-    "macd_hist<0",
-    "rvol_pct63>0.7"
+    "macd_hist>0",
+    "rs_spy21>0",
+    "rvol_rank<0.5"
    ],
-   "n": 15,
-   "precision": 0.2667,
-   "wilson_lb": 0.109,
-   "lift": 10.753,
-   "p_value": 0.0004145903093209758,
-   "fold_consistency": 0.25,
-   "fdr_significant": true,
+   "n": 18,
+   "precision": 0.2778,
+   "wilson_lb": 0.125,
+   "lift": 2.103,
+   "p_value": 0.07853481753816421,
+   "fold_consistency": 0.667,
+   "fdr_significant": false,
    "passed_all": false
   },
   {
    "symbol": "ABT",
-   "rule_id": "disc_99166c9be0",
+   "rule_id": "disc_6c7426e74d",
    "side": 1,
    "predicates": [
-    "above200>0",
-    "rs_spy63<-0.05",
-    "rvol_rank<0.5"
+    "bb_width_rank252<0.1",
+    "rs_spy21>0"
    ],
-   "n": 9,
-   "precision": 0.2222,
-   "wilson_lb": 0.0632,
-   "lift": 8.961,
-   "p_value": 0.019717293344592067,
+   "n": 10,
+   "precision": 0.3,
+   "wilson_lb": 0.1078,
+   "lift": 4.666,
+   "p_value": 0.022653898344013854,
    "fold_consistency": 0.5,
    "fdr_significant": false,
    "passed_all": false
@@ -517,40 +1023,61 @@
  ],
  "near_duplicates": [
   {
-   "symbol": "AAOI",
-   "rule_id": "disc_ce2f19d2bc",
-   "precision": 0.6353,
-   "n": 85,
+   "symbol": "AAL",
+   "rule_id": "disc_5a58e0c804",
+   "precision": 0.7308,
+   "n": 26,
+   "overlap_existing": 0.983
+  },
+  {
+   "symbol": "AAP",
+   "rule_id": "disc_7be555af4b",
+   "precision": 0.6757,
+   "n": 37,
    "overlap_existing": 1.0
   },
   {
    "symbol": "AAP",
-   "rule_id": "disc_e36417d479",
-   "precision": 0.7143,
+   "rule_id": "disc_c7260aca48",
+   "precision": 0.8571,
    "n": 14,
    "overlap_existing": 1.0
   },
   {
-   "symbol": "MU",
-   "rule_id": "disc_42bdc1f1a4",
-   "precision": 0.6098,
-   "n": 41,
+   "symbol": "RGTI",
+   "rule_id": "disc_268fb6512c",
+   "precision": 0.7879,
+   "n": 33,
    "overlap_existing": 1.0
   },
   {
-   "symbol": "MU",
-   "rule_id": "disc_0540c64909",
-   "precision": 0.625,
-   "n": 32,
+   "symbol": "AXTI",
+   "rule_id": "disc_2f621e8dd4",
+   "precision": 0.8571,
+   "n": 21,
+   "overlap_existing": 0.935
+  },
+  {
+   "symbol": "HIVE",
+   "rule_id": "disc_0db1760172",
+   "precision": 0.9048,
+   "n": 21,
+   "overlap_existing": 1.0
+  },
+  {
+   "symbol": "COHR",
+   "rule_id": "disc_f628c4c3f3",
+   "precision": 0.8387,
+   "n": 31,
    "overlap_existing": 1.0
   }
  ],
  "replicated": [],
  "top_rejected": [
   {
-   "rule_id": "disc_3b2211bdc7",
+   "rule_id": "disc_dbe0bb5802",
    "rule": {
-    "id": "disc_3b2211bdc7",
+    "id": "disc_dbe0bb5802",
     "side": 1,
     "predicates": [
      {
@@ -559,9 +1086,9 @@
       "v": 25.0
      },
      {
-      "f": "rs_spy63",
-      "op": "lt",
-      "v": -0.05
+      "f": "macd_hist",
+      "op": "gt",
+      "v": 0.0
      },
      {
       "f": "rvol_pct63",
@@ -569,54 +1096,54 @@
       "v": 0.3
      }
     ],
-    "rationale": "63d relative strength 5pp behind SPY, with directional trend strength and realised vol low vs the last quarter"
+    "rationale": "MACD histogram positive, with directional trend strength and realised vol low vs the last quarter"
    },
-   "sig_hash": "d15475097957",
-   "n": 8,
-   "hits": 8,
+   "sig_hash": "d66f0a26704e",
+   "n": 12,
+   "hits": 12,
    "precision": 1.0,
-   "wilson_lb": 0.6756,
-   "lift": 2.281,
-   "p_value": 0.0013644711698239632,
-   "null_precision": 0.4384,
+   "wilson_lb": 0.7575,
+   "lift": 2.089,
+   "p_value": 0.0001444349619427617,
+   "null_precision": 0.4786,
    "fold_consistency": 1.0,
    "folds": [
     {
      "train_n": 4,
-     "train_precision": 0.5,
-     "test_n": 3,
-     "test_precision": 1.0,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 6,
-     "train_precision": 0.667,
+     "train_precision": 0.25,
      "test_n": 2,
      "test_precision": 1.0,
      "chosen": "{}"
     },
     {
-     "train_n": 9,
-     "train_precision": 0.778,
-     "test_n": 0,
-     "test_precision": 0.0,
+     "train_n": 8,
+     "train_precision": 0.375,
+     "test_n": 7,
+     "test_precision": 1.0,
      "chosen": "{}"
     },
     {
-     "train_n": 9,
-     "train_precision": 0.778,
+     "train_n": 14,
+     "train_precision": 0.643,
      "test_n": 3,
      "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 18,
+     "train_precision": 0.722,
+     "test_n": 0,
+     "test_precision": 0.0,
      "chosen": "{}"
     }
    ],
    "folds_hit": 3,
-   "symbol": "AAOI",
+   "symbol": "VRT",
    "fdr_significant": false,
    "gates": {
     "min_oos_signals": {
      "pass": true,
-     "value": 8
+     "value": 12
     },
     "min_oos_precision": {
      "pass": true,
@@ -624,11 +1151,11 @@
     },
     "min_wilson_lower_bound": {
      "pass": true,
-     "value": 0.6756
+     "value": 0.7575
     },
     "min_lift_vs_base_rate": {
      "pass": true,
-     "value": 2.281
+     "value": 2.089
     },
     "fold_consistency": {
      "pass": true,
@@ -636,71 +1163,71 @@
     },
     "fdr_significant": {
      "pass": false,
-     "value": 0.001364
+     "value": 0.000144
     }
    },
    "passed_all": false
   },
   {
-   "rule_id": "disc_3826e69c89",
+   "rule_id": "disc_b0b130bfca",
    "rule": {
-    "id": "disc_3826e69c89",
+    "id": "disc_b0b130bfca",
     "side": 1,
     "predicates": [
      {
-      "f": "adx14",
-      "op": "gt",
-      "v": 25.0
+      "f": "bb_pos",
+      "op": "lt",
+      "v": 0.05
      },
      {
-      "f": "rs_spy63",
+      "f": "rvol_pct63",
       "op": "lt",
-      "v": -0.05
+      "v": 0.3
      }
     ],
-    "rationale": "63d relative strength 5pp behind SPY, confirmed by directional trend strength"
+    "rationale": "price at lower Bollinger band, confirmed by realised vol low vs the last quarter"
    },
-   "sig_hash": "d15442743f08",
+   "sig_hash": "87dba1133a03",
    "n": 11,
-   "hits": 10,
-   "precision": 0.9091,
-   "wilson_lb": 0.6226,
-   "lift": 2.074,
-   "p_value": 0.001735005881350088,
-   "null_precision": 0.4384,
+   "hits": 11,
+   "precision": 1.0,
+   "wilson_lb": 0.7412,
+   "lift": 1.978,
+   "p_value": 0.0005507224227346134,
+   "null_precision": 0.5055,
    "fold_consistency": 1.0,
    "folds": [
     {
-     "train_n": 7,
-     "train_precision": 0.286,
+     "train_n": 5,
+     "train_precision": 0.8,
      "test_n": 3,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 8,
+     "train_precision": 0.875,
+     "test_n": 1,
      "test_precision": 1.0,
      "chosen": "{}"
     },
     {
      "train_n": 9,
-     "train_precision": 0.444,
-     "test_n": 3,
-     "test_precision": 0.667,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 13,
-     "train_precision": 0.538,
-     "test_n": 2,
+     "train_precision": 0.889,
+     "test_n": 6,
      "test_precision": 1.0,
      "chosen": "{}"
     },
     {
      "train_n": 14,
-     "train_precision": 0.571,
-     "test_n": 3,
+     "train_precision": 0.929,
+     "test_n": 1,
      "test_precision": 1.0,
      "chosen": "{}"
     }
    ],
    "folds_hit": 4,
-   "symbol": "AAOI",
+   "symbol": "SLS",
    "fdr_significant": false,
    "gates": {
     "min_oos_signals": {
@@ -709,15 +1236,15 @@
     },
     "min_oos_precision": {
      "pass": true,
-     "value": 0.9091
+     "value": 1.0
     },
     "min_wilson_lower_bound": {
      "pass": true,
-     "value": 0.6226
+     "value": 0.7412
     },
     "min_lift_vs_base_rate": {
      "pass": true,
-     "value": 2.074
+     "value": 1.978
     },
     "fold_consistency": {
      "pass": true,
@@ -725,289 +1252,26 @@
     },
     "fdr_significant": {
      "pass": false,
-     "value": 0.001735
+     "value": 0.000551
     }
    },
    "passed_all": false
   },
   {
-   "rule_id": "disc_e1149c2248",
+   "rule_id": "disc_410ea2b777",
    "rule": {
-    "id": "disc_e1149c2248",
-    "side": -1,
-    "predicates": [
-     {
-      "f": "above200",
-      "op": "lt",
-      "v": 0.5
-     },
-     {
-      "f": "corr_spy63",
-      "op": "gt",
-      "v": 0.5
-     },
-     {
-      "f": "gap",
-      "op": "lt",
-      "v": -0.015
-     }
-    ],
-    "rationale": "inverse of: gap up on the open, with inverse of: above the 200d average and 63d correlation with SPY above 0.5"
-   },
-   "sig_hash": "e47cff1e7d3c",
-   "n": 22,
-   "hits": 17,
-   "precision": 0.7727,
-   "wilson_lb": 0.5656,
-   "lift": 1.588,
-   "p_value": 0.005978666193723011,
-   "null_precision": 0.4866,
-   "fold_consistency": 1.0,
-   "folds": [
-    {
-     "train_n": 6,
-     "train_precision": 0.333,
-     "test_n": 0,
-     "test_precision": 0.0,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 6,
-     "train_precision": 0.333,
-     "test_n": 0,
-     "test_precision": 0.0,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 6,
-     "train_precision": 0.333,
-     "test_n": 0,
-     "test_precision": 0.0,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 6,
-     "train_precision": 0.333,
-     "test_n": 22,
-     "test_precision": 0.773,
-     "chosen": "{}"
-    }
-   ],
-   "folds_hit": 1,
-   "symbol": "ABAT",
-   "fdr_significant": false,
-   "gates": {
-    "min_oos_signals": {
-     "pass": true,
-     "value": 22
-    },
-    "min_oos_precision": {
-     "pass": true,
-     "value": 0.7727
-    },
-    "min_wilson_lower_bound": {
-     "pass": true,
-     "value": 0.5656
-    },
-    "min_lift_vs_base_rate": {
-     "pass": true,
-     "value": 1.588
-    },
-    "fold_consistency": {
-     "pass": true,
-     "value": 1.0
-    },
-    "fdr_significant": {
-     "pass": false,
-     "value": 0.005979
-    }
-   },
-   "passed_all": false
-  },
-  {
-   "rule_id": "disc_b437619394",
-   "rule": {
-    "id": "disc_b437619394",
-    "side": -1,
-    "predicates": [
-     {
-      "f": "corr_spy63",
-      "op": "gt",
-      "v": 0.5
-     },
-     {
-      "f": "gap",
-      "op": "lt",
-      "v": -0.015
-     }
-    ],
-    "rationale": "inverse of: gap up on the open, confirmed by 63d correlation with SPY above 0.5"
-   },
-   "sig_hash": "e47cff1e7d3c",
-   "n": 22,
-   "hits": 17,
-   "precision": 0.7727,
-   "wilson_lb": 0.5656,
-   "lift": 1.588,
-   "p_value": 0.005978666193723011,
-   "null_precision": 0.4866,
-   "fold_consistency": 1.0,
-   "folds": [
-    {
-     "train_n": 6,
-     "train_precision": 0.333,
-     "test_n": 0,
-     "test_precision": 0.0,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 6,
-     "train_precision": 0.333,
-     "test_n": 0,
-     "test_precision": 0.0,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 6,
-     "train_precision": 0.333,
-     "test_n": 0,
-     "test_precision": 0.0,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 6,
-     "train_precision": 0.333,
-     "test_n": 22,
-     "test_precision": 0.773,
-     "chosen": "{}"
-    }
-   ],
-   "folds_hit": 1,
-   "symbol": "ABAT",
-   "fdr_significant": false,
-   "gates": {
-    "min_oos_signals": {
-     "pass": true,
-     "value": 22
-    },
-    "min_oos_precision": {
-     "pass": true,
-     "value": 0.7727
-    },
-    "min_wilson_lower_bound": {
-     "pass": true,
-     "value": 0.5656
-    },
-    "min_lift_vs_base_rate": {
-     "pass": true,
-     "value": 1.588
-    },
-    "fold_consistency": {
-     "pass": true,
-     "value": 1.0
-    },
-    "fdr_significant": {
-     "pass": false,
-     "value": 0.005979
-    }
-   },
-   "passed_all": false
-  },
-  {
-   "rule_id": "disc_cb6d141c04",
-   "rule": {
-    "id": "disc_cb6d141c04",
+    "id": "disc_410ea2b777",
     "side": 1,
     "predicates": [
+     {
+      "f": "adx14",
+      "op": "gt",
+      "v": 25.0
+     },
      {
       "f": "bb_width_rank252",
       "op": "lt",
       "v": 0.1
-     },
-     {
-      "f": "obv_slope",
-      "op": "gt",
-      "v": 0.0
-     },
-     {
-      "f": "rvol_rank",
-      "op": "lt",
-      "v": 0.5
-     }
-    ],
-    "rationale": "Bollinger width in its bottom decile (squeeze), with realised vol in the lower half of the year and OBV slope positive"
-   },
-   "sig_hash": "b5c11b176502",
-   "n": 9,
-   "hits": 8,
-   "precision": 0.8889,
-   "wilson_lb": 0.565,
-   "lift": 2.028,
-   "p_value": 0.007494767241609057,
-   "null_precision": 0.4384,
-   "fold_consistency": 1.0,
-   "folds": [
-    {
-     "train_n": 6,
-     "train_precision": 0.167,
-     "test_n": 7,
-     "test_precision": 0.857,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 13,
-     "train_precision": 0.538,
-     "test_n": 2,
-     "test_precision": 1.0,
-     "chosen": "{}"
-    }
-   ],
-   "folds_hit": 2,
-   "symbol": "AAOI",
-   "fdr_significant": false,
-   "gates": {
-    "min_oos_signals": {
-     "pass": true,
-     "value": 9
-    },
-    "min_oos_precision": {
-     "pass": true,
-     "value": 0.8889
-    },
-    "min_wilson_lower_bound": {
-     "pass": true,
-     "value": 0.565
-    },
-    "min_lift_vs_base_rate": {
-     "pass": true,
-     "value": 2.028
-    },
-    "fold_consistency": {
-     "pass": true,
-     "value": 1.0
-    },
-    "fdr_significant": {
-     "pass": false,
-     "value": 0.007495
-    }
-   },
-   "passed_all": false
-  },
-  {
-   "rule_id": "disc_b65fc77550",
-   "rule": {
-    "id": "disc_b65fc77550",
-    "side": 1,
-    "predicates": [
-     {
-      "f": "above200",
-      "op": "gt",
-      "v": 0.0
-     },
-     {
-      "f": "roc5",
-      "op": "lt",
-      "v": -0.06
      },
      {
       "f": "rs_spy21",
@@ -1015,148 +1279,59 @@
       "v": 0.0
      }
     ],
-    "rationale": "5d selloff, with above the 200d average and 21d relative strength ahead of SPY"
+    "rationale": "Bollinger width in its bottom decile (squeeze), with directional trend strength and 21d relative strength ahead of SPY"
    },
-   "sig_hash": "cf006437d858",
-   "n": 27,
-   "hits": 20,
-   "precision": 0.7407,
-   "wilson_lb": 0.5532,
-   "lift": 1.69,
-   "p_value": 0.0014272081478753295,
-   "null_precision": 0.4384,
+   "sig_hash": "5f5710f7683c",
+   "n": 11,
+   "hits": 11,
+   "precision": 1.0,
+   "wilson_lb": 0.7412,
+   "lift": 2.089,
+   "p_value": 0.0003017863809919797,
+   "null_precision": 0.4786,
    "fold_consistency": 1.0,
    "folds": [
     {
-     "train_n": 8,
-     "train_precision": 0.5,
-     "test_n": 5,
-     "test_precision": 0.6,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 11,
-     "train_precision": 0.455,
+     "train_n": 4,
+     "train_precision": 0.25,
      "test_n": 7,
-     "test_precision": 0.571,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 17,
-     "train_precision": 0.471,
-     "test_n": 15,
-     "test_precision": 0.867,
-     "chosen": "{}"
-    }
-   ],
-   "folds_hit": 3,
-   "symbol": "AAOI",
-   "fdr_significant": false,
-   "gates": {
-    "min_oos_signals": {
-     "pass": true,
-     "value": 27
-    },
-    "min_oos_precision": {
-     "pass": true,
-     "value": 0.7407
-    },
-    "min_wilson_lower_bound": {
-     "pass": true,
-     "value": 0.5532
-    },
-    "min_lift_vs_base_rate": {
-     "pass": true,
-     "value": 1.69
-    },
-    "fold_consistency": {
-     "pass": true,
-     "value": 1.0
-    },
-    "fdr_significant": {
-     "pass": false,
-     "value": 0.001427
-    }
-   },
-   "passed_all": false
-  },
-  {
-   "rule_id": "disc_188c25d267",
-   "rule": {
-    "id": "disc_188c25d267",
-    "side": 1,
-    "predicates": [
-     {
-      "f": "above200",
-      "op": "gt",
-      "v": 0.0
-     },
-     {
-      "f": "st_dir",
-      "op": "gt",
-      "v": 0.0
-     }
-    ],
-    "rationale": "Supertrend up, confirmed by above the 200d average"
-   },
-   "sig_hash": "fa41fc7f1d87",
-   "n": 15,
-   "hits": 12,
-   "precision": 0.8,
-   "wilson_lb": 0.5481,
-   "lift": 1.825,
-   "p_value": 0.004879589776112842,
-   "null_precision": 0.4384,
-   "fold_consistency": 1.0,
-   "folds": [
-    {
-     "train_n": 5,
-     "train_precision": 0.0,
-     "test_n": 5,
      "test_precision": 1.0,
      "chosen": "{}"
     },
     {
-     "train_n": 9,
-     "train_precision": 0.444,
-     "test_n": 4,
-     "test_precision": 0.75,
+     "train_n": 10,
+     "train_precision": 0.7,
+     "test_n": 3,
+     "test_precision": 1.0,
      "chosen": "{}"
     },
     {
      "train_n": 14,
-     "train_precision": 0.571,
-     "test_n": 2,
+     "train_precision": 0.786,
+     "test_n": 1,
      "test_precision": 1.0,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 16,
-     "train_precision": 0.625,
-     "test_n": 4,
-     "test_precision": 0.5,
      "chosen": "{}"
     }
    ],
-   "folds_hit": 4,
-   "symbol": "AAOI",
+   "folds_hit": 3,
+   "symbol": "VRT",
    "fdr_significant": false,
    "gates": {
     "min_oos_signals": {
      "pass": true,
-     "value": 15
+     "value": 11
     },
     "min_oos_precision": {
      "pass": true,
-     "value": 0.8
+     "value": 1.0
     },
     "min_wilson_lower_bound": {
      "pass": true,
-     "value": 0.5481
+     "value": 0.7412
     },
     "min_lift_vs_base_rate": {
      "pass": true,
-     "value": 1.825
+     "value": 2.089
     },
     "fold_consistency": {
      "pass": true,
@@ -1164,21 +1339,21 @@
     },
     "fdr_significant": {
      "pass": false,
-     "value": 0.00488
+     "value": 0.000302
     }
    },
    "passed_all": false
   },
   {
-   "rule_id": "disc_bc80c89dbf",
+   "rule_id": "disc_3979718d7b",
    "rule": {
-    "id": "disc_bc80c89dbf",
+    "id": "disc_3979718d7b",
     "side": 1,
     "predicates": [
      {
-      "f": "adx14",
+      "f": "obv_slope",
       "op": "gt",
-      "v": 25.0
+      "v": 0.0
      },
      {
       "f": "rs_spy63",
@@ -1191,74 +1366,161 @@
       "v": 1.8
      }
     ],
-    "rationale": "63d relative strength 5pp behind SPY, with volume 1.8x its 20d average and directional trend strength"
+    "rationale": "63d relative strength 5pp behind SPY, with volume 1.8x its 20d average and OBV slope positive"
    },
-   "sig_hash": "6c4221cbd4d8",
-   "n": 8,
-   "hits": 7,
-   "precision": 0.875,
-   "wilson_lb": 0.5291,
-   "lift": 1.996,
-   "p_value": 0.015347810749625728,
-   "null_precision": 0.4384,
-   "fold_consistency": 0.75,
+   "sig_hash": "eb2dfa152b87",
+   "n": 10,
+   "hits": 10,
+   "precision": 1.0,
+   "wilson_lb": 0.7225,
+   "lift": 1.959,
+   "p_value": 0.0011997939209044091,
+   "null_precision": 0.5104,
+   "fold_consistency": 1.0,
    "folds": [
     {
-     "train_n": 6,
-     "train_precision": 0.0,
-     "test_n": 5,
+     "train_n": 4,
+     "train_precision": 1.0,
+     "test_n": 4,
      "test_precision": 1.0,
      "chosen": "{}"
     },
     {
-     "train_n": 10,
-     "train_precision": 0.4,
-     "test_n": 1,
+     "train_n": 6,
+     "train_precision": 1.0,
+     "test_n": 2,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 8,
+     "train_precision": 1.0,
+     "test_n": 2,
      "test_precision": 1.0,
      "chosen": "{}"
     },
     {
      "train_n": 12,
-     "train_precision": 0.5,
-     "test_n": 1,
-     "test_precision": 0.0,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 13,
-     "train_precision": 0.462,
-     "test_n": 1,
+     "train_precision": 1.0,
+     "test_n": 2,
      "test_precision": 1.0,
      "chosen": "{}"
     }
    ],
    "folds_hit": 4,
-   "symbol": "AAOI",
+   "symbol": "MARA",
    "fdr_significant": false,
    "gates": {
     "min_oos_signals": {
      "pass": true,
-     "value": 8
+     "value": 10
     },
     "min_oos_precision": {
      "pass": true,
-     "value": 0.875
+     "value": 1.0
     },
     "min_wilson_lower_bound": {
      "pass": true,
-     "value": 0.5291
+     "value": 0.7225
     },
     "min_lift_vs_base_rate": {
      "pass": true,
-     "value": 1.996
+     "value": 1.959
     },
     "fold_consistency": {
      "pass": true,
-     "value": 0.75
+     "value": 1.0
     },
     "fdr_significant": {
      "pass": false,
-     "value": 0.015348
+     "value": 0.0012
+    }
+   },
+   "passed_all": false
+  },
+  {
+   "rule_id": "disc_9dffb7576e",
+   "rule": {
+    "id": "disc_9dffb7576e",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "above200",
+      "op": "gt",
+      "v": 0.0
+     },
+     {
+      "f": "st_dir",
+      "op": "gt",
+      "v": 0.0
+     },
+     {
+      "f": "vol_trend",
+      "op": "gt",
+      "v": 0.1
+     }
+    ],
+    "rationale": "Supertrend up, with above the 200d average and 20d average volume building"
+   },
+   "sig_hash": "badab61ff954",
+   "n": 10,
+   "hits": 10,
+   "precision": 1.0,
+   "wilson_lb": 0.7225,
+   "lift": 2.136,
+   "p_value": 0.0005061906205046105,
+   "null_precision": 0.4682,
+   "fold_consistency": 1.0,
+   "folds": [
+    {
+     "train_n": 5,
+     "train_precision": 0.2,
+     "test_n": 2,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 7,
+     "train_precision": 0.429,
+     "test_n": 6,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 12,
+     "train_precision": 0.667,
+     "test_n": 2,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 3,
+   "symbol": "KOPN",
+   "fdr_significant": false,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 10
+    },
+    "min_oos_precision": {
+     "pass": true,
+     "value": 1.0
+    },
+    "min_wilson_lower_bound": {
+     "pass": true,
+     "value": 0.7225
+    },
+    "min_lift_vs_base_rate": {
+     "pass": true,
+     "value": 2.136
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 1.0
+    },
+    "fdr_significant": {
+     "pass": false,
+     "value": 0.000506
     }
    },
    "passed_all": false
@@ -1282,27 +1544,297 @@
     ],
     "rationale": "Bollinger width in its bottom decile (squeeze), confirmed by OBV slope positive"
    },
-   "sig_hash": "b1248c654b19",
-   "n": 8,
-   "hits": 7,
-   "precision": 0.875,
-   "wilson_lb": 0.5291,
-   "lift": 1.883,
-   "p_value": 0.022184357453869832,
-   "null_precision": 0.4646,
+   "sig_hash": "771cb528a3b1",
+   "n": 9,
+   "hits": 9,
+   "precision": 1.0,
+   "wilson_lb": 0.7008,
+   "lift": 1.959,
+   "p_value": 0.002350693418699861,
+   "null_precision": 0.5104,
+   "fold_consistency": 1.0,
+   "folds": [
+    {
+     "train_n": 6,
+     "train_precision": 0.833,
+     "test_n": 4,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 9,
+     "train_precision": 0.889,
+     "test_n": 3,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 14,
+     "train_precision": 0.929,
+     "test_n": 2,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 3,
+   "symbol": "MARA",
+   "fdr_significant": false,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 9
+    },
+    "min_oos_precision": {
+     "pass": true,
+     "value": 1.0
+    },
+    "min_wilson_lower_bound": {
+     "pass": true,
+     "value": 0.7008
+    },
+    "min_lift_vs_base_rate": {
+     "pass": true,
+     "value": 1.959
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 1.0
+    },
+    "fdr_significant": {
+     "pass": false,
+     "value": 0.002351
+    }
+   },
+   "passed_all": false
+  },
+  {
+   "rule_id": "disc_599b66033e",
+   "rule": {
+    "id": "disc_599b66033e",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "rs_spy63",
+      "op": "lt",
+      "v": -0.05
+     },
+     {
+      "f": "vol_ratio",
+      "op": "gt",
+      "v": 1.8
+     }
+    ],
+    "rationale": "63d relative strength 5pp behind SPY, confirmed by volume 1.8x its 20d average"
+   },
+   "sig_hash": "76c80df857c7",
+   "n": 9,
+   "hits": 9,
+   "precision": 1.0,
+   "wilson_lb": 0.7008,
+   "lift": 1.959,
+   "p_value": 0.002350693418699861,
+   "null_precision": 0.5104,
+   "fold_consistency": 1.0,
+   "folds": [
+    {
+     "train_n": 5,
+     "train_precision": 0.8,
+     "test_n": 4,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 7,
+     "train_precision": 0.857,
+     "test_n": 2,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 9,
+     "train_precision": 0.889,
+     "test_n": 1,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 12,
+     "train_precision": 0.917,
+     "test_n": 2,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 4,
+   "symbol": "MARA",
+   "fdr_significant": false,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 9
+    },
+    "min_oos_precision": {
+     "pass": true,
+     "value": 1.0
+    },
+    "min_wilson_lower_bound": {
+     "pass": true,
+     "value": 0.7008
+    },
+    "min_lift_vs_base_rate": {
+     "pass": true,
+     "value": 1.959
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 1.0
+    },
+    "fdr_significant": {
+     "pass": false,
+     "value": 0.002351
+    }
+   },
+   "passed_all": false
+  },
+  {
+   "rule_id": "disc_f3a3fe4813",
+   "rule": {
+    "id": "disc_f3a3fe4813",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "adx14",
+      "op": "gt",
+      "v": 25.0
+     },
+     {
+      "f": "obv_slope",
+      "op": "gt",
+      "v": 0.0
+     },
+     {
+      "f": "st_dir",
+      "op": "gt",
+      "v": 0.0
+     }
+    ],
+    "rationale": "Supertrend up, with directional trend strength and OBV slope positive"
+   },
+   "sig_hash": "5e1400c0ec4e",
+   "n": 9,
+   "hits": 9,
+   "precision": 1.0,
+   "wilson_lb": 0.7008,
+   "lift": 2.037,
+   "p_value": 0.0016585685619639023,
+   "null_precision": 0.491,
+   "fold_consistency": 1.0,
+   "folds": [
+    {
+     "train_n": 5,
+     "train_precision": 0.2,
+     "test_n": 1,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 6,
+     "train_precision": 0.333,
+     "test_n": 3,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 9,
+     "train_precision": 0.556,
+     "test_n": 3,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 11,
+     "train_precision": 0.636,
+     "test_n": 2,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    }
+   ],
+   "folds_hit": 4,
+   "symbol": "HIVE",
+   "fdr_significant": false,
+   "gates": {
+    "min_oos_signals": {
+     "pass": true,
+     "value": 9
+    },
+    "min_oos_precision": {
+     "pass": true,
+     "value": 1.0
+    },
+    "min_wilson_lower_bound": {
+     "pass": true,
+     "value": 0.7008
+    },
+    "min_lift_vs_base_rate": {
+     "pass": true,
+     "value": 2.037
+    },
+    "fold_consistency": {
+     "pass": true,
+     "value": 1.0
+    },
+    "fdr_significant": {
+     "pass": false,
+     "value": 0.001659
+    }
+   },
+   "passed_all": false
+  },
+  {
+   "rule_id": "disc_5354b332e9",
+   "rule": {
+    "id": "disc_5354b332e9",
+    "side": 1,
+    "predicates": [
+     {
+      "f": "above200",
+      "op": "gt",
+      "v": 0.0
+     },
+     {
+      "f": "roc5",
+      "op": "lt",
+      "v": -0.06
+     },
+     {
+      "f": "rvol_rank",
+      "op": "lt",
+      "v": 0.5
+     }
+    ],
+    "rationale": "5d selloff, with above the 200d average and realised vol in the lower half of the year"
+   },
+   "sig_hash": "06b4abd635d8",
+   "n": 9,
+   "hits": 9,
+   "precision": 1.0,
+   "wilson_lb": 0.7008,
+   "lift": 2.089,
+   "p_value": 0.0013175109958718737,
+   "null_precision": 0.4786,
    "fold_consistency": 1.0,
    "folds": [
     {
      "train_n": 7,
-     "train_precision": 0.714,
-     "test_n": 3,
-     "test_precision": 0.667,
+     "train_precision": 0.571,
+     "test_n": 1,
+     "test_precision": 1.0,
      "chosen": "{}"
     },
     {
-     "train_n": 10,
-     "train_precision": 0.7,
-     "test_n": 3,
+     "train_n": 9,
+     "train_precision": 0.667,
+     "test_n": 6,
      "test_precision": 1.0,
      "chosen": "{}"
     },
@@ -1315,24 +1847,24 @@
     }
    ],
    "folds_hit": 3,
-   "symbol": "MARA",
+   "symbol": "VRT",
    "fdr_significant": false,
    "gates": {
     "min_oos_signals": {
      "pass": true,
-     "value": 8
+     "value": 9
     },
     "min_oos_precision": {
      "pass": true,
-     "value": 0.875
+     "value": 1.0
     },
     "min_wilson_lower_bound": {
      "pass": true,
-     "value": 0.5291
+     "value": 0.7008
     },
     "min_lift_vs_base_rate": {
      "pass": true,
-     "value": 1.883
+     "value": 2.089
     },
     "fold_consistency": {
      "pass": true,
@@ -1340,89 +1872,89 @@
     },
     "fdr_significant": {
      "pass": false,
-     "value": 0.022184
+     "value": 0.001318
     }
    },
    "passed_all": false
   },
   {
-   "rule_id": "disc_013bc4d563",
+   "rule_id": "disc_460186d9e8",
    "rule": {
-    "id": "disc_013bc4d563",
-    "side": -1,
+    "id": "disc_460186d9e8",
+    "side": 1,
     "predicates": [
      {
-      "f": "above200",
+      "f": "roc5",
       "op": "lt",
-      "v": 0.5
+      "v": -0.06
      },
      {
-      "f": "rs_spy63",
-      "op": "gt",
-      "v": 0.05
+      "f": "rvol_rank",
+      "op": "lt",
+      "v": 0.5
      }
     ],
-    "rationale": "inverse of: 63d relative strength 5pp behind SPY, confirmed by inverse of: above the 200d average"
+    "rationale": "5d selloff, confirmed by realised vol in the lower half of the year"
    },
-   "sig_hash": "afeabea64d60",
-   "n": 8,
-   "hits": 7,
-   "precision": 0.875,
-   "wilson_lb": 0.5291,
-   "lift": 5.726,
-   "p_value": 1.3477886074802495e-05,
-   "null_precision": 0.1528,
-   "fold_consistency": 0.5,
+   "sig_hash": "e7ea94042000",
+   "n": 9,
+   "hits": 9,
+   "precision": 1.0,
+   "wilson_lb": 0.7008,
+   "lift": 2.089,
+   "p_value": 0.0013175109958718737,
+   "null_precision": 0.4786,
+   "fold_consistency": 1.0,
    "folds": [
     {
-     "train_n": 5,
-     "train_precision": 0.2,
+     "train_n": 9,
+     "train_precision": 0.667,
      "test_n": 1,
-     "test_precision": 0.0,
-     "chosen": "{}"
-    },
-    {
-     "train_n": 5,
-     "train_precision": 0.2,
-     "test_n": 7,
      "test_precision": 1.0,
      "chosen": "{}"
     },
     {
-     "train_n": 13,
-     "train_precision": 0.615,
-     "test_n": 0,
-     "test_precision": 0.0,
+     "train_n": 11,
+     "train_precision": 0.727,
+     "test_n": 6,
+     "test_precision": 1.0,
+     "chosen": "{}"
+    },
+    {
+     "train_n": 16,
+     "train_precision": 0.812,
+     "test_n": 2,
+     "test_precision": 1.0,
      "chosen": "{}"
     }
    ],
-   "folds_hit": 2,
-   "symbol": "MU",
-   "fdr_significant": true,
+   "folds_hit": 3,
+   "symbol": "VRT",
+   "fdr_significant": false,
    "gates": {
     "min_oos_signals": {
      "pass": true,
-     "value": 8
+     "value": 9
     },
     "min_oos_precision": {
      "pass": true,
-     "value": 0.875
+     "value": 1.0
     },
     "min_wilson_lower_bound": {
      "pass": true,
-     "value": 0.5291
+     "value": 0.7008
     },
     "min_lift_vs_base_rate": {
      "pass": true,
-     "value": 5.726
+     "value": 2.089
     },
     "fold_consistency": {
-     "pass": false,
-     "value": 0.5
+     "pass": true,
+     "value": 1.0
     },
     "fdr_significant": {
-     "pass": true,
-     "value": 1.3e-05
+     "pass": false,
+     "value": 0.001318
     }
    },
    "passed_all": false

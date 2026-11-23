@@ -6,19 +6,18 @@
   },
   "scout": {
     "examined": 9,
-    "promoted": [],
+    "promoted": [
+      "AMD",
+      "MSTR"
+    ],
     "rejected": [
       {
         "symbol": "TSLA",
-        "reason": "failed:min_oos_precision,min_wilson_lower_bound"
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
       },
       {
         "symbol": "NVDA",
         "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
-      },
-      {
-        "symbol": "AMD",
-        "reason": "failed:min_oos_precision,min_wilson_lower_bound,param_stability"
       },
       {
         "symbol": "SMCI",
@@ -29,16 +28,12 @@
         "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
       },
       {
-        "symbol": "MSTR",
+        "symbol": "PLTR",
         "reason": "failed:min_wilson_lower_bound"
       },
       {
-        "symbol": "PLTR",
-        "reason": "failed:min_oos_precision,min_wilson_lower_bound"
-      },
-      {
         "symbol": "SOFI",
-        "reason": "failed:min_wilson_lower_bound,param_stability"
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
       },
       {
         "symbol": "RIVN",

@@ -313,3 +313,108 @@ rules:
       hits: 0
       precision: null
       wilson_lb: null
+  RIOT::disc_481539207c:
+    symbol: RIOT
+    rule_id: disc_481539207c
+    rule:
+      id: disc_481539207c
+      side: 1
+      predicates:
+      - f: corr_spy63
+        op: gt
+        v: 0.5
+      - f: roc5
+        op: lt
+        v: -0.06
+      - f: vol_trend
+        op: gt
+        v: 0.1
+      rationale: 5d selloff, with 20d average volume building and 63d correlation
+        with SPY above 0.5
+    status: shadow
+    registered_at: '2026-11-23T03:28:33+00:00'
+    discovery:
+      n: 16
+      hits: 16
+      precision: 1.0
+      wilson_lb: 0.8064
+      lift: 1.957
+      p_value: 2.1681738156712212e-05
+      fold_consistency: 1.0
+      overlap_existing: 0.8
+      replicated: false
+    live:
+      signals: 0
+      resolved: 0
+      hits: 0
+      precision: null
+      wilson_lb: null
+  KOPN::disc_647520b9d7:
+    symbol: KOPN
+    rule_id: disc_647520b9d7
+    rule:
+      id: disc_647520b9d7
+      side: 1
+      predicates:
+      - f: corr_spy63
+        op: gt
+        v: 0.5
+      - f: gap
+        op: gt
+        v: 0.015
+      - f: vol_trend
+        op: gt
+        v: 0.1
+      rationale: gap up on the open, with 20d average volume building and 63d correlation
+        with SPY above 0.5
+    status: shadow
+    registered_at: '2026-11-23T03:28:33+00:00'
+    discovery:
+      n: 20
+      hits: 19
+      precision: 0.95
+      wilson_lb: 0.7639
+      lift: 2.029
+      p_value: 6.076927473622283e-06
+      fold_consistency: 1.0
+      overlap_existing: 0.739
+      replicated: false
+    live:
+      signals: 0
+      resolved: 0
+      hits: 0
+      precision: null
+      wilson_lb: null
+  AAP::disc_0c76b0dbeb:
+    symbol: AAP
+    rule_id: disc_0c76b0dbeb
+    rule:
+      id: disc_0c76b0dbeb
+      side: 1
+      predicates:
+      - f: close_z20
+        op: lt
+        v: -1.5
+      - f: rvol_pct63
+        op: lt
+        v: 0.3
+      rationale: 20d z-score stretched below, confirmed by realised vol low vs the
+        last quarter
+    status: shadow
+    registered_at: '2026-11-23T03:28:33+00:00'
+    discovery:
+      n: 11
+      hits: 9
+      precision: 0.8182
+      wilson_lb: 0.523
+      lift: 3.905
+      p_value: 2.816950741032747e-05
+      fold_consistency: 1.0
+      overlap_existing: 0.306
+      replicated: false
+    live:
+      signals: 0
+      resolved: 0
+      hits: 0
+      precision: null
+      wilson_lb: null
