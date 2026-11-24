@@ -1,0 +1,16 @@
+{
+  "symbol": "MSTR",
+  "market_status": "Closed",
+  "regular": {
+    "last": 77.8,
+    "net_change": -8.33,
+    "change_pct": -0.0967,
+    "volume": 35911089.0,
+    "as_of": "Nov 20, 2026",
+    "real_time": false
+  },
+  "extended": null,
+  "previous_close": 86.13,
+  "fetched_at_utc": "2026-11-24T04:16:48.527806+00:00",
+  "source": "nasdaq_info"
+}
