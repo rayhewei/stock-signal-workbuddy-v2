@@ -2,15 +2,15 @@
   "symbol": "SPY",
   "market_status": "Closed",
   "regular": {
-    "last": 715.84,
-    "net_change": -14.36,
-    "change_pct": -0.0197,
-    "volume": 76702574.0,
-    "as_of": "Nov 19, 2026",
+    "last": 690.43,
+    "net_change": -25.44,
+    "change_pct": -0.0355,
+    "volume": 151413318.0,
+    "as_of": "Nov 20, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 730.2,
-  "fetched_at_utc": "2026-11-21T03:07:40.512992+00:00",
+  "previous_close": 715.87,
+  "fetched_at_utc": "2026-11-24T05:54:46.276018+00:00",
   "source": "nasdaq_info"
 }

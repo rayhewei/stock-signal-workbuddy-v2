@@ -2,15 +2,15 @@
   "symbol": "LITE",
   "market_status": "Closed",
   "regular": {
-    "last": 535.15,
-    "net_change": -15.92,
-    "change_pct": -0.028900000000000002,
-    "volume": 3956838.0,
-    "as_of": "Nov 19, 2026",
+    "last": 460.54,
+    "net_change": -74.61,
+    "change_pct": -0.1394,
+    "volume": 5785079.0,
+    "as_of": "Nov 20, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 551.0699999999999,
-  "fetched_at_utc": "2026-11-21T03:07:19.761555+00:00",
+  "previous_close": 535.15,
+  "fetched_at_utc": "2026-11-24T05:54:30.583358+00:00",
   "source": "nasdaq_info"
 }

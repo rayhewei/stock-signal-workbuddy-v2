@@ -24,22 +24,15 @@
   ],
   "MU": [
    {
-    "date": "2026-12-16",
+    "date": "2026-12-17",
     "fiscal": "Nov/2026",
-    "time": "not-supplied"
-   }
-  ],
-  "NAK": [
-   {
-    "date": "2026-11-16",
-    "fiscal": "Sep/2026",
-    "time": "not-supplied"
+    "time": "after-hours"
    }
   ]
  },
  "scan_window": {
-  "from": "2026-11-14",
-  "to": "2027-01-20"
+  "from": "2026-11-17",
+  "to": "2027-01-23"
  },
- "updated_at_utc": "2026-11-21T03:09:13+00:00"
+ "updated_at_utc": "2026-11-24T05:56:17+00:00"
 }
