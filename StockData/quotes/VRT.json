@@ -2,15 +2,15 @@
   "symbol": "VRT",
   "market_status": "Closed",
   "regular": {
-    "last": 166.26,
-    "net_change": -18.73,
-    "change_pct": -0.1012,
-    "volume": 12019901.0,
-    "as_of": "Nov 20, 2026",
+    "last": 172.0001,
+    "net_change": -14.2499,
+    "change_pct": -0.0765,
+    "volume": 6073237.602389,
+    "as_of": "Nov 24, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 184.98999999999998,
-  "fetched_at_utc": "2026-11-24T05:54:16.928779+00:00",
+  "previous_close": 186.25,
+  "fetched_at_utc": "2026-11-25T03:00:07.548528+00:00",
   "source": "nasdaq_info"
 }

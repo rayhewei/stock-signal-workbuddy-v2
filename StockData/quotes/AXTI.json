@@ -2,15 +2,15 @@
   "symbol": "AXTI",
   "market_status": "Closed",
   "regular": {
-    "last": 30.57,
-    "net_change": -4.27,
-    "change_pct": -0.1226,
-    "volume": 13003141.0,
-    "as_of": "Nov 20, 2026",
+    "last": 31.25,
+    "net_change": -6.77,
+    "change_pct": -0.17809999999999998,
+    "volume": 11945906.178328,
+    "as_of": "Nov 24, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 34.84,
-  "fetched_at_utc": "2026-11-24T05:51:49.746605+00:00",
+  "previous_close": 38.019999999999996,
+  "fetched_at_utc": "2026-11-25T02:59:59.428367+00:00",
   "source": "nasdaq_info"
 }

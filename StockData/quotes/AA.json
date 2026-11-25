@@ -2,15 +2,15 @@
   "symbol": "AA",
   "market_status": "Closed",
   "regular": {
-    "last": 33.38,
-    "net_change": -1.88,
-    "change_pct": -0.0533,
-    "volume": 7318121.0,
-    "as_of": "Nov 20, 2026",
+    "last": 34.07,
+    "net_change": -1.32,
+    "change_pct": -0.0373,
+    "volume": 5029963.91095,
+    "as_of": "Nov 24, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 35.260000000000005,
-  "fetched_at_utc": "2026-11-24T05:50:28.345978+00:00",
+  "previous_close": 35.39,
+  "fetched_at_utc": "2026-11-25T02:59:52.167157+00:00",
   "source": "nasdaq_info"
 }

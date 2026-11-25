@@ -2,15 +2,15 @@
   "symbol": "HUT",
   "market_status": "Closed",
   "regular": {
-    "last": 45.95,
-    "net_change": -9.85,
-    "change_pct": -0.1765,
-    "volume": 10151513.0,
-    "as_of": "Nov 20, 2026",
+    "last": 48.23,
+    "net_change": -3.14,
+    "change_pct": -0.0611,
+    "volume": 8973839.769402,
+    "as_of": "Nov 24, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 55.800000000000004,
-  "fetched_at_utc": "2026-11-24T05:52:21.339849+00:00",
+  "previous_close": 51.37,
+  "fetched_at_utc": "2026-11-25T02:59:57.778842+00:00",
   "source": "nasdaq_info"
 }

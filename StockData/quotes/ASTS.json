@@ -2,15 +2,15 @@
   "symbol": "ASTS",
   "market_status": "Closed",
   "regular": {
-    "last": 23.27,
-    "net_change": -2.28,
-    "change_pct": -0.0892,
-    "volume": 24563043.0,
-    "as_of": "Nov 20, 2026",
+    "last": 23.49,
+    "net_change": -2.18,
+    "change_pct": -0.0849,
+    "volume": 15506358.862891,
+    "as_of": "Nov 24, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 25.55,
-  "fetched_at_utc": "2026-11-24T05:51:44.077152+00:00",
+  "previous_close": 25.669999999999998,
+  "fetched_at_utc": "2026-11-25T03:00:01.931859+00:00",
   "source": "nasdaq_info"
 }

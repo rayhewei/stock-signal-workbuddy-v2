@@ -2,15 +2,15 @@
   "symbol": "U",
   "market_status": "Closed",
   "regular": {
-    "last": 44.75,
-    "net_change": -1.95,
-    "change_pct": -0.0418,
-    "volume": 10789980.0,
-    "as_of": "Nov 20, 2026",
+    "last": 48.01,
+    "net_change": 0.53,
+    "change_pct": 0.011200000000000002,
+    "volume": 7833486.510757,
+    "as_of": "Nov 24, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 46.7,
-  "fetched_at_utc": "2026-11-24T05:54:06.698980+00:00",
+  "previous_close": 47.48,
+  "fetched_at_utc": "2026-11-25T03:00:03.067310+00:00",
   "source": "nasdaq_info"
 }
