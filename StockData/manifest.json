@@ -2,107 +2,109 @@
   "symbols": {
     "AA": {
       "spine": "yahoo",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {},
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255,
-        "yahoo": 1480
+        "yahoo": 1481
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
-        "yahoo": "ok:1480",
+        "yahoo": "ok:1481",
         "stooq": "fail:ValueError:stooq: anti-bot challenge or empty body"
       },
       "benched_sources": [],
-      "updated_at_utc": "2026-11-24T05:50:25+00:00"
+      "updated_at_utc": "2026-11-25T04:50:46+00:00"
     },
     "AAL": {
-      "spine": "yahoo",
-      "rows": 1480,
+      "spine": "stockanalysis",
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
-      "filled_from": {},
+      "last": "2026-11-24",
+      "filled_from": {
+        "nasdaq": 226
+      },
       "sources_ok": {
-        "nasdaq": 1480,
-        "stockanalysis": 1255,
-        "yahoo": 1480
+        "nasdaq": 1481,
+        "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
-        "yahoo": "ok:1480",
+        "yahoo": "fail:RuntimeError:GET failed after 2 attempts: https://query1.finance.yahoo.com/v8/finance/chart/AAL (HTTP 4",
         "stooq": "fail:ValueError:stooq: anti-bot challenge or empty body"
       },
       "benched_sources": [
         "stooq"
       ],
-      "updated_at_utc": "2026-11-24T05:50:34+00:00"
+      "updated_at_utc": "2026-11-25T04:50:53+00:00"
     },
     "AAOI": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "fail:RuntimeError:GET failed after 2 attempts: https://query1.finance.yahoo.com/v8/finance/chart/AAOI (HTTP ",
         "stooq": "benched"
       },
       "benched_sources": [
-        "stooq"
+        "stooq",
+        "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:50:42+00:00"
+      "updated_at_utc": "2026-11-25T04:50:58+00:00"
     },
     "AAP": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
-        "yahoo": "fail:RuntimeError:GET failed after 2 attempts: https://query1.finance.yahoo.com/v8/finance/chart/AAP (HTTP 4",
+        "yahoo": "benched",
         "stooq": "benched"
       },
       "benched_sources": [
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:50:47+00:00"
+      "updated_at_utc": "2026-11-25T04:51:04+00:00"
     },
     "AAPL": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -111,22 +113,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:50:51+00:00"
+      "updated_at_utc": "2026-11-25T04:51:07+00:00"
     },
     "ABAT": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -135,22 +137,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:50:57+00:00"
+      "updated_at_utc": "2026-11-25T04:51:10+00:00"
     },
     "ABBV": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -159,22 +161,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:51:03+00:00"
+      "updated_at_utc": "2026-11-25T04:51:16+00:00"
     },
     "ABNB": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -183,22 +185,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:51:06+00:00"
+      "updated_at_utc": "2026-11-25T04:51:21+00:00"
     },
     "ABR": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -207,22 +209,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:51:11+00:00"
+      "updated_at_utc": "2026-11-25T04:51:27+00:00"
     },
     "ABT": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -231,22 +233,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:51:15+00:00"
+      "updated_at_utc": "2026-11-25T04:51:34+00:00"
     },
     "MARA": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -255,22 +257,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:52:36+00:00"
+      "updated_at_utc": "2026-11-25T04:52:58+00:00"
     },
     "MU": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -279,22 +281,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:52:57+00:00"
+      "updated_at_utc": "2026-11-25T04:53:18+00:00"
     },
     "SPY": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -303,22 +305,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:54:43+00:00"
+      "updated_at_utc": "2026-11-25T04:55:09+00:00"
     },
     "DAL": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -327,22 +329,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:54:24+00:00"
+      "updated_at_utc": "2026-11-25T04:54:45+00:00"
     },
     "EL": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -351,22 +353,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:54:32+00:00"
+      "updated_at_utc": "2026-11-25T04:54:56+00:00"
     },
     "LITE": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -375,22 +377,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:54:27+00:00"
+      "updated_at_utc": "2026-11-25T04:54:52+00:00"
     },
     "TWLO": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -399,22 +401,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:54:37+00:00"
+      "updated_at_utc": "2026-11-25T04:55:00+00:00"
     },
     "ANET": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -423,22 +425,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:51:34+00:00"
+      "updated_at_utc": "2026-11-25T04:51:48+00:00"
     },
     "WDC": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -447,22 +449,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:54:20+00:00"
+      "updated_at_utc": "2026-11-25T04:54:40+00:00"
     },
     "ACHR": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -471,21 +473,21 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:51:22+00:00"
+      "updated_at_utc": "2026-11-25T04:51:40+00:00"
     },
     "ASST": {
       "spine": "stockanalysis",
-      "rows": 955,
+      "rows": 956,
       "first": "2023-02-03",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {},
       "sources_ok": {
-        "nasdaq": 955,
-        "stockanalysis": 955
+        "nasdaq": 956,
+        "stockanalysis": 956
       },
       "source_health": {
-        "nasdaq": "ok:955",
-        "stockanalysis": "ok:955",
+        "nasdaq": "ok:956",
+        "stockanalysis": "ok:956",
         "yahoo": "benched",
         "stooq": "benched"
       },
@@ -493,22 +495,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:51:37+00:00"
+      "updated_at_utc": "2026-11-25T04:51:54+00:00"
     },
     "ASTS": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -517,22 +519,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:51:43+00:00"
+      "updated_at_utc": "2026-11-25T04:51:58+00:00"
     },
     "AXTI": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -541,22 +543,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:51:47+00:00"
+      "updated_at_utc": "2026-11-25T04:52:04+00:00"
     },
     "BE": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -565,22 +567,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:51:52+00:00"
+      "updated_at_utc": "2026-11-25T04:52:10+00:00"
     },
     "CHPT": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -589,20 +591,20 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:51:56+00:00"
+      "updated_at_utc": "2026-11-25T04:52:14+00:00"
     },
     "COHR": {
       "spine": "stockanalysis",
       "rows": 1255,
-      "first": "2021-11-23",
-      "last": "2026-11-23",
+      "first": "2021-11-24",
+      "last": "2026-11-24",
       "filled_from": {},
       "sources_ok": {
-        "nasdaq": 1057,
+        "nasdaq": 1058,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1057",
+        "nasdaq": "ok:1058",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -611,22 +613,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:52:01+00:00"
+      "updated_at_utc": "2026-11-25T04:52:21+00:00"
     },
     "ENPH": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -635,22 +637,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:52:07+00:00"
+      "updated_at_utc": "2026-11-25T04:52:25+00:00"
     },
     "EOSE": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -659,22 +661,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:52:11+00:00"
+      "updated_at_utc": "2026-11-25T04:52:31+00:00"
     },
     "HIVE": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 226
+        "nasdaq": 227
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1254
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1254",
         "yahoo": "benched",
         "stooq": "benched"
@@ -683,21 +685,21 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:52:15+00:00"
+      "updated_at_utc": "2026-11-25T04:52:37+00:00"
     },
     "HUT": {
       "spine": "stockanalysis",
-      "rows": 747,
+      "rows": 748,
       "first": "2023-12-01",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {},
       "sources_ok": {
-        "nasdaq": 745,
-        "stockanalysis": 747
+        "nasdaq": 746,
+        "stockanalysis": 748
       },
       "source_health": {
-        "nasdaq": "ok:745",
-        "stockanalysis": "ok:747",
+        "nasdaq": "ok:746",
+        "stockanalysis": "ok:748",
         "yahoo": "benched",
         "stooq": "benched"
       },
@@ -705,140 +707,140 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:52:19+00:00"
+      "updated_at_utc": "2026-11-25T04:52:42+00:00"
     },
     "KEEL": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
-      "filled_from": {
-        "nasdaq": 225
-      },
-      "sources_ok": {
-        "nasdaq": 1480,
-        "stockanalysis": 1255
-      },
-      "source_health": {
-        "nasdaq": "ok:1480",
-        "stockanalysis": "ok:1255",
-        "yahoo": "benched",
-        "stooq": "benched"
-      },
-      "benched_sources": [
-        "stooq",
-        "yahoo"
-      ],
-      "updated_at_utc": "2026-11-24T05:52:24+00:00"
-    },
-    "KOPN": {
-      "spine": "stockanalysis",
-      "rows": 1480,
-      "first": "2021-01-04",
-      "last": "2026-11-23",
-      "filled_from": {
-        "nasdaq": 225
-      },
-      "sources_ok": {
-        "nasdaq": 1480,
-        "stockanalysis": 1255
-      },
-      "source_health": {
-        "nasdaq": "ok:1480",
-        "stockanalysis": "ok:1255",
-        "yahoo": "benched",
-        "stooq": "benched"
-      },
-      "benched_sources": [
-        "stooq",
-        "yahoo"
-      ],
-      "updated_at_utc": "2026-11-24T05:52:30+00:00"
-    },
-    "MSTU": {
-      "spine": "stockanalysis",
-      "rows": 548,
-      "first": "2024-09-18",
-      "last": "2026-11-23",
-      "filled_from": {},
-      "sources_ok": {
-        "nasdaq": 548,
-        "stockanalysis": 548
-      },
-      "source_health": {
-        "nasdaq": "ok:548",
-        "stockanalysis": "ok:548",
-        "yahoo": "benched",
-        "stooq": "benched"
-      },
-      "benched_sources": [
-        "stooq",
-        "yahoo"
-      ],
-      "updated_at_utc": "2026-11-24T05:52:48+00:00"
-    },
-    "NAK": {
-      "spine": "stockanalysis",
-      "rows": 1480,
-      "first": "2021-01-04",
-      "last": "2026-11-23",
-      "filled_from": {
-        "nasdaq": 225
-      },
-      "sources_ok": {
-        "nasdaq": 1480,
-        "stockanalysis": 1255
-      },
-      "source_health": {
-        "nasdaq": "ok:1480",
-        "stockanalysis": "ok:1255",
-        "yahoo": "benched",
-        "stooq": "benched"
-      },
-      "benched_sources": [
-        "stooq",
-        "yahoo"
-      ],
-      "updated_at_utc": "2026-11-24T05:53:03+00:00"
-    },
-    "PCT": {
-      "spine": "stockanalysis",
-      "rows": 1480,
-      "first": "2021-01-04",
-      "last": "2026-11-23",
-      "filled_from": {
-        "nasdaq": 225
-      },
-      "sources_ok": {
-        "nasdaq": 1480,
-        "stockanalysis": 1255
-      },
-      "source_health": {
-        "nasdaq": "ok:1480",
-        "stockanalysis": "ok:1255",
-        "yahoo": "benched",
-        "stooq": "benched"
-      },
-      "benched_sources": [
-        "stooq",
-        "yahoo"
-      ],
-      "updated_at_utc": "2026-11-24T05:53:08+00:00"
-    },
-    "REPL": {
-      "spine": "stockanalysis",
-      "rows": 1480,
-      "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
         "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
+        "stockanalysis": 1255
+      },
+      "source_health": {
+        "nasdaq": "ok:1481",
+        "stockanalysis": "ok:1255",
+        "yahoo": "benched",
+        "stooq": "benched"
+      },
+      "benched_sources": [
+        "stooq",
+        "yahoo"
+      ],
+      "updated_at_utc": "2026-11-25T04:52:48+00:00"
+    },
+    "KOPN": {
+      "spine": "stockanalysis",
+      "rows": 1481,
+      "first": "2021-01-04",
+      "last": "2026-11-24",
+      "filled_from": {
+        "nasdaq": 226
+      },
+      "sources_ok": {
+        "nasdaq": 1481,
+        "stockanalysis": 1255
+      },
+      "source_health": {
+        "nasdaq": "ok:1481",
+        "stockanalysis": "ok:1255",
+        "yahoo": "benched",
+        "stooq": "benched"
+      },
+      "benched_sources": [
+        "stooq",
+        "yahoo"
+      ],
+      "updated_at_utc": "2026-11-25T04:52:53+00:00"
+    },
+    "MSTU": {
+      "spine": "stockanalysis",
+      "rows": 549,
+      "first": "2024-09-18",
+      "last": "2026-11-24",
+      "filled_from": {},
+      "sources_ok": {
+        "nasdaq": 549,
+        "stockanalysis": 549
+      },
+      "source_health": {
+        "nasdaq": "ok:549",
+        "stockanalysis": "ok:549",
+        "yahoo": "benched",
+        "stooq": "benched"
+      },
+      "benched_sources": [
+        "stooq",
+        "yahoo"
+      ],
+      "updated_at_utc": "2026-11-25T04:53:11+00:00"
+    },
+    "NAK": {
+      "spine": "stockanalysis",
+      "rows": 1481,
+      "first": "2021-01-04",
+      "last": "2026-11-24",
+      "filled_from": {
+        "nasdaq": 226
+      },
+      "sources_ok": {
+        "nasdaq": 1481,
+        "stockanalysis": 1255
+      },
+      "source_health": {
+        "nasdaq": "ok:1481",
+        "stockanalysis": "ok:1255",
+        "yahoo": "benched",
+        "stooq": "benched"
+      },
+      "benched_sources": [
+        "stooq",
+        "yahoo"
+      ],
+      "updated_at_utc": "2026-11-25T04:53:21+00:00"
+    },
+    "PCT": {
+      "spine": "stockanalysis",
+      "rows": 1481,
+      "first": "2021-01-04",
+      "last": "2026-11-24",
+      "filled_from": {
+        "nasdaq": 226
+      },
+      "sources_ok": {
+        "nasdaq": 1481,
+        "stockanalysis": 1255
+      },
+      "source_health": {
+        "nasdaq": "ok:1481",
+        "stockanalysis": "ok:1255",
+        "yahoo": "benched",
+        "stooq": "benched"
+      },
+      "benched_sources": [
+        "stooq",
+        "yahoo"
+      ],
+      "updated_at_utc": "2026-11-25T04:53:28+00:00"
+    },
+    "REPL": {
+      "spine": "stockanalysis",
+      "rows": 1481,
+      "first": "2021-01-04",
+      "last": "2026-11-24",
+      "filled_from": {
+        "nasdaq": 227
+      },
+      "sources_ok": {
+        "nasdaq": 1481,
         "stockanalysis": 1254
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1254",
         "yahoo": "benched",
         "stooq": "benched"
@@ -847,22 +849,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:53:14+00:00"
+      "updated_at_utc": "2026-11-25T04:53:32+00:00"
     },
     "RGTI": {
       "spine": "stockanalysis",
-      "rows": 1405,
+      "rows": 1406,
       "first": "2021-04-22",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 150
+        "nasdaq": 151
       },
       "sources_ok": {
-        "nasdaq": 1405,
+        "nasdaq": 1406,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1405",
+        "nasdaq": "ok:1406",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -871,22 +873,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:53:20+00:00"
+      "updated_at_utc": "2026-11-25T04:53:36+00:00"
     },
     "RIOT": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -895,22 +897,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:53:22+00:00"
+      "updated_at_utc": "2026-11-25T04:53:42+00:00"
     },
     "SBET": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -919,22 +921,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:53:26+00:00"
+      "updated_at_utc": "2026-11-25T04:53:47+00:00"
     },
     "SEDG": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -943,22 +945,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:53:30+00:00"
+      "updated_at_utc": "2026-11-25T04:53:52+00:00"
     },
     "SLS": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -967,22 +969,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:53:35+00:00"
+      "updated_at_utc": "2026-11-25T04:53:56+00:00"
     },
     "SOXL": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -991,22 +993,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:53:45+00:00"
+      "updated_at_utc": "2026-11-25T04:54:06+00:00"
     },
     "TDOC": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -1015,21 +1017,21 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:53:52+00:00"
+      "updated_at_utc": "2026-11-25T04:54:14+00:00"
     },
     "TSLL": {
       "spine": "stockanalysis",
-      "rows": 1078,
+      "rows": 1079,
       "first": "2022-08-09",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {},
       "sources_ok": {
-        "nasdaq": 1078,
-        "stockanalysis": 1078
+        "nasdaq": 1079,
+        "stockanalysis": 1079
       },
       "source_health": {
-        "nasdaq": "ok:1078",
-        "stockanalysis": "ok:1078",
+        "nasdaq": "ok:1079",
+        "stockanalysis": "ok:1079",
         "yahoo": "benched",
         "stooq": "benched"
       },
@@ -1037,22 +1039,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:53:59+00:00"
+      "updated_at_utc": "2026-11-25T04:54:20+00:00"
     },
     "U": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -1061,22 +1063,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:54:05+00:00"
+      "updated_at_utc": "2026-11-25T04:54:26+00:00"
     },
     "VFC": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -1085,22 +1087,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:54:09+00:00"
+      "updated_at_utc": "2026-11-25T04:54:29+00:00"
     },
     "VRT": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -1109,22 +1111,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:54:13+00:00"
+      "updated_at_utc": "2026-11-25T04:54:36+00:00"
     },
     "AMD": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -1133,22 +1135,22 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:51:28+00:00"
+      "updated_at_utc": "2026-11-25T04:51:44+00:00"
     },
     "MSTR": {
       "spine": "stockanalysis",
-      "rows": 1480,
+      "rows": 1481,
       "first": "2021-01-04",
-      "last": "2026-11-23",
+      "last": "2026-11-24",
       "filled_from": {
-        "nasdaq": 225
+        "nasdaq": 226
       },
       "sources_ok": {
-        "nasdaq": 1480,
+        "nasdaq": 1481,
         "stockanalysis": 1255
       },
       "source_health": {
-        "nasdaq": "ok:1480",
+        "nasdaq": "ok:1481",
         "stockanalysis": "ok:1255",
         "yahoo": "benched",
         "stooq": "benched"
@@ -1157,8 +1159,8 @@
         "stooq",
         "yahoo"
       ],
-      "updated_at_utc": "2026-11-24T05:52:41+00:00"
+      "updated_at_utc": "2026-11-25T04:53:03+00:00"
     }
   },
-  "generated_at_utc": "2026-11-24T05:54:43+00:00"
+  "generated_at_utc": "2026-11-25T04:55:09+00:00"
 }

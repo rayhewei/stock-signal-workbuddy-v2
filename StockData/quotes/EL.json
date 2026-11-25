@@ -2,15 +2,15 @@
   "symbol": "EL",
   "market_status": "Closed",
   "regular": {
-    "last": 99.46,
-    "net_change": -2.31,
-    "change_pct": -0.0227,
-    "volume": 3791492.0,
-    "as_of": "Nov 20, 2026",
+    "last": 107.9,
+    "net_change": 4.15,
+    "change_pct": 0.04,
+    "volume": 3776023.124502,
+    "as_of": "Nov 24, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 101.77,
-  "fetched_at_utc": "2026-11-24T05:54:34.124840+00:00",
+  "previous_close": 103.75,
+  "fetched_at_utc": "2026-11-25T04:54:58.040577+00:00",
   "source": "nasdaq_info"
 }

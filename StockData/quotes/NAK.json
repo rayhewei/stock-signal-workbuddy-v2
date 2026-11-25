@@ -7,10 +7,10 @@
     "change_pct": -0.031,
     "volume": 4338118.485996,
     "as_of": "Nov 24, 2026",
-    "real_time": true
+    "real_time": false
   },
   "extended": null,
   "previous_close": 0.44129999999999997,
-  "fetched_at_utc": "2026-11-25T04:23:13.163417+00:00",
+  "fetched_at_utc": "2026-11-25T04:53:25.040727+00:00",
   "source": "nasdaq_info"
 }
