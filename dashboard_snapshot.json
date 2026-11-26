@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-26T02:52+00:00",
+ "generated_at": "2026-11-26T03:43+00:00",
  "labeling": {
   "horizon_days": 33,
   "move_threshold": 0.15
@@ -1241,7 +1241,7 @@
  },
  "data_last": "2026-11-24",
  "trends_feed": {
-  "generated_at": "2026-11-26T02:52:09+00:00",
+  "generated_at": "2026-11-26T03:43:42+00:00",
   "as_of": "2026-11-25",
   "lookback_days": 14,
   "signal_files": 8,
@@ -1262,7 +1262,7 @@
     "category_move": null,
     "expected_days": 4,
     "expected_end": "2026-11-20",
-    "trend_days": 7,
+    "trend_days": 6,
     "trend_start_price": 16.19,
     "price": 9.34,
     "trend_target_price": 13.7615,
