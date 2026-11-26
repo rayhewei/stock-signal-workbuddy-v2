@@ -2,15 +2,15 @@
   "symbol": "EOSE",
   "market_status": "Closed",
   "regular": {
-    "last": 1.23,
-    "net_change": -0.04,
-    "change_pct": -0.0315,
-    "volume": 19073154.784031,
-    "as_of": "Nov 24, 2026",
+    "last": 1.27,
+    "net_change": 0.03,
+    "change_pct": 0.0242,
+    "volume": 13448865.772209,
+    "as_of": "Nov 25, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 1.27,
-  "fetched_at_utc": "2026-11-25T04:52:33.799701+00:00",
+  "previous_close": 1.24,
+  "fetched_at_utc": "2026-11-26T02:08:42.500641+00:00",
   "source": "nasdaq_info"
 }
