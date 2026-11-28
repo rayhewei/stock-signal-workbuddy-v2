@@ -1,0 +1,12 @@
+{
+  "trading_day_et": "2026-11-27",
+  "session": "preclose",
+  "ran_at_utc": "2026-11-28T01:54:09+00:00",
+  "tracked": 40,
+  "new_signals": 0,
+  "slack": {
+    "ok": true,
+    "error": null,
+    "destination": "U057TNKNXPW"
+  }
+}

@@ -2,15 +2,15 @@
   "symbol": "PCT",
   "market_status": "Closed",
   "regular": {
-    "last": 1.57,
-    "net_change": NaN,
-    "change_pct": NaN,
-    "volume": 5182141.029163,
-    "as_of": "Nov 25, 2026",
+    "last": 1.62,
+    "net_change": 0.05,
+    "change_pct": 0.0318,
+    "volume": 2585394.133614,
+    "as_of": "Nov 27, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": NaN,
-  "fetched_at_utc": "2026-11-27T04:02:51.479910+00:00",
+  "previous_close": 1.57,
+  "fetched_at_utc": "2026-11-28T01:54:03.690939+00:00",
   "source": "nasdaq_info"
 }

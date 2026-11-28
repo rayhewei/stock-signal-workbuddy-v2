@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-27T04:29+00:00",
+ "generated_at": "2026-11-28T01:54+00:00",
  "labeling": {
   "horizon_days": 33,
   "move_threshold": 0.15
@@ -1241,10 +1241,10 @@
  },
  "data_last": "2026-11-25",
  "trends_feed": {
-  "generated_at": "2026-11-27T04:29:55+00:00",
-  "as_of": "2026-11-25",
+  "generated_at": "2026-11-28T01:54:10+00:00",
+  "as_of": "2026-11-27",
   "lookback_days": 14,
-  "signal_files": 8,
+  "signal_files": 9,
   "latest_run_new_count": 0,
   "flagged_new_count": 0,
   "count": 1,
@@ -1255,16 +1255,16 @@
     "trend_start": "2026-11-16",
     "identified_on": "2026-11-18",
     "flagged_new": false,
-    "last_seen": "2026-11-25",
+    "last_seen": "2026-11-27",
     "success_rate": 0.7777777777777778,
     "success_rate_source": "oos",
     "category": null,
     "category_move": null,
     "expected_days": 4,
     "expected_end": "2026-11-20",
-    "trend_days": 6,
+    "trend_days": 8,
     "trend_start_price": 16.19,
-    "price": 9.34,
+    "price": 9.67,
     "trend_target_price": 13.7615,
     "trend_target_pct": 0.15,
     "target_pct": 0.15

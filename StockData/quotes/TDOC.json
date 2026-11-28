@@ -2,15 +2,15 @@
   "symbol": "TDOC",
   "market_status": "Closed",
   "regular": {
-    "last": 7.615,
-    "net_change": 0.095,
-    "change_pct": 0.0126,
-    "volume": 4863640.986204,
-    "as_of": "Nov 25, 2026",
+    "last": 8.015,
+    "net_change": 0.395,
+    "change_pct": 0.0518,
+    "volume": 2363004.546062,
+    "as_of": "Nov 27, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 7.5200000000000005,
-  "fetched_at_utc": "2026-11-27T04:03:33.780298+00:00",
+  "previous_close": 7.620000000000001,
+  "fetched_at_utc": "2026-11-28T01:54:04.296906+00:00",
   "source": "nasdaq_info"
 }
