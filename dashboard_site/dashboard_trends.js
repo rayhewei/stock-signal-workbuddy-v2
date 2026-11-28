@@ -1,5 +1,5 @@
 window.__STOCKLAB_TRENDS__ = {
- "generated_at": "2026-11-28T02:41:59+00:00",
+ "generated_at": "2026-11-28T03:26:46+00:00",
  "as_of": "2026-11-27",
  "lookback_days": 14,
  "signal_files": 9,
@@ -20,7 +20,7 @@ window.__STOCKLAB_TRENDS__ = {
    "category_move": null,
    "expected_days": 4,
    "expected_end": "2026-11-20",
-   "trend_days": 8,
+   "trend_days": 7,
    "trend_start_price": 16.19,
    "price": 9.67,
    "trend_target_price": 13.7615,
