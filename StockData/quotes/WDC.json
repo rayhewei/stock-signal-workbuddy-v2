@@ -2,15 +2,15 @@
   "symbol": "WDC",
   "market_status": "Closed",
   "regular": {
-    "last": 272.45,
-    "net_change": -1.5,
-    "change_pct": -0.0055000000000000005,
-    "volume": 6515063.595505,
-    "as_of": "Nov 25, 2026",
+    "last": 292.11,
+    "net_change": 19.66,
+    "change_pct": 0.0722,
+    "volume": 3663206.985034,
+    "as_of": "Nov 27, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 273.95,
-  "fetched_at_utc": "2026-11-27T04:04:02.691831+00:00",
+  "previous_close": 272.45,
+  "fetched_at_utc": "2026-11-28T03:52:49.309980+00:00",
   "source": "nasdaq_info"
 }

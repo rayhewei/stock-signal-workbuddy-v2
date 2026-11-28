@@ -2,15 +2,15 @@
   "symbol": "DAL",
   "market_status": "Closed",
   "regular": {
-    "last": 82.97,
-    "net_change": -1.53,
-    "change_pct": -0.0181,
-    "volume": 5126966.816615,
-    "as_of": "Nov 25, 2026",
+    "last": 84.94,
+    "net_change": 1.99,
+    "change_pct": 0.024,
+    "volume": 1796475.207817,
+    "as_of": "Nov 27, 2026",
     "real_time": false
   },
   "extended": null,
-  "previous_close": 84.5,
-  "fetched_at_utc": "2026-11-27T04:04:07.352292+00:00",
+  "previous_close": 82.95,
+  "fetched_at_utc": "2026-11-28T03:52:53.073618+00:00",
   "source": "nasdaq_info"
 }

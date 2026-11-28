@@ -5,12 +5,12 @@
     "last": 8.53,
     "net_change": 0.68,
     "change_pct": 0.0866,
-    "volume": 13852996.741766,
+    "volume": 13725831.444343,
     "as_of": "Nov 27, 2026",
     "real_time": false
   },
   "extended": null,
   "previous_close": 7.85,
-  "fetched_at_utc": "2026-11-28T03:23:29.835952+00:00",
+  "fetched_at_utc": "2026-11-28T03:51:50.071817+00:00",
   "source": "nasdaq_info"
 }
