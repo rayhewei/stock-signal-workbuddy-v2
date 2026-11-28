@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-11-28T03:26+00:00",
+ "generated_at": "2026-11-28T04:10+00:00",
  "labeling": {
   "horizon_days": 33,
   "move_threshold": 0.15
@@ -131,8 +131,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 37.02000045776367,
+   "last_day": "2026-11-27",
+   "last_px": 40.9,
    "next_earnings": null
   },
   {
@@ -177,8 +177,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 3.04,
+   "last_day": "2026-11-27",
+   "last_px": 3.2200000286102295,
    "next_earnings": null
   },
   {
@@ -269,8 +269,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 14.95,
+   "last_day": "2026-11-27",
+   "last_px": 15.59,
    "next_earnings": null
   },
   {
@@ -315,8 +315,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 26.02,
+   "last_day": "2026-11-27",
+   "last_px": 26.85,
    "next_earnings": null
   },
   {
@@ -361,8 +361,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 31.98,
+   "last_day": "2026-11-27",
+   "last_px": 36.37,
    "next_earnings": null
   },
   {
@@ -407,8 +407,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 196.19,
+   "last_day": "2026-11-27",
+   "last_px": 223.79,
    "next_earnings": null
   },
   {
@@ -453,8 +453,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 20.86,
+   "last_day": "2026-11-27",
+   "last_px": 21.69,
    "next_earnings": null
   },
   {
@@ -499,8 +499,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 1.27,
+   "last_day": "2026-11-27",
+   "last_px": 1.38,
    "next_earnings": null
   },
   {
@@ -545,8 +545,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 1.27,
+   "last_day": "2026-11-27",
+   "last_px": 1.33,
    "next_earnings": null
   },
   {
@@ -591,8 +591,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 1.38,
+   "last_day": "2026-11-27",
+   "last_px": 1.41,
    "next_earnings": null
   },
   {
@@ -637,8 +637,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 2.645,
+   "last_day": "2026-11-27",
+   "last_px": 2.815,
    "next_earnings": null
   },
   {
@@ -683,8 +683,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 5.42,
+   "last_day": "2026-11-27",
+   "last_px": 5.59,
    "next_earnings": null
   },
   {
@@ -775,8 +775,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 9.34,
+   "last_day": "2026-11-27",
+   "last_px": 9.65,
    "next_earnings": null
   },
   {
@@ -821,8 +821,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 1.57,
+   "last_day": "2026-11-27",
+   "last_px": 1.62,
    "next_earnings": null
   },
   {
@@ -867,8 +867,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 7.85,
+   "last_day": "2026-11-27",
+   "last_px": 8.53,
    "next_earnings": null
   },
   {
@@ -913,8 +913,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 16.65,
+   "last_day": "2026-11-27",
+   "last_px": 17.65,
    "next_earnings": null
   },
   {
@@ -959,8 +959,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 4.63,
+   "last_day": "2026-11-27",
+   "last_px": 4.73,
    "next_earnings": null
   },
   {
@@ -1005,8 +1005,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 32.02,
+   "last_day": "2026-11-27",
+   "last_px": 36.57,
    "next_earnings": null
   },
   {
@@ -1051,8 +1051,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 9.62,
+   "last_day": "2026-11-27",
+   "last_px": 10.64,
    "next_earnings": null
   },
   {
@@ -1097,8 +1097,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-11-25",
-   "last_px": 173.37,
+   "last_day": "2026-11-27",
+   "last_px": 178.71,
    "next_earnings": null
   }
  ],
@@ -1239,9 +1239,9 @@
   "fdr_significant": 11,
   "passed_all_gates": 10
  },
- "data_last": "2026-11-25",
+ "data_last": "2026-11-27",
  "trends_feed": {
-  "generated_at": "2026-11-28T03:26:46+00:00",
+  "generated_at": "2026-11-28T04:10:31+00:00",
   "as_of": "2026-11-27",
   "lookback_days": 14,
   "signal_files": 9,
