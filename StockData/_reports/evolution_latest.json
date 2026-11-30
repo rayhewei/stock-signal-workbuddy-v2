@@ -6,10 +6,7 @@
   },
   "scout": {
     "examined": 9,
-    "promoted": [
-      "AMD",
-      "MSTR"
-    ],
+    "promoted": [],
     "rejected": [
       {
         "symbol": "TSLA",
@@ -37,6 +34,14 @@
       },
       {
         "symbol": "RIVN",
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
+      },
+      {
+        "symbol": "LCID",
+        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
+      },
+      {
+        "symbol": "AFRM",
         "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
       }
     ]
