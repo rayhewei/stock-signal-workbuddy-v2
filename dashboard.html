@@ -101,7 +101,7 @@
 <header>
   <div>
     <h1>StockUsaV2 · 多 Agent 美股监控系统</h1>
-    <div class="sub">rayhewei/stock-signal-workbuddy-v2 · 静态快照生成于 2026-12-01 08:56 UTC（python scripts/build_dashboard.py）</div>
+    <div class="sub">rayhewei/stock-signal-workbuddy-v2 · 静态快照生成于 2026-12-01 09:24 UTC（python scripts/build_dashboard.py）</div>
   </div>
   <div class="headtools">
     <div class="refreshrow">
@@ -123,7 +123,7 @@
     <tr><th>Symbol</th><th>方向</th><th>趋势起始日</th><th>目标价</th><th>成功率</th><th>识别日</th><th>速度类别</th></tr>
     <tbody id="trends-body"><tr><td class="mono"><b>MSTU</b></td><td><span class="tag bear">BEARISH 看跌</span></td><td class="mono">2026-11-16 <span class="mono" style="font-size:11px;color:var(--dim)">预估结束 2026-11-20</span> <span style="font-size:10.5px;color:var(--warn)">已超预估</span></td><td><b class="mono">$13.76</b><div class="sub" style="font-size:10.5px">起始 $16.19 · 现价 $9.67 · 已达标</div></td><td><b>77.8%<span class="sub" style="font-size:10.5px"> OOS 精确度</span></b></td><td class="mono">2026-11-18</td><td><span class="tag none">未分类</span></td></tr></tbody>
   </table>
-  <div class="trendmeta" id="trends-meta">信号截至 2026-11-27 · 共 1 个趋势 · 本轮新增 0 个 · 数据源生成于 2026-12-01 08:56 UTC · 扫描 9 个信号档案</div>
+  <div class="trendmeta" id="trends-meta">信号截至 2026-11-27 · 共 1 个趋势 · 本轮新增 0 个 · 数据源生成于 2026-12-01 09:24 UTC · 扫描 9 个信号档案</div>
   </div>
   <div class="note">「新趋势」= 合格股（active）在信号档案 <span class="mono">StockData/signals/*.json</span> 中最近 14 个自然日内起始、且在最新一轮信号里仍然成立的 bullish / bearish 立场，按（股票、方向、起始日）去重，按起始日倒序。
   已翻转为 flat 或降为 watch 的立场不会显示。<b>识别日</b>是系统首次记录该趋势的交易日；<b>成功率</b>在该股已归入速度类别时取类别成功率，否则取 OOS 精确度（表内注明口径）。
@@ -265,7 +265,7 @@
 </section>
 
 <section>
-  <h2>⑦ Agent 当前动态<span class="n">快照时刻：2026-12-01 03:56 ET · K 线数据至 2026-11-27</span></h2>
+  <h2>⑦ Agent 当前动态<span class="n">快照时刻：2026-12-01 04:24 ET · K 线数据至 2026-11-27</span></h2>
   <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
     <div class="card">
       <div><span class="dot b"></span><b>Ingest Agent</b> — 每日 22:00 UTC 收盘后抓取</div>
@@ -289,13 +289,13 @@
     </div>
     <div class="card">
       <div><span class="dot g"></span><b>数据新鲜度</b> — 合格股 19/19 K 线齐平</div>
-      <div class="sub" style="margin:6px 0 4px">研究层最近一次全量重跑：0 只 · 本快照 2026-12-01 08:56 UTC 生成</div>
+      <div class="sub" style="margin:6px 0 4px">研究层最近一次全量重跑：0 只 · 本快照 2026-12-01 09:24 UTC 生成</div>
     </div>
   </div>
 </section>
 
 <footer class="sub" style="border-top:1px solid var(--border);padding-top:14px">
-  合格门槛（全部 5 道硬门）：OOS n≥8 · 精确度≥60.0% · Wilson 95% 下界≥45.0% · lift≥1.35 · fold 一致性≥0.40，且 BH-FDR q=0.10 显著 · 财报 bar 从统计与告警中剔除（镜像口径）。目标：识别 ±15% / 33 交易日级别行情；类别与精确度均为 OOS 估计而非保证。研究层为静态快照 —— 数据截至 2026-12-01 08:56 UTC；「每日新趋势」区块由 CI 每轮 signal 后重建，并在页面加载 / 定时 / 点击顶部刷新时重新读取数据源。
+  合格门槛（全部 5 道硬门）：OOS n≥8 · 精确度≥60.0% · Wilson 95% 下界≥45.0% · lift≥1.35 · fold 一致性≥0.40，且 BH-FDR q=0.10 显著 · 财报 bar 从统计与告警中剔除（镜像口径）。目标：识别 ±15% / 33 交易日级别行情；类别与精确度均为 OOS 估计而非保证。研究层为静态快照 —— 数据截至 2026-12-01 09:24 UTC；「每日新趋势」区块由 CI 每轮 signal 后重建，并在页面加载 / 定时 / 点击顶部刷新时重新读取数据源。
 </footer>
 
 </div>
