@@ -1,16 +1,23 @@
 {
   "symbol": "RGTI",
-  "market_status": "Closed",
+  "market_status": "Pre-Market",
   "regular": {
-    "last": 8.53,
-    "net_change": 0.68,
-    "change_pct": 0.0866,
-    "volume": 13725831.444343,
-    "as_of": "Nov 27, 2026",
+    "last": 9.0516,
+    "net_change": 0.1416,
+    "change_pct": 0.0159,
+    "volume": 134732.6948,
+    "as_of": "Dec 1, 2026 5:35 AM ET",
+    "real_time": true
+  },
+  "extended": {
+    "last": 8.91,
+    "net_change": 0.38,
+    "change_pct": 0.044500000000000005,
+    "volume": NaN,
+    "as_of": "Closed at Nov 30, 2026 4:00 PM ET",
     "real_time": false
   },
-  "extended": null,
-  "previous_close": 7.85,
-  "fetched_at_utc": "2026-11-28T03:51:50.071817+00:00",
+  "previous_close": 8.91,
+  "fetched_at_utc": "2026-12-01T10:36:40.282832+00:00",
   "source": "nasdaq_info"
 }

@@ -1,16 +1,23 @@
 {
   "symbol": "TWLO",
-  "market_status": "Closed",
+  "market_status": "Pre-Market",
   "regular": {
-    "last": 185.62,
-    "net_change": 4.83,
-    "change_pct": 0.026699999999999998,
-    "volume": 654156.02842,
-    "as_of": "Nov 27, 2026",
+    "last": 188.41,
+    "net_change": 0.93,
+    "change_pct": 0.005,
+    "volume": 343.27,
+    "as_of": "Dec 1, 2026 4:01 AM ET",
+    "real_time": true
+  },
+  "extended": {
+    "last": 187.48,
+    "net_change": 1.87,
+    "change_pct": 0.0101,
+    "volume": NaN,
+    "as_of": "Closed at Nov 30, 2026 4:00 PM ET",
     "real_time": false
   },
-  "extended": null,
-  "previous_close": 180.79,
-  "fetched_at_utc": "2026-11-28T03:53:11.176122+00:00",
+  "previous_close": 187.48,
+  "fetched_at_utc": "2026-12-01T10:37:56.534565+00:00",
   "source": "nasdaq_info"
 }

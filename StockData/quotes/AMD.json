@@ -1,16 +1,23 @@
 {
   "symbol": "AMD",
-  "market_status": "Closed",
+  "market_status": "Pre-Market",
   "regular": {
-    "last": 424.54,
-    "net_change": 18.51,
-    "change_pct": 0.045599999999999995,
-    "volume": 21992729.596178,
-    "as_of": "Nov 27, 2026",
+    "last": 435.0,
+    "net_change": 7.22,
+    "change_pct": 0.0169,
+    "volume": 245596.854801,
+    "as_of": "Dec 1, 2026 5:34 AM ET",
+    "real_time": true
+  },
+  "extended": {
+    "last": 427.78,
+    "net_change": 3.24,
+    "change_pct": 0.0076,
+    "volume": NaN,
+    "as_of": "Closed at Nov 30, 2026 4:00 PM ET",
     "real_time": false
   },
-  "extended": null,
-  "previous_close": 406.03000000000003,
-  "fetched_at_utc": "2026-11-28T03:49:51.070599+00:00",
+  "previous_close": 427.78,
+  "fetched_at_utc": "2026-12-01T10:35:05.680407+00:00",
   "source": "nasdaq_info"
 }
