@@ -1,23 +1,16 @@
 {
   "symbol": "LITE",
-  "market_status": "Pre-Market",
+  "market_status": "Open",
   "regular": {
-    "last": 567.77,
-    "net_change": 17.03,
-    "change_pct": 0.030899999999999997,
-    "volume": 47917.197146,
-    "as_of": "Dec 1, 2026 5:37 AM ET",
+    "last": 585.0,
+    "net_change": 4.65,
+    "change_pct": 0.008,
+    "volume": 2540799.349436,
+    "as_of": "Dec 2, 2026 12:24 PM ET",
     "real_time": true
   },
-  "extended": {
-    "last": 550.74,
-    "net_change": 36.11,
-    "change_pct": 0.0702,
-    "volume": NaN,
-    "as_of": "Closed at Nov 30, 2026 4:00 PM ET",
-    "real_time": false
-  },
-  "previous_close": 550.74,
-  "fetched_at_utc": "2026-12-01T10:37:45.435923+00:00",
+  "extended": null,
+  "previous_close": 580.35,
+  "fetched_at_utc": "2026-12-02T17:24:56.197250+00:00",
   "source": "nasdaq_info"
 }

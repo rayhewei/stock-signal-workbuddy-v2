@@ -1,23 +1,16 @@
 {
   "symbol": "ASST",
-  "market_status": "Pre-Market",
+  "market_status": "Open",
   "regular": {
-    "last": 16.1295,
-    "net_change": 1.2595,
-    "change_pct": 0.08470000000000001,
-    "volume": 134395.484615,
-    "as_of": "Dec 1, 2026 5:30 AM ET",
+    "last": 14.55,
+    "net_change": -0.95,
+    "change_pct": -0.0613,
+    "volume": 2912134.560101,
+    "as_of": "Dec 2, 2026 12:22 PM ET",
     "real_time": true
   },
-  "extended": {
-    "last": 14.87,
-    "net_change": -0.72,
-    "change_pct": -0.0462,
-    "volume": NaN,
-    "as_of": "Closed at Nov 30, 2026 4:00 PM ET",
-    "real_time": false
-  },
-  "previous_close": 14.870000000000001,
-  "fetched_at_utc": "2026-12-01T10:35:14.407171+00:00",
+  "extended": null,
+  "previous_close": 15.5,
+  "fetched_at_utc": "2026-12-02T17:22:14.353736+00:00",
   "source": "nasdaq_info"
 }

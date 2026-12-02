@@ -1,23 +1,16 @@
 {
   "symbol": "ACHR",
-  "market_status": "Pre-Market",
+  "market_status": "Open",
   "regular": {
-    "last": 3.37,
-    "net_change": 0.04,
-    "change_pct": 0.012,
-    "volume": 61172.267663,
-    "as_of": "Dec 1, 2026 5:34 AM ET",
+    "last": 3.385,
+    "net_change": -0.125,
+    "change_pct": -0.0356,
+    "volume": 9482087.076826,
+    "as_of": "Dec 2, 2026 12:21 PM ET",
     "real_time": true
   },
-  "extended": {
-    "last": 3.34,
-    "net_change": 0.12,
-    "change_pct": 0.0373,
-    "volume": NaN,
-    "as_of": "Closed at Nov 30, 2026 4:00 PM ET",
-    "real_time": false
-  },
-  "previous_close": 3.33,
-  "fetched_at_utc": "2026-12-01T10:35:00.938340+00:00",
+  "extended": null,
+  "previous_close": 3.51,
+  "fetched_at_utc": "2026-12-02T17:21:58.955486+00:00",
   "source": "nasdaq_info"
 }
