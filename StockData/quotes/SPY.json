@@ -1,16 +1,23 @@
 {
   "symbol": "SPY",
-  "market_status": "Open",
+  "market_status": "After-Hours",
   "regular": {
-    "last": 739.136,
-    "net_change": 0.086,
-    "change_pct": 0.0001,
-    "volume": 13109125.86239,
-    "as_of": "Dec 2, 2026 12:25 PM ET",
+    "last": 739.559,
+    "net_change": 0.479,
+    "change_pct": 0.0006,
+    "volume": 35577729.60749,
+    "as_of": "Dec 3, 2026 4:31 PM ET",
     "real_time": true
   },
-  "extended": null,
-  "previous_close": 739.05,
-  "fetched_at_utc": "2026-12-02T17:25:13.018235+00:00",
+  "extended": {
+    "last": 739.08,
+    "net_change": 0.22,
+    "change_pct": 0.0003,
+    "volume": NaN,
+    "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
+    "real_time": false
+  },
+  "previous_close": 739.0799999999999,
+  "fetched_at_utc": "2026-12-03T21:31:13.513376+00:00",
   "source": "nasdaq_info"
 }

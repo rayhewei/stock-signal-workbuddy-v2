@@ -1,16 +1,23 @@
 {
   "symbol": "MSTR",
-  "market_status": "Open",
+  "market_status": "After-Hours",
   "regular": {
-    "last": 83.86,
-    "net_change": -1.53,
-    "change_pct": -0.0179,
-    "volume": 6399076.633631,
-    "as_of": "Dec 2, 2026 12:23 PM ET",
+    "last": 73.37,
+    "net_change": 2.44,
+    "change_pct": 0.0344,
+    "volume": 94246206.006715,
+    "as_of": "Dec 3, 2026 4:29 PM ET",
     "real_time": true
   },
-  "extended": null,
-  "previous_close": 85.39,
-  "fetched_at_utc": "2026-12-02T17:23:12.600187+00:00",
+  "extended": {
+    "last": 70.93,
+    "net_change": -13.04,
+    "change_pct": -0.1553,
+    "volume": NaN,
+    "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
+    "real_time": false
+  },
+  "previous_close": 70.93,
+  "fetched_at_utc": "2026-12-03T21:29:05.271363+00:00",
   "source": "nasdaq_info"
 }

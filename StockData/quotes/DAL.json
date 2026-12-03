@@ -1,16 +1,23 @@
 {
   "symbol": "DAL",
-  "market_status": "Open",
+  "market_status": "After-Hours",
   "regular": {
-    "last": 82.875,
-    "net_change": -0.355,
-    "change_pct": -0.0043,
-    "volume": 1244069.586079,
-    "as_of": "Dec 2, 2026 12:24 PM ET",
+    "last": 84.0,
+    "net_change": 0.01,
+    "change_pct": 0.0001,
+    "volume": 3963553.881384,
+    "as_of": "Dec 3, 2026 4:30 PM ET",
     "real_time": true
   },
-  "extended": null,
-  "previous_close": 83.23,
-  "fetched_at_utc": "2026-12-02T17:24:53.615780+00:00",
+  "extended": {
+    "last": 83.99,
+    "net_change": 1.28,
+    "change_pct": 0.0155,
+    "volume": NaN,
+    "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
+    "real_time": false
+  },
+  "previous_close": 83.99,
+  "fetched_at_utc": "2026-12-03T21:30:47.178209+00:00",
   "source": "nasdaq_info"
 }

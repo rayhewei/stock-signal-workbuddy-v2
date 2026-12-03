@@ -1,16 +1,23 @@
 {
   "symbol": "ABBV",
-  "market_status": "Open",
+  "market_status": "After-Hours",
   "regular": {
-    "last": 285.13,
-    "net_change": -1.07,
-    "change_pct": -0.0037,
-    "volume": 2107816.717791,
-    "as_of": "Dec 3, 2026 3:09 PM ET",
+    "last": 285.0,
+    "net_change": -0.58,
+    "change_pct": -0.002,
+    "volume": 3826189.954825,
+    "as_of": "Dec 3, 2026 4:27 PM ET",
     "real_time": true
   },
-  "extended": null,
-  "previous_close": 286.2,
-  "fetched_at_utc": "2026-12-03T20:09:07.449548+00:00",
+  "extended": {
+    "last": 285.58,
+    "net_change": -0.62,
+    "change_pct": -0.0022,
+    "volume": NaN,
+    "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
+    "real_time": false
+  },
+  "previous_close": 285.58,
+  "fetched_at_utc": "2026-12-03T21:27:25.433567+00:00",
   "source": "nasdaq_info"
 }

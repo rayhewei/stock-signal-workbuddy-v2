@@ -1,16 +1,23 @@
 {
   "symbol": "PCT",
-  "market_status": "Open",
+  "market_status": "After-Hours",
   "regular": {
-    "last": 1.88,
-    "net_change": 0.11,
-    "change_pct": 0.0621,
-    "volume": 3959472.188682,
-    "as_of": "Dec 3, 2026 3:09 PM ET",
+    "last": 1.86,
+    "net_change": -0.005,
+    "change_pct": -0.0027,
+    "volume": 4946609.44812,
+    "as_of": "Dec 3, 2026 4:29 PM ET",
     "real_time": true
   },
-  "extended": null,
-  "previous_close": 1.7699999999999998,
-  "fetched_at_utc": "2026-12-03T20:09:18.866312+00:00",
+  "extended": {
+    "last": 1.865,
+    "net_change": 0.095,
+    "change_pct": 0.0537,
+    "volume": NaN,
+    "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
+    "real_time": false
+  },
+  "previous_close": 1.865,
+  "fetched_at_utc": "2026-12-03T21:29:25.317382+00:00",
   "source": "nasdaq_info"
 }

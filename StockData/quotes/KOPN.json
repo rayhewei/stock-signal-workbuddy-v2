@@ -1,16 +1,23 @@
 {
   "symbol": "KOPN",
-  "market_status": "Open",
+  "market_status": "After-Hours",
   "regular": {
-    "last": 3.235,
-    "net_change": 0.175,
-    "change_pct": 0.0572,
-    "volume": 2514064.419583,
-    "as_of": "Dec 3, 2026 3:09 PM ET",
+    "last": 3.2248,
+    "net_change": -0.0502,
+    "change_pct": -0.015300000000000001,
+    "volume": 3861497.492221,
+    "as_of": "Dec 3, 2026 4:28 PM ET",
     "real_time": true
   },
-  "extended": null,
-  "previous_close": 3.06,
-  "fetched_at_utc": "2026-12-03T20:09:15.499831+00:00",
+  "extended": {
+    "last": 3.275,
+    "net_change": 0.215,
+    "change_pct": 0.0703,
+    "volume": NaN,
+    "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
+    "real_time": false
+  },
+  "previous_close": 3.275,
+  "fetched_at_utc": "2026-12-03T21:28:59.476477+00:00",
   "source": "nasdaq_info"
 }
