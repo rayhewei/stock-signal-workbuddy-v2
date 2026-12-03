@@ -2,15 +2,15 @@
   "symbol": "SOXL",
   "market_status": "Open",
   "regular": {
-    "last": 42.6899,
-    "net_change": -2.9801,
-    "change_pct": -0.0653,
-    "volume": 170984092.38038,
-    "as_of": "Dec 2, 2026 12:24 PM ET",
+    "last": 46.58,
+    "net_change": 4.48,
+    "change_pct": 0.10640000000000001,
+    "volume": 223695848.561714,
+    "as_of": "Dec 3, 2026 3:09 PM ET",
     "real_time": true
   },
   "extended": null,
-  "previous_close": 45.67,
-  "fetched_at_utc": "2026-12-02T17:24:15.253141+00:00",
+  "previous_close": 42.099999999999994,
+  "fetched_at_utc": "2026-12-03T20:09:15.361514+00:00",
   "source": "nasdaq_info"
 }

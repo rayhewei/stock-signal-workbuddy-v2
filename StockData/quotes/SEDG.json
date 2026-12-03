@@ -2,15 +2,15 @@
   "symbol": "SEDG",
   "market_status": "Open",
   "regular": {
-    "last": 20.81,
-    "net_change": -1.26,
-    "change_pct": -0.0571,
-    "volume": 1305965.255471,
-    "as_of": "Dec 2, 2026 12:24 PM ET",
+    "last": 21.06,
+    "net_change": -0.46,
+    "change_pct": -0.021400000000000002,
+    "volume": 1669117.385174,
+    "as_of": "Dec 3, 2026 3:09 PM ET",
     "real_time": true
   },
   "extended": null,
-  "previous_close": 22.07,
-  "fetched_at_utc": "2026-12-02T17:24:02.440330+00:00",
+  "previous_close": 21.52,
+  "fetched_at_utc": "2026-12-03T20:09:16.594287+00:00",
   "source": "nasdaq_info"
 }

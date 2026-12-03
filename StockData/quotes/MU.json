@@ -2,15 +2,15 @@
   "symbol": "MU",
   "market_status": "Open",
   "regular": {
-    "last": 732.5,
-    "net_change": 0.92,
-    "change_pct": 0.0013,
-    "volume": 19548270.796595,
-    "as_of": "Dec 2, 2026 12:23 PM ET",
+    "last": 759.81,
+    "net_change": 40.3,
+    "change_pct": 0.055999999999999994,
+    "volume": 28500192.561355,
+    "as_of": "Dec 3, 2026 3:09 PM ET",
     "real_time": true
   },
   "extended": null,
-  "previous_close": 731.58,
-  "fetched_at_utc": "2026-12-02T17:23:27.707435+00:00",
+  "previous_close": 719.51,
+  "fetched_at_utc": "2026-12-03T20:09:09.453083+00:00",
   "source": "nasdaq_info"
 }

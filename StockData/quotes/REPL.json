@@ -2,15 +2,15 @@
   "symbol": "REPL",
   "market_status": "Open",
   "regular": {
-    "last": 25.575,
-    "net_change": 0.225,
-    "change_pct": 0.0089,
-    "volume": 1460477.28287,
-    "as_of": "Dec 2, 2026 12:23 PM ET",
+    "last": 25.85,
+    "net_change": 0.265,
+    "change_pct": 0.0104,
+    "volume": 1413139.509481,
+    "as_of": "Dec 3, 2026 3:09 PM ET",
     "real_time": true
   },
   "extended": null,
-  "previous_close": 25.349999999999998,
-  "fetched_at_utc": "2026-12-02T17:23:40.197307+00:00",
+  "previous_close": 25.585,
+  "fetched_at_utc": "2026-12-03T20:09:20.768423+00:00",
   "source": "nasdaq_info"
 }

@@ -2,15 +2,15 @@
   "symbol": "SBET",
   "market_status": "Open",
   "regular": {
-    "last": 4.9513,
-    "net_change": 0.0013,
-    "change_pct": 0.0003,
-    "volume": 2243703.686038,
-    "as_of": "Dec 2, 2026 12:23 PM ET",
+    "last": 4.535,
+    "net_change": -0.385,
+    "change_pct": -0.0783,
+    "volume": 11553615.897679,
+    "as_of": "Dec 3, 2026 3:09 PM ET",
     "real_time": true
   },
   "extended": null,
-  "previous_close": 4.95,
-  "fetched_at_utc": "2026-12-02T17:23:55.463757+00:00",
+  "previous_close": 4.92,
+  "fetched_at_utc": "2026-12-03T20:09:13.302506+00:00",
   "source": "nasdaq_info"
 }

@@ -2,15 +2,15 @@
   "symbol": "RIOT",
   "market_status": "Open",
   "regular": {
-    "last": 20.34,
-    "net_change": 0.45,
-    "change_pct": 0.0226,
-    "volume": 7244015.660597,
-    "as_of": "Dec 2, 2026 12:23 PM ET",
+    "last": 20.11,
+    "net_change": -0.6,
+    "change_pct": -0.028999999999999998,
+    "volume": 16825701.804018,
+    "as_of": "Dec 3, 2026 3:09 PM ET",
     "real_time": true
   },
   "extended": null,
-  "previous_close": 19.89,
-  "fetched_at_utc": "2026-12-02T17:23:51.578671+00:00",
+  "previous_close": 20.71,
+  "fetched_at_utc": "2026-12-03T20:09:10.968926+00:00",
   "source": "nasdaq_info"
 }

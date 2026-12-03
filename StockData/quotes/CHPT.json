@@ -2,15 +2,15 @@
   "symbol": "CHPT",
   "market_status": "Open",
   "regular": {
-    "last": 8.75,
-    "net_change": -0.82,
-    "change_pct": -0.0857,
-    "volume": 652798.409884,
-    "as_of": "Dec 2, 2026 12:22 PM ET",
+    "last": 8.21,
+    "net_change": -0.65,
+    "change_pct": -0.07339999999999999,
+    "volume": 903307.115032,
+    "as_of": "Dec 3, 2026 3:09 PM ET",
     "real_time": true
   },
   "extended": null,
-  "previous_close": 9.57,
-  "fetched_at_utc": "2026-12-02T17:22:32.404208+00:00",
+  "previous_close": 8.860000000000001,
+  "fetched_at_utc": "2026-12-03T20:09:16.750849+00:00",
   "source": "nasdaq_info"
 }

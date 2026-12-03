@@ -2,15 +2,15 @@
   "symbol": "MARA",
   "market_status": "Open",
   "regular": {
-    "last": 6.3299,
-    "net_change": 0.1599,
-    "change_pct": 0.0259,
-    "volume": 18148174.083192,
-    "as_of": "Dec 2, 2026 12:23 PM ET",
+    "last": 5.7701,
+    "net_change": -0.6199,
+    "change_pct": -0.09699999999999999,
+    "volume": 40860839.828919,
+    "as_of": "Dec 3, 2026 3:09 PM ET",
     "real_time": true
   },
   "extended": null,
-  "previous_close": 6.17,
-  "fetched_at_utc": "2026-12-02T17:23:07.898600+00:00",
+  "previous_close": 6.390000000000001,
+  "fetched_at_utc": "2026-12-03T20:09:10.834364+00:00",
   "source": "nasdaq_info"
 }
