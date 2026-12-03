@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-03T21:03+00:00",
+ "generated_at": "2026-12-03T21:46+00:00",
  "labeling": {
   "horizon_days": 33,
   "move_threshold": 0.15
@@ -128,8 +128,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 41.81,
+   "last_day": "2026-12-03",
+   "last_px": 43.73,
    "next_earnings": null
   },
   {
@@ -174,8 +174,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 3.39,
+   "last_day": "2026-12-03",
+   "last_px": 3.55,
    "next_earnings": null
   },
   {
@@ -220,8 +220,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 29.38,
+   "last_day": "2026-12-03",
+   "last_px": 30.39,
    "next_earnings": null
   },
   {
@@ -266,8 +266,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 37.37,
+   "last_day": "2026-12-03",
+   "last_px": 41.37,
    "next_earnings": null
   },
   {
@@ -312,8 +312,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-01",
-   "last_px": 265.86,
+   "last_day": "2026-12-03",
+   "last_px": 270.04,
    "next_earnings": null
   },
   {
@@ -358,8 +358,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 22.08,
+   "last_day": "2026-12-03",
+   "last_px": 22.8,
    "next_earnings": null
   },
   {
@@ -404,8 +404,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 1.71,
+   "last_day": "2026-12-03",
+   "last_px": 1.83,
    "next_earnings": null
   },
   {
@@ -450,8 +450,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 1.55,
+   "last_day": "2026-12-03",
+   "last_px": 1.54,
    "next_earnings": null
   },
   {
@@ -496,8 +496,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 1.73,
+   "last_day": "2026-12-03",
+   "last_px": 1.59,
    "next_earnings": null
   },
   {
@@ -542,8 +542,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 3.04,
+   "last_day": "2026-12-03",
+   "last_px": 3.26,
    "next_earnings": null
   },
   {
@@ -588,8 +588,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 6.34,
+   "last_day": "2026-12-03",
+   "last_px": 5.82,
    "next_earnings": null
   },
   {
@@ -634,8 +634,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 10.19,
+   "last_day": "2026-12-03",
+   "last_px": 7.0,
    "next_earnings": null
   },
   {
@@ -680,8 +680,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 1.72,
+   "last_day": "2026-12-03",
+   "last_px": 1.87,
    "next_earnings": null
   },
   {
@@ -726,8 +726,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 9.76,
+   "last_day": "2026-12-03",
+   "last_px": 12.03,
    "next_earnings": null
   },
   {
@@ -772,8 +772,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 20.32,
+   "last_day": "2026-12-03",
+   "last_px": 20.41,
    "next_earnings": null
   },
   {
@@ -818,8 +818,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 4.97,
+   "last_day": "2026-12-03",
+   "last_px": 4.59,
    "next_earnings": null
   },
   {
@@ -864,8 +864,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 42.59,
+   "last_day": "2026-12-03",
+   "last_px": 47.62,
    "next_earnings": null
   },
   {
@@ -910,8 +910,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-02",
-   "last_px": 11.78,
+   "last_day": "2026-12-03",
+   "last_px": 11.93,
    "next_earnings": null
   },
   {
@@ -956,8 +956,8 @@
      "max_days": 33
     }
    },
-   "last_day": "2026-12-01",
-   "last_px": 202.65,
+   "last_day": "2026-12-03",
+   "last_px": 205.54,
    "next_earnings": null
   }
  ],
@@ -1098,9 +1098,9 @@
   "fdr_significant": 8,
   "passed_all_gates": 8
  },
- "data_last": "2026-12-02",
+ "data_last": "2026-12-03",
  "trends_feed": {
-  "generated_at": "2026-12-03T21:03:07+00:00",
+  "generated_at": "2026-12-03T21:46:05+00:00",
   "as_of": "2026-12-03",
   "lookback_days": 14,
   "signal_files": 10,

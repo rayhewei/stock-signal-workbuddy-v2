@@ -2,11 +2,11 @@
   "symbol": "ABNB",
   "market_status": "After-Hours",
   "regular": {
-    "last": 184.5,
-    "net_change": 2.32,
-    "change_pct": 0.0127,
-    "volume": 3032763.293533,
-    "as_of": "Dec 3, 2026 4:27 PM ET",
+    "last": 183.0,
+    "net_change": 0.82,
+    "change_pct": 0.0045000000000000005,
+    "volume": 3033177.293533,
+    "as_of": "Dec 3, 2026 4:45 PM ET",
     "real_time": true
   },
   "extended": {
@@ -15,9 +15,9 @@
     "change_pct": -0.0116,
     "volume": NaN,
     "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
-    "real_time": true
+    "real_time": false
   },
   "previous_close": 182.18,
-  "fetched_at_utc": "2026-12-03T21:27:32.841559+00:00",
+  "fetched_at_utc": "2026-12-03T21:45:50.301375+00:00",
   "source": "nasdaq_info"
 }

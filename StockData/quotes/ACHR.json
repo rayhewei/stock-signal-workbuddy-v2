@@ -2,11 +2,11 @@
   "symbol": "ACHR",
   "market_status": "After-Hours",
   "regular": {
-    "last": 3.57,
-    "net_change": 0.015,
-    "change_pct": 0.0042,
-    "volume": 19402689.253981,
-    "as_of": "Dec 3, 2026 4:27 PM ET",
+    "last": 3.5693,
+    "net_change": 0.0143,
+    "change_pct": 0.004,
+    "volume": 19414254.162294,
+    "as_of": "Dec 3, 2026 4:45 PM ET",
     "real_time": true
   },
   "extended": {
@@ -15,9 +15,9 @@
     "change_pct": 0.0128,
     "volume": NaN,
     "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
-    "real_time": true
+    "real_time": false
   },
-  "previous_close": 3.5549999999999997,
-  "fetched_at_utc": "2026-12-03T21:27:51.378549+00:00",
+  "previous_close": 3.555,
+  "fetched_at_utc": "2026-12-03T21:45:59.320553+00:00",
   "source": "nasdaq_info"
 }

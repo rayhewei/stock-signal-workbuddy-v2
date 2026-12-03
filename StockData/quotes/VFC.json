@@ -6,7 +6,7 @@
     "net_change": -0.01,
     "change_pct": -0.0005,
     "volume": 11040026.108551,
-    "as_of": "Dec 3, 2026 4:30 PM ET",
+    "as_of": "Dec 3, 2026 4:46 PM ET",
     "real_time": true
   },
   "extended": {
@@ -18,6 +18,6 @@
     "real_time": false
   },
   "previous_close": 19.490000000000002,
-  "fetched_at_utc": "2026-12-03T21:30:34.550475+00:00",
+  "fetched_at_utc": "2026-12-03T21:46:01.730750+00:00",
   "source": "nasdaq_info"
 }
