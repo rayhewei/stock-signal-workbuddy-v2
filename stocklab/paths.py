@@ -18,13 +18,17 @@ SIGNAL_DIR = DATA_DIR / "signals"
 # purpose: evolution._load_signal_logs() globs SIGNAL_DIR/*.json and must never
 # mistake a marker for a published signal payload.
 RUN_DIR = SIGNAL_DIR / "_runs"
+# Upstream data-mirror checkpoints. Committed so the next scheduled run knows
+# which upstream snapshot it already backfilled from.
+SYNC_DIR = DATA_DIR / "_sync"
+SYNC_STATE = SYNC_DIR / "state.json"
 
 MANIFEST = DATA_DIR / "manifest.json"
 REGISTRY = CONFIG_DIR / "strategy_registry.json"
 
 
 def ensure_dirs() -> None:
-    for d in (DATA_DIR, DAILY_DIR, INTRADAY_DIR, QUOTE_DIR, SIGNAL_DIR, RUN_DIR, REPORT_DIR, CACHE_DIR):
+    for d in (DATA_DIR, DAILY_DIR, INTRADAY_DIR, QUOTE_DIR, SIGNAL_DIR, RUN_DIR, SYNC_DIR, REPORT_DIR, CACHE_DIR):
         d.mkdir(parents=True, exist_ok=True)
 
 

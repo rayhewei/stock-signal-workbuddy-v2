@@ -790,11 +790,11 @@ SVG = """
     <text x="590" y="76" fill="#0969da" font-size="13" font-weight="700" text-anchor="middle">StockData · git 数据仓库</text>
     <text x="590" y="96" fill="#57606a" font-size="10.5" text-anchor="middle">OHLCV · quotes · 财报日历 · 信号档案</text>
     <rect x="140" y="52" width="240" height="58" rx="8" fill="#f6f8fa" stroke="#1a7f37" stroke-width="1.5"/>
-    <text x="260" y="76" fill="#1a7f37" font-size="13" font-weight="700" text-anchor="middle">① Ingest Agent</text>
-    <text x="260" y="96" fill="#57606a" font-size="10.5" text-anchor="middle">每日 22:00 UTC · 双源抓取 · 断路器</text>
+    <text x="260" y="76" fill="#1a7f37" font-size="13" font-weight="700" text-anchor="middle">① Data Sync</text>
+    <text x="260" y="96" fill="#57606a" font-size="10.5" text-anchor="middle">收盘 +8h · 上游仓库镜像 · 固定 SHA</text>
     <line x1="380" y1="81" x2="470" y2="81" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
     <rect x="20" y="120" width="130" height="44" rx="6" fill="#ffffff" stroke="#d0d7de"/>
-    <text x="85" y="146" fill="#57606a" font-size="10.5" text-anchor="middle">Nasdaq / SA 行情</text>
+    <text x="85" y="146" fill="#57606a" font-size="10.5" text-anchor="middle">stock-data-usa</text>
     <line x1="85" y1="164" x2="200" y2="110" stroke="#d0d7de" stroke-width="1.2" marker-end="url(#arr)"/>
     <rect x="170" y="120" width="110" height="44" rx="6" fill="#ffffff" stroke="#d0d7de"/>
     <text x="225" y="146" fill="#57606a" font-size="10.5" text-anchor="middle">财报日历 API</text>
@@ -851,7 +851,7 @@ def render_agents() -> str:
 
 def render_llm() -> str:
     rows = [
-        ("① Ingest", "无 · 确定性代码", "stocklab/sources.py", "双源 HTTP 抓取 + 断路器 + 数据完整性校验"),
+        ("① Data Sync", "无 · 确定性代码", "stocklab/external_data.py", "固定上游 commit SHA 镜像 · 快照补缺口 · 增量 upsert（Ingest Agent 已退役）"),
         ("② Screen", "无 · 确定性代码", "stocklab/batch.py", "可行性筛选（bar 数 / 流动性 / 事件率）"),
         ("③ Research", "无 · 确定性代码", "stocklab/backtest.py", "嵌套 walk-forward + 速度类别统计，逐字节可复现"),
         ("④ Discovery", "无 · 确定性代码", "stocklab/discovery.py", "组合 DSL 枚举 + 精确二项检验 + BH-FDR"),
@@ -884,8 +884,8 @@ def render_status(D: dict) -> str:
   <h2>⑦ Agent 当前动态<span class="n">快照时刻：{now_et:%Y-%m-%d %H:%M} ET · K 线数据至 {data_last or 'n/a'}</span></h2>
   <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
     <div class="card">
-      <div><span class="dot b"></span><b>Ingest Agent</b> — 每日 22:00 UTC 收盘后抓取</div>
-      <div class="sub" style="margin:6px 0 4px">跟踪标的 K 线齐平至 {data_last or 'n/a'}；每个交易日的 bar 当晚入库并提交回仓库（合格股 + shadow 股 + SPY 基准白名单）</div>
+      <div><span class="dot b"></span><b>Data Sync</b> — 收盘 +8h 自动镜像上游仓库</div>
+      <div class="sub" style="margin:6px 0 4px">Ingest Agent 已退役；日线取自 water80email/stock-data-usa（固定 commit SHA），快照补历史缺口 + 每日增量 upsert，K 线齐平至 {data_last or 'n/a'}</div>
     </div>
     <div class="card">
       <div><span class="dot g"></span><b>Signal Agent</b> — 每交易日 15:00 / 17:00 ET 两轮</div>

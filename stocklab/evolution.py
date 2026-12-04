@@ -25,7 +25,7 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from . import research, sources, store, universe
+from . import research, store, universe
 from .paths import SIGNAL_DIR
 
 
@@ -139,11 +139,15 @@ def scout(settings: dict[str, Any] | None = None, limit: int | None = None) -> d
     promoted, rejected = [], []
 
     for sym in pool:
+        # Price history is mirrored by `stocklab.cli sync-data`; scouting reads
+        # the local frame instead of fetching from a market-data vendor. A name
+        # with no local bars simply waits for the next upstream sync.
         try:
-            df, _ = sources.fetch_daily(sym, settings.get("start_date", "2021-01-01"))
-            store.write_daily(sym, df)
+            df = store.read_daily(sym)
+            if df.empty:
+                raise ValueError("no local bars")
         except Exception as exc:  # noqa: BLE001
-            rejected.append({"symbol": sym, "reason": f"fetch_failed:{type(exc).__name__}"})
+            rejected.append({"symbol": sym, "reason": f"no_local_data:{type(exc).__name__}"})
             continue
         if len(df) < 500:
             rejected.append({"symbol": sym, "reason": f"short_history:{len(df)}"})

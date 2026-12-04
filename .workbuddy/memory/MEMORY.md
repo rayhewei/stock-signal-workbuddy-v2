@@ -4,14 +4,15 @@
 
 ## 项目定位
 美股趋势信号研究 + 监控系统。工作区 `D:/Software/WorkBuddy/StockUsaV2`，远端 `rayhewei/stock-signal-workbuddy-v2`。
-链路：候选池 → 策略研究/OOS → 合格股注册表 → 每日 signal → Slack DM → dashboard。
+链路：上游价格仓库镜像 → 候选池 → 策略研究/OOS → 合格股注册表 → 每日 signal → Slack DM → dashboard。
 **LLM 只做策略研究与发现，日常信号由确定性代码生成**（不由 LLM 产出）。
 
 ## 关键路径
 - 注册表 `config/strategy_registry.json`：`symbols[].status = active|watch`，含 `oos`、`category`
 - 设置 `config/settings.yaml`：标签 15% / 33 交易日，embargo 33，`labeling.categories` 为配置驱动
 - 候选池 `config/candidates_batch.yaml`（552 symbols）
-- 数据 `StockData/daily/*.csv`；信号 `StockData/signals/YYYY-MM-DD.json`；幂等标记 `signals/_runs/`
+- 数据 `StockData/daily/*.{parquet,csv}`（`date,open,high,low,close,volume,adj_close`）；信号 `StockData/signals/YYYY-MM-DD.json`；幂等标记 `signals/_runs/`
+- **数据同步**（2026-12-04 起）`stocklab/external_data.py` + `cli sync-data`；checkpoint `StockData/_sync/state.json`；workflow `sync-data.yml`
 - 生成 `scripts/build_dashboard.py` → `dashboard.html`、`dashboard_snapshot.json`、`dashboard_trends.js/.json`、`dashboard_site/`
 - 推送 `scripts/gh_push.py`；PAT 在 `.gh_pat.tmp`（不入库）
 - 时间与日历唯一来源 `stocklab/timeguard.py`（NYSE 假日算法生成）
@@ -19,11 +20,12 @@
 ## 环境与约定
 - Python：`/c/Users/rayhe/.workbuddy/binaries/python/envs/default/Scripts/python`（含 numpy/pandas/scipy/requests/pytest）；系统 python 缺依赖
 - `gh` CLI 未安装 → 查 CI 一律用 PAT + GitHub REST API
-- `github.com` 走本地代理会 CONNECT 502，但 `api.github.com` 通 → **推送一律用 `scripts/gh_push.py --from HEAD~1`**（叠加到远端当前 HEAD、tree 校验不丢文件）
-- 验证：`python -m pytest tests/ -q`、`python -m compileall -q stocklab/ scripts/`、`node --check`、无头 Chrome 在 `/c/Program Files/Google/Chrome/Application/chrome.exe`
+- `github.com` 与 `raw.githubusercontent.com` 走本地代理 CONNECT 502，但 `api.github.com` 通 → **推送一律用 `scripts/gh_push.py --from HEAD~1`**；读上游文件用 `api.github.com/.../contents/<path>?ref=<sha>` + `Accept: application/vnd.github.raw`
+- 验证：`python -m pytest tests/ -q`（基线 90 passed）、`python -m compileall -q stocklab/ scripts/`、`node --check`、无头 Chrome 在 `/c/Program Files/Google/Chrome/Application/chrome.exe`
 - 用户偏好：中文输出；改完要推送到 GitHub 并如实说明验证范围
 
 ## 核心语义
+- **数据源（2026-12-04 起，Ingest Agent 已退役）**：日线不再自抓。每天美股收盘 +8h（16:00 ET + 8h = 次日 00:00 ET）`sync-data` 以固定 commit SHA 镜像公开仓库 `water80email/stock-data-usa`：`snapshot/daily_prices.zip` 补本地最后一根 bar 之后的历史缺口（`adjusted_close`→`adj_close`，空值回退 `close`，**无 volume**），`data/daily/YYYY-MM-DD.csv` 按日期 upsert 增量（有 volume）。快照不覆盖已有本地 bar，保住已注册策略的历史复权口径；价格尺度已验证与本地连续。`sources.py` 只剩 signal 运行时需要的 `fetch_today_bar` / `fetch_nasdaq_quote`。财报日历刷新是 `sync-data` 里独立一步（`cli calendar`）。
 - **Earnings blackout**：财报日前 1 交易日 + 当天 + 后 1 交易日；只抑制**新趋势发布**，不阻止已有趋势结束；研究层 mirror 同语义
 - **速度类别**（配置驱动、strictest-first）：TURBO ±11% ≤5d >90%；RAPID ±15% ≤15d >90%；FAST ±15% ≤21d >80%；SLOW ±15% 22–33d >80%；其余未分类
 - **趋势字段**：`trend_start` / `trend_days` / `expected_end` / `success_rate`（有类别取类别成功率，否则取 OOS precision）
@@ -33,18 +35,20 @@
 - **Dashboard 新趋势**：只收 `active` 股、最新信号档案里仍成立、14 自然日回看，按 `(symbol, stance, trend_start)` 去重；用 `<script>` 标签而非 fetch，保证 `file://` 也能自动刷新
 
 ## CI / 调度
-- 4 个 workflow：`daily-ingest`（无 guard）、`evolve`（周日）、`signal-preclose`、`signal-postclose`
-- cron 避开整点：preclose `7 19`/`17 20` UTC；postclose `27 21`/`37 22` UTC
-- GitHub 整点 schedule 会延迟 3–6h → guard **不用** ±30min 硬窗口，改为「归属交易日 + session 最早时刻下界」；`(交易日, session)` marker 给双 DST cron 去重；手动 dispatch 强制重跑（`STOCKLAB_SKIP_GUARD=1`）
+- 4 个 workflow：`sync-data`（收盘 +8h）、`evolve`（周日）、`signal-preclose`、`signal-postclose`；旧 `daily-ingest` 已删除
+- cron 避开整点：`sync-data` EDT `11 4 * * 2-6` / EST `17 5 * * 2-6` UTC（= 次日 00:11 / 00:17 ET）；preclose `7 19`/`17 20`；postclose `27 21`/`37 22` UTC
+- `sync-data` guard 只有「收盘 +8h」下界、无上界，容忍 GitHub schedule 延迟；幂等靠固定 SHA + upsert + `_sync/state.json`
+- signal guard 不用 ±30min 硬窗口，改为「归属交易日 + session 最早时刻下界」；`(交易日, session)` marker 给双 DST cron 去重；手动 dispatch 强制重跑（`STOCKLAB_SKIP_GUARD=1`）
 - 每轮 signal 跑完 CI 重建 dashboard 并一起提交
 
 ## 线上
 - 分享链接 `https://wbapp-wlfcdioaa3bmizfofusjrs.app.workbuddy.host/?sharecode=QWQ4RQKNFS`
 - `dashboard_site/` 是**静态上传快照**，线上要看新数据必须重新发布（发布为应用）；数据源 >36h 页面会提示「线上可能待重新发布」
 
-## 状态（截至 2026-11-19）
-- 30 active（29 批处理 + AAOI core）；4 类别中仅 FAST 1 只（RIOT）；测试 **81 passed**
-- 待观察：11-19 scheduled run 是新 guard 首次实战；SLS 11-17 单日 +156%（量 8M→121M）为事件驱动信号，风险高
+## 状态（截至 2026-12-04）
+- 30 active（29 批处理 + AAOI core）；4 类别中仅 FAST 1 只（RIOT）；测试 **90 passed**
+- 换源前本地日线停在 2026-11-17；上游快照到 2026-11-30、增量到 2026-12-03，价格尺度连续
+- 看板 ① Ingest Agent 已改为 ① Data Sync（外部仓库镜像）
 
 ## 已发生过的事故（详见 skill references）
 - 11-12～11-18 signal job 全绿空跑：整点 cron 延迟 + 硬窗口 guard 静默 return，导致 6 个交易日无信号、无 Slack DM

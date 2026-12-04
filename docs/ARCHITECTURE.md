@@ -43,29 +43,41 @@ Other agents depend on these paths. Treat them as an API.
 | `StockData/daily/<SYM>.csv` | same rows | Human/diff friendly mirror. |
 | `StockData/quotes/<SYM>.json` | last regular + extended quote | Overwritten each run. |
 | `StockData/signals/<YYYY-MM-DD>.json` | every alert emitted that day | Append-only per day; audit input. |
-| `StockData/manifest.json` | per-symbol freshness + provenance | Which source was the spine, what was backfilled. |
+| `StockData/manifest.json` | per-symbol freshness + provenance | Upstream repo, pinned SHA, snapshot-backfill flag. |
+| `StockData/_sync/state.json` | data-mirror checkpoint | Snapshot blob SHA + last sessions read; keeps the mirror idempotent. |
 | `config/strategy_registry.json` | rule + params + OOS metrics per symbol | The contract between research and signalling. |
 | `config/universe_auto.yaml` | Scout-promoted symbols | Machine-written; humans never edit. |
 
 `StockData/_cache` and `_reports` are local working areas and are gitignored except
 for the latest research report.
 
-## Source reconciliation
+## Upstream data mirror
 
-No single free endpoint is reliable, so `fetch_daily()` attempts four and reconciles
-the survivors:
+The Ingest Agent (multi-vendor HTTP scraping of price history) was retired. Daily
+OHLCV is now mirrored from the public repository
+[water80email/stock-data-usa](https://github.com/water80email/stock-data-usa) by
+`stocklab/external_data.py`. A run pins one upstream commit SHA so every file it
+reads belongs to the same revision, and goes through `api.github.com` (reachable
+both locally and in CI; raw.githubusercontent.com is proxy-blocked on some
+networks).
 
-1. **Spine selection** — the frame with the most bars that carries an adjusted close.
-2. **Gap fill** — bars the spine lacks are taken from other sources at raw prices.
-3. **Rescale** — filled bars are multiplied by the nearest known `adj_close/close`
-   factor, so the seam is invisible to indicators and backtests.
-4. **Circuit breaker** — a source failing twice in a process is benched for that
-   process, so two dead endpoints do not double the runtime of every ingest.
+| Upstream path | Role | Local mapping |
+|---|---|---|
+| `snapshot/daily_prices.zip` | one CSV per ticker, history through the snapshot date | backfills dates after the local last bar only; `adjusted_close` → `adj_close`, blank falls back to `close`, no volume |
+| `data/daily/YYYY-MM-DD.csv` | incremental session bars | upsert by date, carries `volume` |
+| `data/status.json` | latest closed session / partial sessions | drives the 8h-after-close guard |
 
-Provenance for all of this is written to `manifest.json` (`spine`, `filled_from`,
-`source_health`). In this dataset the spine is stockanalysis and ~215 early bars were
-filled from Nasdaq, which is why the series starts 2021-01-04 rather than the
-stockanalysis window boundary.
+Existing local bars are never overwritten by the snapshot: the historical
+adjustment basis behind already-registered strategies stays intact. Incremental
+bars do win on a same-date upsert, since they are the upstream's correction of a
+partial session. `StockData/_sync/state.json` records the snapshot blob SHA and
+the sessions read, so a repeated run is a no-op and a rebuilt archive triggers a
+fresh backfill. `manifest.json` now records `source=external_sync`, the pinned
+SHA and the backfill flag.
+
+`stocklab/sources.py` retains only the two live lookups the signal run needs on
+the trading day itself (`fetch_today_bar`, `fetch_nasdaq_quote`); those extend an
+in-memory frame and never rewrite the versioned daily history.
 
 ## Scheduling, daylight saving and GitHub queue delays
 
@@ -87,7 +99,7 @@ idempotency.**
 |---|---|---|
 | `signal-preclose` | `7 19`, `17 20` | trading day + run marker |
 | `signal-postclose` | `27 21`, `37 22` | trading day + run marker |
-| `daily-ingest` | `0 22` | none |
+| `sync-data` | `11 4`, `17 5` (`* * 2-6`) | 8h-after-close lower bound + pinned SHA |
 | `evolve` | `0 23 * * 0` | none |
 
 Minutes are deliberately off the hour to avoid GitHub's scheduling peak.

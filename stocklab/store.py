@@ -80,6 +80,26 @@ def update_manifest(symbol: str, meta: dict[str, Any]) -> None:
     paths.MANIFEST.write_text(json.dumps(m, indent=2, default=str), encoding="utf-8")
 
 
+def update_manifest_many(metas: dict[str, dict[str, Any]]) -> None:
+    """Flush many per-symbol provenance entries in a single write.
+
+    ``write_daily`` with meta still works for one-off callers, but a full sync
+    over hundreds of symbols would otherwise read+rewrite manifest.json once
+    per symbol.
+    """
+    if not metas:
+        return
+    paths.ensure_dirs()
+    m = _load_manifest()
+    ts = dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")
+    for symbol, meta in metas.items():
+        entry = dict(meta)
+        entry["updated_at_utc"] = ts
+        m.setdefault("symbols", {})[symbol] = entry
+    m["generated_at_utc"] = ts
+    paths.MANIFEST.write_text(json.dumps(m, indent=2, default=str), encoding="utf-8")
+
+
 def read_manifest() -> dict[str, Any]:
     return _load_manifest()
 

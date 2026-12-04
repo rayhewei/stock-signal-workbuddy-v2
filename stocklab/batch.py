@@ -1,11 +1,9 @@
-"""Batch expansion pipeline: ingest -> screen -> research -> promote.
+"""Batch expansion pipeline: screen -> research -> promote.
 
-Designed for a ~440-symbol universe expansion in three cheap-to-expensive stages:
+Daily OHLCV is supplied by the upstream mirror (`stocklab.cli sync-data`); the
+old ingest stage (concurrent price-history scraping) was retired along with the
+Ingest Agent. Designed for a ~440-symbol universe expansion in two stages:
 
-  INGEST  - concurrent fetch from the primary source (stockanalysis covers both
-            stocks and ETFs with adjusted closes), full multi-source failover
-            only when the fast path fails. Checkpointed: already-ingested
-            symbols are skipped, so a killed run resumes for free.
   SCREEN  - feasibility ranking from LOCAL data only (no network): how many
             distinct >=15%/21-day episodes exist, dispersion, dollar volume,
             history length. The episode count is the binding statistical
@@ -22,7 +20,6 @@ alerts pre-close and post-close.
 """
 from __future__ import annotations
 
-import concurrent.futures as cf
 import datetime as dt
 import json
 from pathlib import Path
@@ -32,13 +29,12 @@ import numpy as np
 import pandas as pd
 import yaml
 
-from . import indicators, labeling, paths, research, sources, store, universe
+from . import indicators, labeling, paths, research, store, universe
 from .research import load_settings
 
 CANDIDATES_PATH = paths.CONFIG_DIR / "candidates_batch.yaml"
 BATCH_DIR = paths.DATA_DIR / "_reports" / "batch"
 RESEARCH_DIR = BATCH_DIR / "research"
-INGEST_STATE = BATCH_DIR / "ingest_state.json"
 SCREEN_REPORT = BATCH_DIR / "screen_report.json"
 
 MIN_DOLLAR_VOLUME = 5_000_000
@@ -57,92 +53,12 @@ def load_candidates() -> list[str]:
 
 
 # --------------------------------------------------------------------------- #
-# stage 1: ingest
+# stage 1 (retired): ingest
+#
+# The Ingest Agent used to fetch full price history here. Daily OHLCV is now
+# mirrored from water80email/stock-data-usa by `stocklab.cli sync-data`, so the
+# batch pipeline starts directly at the feasibility screen over LOCAL data.
 # --------------------------------------------------------------------------- #
-def _ingest_one(sym: str, start: str) -> dict[str, Any]:
-    """Fast path: primary source only. Full failover only if the fast path dies."""
-    df: pd.DataFrame | None = None
-    meta: dict[str, Any] = {}
-    health = "fast"
-    try:
-        df = sources.fetch_stockanalysis_daily(sym)
-        df = df[df["date"] >= pd.Timestamp(start)]
-        if len(df) < 250:
-            raise ValueError(f"short history ({len(df)})")
-    except Exception:  # noqa: BLE001
-        try:
-            # per-symbol reset: renamed/delisted tickers must not bench the
-            # sources for the rest of the batch (circuit-breaker cascade)
-            sources.reset_breaker()
-            df, meta = sources.fetch_daily(sym, start)
-            health = "failover"
-        except Exception as exc:  # noqa: BLE001
-            return {"symbol": sym, "ok": False, "error": f"{type(exc).__name__}: {str(exc)[:80]}"}
-    if df is None or df.empty:
-        return {"symbol": sym, "ok": False, "error": "empty_after_filter"}
-    store.write_daily(sym, df, meta or None)
-    return {
-        "symbol": sym,
-        "ok": True,
-        "rows": int(len(df)),
-        "first": str(df["date"].iloc[0].date()),
-        "last": str(df["date"].iloc[-1].date()),
-        "health": health,
-    }
-
-
-def ingest_batch(
-    symbols: list[str] | None = None,
-    workers: int = 6,
-    refresh_days: int = 3,
-) -> dict[str, Any]:
-    symbols = symbols if symbols is not None else load_candidates()
-    settings = load_settings()
-    start = settings.get("start_date", "2021-01-01")
-
-    BATCH_DIR.mkdir(parents=True, exist_ok=True)
-    state = json.loads(INGEST_STATE.read_text(encoding="utf-8")) if INGEST_STATE.exists() else {}
-    done: dict[str, Any] = state.get("done", {})
-
-    cutoff = dt.date.today() - dt.timedelta(days=refresh_days)
-    todo: list[str] = []
-    for s in symbols:
-        if s in done and done[s].get("ok") and not done[s].get("stale"):
-            todo_skip = False
-            try:
-                df = store.read_daily(s)
-                if not df.empty and df["date"].iloc[-1] >= pd.Timestamp(cutoff):
-                    todo_skip = True
-            except Exception:  # noqa: BLE001
-                pass
-            if todo_skip:
-                continue
-        todo.append(s)
-
-    print(f"batch ingest: {len(symbols)} candidates, {len(done)} already done, {len(todo)} to fetch", flush=True)
-    failures: list[dict[str, Any]] = []
-    n = 0
-    with cf.ThreadPoolExecutor(max_workers=workers) as pool:
-        for rec in pool.map(lambda s: _ingest_one(s, start), todo):
-            n += 1
-            done[rec["symbol"]] = {**rec, "ingested_at": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds")}
-            if not rec.get("ok"):
-                failures.append(rec)
-            if n % 10 == 0 or n == len(todo):
-                print(f"  {n}/{len(todo)} ingested, {len(failures)} failed", flush=True)
-                _write_state(done)
-
-    _write_state(done)
-    store.log_line(f"batch_ingest: total={len(symbols)} fetched={len(todo)} failed={len(failures)}")
-    return {"total": len(symbols), "fetched": len(todo), "failed": failures, "done": len(done)}
-
-
-def _write_state(done: dict[str, Any]) -> None:
-    INGEST_STATE.write_text(
-        json.dumps({"updated": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"), "done": done}, indent=1),
-        encoding="utf-8",
-    )
-
 
 # --------------------------------------------------------------------------- #
 # stage 2: feasibility screen (local data only)

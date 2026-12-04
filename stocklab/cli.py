@@ -9,43 +9,22 @@ from typing import Any
 import numpy as np
 import pandas as pd
 
-from . import evolution, paths, research, signals, sources, store, universe
+from . import evolution, external_data, paths, research, signals, store, universe
 
 
-def cmd_ingest(args: argparse.Namespace) -> dict[str, Any]:
-    settings = research.load_settings()
-    syms = args.symbols or universe.tracked_symbols()
-    start = settings.get("start_date", "2021-01-01")
-    paths.ensure_dirs()
-    ok, failed = {}, {}
-    for s in syms:
-        try:
-            df, meta = sources.fetch_daily(s, start)
-            store.write_daily(s, df, meta)
-            ok[s] = {"rows": len(df), "last": meta["last"], "spine": meta["spine"]}
-            store.log_line(f"ingest {s}: {len(df)} bars -> {meta['last']} (spine={meta['spine']})")
-        except Exception as exc:  # noqa: BLE001
-            failed[s] = f"{type(exc).__name__}: {exc}"
-            store.log_line(f"ingest {s}: FAILED {exc}")
-        if args.with_quotes:
-            try:
-                store.write_quote(s, sources.fetch_nasdaq_quote(s))
-            except Exception as exc:  # noqa: BLE001
-                store.log_line(f"quote {s}: {type(exc).__name__}")
+def cmd_sync_data(args: argparse.Namespace) -> dict[str, Any]:
+    """Mirror the upstream price repository into StockData/daily.
 
-    # Earnings blackout needs the report calendar; the ingest job is the one
-    # place with slack to scan ~45 trading days of the Nasdaq calendar.
-    calendar: dict[str, Any] = {}
-    if not args.no_calendar:
-        try:
-            from . import earnings
-
-            calendar = earnings.refresh_calendar(syms)
-            store.log_line(f"calendar: {calendar.get('status')} days={calendar.get('days_scanned')}")
-        except Exception as exc:  # noqa: BLE001
-            calendar = {"status": f"error:{type(exc).__name__}"}
-            store.log_line(f"calendar: FAILED {exc}")
-    return {"ok": ok, "failed": failed, "calendar": calendar}
+    Replaces the retired Ingest Agent. The earnings-calendar refresh that used
+    to ride along with the ingest job is now a separate step in the same
+    workflow - it is a report-date calendar, not price history.
+    """
+    return external_data.sync(
+        sha=args.sha,
+        lookback=args.lookback,
+        force=args.force,
+        dry_run=args.dry_run,
+    )
 
 
 def cmd_calendar(args: argparse.Namespace) -> dict[str, Any]:
@@ -169,12 +148,6 @@ def cmd_evolve(args: argparse.Namespace) -> dict[str, Any]:
     return out
 
 
-def cmd_batch_ingest(args: argparse.Namespace) -> dict[str, Any]:
-    from . import batch
-
-    return batch.ingest_batch(workers=args.workers)
-
-
 def cmd_screen(args: argparse.Namespace) -> dict[str, Any]:
     from . import batch
 
@@ -256,11 +229,14 @@ def main(argv: list[str] | None = None) -> int:
     p = argparse.ArgumentParser(prog="stocklab", description="US equity signal research and monitoring")
     sub = p.add_subparsers(dest="cmd", required=True)
 
-    pi = sub.add_parser("ingest", help="download daily history + quotes + earnings calendar")
-    pi.add_argument("--symbols", nargs="*")
-    pi.add_argument("--with-quotes", action="store_true")
-    pi.add_argument("--no-calendar", action="store_true", help="skip the earnings calendar scan")
-    pi.set_defaults(func=cmd_ingest)
+    psd = sub.add_parser("sync-data", help="mirror daily OHLCV from the upstream GitHub price repository")
+    psd.add_argument("--sha", default=None, help="pin to an upstream commit SHA (default: main HEAD)")
+    psd.add_argument("--lookback", type=int, default=external_data.DEFAULT_LOOKBACK,
+                     help="recent upstream sessions to re-read (partial sessions fill overnight)")
+    psd.add_argument("--force", action="store_true",
+                     help="ignore the 8h-after-close lower bound and force a snapshot backfill")
+    psd.add_argument("--dry-run", action="store_true", help="compute changes without writing")
+    psd.set_defaults(func=cmd_sync_data)
 
     pc = sub.add_parser("calendar", help="refresh the earnings blackout calendar (tracked symbols)")
     pc.add_argument("--symbols", nargs="*")
@@ -291,10 +267,6 @@ def main(argv: list[str] | None = None) -> int:
     pe = sub.add_parser("evolve", help="audit live performance and scout new symbols")
     pe.set_defaults(func=cmd_evolve)
 
-    pb = sub.add_parser("batch-ingest", help="ingest the full batch candidate list (checkpointed)")
-    pb.add_argument("--workers", type=int, default=6)
-    pb.set_defaults(func=cmd_batch_ingest)
-
     psc = sub.add_parser("screen", help="feasibility screen of batch candidates (local data)")
     psc.set_defaults(func=cmd_screen)
 
@@ -320,7 +292,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args = p.parse_args(argv)
     result = args.func(args)
-    if args.cmd in {"ingest", "verify", "simulate", "calendar", "calendar-history"}:
+    if args.cmd in {"sync-data", "verify", "simulate", "calendar", "calendar-history"}:
         print(json.dumps(result, indent=2, default=str)[:3000])
     return 0
 

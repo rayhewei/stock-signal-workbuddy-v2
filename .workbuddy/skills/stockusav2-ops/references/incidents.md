@@ -2,6 +2,8 @@
 
 从 `.workbuddy/memory/2026-11-10.md` ~ `2026-11-19.md` 提炼。排查同类问题前先读这里，避免重复推导。
 
+> 注：文中出现的 `daily-ingest` 是当时的 workflow 名，2026-12-04 起已被 `sync-data`（收盘 +8h 镜像上游仓库 `water80email/stock-data-usa`）取代；事故根因与修复决策对现有调度依然适用。
+
 ## 1. signal job「全绿空跑」导致 6 个交易日无信号、无 Slack DM（11-12 ~ 11-18）
 
 **症状**：用户发现 `StockData/signals/*.json` 只到 11-11，但 `daily-ingest` 每天照常提交数据；怀疑 signal workflow 停了。

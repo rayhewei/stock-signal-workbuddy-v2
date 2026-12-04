@@ -47,7 +47,7 @@ example of a rule that scores **80% in-sample and 28.6% out-of-sample**.
 ```bash
 pip install -r requirements.txt
 
-python -m stocklab.cli ingest --with-quotes   # fetch history + live quotes
+python -m stocklab.cli sync-data              # mirror daily bars from upstream GitHub repo
 python -m stocklab.cli verify                 # integrity checks
 python -m stocklab.cli research               # walk-forward grid, writes registry
 python -m stocklab.cli status                 # what qualified and why
@@ -58,9 +58,16 @@ python -m stocklab.cli evolve                 # audit + scout
 
 ## Automation
 
+Price history is **not scraped** by this repo. `sync-data` mirrors the public
+[stock-data-usa](https://github.com/water80email/stock-data-usa) repository at a
+pinned commit SHA: `snapshot/daily_prices.zip` backfills history gaps, and
+`data/daily/YYYY-MM-DD.csv` supplies each new session. The retired Ingest Agent
+(multi-vendor HTTP scraping) is gone; `stocklab/sources.py` now holds only the
+live quote / same-day bar lookups the signal run needs.
+
 | Workflow | When (ET) | Purpose |
 |---|---|---|
-| `daily-ingest` | 18:00 | refresh bars + quotes, commit dataset |
+| `sync-data` | close + 8h (00:00 ET next day) | mirror upstream OHLCV, refresh earnings calendar, verify, commit |
 | `signal-preclose` | 15:00 | alert 1h before close |
 | `signal-postclose` | 17:00 | alert 1h after close |
 | `evolve` | Sundays | audit, demote, scout, re-research |

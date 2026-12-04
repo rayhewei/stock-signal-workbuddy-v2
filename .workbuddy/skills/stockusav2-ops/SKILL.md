@@ -1,6 +1,6 @@
 ---
 name: stockusav2-ops
-description: 运维、排查、修改与发布 StockUsaV2 美股信号系统（工作区 D:/Software/WorkBuddy/StockUsaV2，GitHub 仓库 rayhewei/stock-signal-workbuddy-v2）时使用。涵盖 GitHub Actions signal job 空跑诊断、guard 与幂等标记、git 传输层被代理阻断时经 REST API 推送提交、重建并发布 dashboard、测试与端到端验证、Slack DM 六要素、合格股与每日新趋势口径。当用户询问该项目的 CI 状态、信号没发到 Slack、dashboard 更新或发布、重跑批处理、类别与成功率定义，或要求把工作沉淀为长期记忆时使用。关键词：StockUsaV2、stocklab、signal job、guard、dashboard、Slack DM、gh_push、每日新趋势、合格股、earnings blackout。
+description: 运维、排查、修改与发布 StockUsaV2 美股信号系统（工作区 D:/Software/WorkBuddy/StockUsaV2，GitHub 仓库 rayhewei/stock-signal-workbuddy-v2）时使用。涵盖 GitHub Actions signal job 空跑诊断、guard 与幂等标记、上游价格仓库镜像（sync-data）、git 传输层被代理阻断时经 REST API 推送提交、重建并发布 dashboard、测试与端到端验证、Slack DM 七要素、合格股与每日新趋势口径。当用户询问该项目的 CI 状态、信号没发到 Slack、dashboard 更新或发布、数据源与每日更新、类别与成功率定义，或要求把工作沉淀为长期记忆时使用。关键词：StockUsaV2、stocklab、signal job、guard、sync-data、stock-data-usa、dashboard、Slack DM、gh_push、每日新趋势、合格股、earnings blackout。
 agent_created: true
 ---
 
@@ -14,8 +14,9 @@ agent_created: true
 | --- | --- |
 | Python（含 numpy / pandas / scipy / requests / pytest） | `/c/Users/rayhe/.workbuddy/binaries/python/envs/default/Scripts/python` |
 | GitHub PAT | 项目根 `.gh_pat.tmp`（不入库，绝不写死到文件） |
+| 上游价格仓库 | `water80email/stock-data-usa`（公开，无需 secret；读 `api.github.com` + `Accept: application/vnd.github.raw`） |
 | `gh` CLI | 未安装；查 CI 一律用 GitHub REST API |
-| git 传输层 | `github.com` 走本地代理会 CONNECT 502 / schannel 断连；`api.github.com` 正常 |
+| git 传输层 | `github.com` 与 `raw.githubusercontent.com` 走本地代理会 CONNECT 502；`api.github.com` 正常 |
 | 推送方式 | `scripts/gh_push.py --from HEAD~1`（叠加到远端当前 HEAD、tree 校验不丢文件） |
 | 无头 Chrome | `/c/Program Files/Google/Chrome/Application/chrome.exe` |
 | 时间 / 日历 | `stocklab/timeguard.py` 是唯一来源；勿另写 NYSE 假日表 |
@@ -26,7 +27,7 @@ agent_created: true
 
 1. 运行 `<SKILL_DIR>/scripts/ci_status.py`，读 workflows 启用状态、最近 signal runs 以及 "Generate and send" 步骤耗时。**CI 全绿 ≠ 在干活**：该步骤耗时 0–2 秒即为空跑嫌疑。
 2. 空跑时追加 `--logs <RUN_ID>` 看 guard 输出，并对照 `references/incidents.md` 的「整点 cron + 硬窗口 guard」事故。
-3. 核对 `StockData/signals/` 最新档案日期与 `signals/_runs/` 的 `(交易日, session)` 标记。数据由 `daily-ingest` 更新（无 guard），所以「数据在涨、信号没有」是典型症状。
+3. 核对 `StockData/signals/` 最新档案日期与 `signals/_runs/` 的 `(交易日, session)` 标记。价格数据由 `sync-data` 在收盘 +8h 镜像上游仓库后提交（旧 `daily-ingest` 已于 2026-12-04 退役），所以「数据在涨、信号没有」是典型症状。
 4. 检查 secrets `SLACK_BOT_TOKEN` / `SLACK_DM_USER_ID` 是否存在；`SLACK_CHANNEL_ID` 未配置属正常（代码默认走 DM）。
 5. 需要端到端确认时，用 REST API 对 workflow id 发 `dispatches`（手动触发带 `STOCKLAB_SKIP_GUARD=1`，只验证投递链路，**不检验 guard 逻辑**），再读 job 日志里的 `session=... tracked=... new=... slack=...`。
 
@@ -34,7 +35,7 @@ agent_created: true
 
 1. `git add` 明确列出改动文件，commit 信息写清「为什么」而非只写「改了什么」。
 2. 先 `git fetch origin main` 试一次；失败不要重试各种 SSL/HTTP 参数浪费时间，直接走下一步。
-3. 用 PAT + REST API 读远端 main 的 sha 和最新 commit message，确认远端 bot 提交（`data: daily ingest ...`）没碰本次改动的文件。
+3. 用 PAT + REST API 读远端 main 的 sha 和最新 commit message，确认远端 bot 提交（`data: sync upstream ...` 或 `data: daily ingest ...` 历史提交）没碰本次改动的文件。
 4. 执行 `scripts/gh_push.py --from HEAD~1`，确认输出里 tree 文件数校验通过。
 5. 回读远端 `contents/<file>?ref=main` 验证关键改动（cron、代码标记）确实生效。
 
@@ -47,7 +48,7 @@ agent_created: true
 
 ## 流程 4 — 每次改动的验证清单
 
-- `python -m pytest tests/ -q`（当前基线 81 passed）
+- `python -m pytest tests/ -q`（当前基线 90 passed）
 - `python -m compileall -q stocklab/ scripts/`
 - 若改了生成出的 JS：抽出 `<script>` 内容存临时文件后 `node --check`
 - 若改了页面：无头 Chrome `--headless=new --dump-dom "file:///D:/Software/WorkBuddy/StockUsaV2/dashboard_site/dashboard.html"`，grep `refresh-status` 与表格行确认 JS 真的重绘；必要时 `--screenshot` 看布局
@@ -55,13 +56,14 @@ agent_created: true
 
 ## 语义速查（用户反复追问的口径）
 
-- **Earnings blackout**：财报日前 1 交易日 + 当天 + 后 1 交易日；只抑制**新趋势发布**，不阻止已有趋势结束；研究层 mirror 同语义。
+- **数据源（2026-12-04 起）**：日线不再自抓。`sync-data` 在**收盘 +8h**（16:00 ET + 8h = 次日 00:00 ET；EDT `11 4` / EST `17 5` UTC，`* * 2-6`）以**固定 commit SHA** 镜像 `water80email/stock-data-usa`：`snapshot/daily_prices.zip` 只补本地最后一根 bar 之后的历史缺口（`adjusted_close`→`adj_close`，空值回退 `close`，无 volume），`data/daily/YYYY-MM-DD.csv` 按日期 upsert 增量。快照**不覆盖**已有本地 bar（保住已注册策略的历史复权口径）。`StockData/_sync/state.json` 记录快照 blob SHA 与已读 session，重复跑是 no-op。`sources.py` 只剩 signal 运行时需要的 `fetch_today_bar` / `fetch_nasdaq_quote`。
+- **Earnings blackout**：财报日前 1 交易日 + 当天 + 后 1 交易日；只抑制**新趋势发布**，不阻止已有趋势结束；研究层 mirror 同语义。财报日历刷新是 `sync-data` 里一个独立步骤（`cli calendar`），不是行情抓取。
 - **速度类别**（配置驱动、strictest-first）：TURBO ±11% ≤5d >90%；RAPID ±15% ≤15d >90%；FAST ±15% ≤21d >80%；SLOW ±15% 22–33d >80%；其余未分类。
 - **Slack DM 七要素**（硬性）：symbol、bullish/bearish、start date、expected end date、trading days、success rate、target price。
 - **目标价（两种，勿混淆）**：`trend_target_price` = `trend_start_price × (1 ± 类别幅度)`（TURBO ±11%，其余 ±15%），锚定起始 bar、趋势期间固定，是 Slack 核心行 `target ... (from start)` 与看板「目标价」列用的那个；`target_price` = 当日现价 ×(1 ± 15%)，是滚动止盈位，Slack 标 `rolling target ... (from now)`。旧信号档案没有 `trend_target_price`，由起始价现场推导。
 - **成功率口径**：有速度类别取类别成功率，否则取 OOS precision；展示时注明来源。
 - **Dashboard 新趋势**：只收 `active` 股、最新信号档案里仍成立、14 自然日回看，按 `(symbol, stance, trend_start)` 去重；用 `<script>` 标签而非 `fetch`，保证 `file://` 也能自动刷新。
-- **guard**：不用 ±30min 硬窗口，判定「归属交易日 + session 最早时刻下界」；`(交易日, session)` marker 给双 DST cron 去重；cron 必须避开整点。
+- **guard**：不用 ±30min 硬窗口，判定「归属交易日 + session 最早时刻下界」；`(交易日, session)` marker 给双 DST cron 去重；cron 必须避开整点。`sync-data` 的 guard 只有下界（无上界），容忍 GitHub schedule 延迟。
 
 ## 附带资源
 

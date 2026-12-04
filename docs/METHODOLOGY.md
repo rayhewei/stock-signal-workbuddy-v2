@@ -166,8 +166,8 @@ Four constraints keep "autonomous" honest:
    Wilson lower bound ≥ 45%. Discovery proposes; reality promotes.
 
    Shadow symbols are a data tier of their own: `universe.shadow_symbols()` feeds
-   the ingestion job and the git whitelist, because discovery can nominate a name
-   outside the live universe. Without that, its rule would never receive a bar,
+   the upstream mirror's target set and the git whitelist, because discovery can
+   nominate a name outside the live universe. Without that, its rule would never receive a bar,
    never resolve, and sit in limbo looking like patience while actually starving.
    A rare rule (a few triggers a year) therefore takes years to serve its shadow
    period — that is the honest cost of asking reality rather than the backtest.
@@ -221,8 +221,9 @@ listed as future work.
 Mechanics:
 
 - **Source**: `api.nasdaq.com/api/calendar/earnings?date=YYYY-MM-DD`, scanned
-  over [today − 7, today + 60] trading days by the daily ingest
-  (`python -m stocklab.cli calendar` refreshes standalone). Coverage forward
+  over [today − 7, today + 60] trading days by the `sync-data` workflow's
+  calendar step (a report-date calendar, not price history;
+  `python -m stocklab.cli calendar` refreshes standalone). Coverage forward
   is ~3-6 weeks — the calendar populates as companies confirm dates.
 - **Cache**: `StockData/calendar/earnings.json`, committed with the dataset
   so signal runs never need the network for the gate.
@@ -346,7 +347,7 @@ catalogue).** Nine features joined the predicate vocabulary:
   SPY over the same window) and market coupling (`corr_spy63`).
 
 The cross-sectional features are why SPY became a *benchmark frame*: tracked
-data ingested daily like any symbol, but never registered for signals. The
+data mirrored daily like any symbol, but never registered for signals. The
 feature set is stable across callers - without a benchmark frame the rs/corr
 columns exist as NaN, and a rule whose predicates are NaN-everywhere is
 rejected as degenerate rather than silently half-firing. Mirroring rules for
