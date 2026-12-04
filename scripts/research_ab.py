@@ -22,6 +22,10 @@ from stocklab import research, store  # noqa: E402
 
 def _run(symbol: str, settings: dict, aware: bool) -> dict:
     s = copy.deepcopy(settings)
+    # `trend_suspension.research_aware` is the live switch now; the legacy
+    # earnings_blackout key is kept in sync so older settings files still A/B
+    # the same way. Turning it off disables BOTH window sources in the mirror.
+    s.setdefault("trend_suspension", {})["research_aware"] = aware
     s.setdefault("earnings_blackout", {})["research_aware"] = aware
     return research.research_symbol(symbol, settings=s, verbose=False)
 

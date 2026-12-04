@@ -72,9 +72,20 @@ def _screen_one(sym: str) -> dict[str, Any]:
         return {"symbol": sym, "feasible": False, "reason": f"short_history:{len(df)}"}
 
     feats = indicators.build_features(df, store.read_benchmark())
-    thr = float(load_settings()["labeling"]["move_threshold"])
-    horizon = int(load_settings()["labeling"]["horizon_days"])
-    lab = labeling.forward_labels(feats["close"], horizon, thr, "first_touch")
+    settings = load_settings()
+    thr = float(settings["labeling"]["move_threshold"])
+    horizon = int(settings["labeling"]["horizon_days"])
+    # Same unified suspension mask as the research layer: the feasibility
+    # screen must rank candidates on the bars the desk can actually trade.
+    from . import suspension
+
+    blocked = None
+    if suspension.research_aware(settings):
+        try:
+            blocked = suspension.mask(df["date"], sym, settings)
+        except Exception:  # noqa: BLE001
+            blocked = None
+    lab = labeling.forward_labels(feats["close"], horizon, thr, "first_touch", blocked)
     st = labeling.label_summary(lab)
 
     y = lab["label"].to_numpy(dtype=float)

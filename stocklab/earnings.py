@@ -1,20 +1,24 @@
-"""Earnings blackout: no NEW stance may begin around an earnings release.
+"""Earnings dates and the per-symbol earnings leg of the trend-suspension window.
 
-Semantics (fixed by the operator, 2026-11-13):
-  * An EXISTING trend may end any day - including the day before earnings.
-    Stances may flip, targets expire, nothing is frozen.
-  * A NEW trend may not be announced while the symbol sits inside the
-    blackout window: the trading day BEFORE earnings, the earnings day
-    itself, and the trading day AFTER earnings. The "day after" leg exists
-    because most releases land after the close and the market's first
-    reaction is the next session's bar - a stance born on that bar is
-    earnings noise wearing a strategy's uniform.
+This module owns the Nasdaq earnings calendar (forward scan + historical
+backfill) and the ±N-trading-day window around each report. It is a *component*
+of the unified suspension mask in `suspension.py`; it no longer decides live
+behaviour on its own.
 
-Why this matters: the move threshold this lab hunts (+15% in ~a month) is
-exactly the magnitude that earnings gaps produce by themselves. A rule that
-"calls" an earnings jump has not demonstrated skill; it has demonstrated a
-calendar. Precision measured without blackout is systematically inflated for
-every strategy that trades through report dates.
+Semantics (superseded 2026-12-04):
+  * 2026-11-13 - 2026-12-04: an EXISTING trend could end on any day; only the
+    *announcement* of a NEW stance was withheld inside the blackout window.
+  * From 2026-12-04 (operator decision): inside ANY suspension window ALL
+    trend analysis stops. Stances are forced flat, so a running trend ends on
+    the last bar before the window; on the first bar after it a directional
+    stance starts a FRESH trend (`is_new`, new `trend_start`, re-anchored
+    target). See `suspension.py` / `circuit_breaker.py` for the merged rule.
+
+Why the window exists at all: the move threshold this lab hunts (+15% in ~a
+month) is exactly the magnitude that earnings gaps produce by themselves. A
+rule that "calls" an earnings jump has not demonstrated skill; it has
+demonstrated a calendar. Precision measured without the window is
+systematically inflated for every strategy that trades through report dates.
 
 Data source: api.nasdaq.com/api/calendar/earnings?date=YYYY-MM-DD returns
 every company reporting on that date. Coverage is ~3-6 weeks forward (the
@@ -22,9 +26,9 @@ calendar populates as companies confirm dates), so a daily scan of
 [today - 7,  t + 60] trading days keeps the cache fresh for both the
 "day after" leg (recent past) and the "day before" leg (near future).
 
-Degradation contract: if the calendar is missing or stale, blackout gating
-silently becomes a no-op with a health note - a missing calendar must never
-block the rest of the signal pipeline.
+Degradation contract: if the calendar is missing or stale, the earnings leg
+contributes no dates and the pipeline continues; a missing calendar must
+never block the rest of the signal pipeline.
 """
 from __future__ import annotations
 
@@ -217,11 +221,17 @@ def refresh_calendar(symbols: list[str] | None = None, today: dt.date | None = N
 # --------------------------------------------------------------------------- #
 # blackout decision (pure, cache-backed)
 # --------------------------------------------------------------------------- #
-def blackout_info(symbol: str, day: str | dt.date) -> dict[str, Any] | None:
+def blackout_info(
+    symbol: str,
+    day: str | dt.date,
+    days_before: int = DAYS_BEFORE,
+    days_after: int = DAYS_AFTER,
+) -> dict[str, Any] | None:
     """Is `day` inside symbol's earnings blackout window?
 
     Returns {"earnings_date", "relation", "time"} or None. Pure function over
     the on-disk cache: no network, no clock. Missing calendar -> None.
+    The window legs are configurable to match `blackout_dates` exactly.
     """
     cal = read_calendar()
     entries = cal.get(symbol.upper())
@@ -232,10 +242,16 @@ def blackout_info(symbol: str, day: str | dt.date) -> dict[str, Any] | None:
         ed = _as_date(e["date"])
         if ed == d:
             return {"earnings_date": e["date"], "relation": "earnings_day", "time": e.get("time")}
-        if d == prev_trading_day(ed):
-            return {"earnings_date": e["date"], "relation": "day_before", "time": e.get("time")}
-        if d == next_trading_day(ed):
-            return {"earnings_date": e["date"], "relation": "day_after", "time": e.get("time")}
+        cur = ed
+        for _ in range(max(0, days_before)):
+            cur = prev_trading_day(cur)
+            if cur == d:
+                return {"earnings_date": e["date"], "relation": "day_before", "time": e.get("time")}
+        cur = ed
+        for _ in range(max(0, days_after)):
+            cur = next_trading_day(cur)
+            if cur == d:
+                return {"earnings_date": e["date"], "relation": "day_after", "time": e.get("time")}
     return None
 
 
@@ -383,8 +399,17 @@ def _write_history(
 # --------------------------------------------------------------------------- #
 # research-facing mask
 # --------------------------------------------------------------------------- #
-def blackout_dates(symbol: str) -> set[str]:
-    """Every known blackout ISO date for `symbol`, historical + live cache."""
+def blackout_dates(
+    symbol: str,
+    days_before: int = DAYS_BEFORE,
+    days_after: int = DAYS_AFTER,
+) -> set[str]:
+    """Every known blackout ISO date for `symbol`, historical + live cache.
+
+    `days_before` / `days_after` are configurable so the unified suspension
+    window (`suspension.py`) can widen the gate without duplicating calendar
+    arithmetic. Defaults preserve the original -1/0/+1 window.
+    """
     days: set[str] = set()
     for entry in read_history().get(symbol.upper(), []):
         days.add(_as_date(entry["date"]).isoformat())
@@ -393,20 +418,31 @@ def blackout_dates(symbol: str) -> set[str]:
     out: set[str] = set()
     for iso in days:
         e = _as_date(iso)
-        out.add(prev_trading_day(e).isoformat())
+        d = e
+        for _ in range(max(0, days_before)):
+            d = prev_trading_day(d)
+            out.add(d.isoformat())
         out.add(e.isoformat())
-        out.add(next_trading_day(e).isoformat())
+        d = e
+        for _ in range(max(0, days_after)):
+            d = next_trading_day(d)
+            out.add(d.isoformat())
     return out
 
 
-def blackout_mask(dates: pd.Series, symbol: str) -> "np.ndarray | None":
+def blackout_mask(
+    dates: pd.Series,
+    symbol: str,
+    days_before: int = DAYS_BEFORE,
+    days_after: int = DAYS_AFTER,
+) -> "np.ndarray | None":
     """Boolean array over bars: True where the bar sits in a blackout window.
 
     None when the symbol has no known report dates (missing calendar), so the
     caller's default path - score everything - is preserved. Pure function of
     committed data: same calendar file, same research output, every time.
     """
-    days = blackout_dates(symbol)
+    days = blackout_dates(symbol, days_before, days_after)
     if not days:
         return None
     return dates.dt.date.astype(str).isin(days).to_numpy()

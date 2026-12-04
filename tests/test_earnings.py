@@ -1,16 +1,21 @@
-"""Earnings blackout guarantees.
+"""Earnings window + trend-suspension guarantees.
 
-The window is fixed by the operator (2026-11-13): the trading day BEFORE the
-report, the report day itself, and the trading day AFTER it. An existing
-trend may end on any day; only the *announcement* of a new stance is
-suppressed. The asymmetry is the point - the lab must not be deaf to
-earnings, only mute through them.
+Window (operator 2026-11-13): the trading day BEFORE the report, the report day
+itself, and the trading day AFTER it.
 
-What must hold, or the blackout is theatre:
+Semantics CHANGED by the operator on 2026-12-04: the window is no longer an
+asymmetric "mute new announcements" gate. It is now a full trend-suspension
+window (unified with market-wide circuit breakers in `suspension.py`): ALL
+trend analysis stops inside it, stances are forced flat, a running trend ends
+on the last bar BEFORE the window, and analysis restarts on the first bar
+AFTER it as a fresh trend. The tests below keep the calendar arithmetic and
+cache guarantees, and assert the new flat-in-window behaviour.
+
+What must hold, or the gate is theatre:
 1.  Trading-day math skips weekends and exchange holidays in BOTH directions.
 2.  blackout_info is a pure function of the on-disk cache: window edges hit,
     neighbours miss, unknown symbols and a missing calendar are no-ops.
-3.  evaluate_entry suppresses is_new inside the window and annotates why.
+3.  evaluate_entry forces a FLAT stance inside the window and annotates why.
 4.  shadow_scan applies the same gate so live evidence is not polluted.
 5.  refresh_calendar rewrites the cache atomically-ish and never erases
     symbols excluded from a filtered refresh.
@@ -143,18 +148,23 @@ def test_evaluate_entry_new_signal_without_blackout(monkeypatch, tmp_path):
     assert alert["direction"] == 1
 
 
-def test_evaluate_entry_suppresses_new_signal_in_blackout(monkeypatch, tmp_path):
+def test_evaluate_entry_forces_flat_inside_suspension_window(monkeypatch, tmp_path):
+    """2026-12-04 semantics: the window ENDS the trend, it does not just mute it."""
     _flip_signal_fn(monkeypatch)
     df = _frame()
     day = df["date"].iloc[-1].date()
-    # Earnings tomorrow: today is the day before the report.
+    # Earnings tomorrow: today is the day before the report, i.e. the first
+    # bar of the suspension window.
     _write_cal(monkeypatch, tmp_path, {"AA": [{"date": E.next_trading_day(day).isoformat(), "time": "after-market", "fiscal": "Q4"}]})
     alert = signals.evaluate_entry("AA", _entry(), df, 100.0, 0.0, day=day)
     assert alert["is_new"] is False
     assert alert["blackout"]["relation"] == "day_before"
-    assert "blackout" in (alert["note"] or "")
-    # The stance itself survives: suppression is on announcement, not existence.
-    assert alert["direction"] == 1
+    assert "trend suspended" in (alert["note"] or "")
+    assert alert["suspension"]["type"] == "earnings"
+    # The stance is forced FLAT: all trend analysis stops inside the window.
+    assert alert["direction"] == 0
+    assert alert["stance"] == "flat"
+    assert alert["trend_start"] is None
     assert alert["next_earnings"] == E.next_trading_day(day).isoformat()
 
 

@@ -78,3 +78,16 @@ guard[postclose]: too early for postclose: before 16:30 ET on 2026-12-02 (now 20
 - `signals.run(catch_up=True)` 只给档案加 `catch_up: true` 审计字段，Slack 文案不变。
 
 **约定**：诊断「绿色空跑」先看 guard 日志里的 `too early` 还是 `late`，方向决定是第 1 条还是本条；`ci_status.py` 的 `STEP_PREFIX` 已包含 `Replay skipped`。
+
+## 8. 趋势暂停窗口改造的兼容性坑（2026-12-04）
+
+用户把财报规则改成「窗口内停止**全部**趋势分析、窗口前结束、窗口后重启」，并新增全市场熔断窗口（SPY 阈值检测 + 强制终止/重置 + 立即全量重跑）。改造没有线上事故，但踩了 6 个本地坑，改同类代码前先看：
+
+- **`pd.Timestamp` 是 `dt.date` 的子类**：`circuit_breaker._iso()` 直接 `str(pd.Timestamp(...))` 会返回 `2025-04-10T00:00:00`，`dt.date.fromisoformat()` 抛 `ValueError`。修：`str(pd.Timestamp(value).date())`。
+- **默认 kwarg 打破旧 monkeypatch**：`suspension.info()` 无条件把 `days_before/days_after` 传给 `earnings.blackout_info()`，旧测试用 `lambda sym, day: ...` 两参数签名，`TypeError` 被 `try/except` 吞掉 → shadow signal 没被拦。修：`_earnings_kwargs()` 在默认值 `1/1` 时返回 `{}`。
+- **flat 时丢了事件日期**：旧 `signals.evaluate_entry()` 只在 `direction != 0` 查 `next_earnings`，窗口内被强制 flat 后无法说明何时重启。修：只要 `day is not None` 就查。
+- **别 mock `suspension.note`**：测试里 mock 成固定文案后，断言 `"circuit breaker" in note` 必然失败；保留真实 `suspension.note()`。旧 `test_earnings.py` 断言 `"blackout" in note` 要改成 `"trend suspended"`。
+- **远端 `research_latest.json` 用 `r.json()` 解析 raw media 报 `JSONDecodeError`**：改用 `/contents` 的 JSON metadata + `base64.b64decode()` 再 `json.loads()`（见 `api-recipes.md` 坑 6）。
+- **本地 config 漂移**：全量重跑前不拉回 `universe_auto.yaml` / `discovery_shadow.yaml` / `candidates_batch.yaml` / `settings.yaml`，会用旧 universe 把注册表从 43 条目倒退。REST 拉回后确认 `active_symbols=43` 与 registry keys 一致，再备份 registry 到 `/tmp/`。
+
+**约定**：口径变更（旧「只抑制新趋势发布」→ 新「强制终止 + 重启」）必须**代码、测试、文档、skill、长期记忆一起改**；`stocklab/earnings.py` 的 docstring 也要同步，否则代码注释会继续描述已废弃的非对称语义。改风险窗口/标签后按 `SKILL.md` 流程 5 做全量重跑。

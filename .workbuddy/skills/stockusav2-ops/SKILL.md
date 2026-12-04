@@ -1,6 +1,6 @@
 ---
 name: stockusav2-ops
-description: 运维、排查、修改与发布 StockUsaV2 美股信号系统（工作区 D:/Software/WorkBuddy/StockUsaV2，GitHub 仓库 rayhewei/stock-signal-workbuddy-v2）时使用。涵盖 GitHub Actions signal job 空跑诊断、guard 与幂等标记、上游价格仓库镜像（sync-data）、git 传输层被代理阻断时经 REST API 推送提交、重建并发布 dashboard、测试与端到端验证、Slack DM 七要素、合格股与每日新趋势口径。当用户询问该项目的 CI 状态、信号没发到 Slack、dashboard 更新或发布、数据源与每日更新、类别与成功率定义，或要求把工作沉淀为长期记忆时使用。关键词：StockUsaV2、stocklab、signal job、guard、sync-data、stock-data-usa、dashboard、Slack DM、gh_push、每日新趋势、合格股、earnings blackout。
+description: 运维、排查、修改与发布 StockUsaV2 美股信号系统（工作区 D:/Software/WorkBuddy/StockUsaV2，GitHub 仓库 rayhewei/stock-signal-workbuddy-v2）时使用。涵盖 GitHub Actions signal job 空跑诊断、guard 与幂等标记、上游价格仓库镜像（sync-data）、趋势暂停窗口（财报 + 熔断，强制终止/重启）、git 传输层被代理阻断时经 REST API 推送提交、重建并发布 dashboard、测试与端到端验证、Slack DM 七要素、合格股与每日新趋势口径。当用户询问该项目的 CI 状态、信号没发到 Slack、dashboard 更新或发布、数据源与每日更新、类别与成功率定义、熔断/财报窗口为何没有趋势，或要求把工作沉淀为长期记忆时使用。关键词：StockUsaV2、stocklab、signal job、guard、sync-data、stock-data-usa、dashboard、Slack DM、gh_push、每日新趋势、合格股、趋势暂停窗口、trend_suspension、circuit breaker、熔断、SPY、earnings。
 agent_created: true
 ---
 
@@ -49,16 +49,25 @@ agent_created: true
 
 ## 流程 4 — 每次改动的验证清单
 
-- `python -m pytest tests/ -q`（当前基线 115 passed）
+- `python -m pytest tests/ -q`（当前基线 134 passed）
 - `python -m compileall -q stocklab/ scripts/`
 - 若改了生成出的 JS：抽出 `<script>` 内容存临时文件后 `node --check`
 - 若改了页面：无头 Chrome `--headless=new --dump-dom "file:///D:/Software/WorkBuddy/StockUsaV2/dashboard_site/dashboard.html"`，grep `refresh-status` 与表格行确认 JS 真的重绘；必要时 `--screenshot` 看布局
 - 如实区分「手动 dispatch 验证了什么」与「哪些只由单测覆盖」，不要把 CI 全绿说成端到端通过
 
+## 流程 5 — 改了标签 / 风险窗口后做全量重跑
+
+研究层口径变更（标签 horizon、暂停窗口、gating）会改动 OOS 数值与合格率，必须重跑并重建注册表，否则看板与 Slack 仍报旧成功率：
+
+1. 重跑前先用 REST 拉回远端 `config/universe_auto.yaml`、`config/discovery_shadow.yaml`、`config/candidates_batch.yaml`、`config/settings.yaml` —— 本地这几个文件容易过期，用旧 universe 重跑会让注册表从 43 条目倒退。核对 `active_symbols` 与 registry keys 一致，并把 `config/strategy_registry.json` 备份到 `/tmp/`。
+2. `python -m stocklab.cli research` 全量重跑 → 再 `python -m stocklab.cli evolve` 刷新审计 / Scout 报告（2026-12-04 结果：`resolved=0, strategies=0, changes=[]`，`scout examined=9, promoted=[]`）。
+3. `python scripts/build_dashboard.py` 重建全部产物；核对 `dashboard_snapshot.json` 的 active/watch/buckets 与注册表一致。
+4. 按流程 4 验证，再按流程 2 推送。**线上是静态快照**，要覆盖分享链接仍需用户本轮明确说「同步 / 发布」。
+
 ## 语义速查（用户反复追问的口径）
 
 - **数据源（2026-12-04 起）**：日线不再自抓。`sync-data` 在**收盘 +8h**（16:00 ET + 8h = 次日 00:00 ET；EDT `11 4` / EST `17 5` UTC，`* * 2-6`）以**固定 commit SHA** 镜像 `water80email/stock-data-usa`：`snapshot/daily_prices.zip` 只补本地最后一根 bar 之后的历史缺口（`adjusted_close`→`adj_close`，空值回退 `close`，无 volume），`data/daily/YYYY-MM-DD.csv` 按日期 upsert 增量。快照**不覆盖**已有本地 bar（保住已注册策略的历史复权口径）。`StockData/_sync/state.json` 记录快照 blob SHA 与已读 session，重复跑是 no-op。`sources.py` 只剩 signal 运行时需要的 `fetch_today_bar` / `fetch_nasdaq_quote`。
-- **Earnings blackout**：财报日前 1 交易日 + 当天 + 后 1 交易日；只抑制**新趋势发布**，不阻止已有趋势结束；研究层 mirror 同语义。财报日历刷新是 `sync-data` 里一个独立步骤（`cli calendar`），不是行情抓取。
+- **趋势暂停窗口（2026-12-04 起，取代旧 earnings blackout）**：配置 `config/settings.yaml` → `trend_suspension`（`enabled` / `research_aware` / `circuit_breaker` / `earnings`）。窗口内**停止全部趋势分析**：`signals.evaluate_entry()` 把 `sig_arr[mask]=0.0`，已有趋势在窗口前最后一根 bar 结束；窗口后第一根方向 bar 因 `prev=0` 成为 `is_new=True`、`trend_start` 重置到该 bar、`trend_target_price` 重新锚定 → 是**新趋势不是续接**。两类窗口合并：① 财报（per symbol）前 1 交易日 + 当天 + 后 1 交易日；② 全市场熔断（所有 symbol）熔断日 + `days_after=1` 交易日，由 `circuit_breaker.py` 用 **SPY 日线 low / 前收** 在 `-7% / -13% / -20%` 三级阈值（strictest-first）保守检测（日线看不到 15:25 ET 截止，近失如 2025-04-10 low -7.16% 也判 Level 1；误报只会**缩短**趋势不会凭空造一个）。真实熔断在 2020-03，早于数据集起点 2021-01-04 → 主要防未来 bar，`sync-data` 追加 SPY 后自动生效。`info()` 熔断优先于财报；`blackout` 字段保留兼容，新增 `suspension` 字段与 payload `trend_suspension` 健康块。研究层用**同一个 mask**：`score_events()` 剔除窗口内 trigger，`labeling.forward_labels()/days_to_move(blocked=)` 在下一个暂停 bar 截断 forward path（窗口前触及阈值仍算 hit，窗口后才触及不算）；`blocked=None` 完全复现旧口径（A/B 用）。日历/SPY 缺失 → 该来源窗口为空、`mask()` 返回 None，fail-open 不阻断流水线；`earnings_blackout.research_aware` 是 legacy fallback。全量重跑后注册表 19 active → **10 active / 33 watch**（RIOT OOS 81.2%→77.8%），看板新增「趋势暂停窗口」卡片。财报日历刷新是 `sync-data` 里独立一步（`cli calendar`），不是行情抓取。
 - **速度类别**（配置驱动、strictest-first）：TURBO ±11% ≤5d >90%；RAPID ±15% ≤15d >90%；FAST ±15% ≤21d >80%；SLOW ±15% 22–33d >80%；其余未分类。
 - **Slack DM 七要素**（硬性）：symbol、bullish/bearish、start date、expected end date、trading days、success rate、target price。
 - **目标价（两种，勿混淆）**：`trend_target_price` = `trend_start_price × (1 ± 类别幅度)`（TURBO ±11%，其余 ±15%），锚定起始 bar、趋势期间固定，是 Slack 核心行 `target ... (from start)` 与看板「目标价」列用的那个；`target_price` = 当日现价 ×(1 ± 15%)，是滚动止盈位，Slack 标 `rolling target ... (from now)`。旧信号档案没有 `trend_target_price`，由起始价现场推导。
@@ -69,7 +78,7 @@ agent_created: true
 
 ## 附带资源
 
-- `references/incidents.md` — 四次真实事故的根因与修复决策（空跑、episode 计数、假日边界、推送删库）
+- `references/incidents.md` — 八条事故复盘与关键坑（含 2026-12-04 趋势暂停窗口改造的兼容性坑）
 - `references/api-recipes.md` — GitHub REST API 配方（ workflow / runs / jobs / logs / dispatch / contents / secrets），含日志下载的鉴权坑
 - `scripts/ci_status.py` — 一键 CI 概览与日志过滤
 - 项目长期记忆：`.workbuddy/memory/MEMORY.md`；每日流水账：`.workbuddy/memory/YYYY-MM-DD.md`

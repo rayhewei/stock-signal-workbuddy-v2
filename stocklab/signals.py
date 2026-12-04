@@ -109,9 +109,13 @@ def evaluate_entry(
 ) -> dict[str, Any] | None:
     """Compute the current stance and whether it just flipped.
 
-    `day` (the trading day under evaluation) enables the earnings blackout:
-    a NEW stance is never announced inside the report window, but an existing
-    trend may freely end there - suppression is asymmetric by design.
+    `day` enables the unified trend-suspension window (earnings + market-wide
+    circuit breaker). ALL trend analysis stops inside a window: the signal
+    series is forced flat on those bars, so a running trend's contiguous run
+    ends on the last bar BEFORE the window. On the first bar AFTER it, the
+    previous bar is flat, so a directional stance is a genuine transition -
+    `is_new = True`, `trend_start` is re-dated to that bar and a fresh Slack DM
+    goes out. Analysis restarts; it does not resume the old trend.
     """
     if df.empty or len(df) < 260:
         return None
@@ -123,7 +127,29 @@ def evaluate_entry(
         return None
     if len(sig) < 2:
         return None
-    last, prev = float(sig.iloc[-1]), float(sig.iloc[-2])
+    sig_arr = np.asarray(sig, dtype=float).copy()
+    n_bars = len(sig_arr)
+
+    # Unified risk-event suspension. The mask is over the WHOLE history, not
+    # just today: that is what makes a trend terminate before the event and a
+    # new one start after it, without any persistent position state.
+    from . import suspension
+
+    suspended = None
+    blackout = None
+    if day is not None:
+        try:
+            smask = suspension.mask(df["date"], symbol)
+            if smask is not None and len(smask) == n_bars and smask.any():
+                sig_arr[smask] = 0.0
+            suspended = suspension.info(symbol, day)
+        except Exception as exc:  # noqa: BLE001 - a gate crash must not kill alerts
+            store.log_line(f"{symbol}: suspension gate error {type(exc).__name__}")
+            suspended = None
+        if suspended and suspended.get("type") == "earnings":
+            blackout = {k: v for k, v in suspended.items() if k != "type"}
+
+    last, prev = float(sig_arr[-1]), float(sig_arr[-2])
     direction = int(last)
     # Only VALIDATED rules may raise an alert. A watch-tier rule that has not
     # cleared the gates is still shown for context, but never as a new signal -
@@ -131,24 +157,10 @@ def evaluate_entry(
     validated = entry.get("status") == "active"
     is_new = validated and direction != 0 and direction != int(prev)
 
-    # Earnings blackout. The +15%-in-a-month move this lab hunts is exactly
-    # what earnings gaps produce unaided, so a stance born on the report bar
-    # (or the bar either side of it) is calendar noise, not strategy skill.
-    # Suppression is asymmetric: is_new dies, the stance itself lives on and
-    # is still reported as context. Trends may END before earnings any day.
-    blackout = None
-    if day is not None and is_new:
-        from . import earnings as earnings_mod
-
-        try:
-            blackout = earnings_mod.blackout_info(symbol, day)
-        except Exception:  # noqa: BLE001 - a blackout crash must not kill alerts
-            blackout = None
-    if blackout is not None:
-        is_new = False
-
+    # Keep the next report visible even while flat: inside a suspension window
+    # the operator needs to know WHEN analysis is allowed to restart.
     upcoming_report = None
-    if day is not None and direction != 0:
+    if day is not None:
         from . import earnings as earnings_mod
 
         try:
@@ -193,11 +205,11 @@ def evaluate_entry(
     # This answers "since when?" for every stance shown, not just the new ones.
     trend_start = trend_days = trend_start_price = trend_move_pct = None
     if direction != 0:
-        i = len(sig) - 1
-        while i >= 0 and float(sig.iloc[i]) == direction:
+        i = n_bars - 1
+        while i >= 0 and float(sig_arr[i]) == direction:
             i -= 1
         start_i = i + 1
-        trend_days = len(sig) - 1 - start_i  # bars elapsed since the run began
+        trend_days = n_bars - 1 - start_i  # bars elapsed since the run began
         trend_start = str(df["date"].iloc[start_i].date())
         sp = float(df["close"].iloc[start_i]) if np.isfinite(df["close"].iloc[start_i]) else None
         trend_start_price = round(sp, 4) if sp is not None else None
@@ -260,11 +272,9 @@ def evaluate_entry(
                 deadline_end = str(tradingcal.shift(start_d, int(max_days), known))
 
     note = None if entry.get("status") == "active" else "unvalidated: research gates not fully met"
-    if blackout is not None:
-        from . import earnings as earnings_mod
-
-        ban = earnings_mod.suppress_note(blackout)
-        note = f"{note}; {ban}" if note else ban
+    if suspended is not None:
+        why = suspension.note(suspended)
+        note = f"{note}; {why}" if note else why
 
     return {
         "symbol": symbol,
@@ -272,6 +282,7 @@ def evaluate_entry(
         "stance": {1: "bullish", -1: "bearish", 0: "flat"}[direction],
         "is_new": bool(is_new),
         "blackout": blackout,
+        "suspension": suspended,
         "trend_start": trend_start,
         "trend_days": trend_days,
         "trend_start_price": trend_start_price,
@@ -409,14 +420,16 @@ def run(
         "shadow": shadow_stats,
         "health": health,
     }
-    # Blackout gating depends on the earnings cache; its absence must be
-    # visible in the committed artifact, not silently discovered months later.
+    # Suspension gating depends on the earnings cache and the SPY benchmark;
+    # their absence must be visible in the committed artifact, not silently
+    # discovered months later.
     try:
-        from . import earnings as earnings_mod
+        from . import earnings as earnings_mod, suspension
 
         payload["earnings_calendar"] = earnings_mod.calendar_meta()
+        payload["trend_suspension"] = suspension.health(settings)
     except Exception as exc:  # noqa: BLE001
-        payload["earnings_calendar"] = {"status": "error", "error": type(exc).__name__}
+        payload["trend_suspension"] = {"status": "error", "error": type(exc).__name__}
     # Only replayed sessions carry this flag, so a normal artifact is byte-for-
     # byte unchanged and the audit trail can still tell a late alert from an
     # on-time one. The Slack text itself is deliberately identical.

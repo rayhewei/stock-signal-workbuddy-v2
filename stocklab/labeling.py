@@ -20,15 +20,49 @@ import numpy as np
 import pandas as pd
 
 
+def _next_suspended(blocked: "np.ndarray | None", n: int) -> "np.ndarray | None":
+    """For each bar, the index of the FIRST suspended bar strictly after it.
+
+    Returns an int array of length n (n when no later suspension exists), or
+    None when no mask was supplied. `np.searchsorted` keeps this O(n log n)
+    instead of scanning the horizon again for every bar.
+    """
+    if blocked is None:
+        return None
+    b = np.asarray(blocked, dtype=bool)
+    if b.size < n:
+        b = np.pad(b, (0, n - b.size))
+    idx = np.flatnonzero(b[:n])
+    if idx.size == 0:
+        return np.full(n, n, dtype=int)
+    pos = np.searchsorted(idx, np.arange(n), side="right")
+    out = np.full(n, n, dtype=int)
+    has = pos < idx.size
+    out[has] = idx[pos[has]]
+    return out
+
+
 def forward_labels(
     close: pd.Series,
     horizon: int = 21,
     threshold: float = 0.15,
     mode: str = "first_touch",
+    blocked: "np.ndarray | None" = None,
 ) -> pd.DataFrame:
-    """Return DataFrame with label, direction, days_to_target, max/min forward return."""
+    """Return DataFrame with label, direction, days_to_target, max/min forward return.
+
+    `blocked` is the unified trend-suspension mask (earnings + circuit breaker).
+    Live force-closes a trend on the last bar BEFORE a window, so a research
+    event may not borrow prices from inside/after the window: its forward path
+    is truncated at the first suspended bar. A hit reached before that bar is
+    still a legitimate hit; otherwise the shortened path resolves as a miss
+    (label 0) - exactly the outcome the desk would have booked. If the window
+    begins on the very next bar there is no evaluable path and the event stays
+    unresolved (NaN), i.e. not evidence at all.
+    """
     px = close.to_numpy(dtype=float)
     n = len(px)
+    cut = _next_suspended(blocked, n)
     label = np.full(n, np.nan)
     days_to_target = np.full(n, np.nan)
     fwd_max = np.full(n, np.nan)
@@ -39,6 +73,10 @@ def forward_labels(
         j_end = i + horizon
         if j_end >= n:
             continue  # unresolved - leave NaN
+        if cut is not None:
+            j_end = min(j_end, int(cut[i]) - 1)
+        if j_end <= i:
+            continue  # suspension starts tomorrow: trend never opened
         window = px[i + 1 : j_end + 1]
         if window.size == 0 or not np.isfinite(px[i]) or px[i] <= 0:
             continue
@@ -86,6 +124,7 @@ def days_to_move(
     close: pd.Series,
     threshold: float,
     horizon: int,
+    blocked: "np.ndarray | None" = None,
 ) -> tuple[np.ndarray, np.ndarray]:
     """Bars until +threshold / -threshold is first touched within `horizon`.
 
@@ -94,15 +133,24 @@ def days_to_move(
     +11% side was touched, because speed categories ask "how fast does the
     FAVOURABLE side pay", not "was the trade a hit". NaN = never touched
     inside the window (including the unresolved tail of the series).
+
+    With `blocked`, the path is truncated at the first suspension bar for the
+    same reason as `forward_labels`: a speed category must not be earned by a
+    move that only happened after the trend had already been force-closed.
     """
     px = close.to_numpy(dtype=float)
     n = len(px)
+    cut = _next_suspended(blocked, n)
     up = np.full(n, np.nan)
     dn = np.full(n, np.nan)
     for i in range(n):
         j_end = i + horizon
         if j_end >= n:
             continue  # unresolved tail
+        if cut is not None:
+            j_end = min(j_end, int(cut[i]) - 1)
+        if j_end <= i:
+            continue
         if not np.isfinite(px[i]) or px[i] <= 0:
             continue
         rel = px[i + 1 : j_end + 1] / px[i] - 1.0

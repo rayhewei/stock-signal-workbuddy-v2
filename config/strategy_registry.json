@@ -3,94 +3,95 @@
   "symbols": {
     "AA": {
       "status": "watch",
-      "strategy": "keltner_breakout",
+      "strategy": "range_expansion",
       "params": {
-        "n": 10
+        "mult": 2.0,
+        "move": 0.04
       },
       "oos": {
-        "n": 16,
-        "hits": 9,
-        "precision": 0.5625,
-        "wilson_lb": 0.3317819560677652,
-        "avg_signed_return": 0.056478864077408736,
-        "avg_signed_excursion": 0.13384892719631547,
-        "avg_days_to_target": 21.0,
-        "bull_share": 0.5,
-        "direction_accuracy_excl_none": 0.75,
-        "fast_hits": 4,
-        "slow_hits": 5,
-        "fast_rate": 0.25,
-        "slow_rate": 0.3125,
-        "median_days_fast": 11.5,
-        "median_days_slow": 29.0,
+        "n": 13,
+        "hits": 6,
+        "precision": 0.46153846153846156,
+        "wilson_lb": 0.23205754301488138,
+        "avg_signed_return": -0.005450117753282396,
+        "avg_signed_excursion": 0.10160709671410603,
+        "avg_days_to_target": 18.5,
+        "bull_share": 0.38461538461538464,
+        "direction_accuracy_excl_none": 0.8571428571428571,
+        "fast_hits": 3,
+        "slow_hits": 3,
+        "fast_rate": 0.23076923076923078,
+        "slow_rate": 0.23076923076923078,
+        "median_days_fast": 6.0,
+        "median_days_slow": 30.0,
         "categories": {
           "turbo": {
-            "hits": 0,
-            "rate": 0.0,
-            "median_days": NaN,
+            "hits": 1,
+            "rate": 0.0769,
+            "median_days": 1.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 3,
-            "rate": 0.1875,
-            "median_days": 8.0,
+            "hits": 2,
+            "rate": 0.1538,
+            "median_days": 3.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 4,
-            "rate": 0.25,
-            "median_days": 11.5,
+            "hits": 3,
+            "rate": 0.2308,
+            "median_days": 6.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 5,
-            "rate": 0.3125,
-            "median_days": 29.0,
+            "hits": 3,
+            "rate": 0.2308,
+            "median_days": 30.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.47,
-      "param_stability": 1.0,
+      "lift": 1.763,
+      "param_stability": 0.5,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 0,
-            "rate": 0.0,
-            "median_days": NaN,
+            "hits": 1,
+            "rate": 0.0769,
+            "median_days": 1.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 3,
-            "rate": 0.1875,
-            "median_days": 8.0,
+            "hits": 2,
+            "rate": 0.1538,
+            "median_days": 3.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 4,
-            "rate": 0.25,
-            "median_days": 11.5,
+            "hits": 3,
+            "rate": 0.2308,
+            "median_days": 6.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 5,
-            "rate": 0.3125,
-            "median_days": 29.0,
+            "hits": 3,
+            "rate": 0.2308,
+            "median_days": 30.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
@@ -100,19 +101,19 @@
       "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 673,
-        "bear": 437,
-        "none": 340,
-        "bull_rate": 0.4641,
-        "bear_rate": 0.3014,
-        "base_rate_any": 0.7655,
-        "avg_days_to_target": 16.32
+        "resolved": 1380,
+        "bull": 504,
+        "bear": 272,
+        "none": 604,
+        "bull_rate": 0.3652,
+        "bear_rate": 0.1971,
+        "base_rate_any": 0.5623,
+        "avg_days_to_target": 14.57
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -126,25 +127,25 @@
         "adx": 25
       },
       "oos": {
-        "n": 14,
-        "hits": 8,
-        "precision": 0.5714285714285714,
-        "wilson_lb": 0.3259026690286936,
-        "avg_signed_return": 0.0839112282799143,
-        "avg_signed_excursion": 0.14337149272705357,
-        "avg_days_to_target": 22.5,
-        "bull_share": 0.5,
-        "direction_accuracy_excl_none": 0.7272727272727273,
+        "n": 13,
+        "hits": 7,
+        "precision": 0.5384615384615384,
+        "wilson_lb": 0.29143432431832045,
+        "avg_signed_return": 0.06298749520925437,
+        "avg_signed_excursion": 0.11890843622261124,
+        "avg_days_to_target": 23.0,
+        "bull_share": 0.5384615384615384,
+        "direction_accuracy_excl_none": 0.875,
         "fast_hits": 3,
-        "slow_hits": 5,
-        "fast_rate": 0.21428571428571427,
-        "slow_rate": 0.35714285714285715,
+        "slow_hits": 4,
+        "fast_rate": 0.23076923076923078,
+        "slow_rate": 0.3076923076923077,
         "median_days_fast": 18.0,
-        "median_days_slow": 26.0,
+        "median_days_slow": 30.0,
         "categories": {
           "turbo": {
             "hits": 1,
-            "rate": 0.0714,
+            "rate": 0.0769,
             "median_days": 5.0,
             "move": 0.11,
             "min_days": 1,
@@ -152,7 +153,7 @@
           },
           "rapid": {
             "hits": 1,
-            "rate": 0.0714,
+            "rate": 0.0769,
             "median_days": 9.0,
             "move": 0.15,
             "min_days": 1,
@@ -160,30 +161,30 @@
           },
           "fast": {
             "hits": 3,
-            "rate": 0.2143,
+            "rate": 0.2308,
             "median_days": 18.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 5,
-            "rate": 0.3571,
-            "median_days": 26.0,
+            "hits": 4,
+            "rate": 0.3077,
+            "median_days": 30.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.77,
+      "lift": 2.127,
       "param_stability": 1.0,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
             "hits": 1,
-            "rate": 0.0714,
+            "rate": 0.0769,
             "median_days": 5.0,
             "move": 0.11,
             "min_days": 1,
@@ -191,7 +192,7 @@
           },
           "rapid": {
             "hits": 1,
-            "rate": 0.0714,
+            "rate": 0.0769,
             "median_days": 9.0,
             "move": 0.15,
             "min_days": 1,
@@ -199,16 +200,16 @@
           },
           "fast": {
             "hits": 3,
-            "rate": 0.2143,
+            "rate": 0.2308,
             "median_days": 18.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 5,
-            "rate": 0.3571,
-            "median_days": 26.0,
+            "hits": 4,
+            "rate": 0.3077,
+            "median_days": 30.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
@@ -218,19 +219,19 @@
       "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 496,
-        "bear": 440,
-        "none": 514,
-        "bull_rate": 0.3421,
-        "bear_rate": 0.3034,
-        "base_rate_any": 0.6455,
-        "avg_days_to_target": 17.31
+        "resolved": 1386,
+        "bull": 384,
+        "bear": 312,
+        "none": 690,
+        "bull_rate": 0.2771,
+        "bear_rate": 0.2251,
+        "base_rate_any": 0.5022,
+        "avg_days_to_target": 16.12
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -242,92 +243,92 @@
       "strategy": "donchian_breakout",
       "params": {
         "n": 20,
-        "trend_filter": 0
+        "trend_filter": 1
       },
       "oos": {
-        "n": 24,
+        "n": 23,
         "hits": 17,
-        "precision": 0.7083333333333334,
-        "wilson_lb": 0.5083193634129031,
-        "avg_signed_return": 0.1565090204147261,
-        "avg_signed_excursion": 0.4813242189566875,
-        "avg_days_to_target": 6.470588235294118,
-        "bull_share": 0.5416666666666666,
-        "direction_accuracy_excl_none": 0.7083333333333334,
+        "precision": 0.7391304347826086,
+        "wilson_lb": 0.5352960945624944,
+        "avg_signed_return": 0.16247500592945333,
+        "avg_signed_excursion": 0.40971973283622826,
+        "avg_days_to_target": 7.764705882352941,
+        "bull_share": 0.5217391304347826,
+        "direction_accuracy_excl_none": 0.8095238095238095,
         "fast_hits": 17,
         "slow_hits": 0,
-        "fast_rate": 0.7083333333333334,
+        "fast_rate": 0.7391304347826086,
         "slow_rate": 0.0,
         "median_days_fast": 6.0,
         "median_days_slow": NaN,
         "categories": {
           "turbo": {
-            "hits": 12,
-            "rate": 0.5,
-            "median_days": 2.5,
+            "hits": 14,
+            "rate": 0.6087,
+            "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 16,
-            "rate": 0.6667,
-            "median_days": 5.5,
+            "hits": 15,
+            "rate": 0.6522,
+            "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
             "hits": 17,
-            "rate": 0.7083,
+            "rate": 0.7391,
             "median_days": 6.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 2,
-            "rate": 0.0833,
-            "median_days": 29.0,
+            "hits": 1,
+            "rate": 0.0435,
+            "median_days": 30.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.526,
+      "lift": 1.923,
       "param_stability": 0.75,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 12,
-            "rate": 0.5,
-            "median_days": 2.5,
+            "hits": 14,
+            "rate": 0.6087,
+            "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 16,
-            "rate": 0.6667,
-            "median_days": 5.5,
+            "hits": 15,
+            "rate": 0.6522,
+            "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
             "hits": 17,
-            "rate": 0.7083,
+            "rate": 0.7391,
             "median_days": 6.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 2,
-            "rate": 0.0833,
-            "median_days": 29.0,
+            "hits": 1,
+            "rate": 0.0435,
+            "median_days": 30.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
@@ -337,19 +338,19 @@
       "verdict": "qualified",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 661,
-        "bear": 687,
-        "none": 102,
-        "bull_rate": 0.4559,
-        "bear_rate": 0.4738,
-        "base_rate_any": 0.9297,
-        "avg_days_to_target": 9.82
+        "resolved": 1383,
+        "bull": 547,
+        "bear": 515,
+        "none": 321,
+        "bull_rate": 0.3955,
+        "bear_rate": 0.3724,
+        "base_rate_any": 0.7679,
+        "avg_days_to_target": 8.83
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -358,95 +359,95 @@
     },
     "AAP": {
       "status": "watch",
-      "strategy": "donchian_breakout",
+      "strategy": "volume_thrust",
       "params": {
-        "n": 20,
-        "trend_filter": 1
+        "move": 0.05,
+        "vol_mult": 1.5
       },
       "oos": {
-        "n": 25,
-        "hits": 12,
-        "precision": 0.48,
-        "wilson_lb": 0.30031003928960015,
-        "avg_signed_return": -0.007650946231860187,
-        "avg_signed_excursion": 0.14192575425227427,
-        "avg_days_to_target": 14.083333333333334,
-        "bull_share": 0.44,
-        "direction_accuracy_excl_none": 0.6,
-        "fast_hits": 10,
-        "slow_hits": 2,
-        "fast_rate": 0.4,
-        "slow_rate": 0.08,
-        "median_days_fast": 10.0,
-        "median_days_slow": 29.5,
+        "n": 14,
+        "hits": 5,
+        "precision": 0.35714285714285715,
+        "wilson_lb": 0.16344490737202735,
+        "avg_signed_return": 0.012791699900647253,
+        "avg_signed_excursion": 0.09889230935525603,
+        "avg_days_to_target": 21.8,
+        "bull_share": 0.42857142857142855,
+        "direction_accuracy_excl_none": 0.625,
+        "fast_hits": 2,
+        "slow_hits": 3,
+        "fast_rate": 0.14285714285714285,
+        "slow_rate": 0.21428571428571427,
+        "median_days_fast": 12.5,
+        "median_days_slow": 29.0,
         "categories": {
           "turbo": {
-            "hits": 4,
-            "rate": 0.16,
-            "median_days": 3.5,
+            "hits": 1,
+            "rate": 0.0714,
+            "median_days": 5.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 8,
-            "rate": 0.32,
-            "median_days": 9.0,
+            "hits": 2,
+            "rate": 0.1429,
+            "median_days": 12.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 10,
-            "rate": 0.4,
-            "median_days": 10.0,
+            "hits": 2,
+            "rate": 0.1429,
+            "median_days": 12.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 2,
-            "rate": 0.08,
-            "median_days": 29.5,
+            "hits": 3,
+            "rate": 0.2143,
+            "median_days": 29.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.777,
-      "param_stability": 1.0,
+      "lift": 2.857,
+      "param_stability": 0.5,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 4,
-            "rate": 0.16,
-            "median_days": 3.5,
+            "hits": 1,
+            "rate": 0.0714,
+            "median_days": 5.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 8,
-            "rate": 0.32,
-            "median_days": 9.0,
+            "hits": 2,
+            "rate": 0.1429,
+            "median_days": 12.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 10,
-            "rate": 0.4,
-            "median_days": 10.0,
+            "hits": 2,
+            "rate": 0.1429,
+            "median_days": 12.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 2,
-            "rate": 0.08,
-            "median_days": 29.5,
+            "hits": 3,
+            "rate": 0.2143,
+            "median_days": 29.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
@@ -456,19 +457,19 @@
       "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 307,
-        "bear": 458,
-        "none": 685,
-        "bull_rate": 0.2117,
-        "bear_rate": 0.3159,
-        "base_rate_any": 0.5276,
-        "avg_days_to_target": 18.13
+        "resolved": 1383,
+        "bull": 186,
+        "bear": 163,
+        "none": 1034,
+        "bull_rate": 0.1345,
+        "bear_rate": 0.1179,
+        "base_rate_any": 0.2523,
+        "avg_days_to_target": 16.91
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -477,24 +478,261 @@
     },
     "AAPL": {
       "status": "watch",
+      "strategy": "volume_thrust",
+      "params": {
+        "move": 0.03,
+        "vol_mult": 1.5
+      },
+      "oos": {
+        "n": 13,
+        "hits": 3,
+        "precision": 0.23076923076923078,
+        "wilson_lb": 0.08179379092465708,
+        "avg_signed_return": 0.001836461762444051,
+        "avg_signed_excursion": 0.07393393849961007,
+        "avg_days_to_target": 17.666666666666668,
+        "bull_share": 0.46153846153846156,
+        "direction_accuracy_excl_none": 0.6,
+        "fast_hits": 2,
+        "slow_hits": 1,
+        "fast_rate": 0.15384615384615385,
+        "slow_rate": 0.07692307692307693,
+        "median_days_fast": 11.0,
+        "median_days_slow": 31.0,
+        "categories": {
+          "turbo": {
+            "hits": 1,
+            "rate": 0.0769,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 1,
+            "rate": 0.0769,
+            "median_days": 3.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 2,
+            "rate": 0.1538,
+            "median_days": 11.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.0769,
+            "median_days": 31.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
+      },
+      "lift": 3.987,
+      "param_stability": 0.75,
+      "category": {
+        "name": null,
+        "cats": {
+          "turbo": {
+            "hits": 1,
+            "rate": 0.0769,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 1,
+            "rate": 0.0769,
+            "median_days": 3.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 2,
+            "rate": 0.1538,
+            "median_days": 11.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.0769,
+            "median_days": 31.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
+      },
+      "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
+      "period": [
+        "2021-01-04",
+        "2026-12-03"
+      ],
+      "label_stats": {
+        "resolved": 1383,
+        "bull": 93,
+        "bear": 69,
+        "none": 1221,
+        "bull_rate": 0.0672,
+        "bear_rate": 0.0499,
+        "base_rate_any": 0.1171,
+        "avg_days_to_target": 21.99
+      },
+      "research_run_at": "2026-12-04T14:39:48+00:00",
+      "live_audit": {
+        "signals": 0,
+        "hits": 0,
+        "last_checked": null
+      }
+    },
+    "ABAT": {
+      "status": "watch",
+      "strategy": "gap_momentum",
+      "params": {
+        "gap": 0.04
+      },
+      "oos": {
+        "n": 44,
+        "hits": 22,
+        "precision": 0.5,
+        "wilson_lb": 0.35831521095931473,
+        "avg_signed_return": -0.014105875526138694,
+        "avg_signed_excursion": 0.4361765558951158,
+        "avg_days_to_target": 4.909090909090909,
+        "bull_share": 0.6590909090909091,
+        "direction_accuracy_excl_none": 0.5238095238095238,
+        "fast_hits": 22,
+        "slow_hits": 0,
+        "fast_rate": 0.5,
+        "slow_rate": 0.0,
+        "median_days_fast": 3.5,
+        "median_days_slow": NaN,
+        "categories": {
+          "turbo": {
+            "hits": 19,
+            "rate": 0.4318,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 23,
+            "rate": 0.5227,
+            "median_days": 4.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 24,
+            "rate": 0.5455,
+            "median_days": 4.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.0227,
+            "median_days": 28.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
+      },
+      "lift": 1.297,
+      "param_stability": 0.5,
+      "category": {
+        "name": null,
+        "cats": {
+          "turbo": {
+            "hits": 19,
+            "rate": 0.4318,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 23,
+            "rate": 0.5227,
+            "median_days": 4.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 24,
+            "rate": 0.5455,
+            "median_days": 4.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.0227,
+            "median_days": 28.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
+      },
+      "verdict": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate",
+      "period": [
+        "2021-01-04",
+        "2026-12-03"
+      ],
+      "label_stats": {
+        "resolved": 1416,
+        "bull": 475,
+        "bear": 683,
+        "none": 258,
+        "bull_rate": 0.3355,
+        "bear_rate": 0.4823,
+        "base_rate_any": 0.8178,
+        "avg_days_to_target": 9.82
+      },
+      "research_run_at": "2026-12-04T14:39:48+00:00",
+      "live_audit": {
+        "signals": 0,
+        "hits": 0,
+        "last_checked": null
+      }
+    },
+    "ABBV": {
+      "status": "watch",
       "strategy": "vol_regime_momentum",
       "params": {
         "calm": 0.6
       },
       "oos": {
-        "n": 14,
-        "hits": 3,
-        "precision": 0.21428571428571427,
-        "wilson_lb": 0.07571248336916371,
-        "avg_signed_return": 0.019464255240064985,
-        "avg_signed_excursion": 0.07834702405776685,
-        "avg_days_to_target": 26.666666666666668,
-        "bull_share": 0.5714285714285714,
-        "direction_accuracy_excl_none": 0.75,
+        "n": 17,
+        "hits": 2,
+        "precision": 0.11764705882352941,
+        "wilson_lb": 0.03287908001292091,
+        "avg_signed_return": 0.012024730180544278,
+        "avg_signed_excursion": 0.04680879994823003,
+        "avg_days_to_target": 27.0,
+        "bull_share": 0.5294117647058824,
+        "direction_accuracy_excl_none": 0.6666666666666666,
         "fast_hits": 0,
-        "slow_hits": 3,
+        "slow_hits": 2,
         "fast_rate": 0.0,
-        "slow_rate": 0.21428571428571427,
+        "slow_rate": 0.11764705882352941,
         "median_days_fast": NaN,
         "median_days_slow": 27.0,
         "categories": {
@@ -523,8 +761,8 @@
             "max_days": 21
           },
           "slow": {
-            "hits": 3,
-            "rate": 0.2143,
+            "hits": 2,
+            "rate": 0.1176,
             "median_days": 27.0,
             "move": 0.15,
             "min_days": 22,
@@ -532,8 +770,8 @@
           }
         }
       },
-      "lift": 2.068,
-      "param_stability": 1.0,
+      "lift": 2.461,
+      "param_stability": 0.5,
       "category": {
         "name": null,
         "cats": {
@@ -562,8 +800,8 @@
             "max_days": 21
           },
           "slow": {
-            "hits": 3,
-            "rate": 0.2143,
+            "hits": 2,
+            "rate": 0.1176,
             "median_days": 27.0,
             "move": 0.15,
             "min_days": 22,
@@ -574,258 +812,19 @@
       "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 191,
-        "bear": 96,
-        "none": 1163,
-        "bull_rate": 0.1317,
-        "bear_rate": 0.0662,
-        "base_rate_any": 0.1979,
-        "avg_days_to_target": 23.32
+        "resolved": 1386,
+        "bull": 103,
+        "bear": 25,
+        "none": 1258,
+        "bull_rate": 0.0743,
+        "bear_rate": 0.018,
+        "base_rate_any": 0.0924,
+        "avg_days_to_target": 22.87
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
-      "live_audit": {
-        "signals": 0,
-        "hits": 0,
-        "last_checked": null
-      }
-    },
-    "ABAT": {
-      "status": "watch",
-      "strategy": "gap_momentum",
-      "params": {
-        "gap": 0.04
-      },
-      "oos": {
-        "n": 42,
-        "hits": 22,
-        "precision": 0.5238095238095238,
-        "wilson_lb": 0.37722213940207044,
-        "avg_signed_return": 0.01939120460444913,
-        "avg_signed_excursion": 0.4926435351929171,
-        "avg_days_to_target": 4.7272727272727275,
-        "bull_share": 0.6666666666666666,
-        "direction_accuracy_excl_none": 0.5365853658536586,
-        "fast_hits": 22,
-        "slow_hits": 0,
-        "fast_rate": 0.5238095238095238,
-        "slow_rate": 0.0,
-        "median_days_fast": 3.0,
-        "median_days_slow": NaN,
-        "categories": {
-          "turbo": {
-            "hits": 19,
-            "rate": 0.4524,
-            "median_days": 2.0,
-            "move": 0.11,
-            "min_days": 1,
-            "max_days": 5
-          },
-          "rapid": {
-            "hits": 23,
-            "rate": 0.5476,
-            "median_days": 3.0,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 15
-          },
-          "fast": {
-            "hits": 25,
-            "rate": 0.5952,
-            "median_days": 4.0,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 21
-          },
-          "slow": {
-            "hits": 1,
-            "rate": 0.0238,
-            "median_days": 28.0,
-            "move": 0.15,
-            "min_days": 22,
-            "max_days": 33
-          }
-        }
-      },
-      "lift": 1.196,
-      "param_stability": 0.5,
-      "category": {
-        "name": null,
-        "cats": {
-          "turbo": {
-            "hits": 19,
-            "rate": 0.4524,
-            "median_days": 2.0,
-            "move": 0.11,
-            "min_days": 1,
-            "max_days": 5
-          },
-          "rapid": {
-            "hits": 23,
-            "rate": 0.5476,
-            "median_days": 3.0,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 15
-          },
-          "fast": {
-            "hits": 25,
-            "rate": 0.5952,
-            "median_days": 4.0,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 21
-          },
-          "slow": {
-            "hits": 1,
-            "rate": 0.0238,
-            "median_days": 28.0,
-            "move": 0.15,
-            "min_days": 22,
-            "max_days": 33
-          }
-        }
-      },
-      "verdict": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate",
-      "period": [
-        "2021-01-04",
-        "2026-11-27"
-      ],
-      "label_stats": {
-        "resolved": 1450,
-        "bull": 548,
-        "bear": 810,
-        "none": 92,
-        "bull_rate": 0.3779,
-        "bear_rate": 0.5586,
-        "base_rate_any": 0.9366,
-        "avg_days_to_target": 10.68
-      },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
-      "live_audit": {
-        "signals": 0,
-        "hits": 0,
-        "last_checked": null
-      }
-    },
-    "ABBV": {
-      "status": "watch",
-      "strategy": "macd_trend",
-      "params": {
-        "fast": 12,
-        "slow": 26,
-        "signal": 9,
-        "adx_filter": 20
-      },
-      "oos": {
-        "n": 49,
-        "hits": 4,
-        "precision": 0.08163265306122448,
-        "wilson_lb": 0.03220229624171223,
-        "avg_signed_return": 0.00024803325573089803,
-        "avg_signed_excursion": 0.058587813296018365,
-        "avg_days_to_target": 25.5,
-        "bull_share": 0.4897959183673469,
-        "direction_accuracy_excl_none": 0.4444444444444444,
-        "fast_hits": 1,
-        "slow_hits": 3,
-        "fast_rate": 0.02040816326530612,
-        "slow_rate": 0.061224489795918366,
-        "median_days_fast": 18.0,
-        "median_days_slow": 27.0,
-        "categories": {
-          "turbo": {
-            "hits": 0,
-            "rate": 0.0,
-            "median_days": NaN,
-            "move": 0.11,
-            "min_days": 1,
-            "max_days": 5
-          },
-          "rapid": {
-            "hits": 0,
-            "rate": 0.0,
-            "median_days": NaN,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 15
-          },
-          "fast": {
-            "hits": 1,
-            "rate": 0.0204,
-            "median_days": 18.0,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 21
-          },
-          "slow": {
-            "hits": 3,
-            "rate": 0.0612,
-            "median_days": 27.0,
-            "move": 0.15,
-            "min_days": 22,
-            "max_days": 33
-          }
-        }
-      },
-      "lift": 1.152,
-      "param_stability": 0.5,
-      "category": {
-        "name": null,
-        "cats": {
-          "turbo": {
-            "hits": 0,
-            "rate": 0.0,
-            "median_days": NaN,
-            "move": 0.11,
-            "min_days": 1,
-            "max_days": 5
-          },
-          "rapid": {
-            "hits": 0,
-            "rate": 0.0,
-            "median_days": NaN,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 15
-          },
-          "fast": {
-            "hits": 1,
-            "rate": 0.0204,
-            "median_days": 18.0,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 21
-          },
-          "slow": {
-            "hits": 3,
-            "rate": 0.0612,
-            "median_days": 27.0,
-            "move": 0.15,
-            "min_days": 22,
-            "max_days": 33
-          }
-        }
-      },
-      "verdict": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate",
-      "period": [
-        "2021-01-04",
-        "2026-11-27"
-      ],
-      "label_stats": {
-        "resolved": 1450,
-        "bull": 163,
-        "bear": 45,
-        "none": 1242,
-        "bull_rate": 0.1124,
-        "bear_rate": 0.031,
-        "base_rate_any": 0.1434,
-        "avg_days_to_target": 23.81
-      },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -837,25 +836,25 @@
       "strategy": "rsi_reversal",
       "params": {
         "lo": 30,
-        "hi": 75,
+        "hi": 80,
         "trend_filter": 0
       },
       "oos": {
         "n": 9,
-        "hits": 5,
-        "precision": 0.5555555555555556,
-        "wilson_lb": 0.26664734574402965,
-        "avg_signed_return": 0.10507340232311341,
-        "avg_signed_excursion": 0.15279737482459768,
-        "avg_days_to_target": 17.8,
+        "hits": 4,
+        "precision": 0.4444444444444444,
+        "wilson_lb": 0.188775429471914,
+        "avg_signed_return": 0.05855252834050644,
+        "avg_signed_excursion": 0.09889911731496932,
+        "avg_days_to_target": 19.0,
         "bull_share": 0.6666666666666666,
-        "direction_accuracy_excl_none": 0.7142857142857143,
-        "fast_hits": 4,
+        "direction_accuracy_excl_none": 1.0,
+        "fast_hits": 3,
         "slow_hits": 1,
-        "fast_rate": 0.4444444444444444,
+        "fast_rate": 0.3333333333333333,
         "slow_rate": 0.1111111111111111,
-        "median_days_fast": 15.5,
-        "median_days_slow": 29.0,
+        "median_days_fast": 16.0,
+        "median_days_slow": 31.0,
         "categories": {
           "turbo": {
             "hits": 1,
@@ -866,17 +865,17 @@
             "max_days": 5
           },
           "rapid": {
-            "hits": 2,
-            "rate": 0.2222,
-            "median_days": 13.5,
+            "hits": 1,
+            "rate": 0.1111,
+            "median_days": 12.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 4,
-            "rate": 0.4444,
-            "median_days": 15.5,
+            "hits": 3,
+            "rate": 0.3333,
+            "median_days": 16.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
@@ -884,14 +883,14 @@
           "slow": {
             "hits": 1,
             "rate": 0.1111,
-            "median_days": 29.0,
+            "median_days": 31.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 2.035,
+      "lift": 3.003,
       "param_stability": 0.75,
       "category": {
         "name": null,
@@ -905,17 +904,17 @@
             "max_days": 5
           },
           "rapid": {
-            "hits": 2,
-            "rate": 0.2222,
-            "median_days": 13.5,
+            "hits": 1,
+            "rate": 0.1111,
+            "median_days": 12.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 4,
-            "rate": 0.4444,
-            "median_days": 15.5,
+            "hits": 3,
+            "rate": 0.3333,
+            "median_days": 16.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
@@ -923,7 +922,7 @@
           "slow": {
             "hits": 1,
             "rate": 0.1111,
-            "median_days": 29.0,
+            "median_days": 31.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
@@ -933,19 +932,19 @@
       "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 432,
-        "bear": 324,
-        "none": 694,
-        "bull_rate": 0.2979,
-        "bear_rate": 0.2234,
-        "base_rate_any": 0.5214,
-        "avg_days_to_target": 17.62
+        "resolved": 1383,
+        "bull": 204,
+        "bear": 206,
+        "none": 973,
+        "bull_rate": 0.1475,
+        "bear_rate": 0.149,
+        "base_rate_any": 0.2965,
+        "avg_days_to_target": 16.8
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -954,95 +953,95 @@
     },
     "ABR": {
       "status": "watch",
-      "strategy": "range_expansion",
+      "strategy": "donchian_breakout",
       "params": {
-        "mult": 1.5,
-        "move": 0.02
+        "n": 20,
+        "trend_filter": 1
       },
       "oos": {
-        "n": 50,
-        "hits": 15,
-        "precision": 0.3,
-        "wilson_lb": 0.1910338908960936,
-        "avg_signed_return": 0.046779593829273367,
-        "avg_signed_excursion": 0.14275920717006543,
-        "avg_days_to_target": 14.266666666666667,
-        "bull_share": 0.46,
-        "direction_accuracy_excl_none": 0.5555555555555556,
-        "fast_hits": 11,
-        "slow_hits": 4,
-        "fast_rate": 0.22,
-        "slow_rate": 0.08,
-        "median_days_fast": 10.0,
-        "median_days_slow": 25.5,
+        "n": 24,
+        "hits": 7,
+        "precision": 0.2916666666666667,
+        "wilson_lb": 0.14914460334164278,
+        "avg_signed_return": 0.05519346273434352,
+        "avg_signed_excursion": 0.10365789525780254,
+        "avg_days_to_target": 16.857142857142858,
+        "bull_share": 0.5833333333333334,
+        "direction_accuracy_excl_none": 1.0,
+        "fast_hits": 4,
+        "slow_hits": 3,
+        "fast_rate": 0.16666666666666666,
+        "slow_rate": 0.125,
+        "median_days_fast": 9.5,
+        "median_days_slow": 27.0,
         "categories": {
           "turbo": {
-            "hits": 4,
-            "rate": 0.08,
+            "hits": 2,
+            "rate": 0.0833,
             "median_days": 3.5,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 9,
-            "rate": 0.18,
+            "hits": 3,
+            "rate": 0.125,
             "median_days": 9.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 11,
-            "rate": 0.22,
-            "median_days": 10.0,
+            "hits": 4,
+            "rate": 0.1667,
+            "median_days": 9.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 4,
-            "rate": 0.08,
-            "median_days": 25.5,
+            "hits": 3,
+            "rate": 0.125,
+            "median_days": 27.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.459,
-      "param_stability": 0.5,
+      "lift": 2.408,
+      "param_stability": 1.0,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 4,
-            "rate": 0.08,
+            "hits": 2,
+            "rate": 0.0833,
             "median_days": 3.5,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 9,
-            "rate": 0.18,
+            "hits": 3,
+            "rate": 0.125,
             "median_days": 9.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 11,
-            "rate": 0.22,
-            "median_days": 10.0,
+            "hits": 4,
+            "rate": 0.1667,
+            "median_days": 9.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 4,
-            "rate": 0.08,
-            "median_days": 25.5,
+            "hits": 3,
+            "rate": 0.125,
+            "median_days": 27.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
@@ -1052,19 +1051,19 @@
       "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 284,
-        "bear": 310,
-        "none": 856,
-        "bull_rate": 0.1959,
-        "bear_rate": 0.2138,
-        "base_rate_any": 0.4097,
-        "avg_days_to_target": 18.67
+        "resolved": 1383,
+        "bull": 153,
+        "bear": 188,
+        "none": 1042,
+        "bull_rate": 0.1106,
+        "bear_rate": 0.1359,
+        "base_rate_any": 0.2466,
+        "avg_days_to_target": 18.1
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1073,166 +1072,49 @@
     },
     "ABT": {
       "status": "watch",
-      "strategy": "range_expansion",
+      "strategy": "rsi_reversal",
       "params": {
-        "mult": 1.5,
-        "move": 0.02
+        "lo": 30,
+        "hi": 70,
+        "trend_filter": 0
       },
       "oos": {
-        "n": 37,
-        "hits": 5,
-        "precision": 0.13513513513513514,
-        "wilson_lb": 0.059132072625076235,
-        "avg_signed_return": 0.0007774052149945744,
-        "avg_signed_excursion": 0.06321897891936668,
-        "avg_days_to_target": 20.8,
-        "bull_share": 0.6216216216216216,
-        "direction_accuracy_excl_none": 0.625,
-        "fast_hits": 2,
-        "slow_hits": 3,
-        "fast_rate": 0.05405405405405406,
-        "slow_rate": 0.08108108108108109,
-        "median_days_fast": 16.5,
-        "median_days_slow": 22.0,
-        "categories": {
-          "turbo": {
-            "hits": 0,
-            "rate": 0.0,
-            "median_days": NaN,
-            "move": 0.11,
-            "min_days": 1,
-            "max_days": 5
-          },
-          "rapid": {
-            "hits": 1,
-            "rate": 0.027,
-            "median_days": 13.0,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 15
-          },
-          "fast": {
-            "hits": 2,
-            "rate": 0.0541,
-            "median_days": 16.5,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 21
-          },
-          "slow": {
-            "hits": 3,
-            "rate": 0.0811,
-            "median_days": 22.0,
-            "move": 0.15,
-            "min_days": 22,
-            "max_days": 33
-          }
-        }
-      },
-      "lift": 2.449,
-      "param_stability": 1.0,
-      "category": {
-        "name": null,
-        "cats": {
-          "turbo": {
-            "hits": 0,
-            "rate": 0.0,
-            "median_days": NaN,
-            "move": 0.11,
-            "min_days": 1,
-            "max_days": 5
-          },
-          "rapid": {
-            "hits": 1,
-            "rate": 0.027,
-            "median_days": 13.0,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 15
-          },
-          "fast": {
-            "hits": 2,
-            "rate": 0.0541,
-            "median_days": 16.5,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 21
-          },
-          "slow": {
-            "hits": 3,
-            "rate": 0.0811,
-            "median_days": 22.0,
-            "move": 0.15,
-            "min_days": 22,
-            "max_days": 33
-          }
-        }
-      },
-      "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
-      "period": [
-        "2021-01-04",
-        "2026-11-27"
-      ],
-      "label_stats": {
-        "resolved": 1450,
-        "bull": 97,
-        "bear": 52,
-        "none": 1301,
-        "bull_rate": 0.0669,
-        "bear_rate": 0.0359,
-        "base_rate_any": 0.1028,
-        "avg_days_to_target": 23.43
-      },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
-      "live_audit": {
-        "signals": 0,
+        "n": 11,
         "hits": 0,
-        "last_checked": null
-      }
-    },
-    "MARA": {
-      "status": "active",
-      "strategy": "supertrend",
-      "params": {
-        "k": 3.0
-      },
-      "oos": {
-        "n": 25,
-        "hits": 17,
-        "precision": 0.68,
-        "wilson_lb": 0.48409913734576715,
-        "avg_signed_return": 0.09394679110793219,
-        "avg_signed_excursion": 0.2899767827249358,
-        "avg_days_to_target": 9.470588235294118,
-        "bull_share": 0.52,
-        "direction_accuracy_excl_none": 0.68,
-        "fast_hits": 17,
+        "precision": 0.0,
+        "wilson_lb": 2.057132194452876e-17,
+        "avg_signed_return": 0.007035935539464042,
+        "avg_signed_excursion": 0.0380971279015594,
+        "avg_days_to_target": NaN,
+        "bull_share": 0.5454545454545454,
+        "direction_accuracy_excl_none": 0.0,
+        "fast_hits": 0,
         "slow_hits": 0,
-        "fast_rate": 0.68,
+        "fast_rate": 0.0,
         "slow_rate": 0.0,
-        "median_days_fast": 7.0,
+        "median_days_fast": NaN,
         "median_days_slow": NaN,
         "categories": {
           "turbo": {
-            "hits": 10,
-            "rate": 0.4,
-            "median_days": 3.0,
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 13,
-            "rate": 0.52,
-            "median_days": 6.0,
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 17,
-            "rate": 0.68,
-            "median_days": 7.0,
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
@@ -1247,31 +1129,31 @@
           }
         }
       },
-      "lift": 1.395,
+      "lift": 0.0,
       "param_stability": 1.0,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 10,
-            "rate": 0.4,
-            "median_days": 3.0,
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 13,
-            "rate": 0.52,
-            "median_days": 6.0,
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 17,
-            "rate": 0.68,
-            "median_days": 7.0,
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
@@ -1280,124 +1162,6 @@
             "hits": 0,
             "rate": 0.0,
             "median_days": NaN,
-            "move": 0.15,
-            "min_days": 22,
-            "max_days": 33
-          }
-        }
-      },
-      "verdict": "qualified",
-      "period": [
-        "2021-01-04",
-        "2026-11-27"
-      ],
-      "label_stats": {
-        "resolved": 1450,
-        "bull": 738,
-        "bear": 673,
-        "none": 39,
-        "bull_rate": 0.509,
-        "bear_rate": 0.4641,
-        "base_rate_any": 0.9731,
-        "avg_days_to_target": 8.84
-      },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
-      "live_audit": {
-        "signals": 0,
-        "hits": 0,
-        "last_checked": null
-      }
-    },
-    "ANET": {
-      "status": "watch",
-      "strategy": "gap_momentum",
-      "params": {
-        "gap": 0.02
-      },
-      "oos": {
-        "n": 114,
-        "hits": 36,
-        "precision": 0.3157894736842105,
-        "wilson_lb": 0.23765334969274224,
-        "avg_signed_return": -0.011752908498494578,
-        "avg_signed_excursion": 0.12400003151781762,
-        "avg_days_to_target": 17.805555555555557,
-        "bull_share": 0.5789473684210527,
-        "direction_accuracy_excl_none": 0.45,
-        "fast_hits": 24,
-        "slow_hits": 12,
-        "fast_rate": 0.21052631578947367,
-        "slow_rate": 0.10526315789473684,
-        "median_days_fast": 13.5,
-        "median_days_slow": 28.5,
-        "categories": {
-          "turbo": {
-            "hits": 7,
-            "rate": 0.0614,
-            "median_days": 4.0,
-            "move": 0.11,
-            "min_days": 1,
-            "max_days": 5
-          },
-          "rapid": {
-            "hits": 14,
-            "rate": 0.1228,
-            "median_days": 8.5,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 15
-          },
-          "fast": {
-            "hits": 24,
-            "rate": 0.2105,
-            "median_days": 13.5,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 21
-          },
-          "slow": {
-            "hits": 15,
-            "rate": 0.1316,
-            "median_days": 28.0,
-            "move": 0.15,
-            "min_days": 22,
-            "max_days": 33
-          }
-        }
-      },
-      "lift": 1.022,
-      "param_stability": 1.0,
-      "category": {
-        "name": null,
-        "cats": {
-          "turbo": {
-            "hits": 7,
-            "rate": 0.0614,
-            "median_days": 4.0,
-            "move": 0.11,
-            "min_days": 1,
-            "max_days": 5
-          },
-          "rapid": {
-            "hits": 14,
-            "rate": 0.1228,
-            "median_days": 8.5,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 15
-          },
-          "fast": {
-            "hits": 24,
-            "rate": 0.2105,
-            "median_days": 13.5,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 21
-          },
-          "slow": {
-            "hits": 15,
-            "rate": 0.1316,
-            "median_days": 28.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
@@ -1407,75 +1171,196 @@
       "verdict": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 579,
-        "bear": 268,
-        "none": 603,
-        "bull_rate": 0.3993,
-        "bear_rate": 0.1848,
-        "base_rate_any": 0.5841,
-        "avg_days_to_target": 18.16
+        "resolved": 1386,
+        "bull": 21,
+        "bear": 6,
+        "none": 1359,
+        "bull_rate": 0.0152,
+        "bear_rate": 0.0043,
+        "base_rate_any": 0.0195,
+        "avg_days_to_target": 26.0
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
         "last_checked": null
       }
     },
-    "MU": {
+    "MARA": {
       "status": "watch",
-      "strategy": "gap_momentum",
+      "strategy": "range_expansion",
       "params": {
-        "gap": 0.04
+        "mult": 2.0,
+        "move": 0.02
       },
       "oos": {
-        "n": 67,
-        "hits": 31,
-        "precision": 0.4626865671641791,
-        "wilson_lb": 0.3485824887535862,
-        "avg_signed_return": 0.05158367343956464,
-        "avg_signed_excursion": 0.23784258492360746,
-        "avg_days_to_target": 12.935483870967742,
-        "bull_share": 0.5970149253731343,
-        "direction_accuracy_excl_none": 0.5166666666666667,
-        "fast_hits": 27,
-        "slow_hits": 4,
-        "fast_rate": 0.40298507462686567,
-        "slow_rate": 0.05970149253731343,
-        "median_days_fast": 11.0,
-        "median_days_slow": 25.5,
+        "n": 29,
+        "hits": 16,
+        "precision": 0.5517241379310345,
+        "wilson_lb": 0.37547667068067625,
+        "avg_signed_return": -0.003990161165642176,
+        "avg_signed_excursion": 0.2583613521063103,
+        "avg_days_to_target": 6.8125,
+        "bull_share": 0.6896551724137931,
+        "direction_accuracy_excl_none": 0.6666666666666666,
+        "fast_hits": 15,
+        "slow_hits": 1,
+        "fast_rate": 0.5172413793103449,
+        "slow_rate": 0.034482758620689655,
+        "median_days_fast": 4.0,
+        "median_days_slow": 25.0,
         "categories": {
           "turbo": {
-            "hits": 15,
-            "rate": 0.2239,
-            "median_days": 3.0,
+            "hits": 10,
+            "rate": 0.3448,
+            "median_days": 1.5,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 21,
-            "rate": 0.3134,
-            "median_days": 10.0,
+            "hits": 15,
+            "rate": 0.5172,
+            "median_days": 4.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 29,
-            "rate": 0.4328,
-            "median_days": 11.0,
+            "hits": 16,
+            "rate": 0.5517,
+            "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
+            "hits": 1,
+            "rate": 0.0345,
+            "median_days": 25.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
+      },
+      "lift": 1.26,
+      "param_stability": 0.75,
+      "category": {
+        "name": null,
+        "cats": {
+          "turbo": {
+            "hits": 10,
+            "rate": 0.3448,
+            "median_days": 1.5,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 15,
+            "rate": 0.5172,
+            "median_days": 4.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 16,
+            "rate": 0.5517,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.0345,
+            "median_days": 25.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
+      },
+      "verdict": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate",
+      "period": [
+        "2021-01-04",
+        "2026-12-03"
+      ],
+      "label_stats": {
+        "resolved": 1383,
+        "bull": 626,
+        "bear": 561,
+        "none": 196,
+        "bull_rate": 0.4526,
+        "bear_rate": 0.4056,
+        "base_rate_any": 0.8583,
+        "avg_days_to_target": 8.49
+      },
+      "research_run_at": "2026-12-04T14:39:48+00:00",
+      "live_audit": {
+        "signals": 0,
+        "hits": 0,
+        "last_checked": null
+      }
+    },
+    "ANET": {
+      "status": "watch",
+      "strategy": "ema_cross",
+      "params": {
+        "fast": 12,
+        "slow": 34,
+        "trend_filter": 1
+      },
+      "oos": {
+        "n": 32,
+        "hits": 9,
+        "precision": 0.28125,
+        "wilson_lb": 0.15564406845647866,
+        "avg_signed_return": -0.007371283492550493,
+        "avg_signed_excursion": 0.11825830223174252,
+        "avg_days_to_target": 19.666666666666668,
+        "bull_share": 0.5,
+        "direction_accuracy_excl_none": 0.45,
+        "fast_hits": 6,
+        "slow_hits": 3,
+        "fast_rate": 0.1875,
+        "slow_rate": 0.09375,
+        "median_days_fast": 16.5,
+        "median_days_slow": 27.0,
+        "categories": {
+          "turbo": {
+            "hits": 2,
+            "rate": 0.0625,
+            "median_days": 3.5,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 3,
+            "rate": 0.0938,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
             "hits": 6,
-            "rate": 0.0896,
+            "rate": 0.1875,
+            "median_days": 16.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 4,
+            "rate": 0.125,
             "median_days": 27.0,
             "move": 0.15,
             "min_days": 22,
@@ -1483,38 +1368,38 @@
           }
         }
       },
-      "lift": 1.431,
-      "param_stability": 1.0,
+      "lift": 1.493,
+      "param_stability": 0.75,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 15,
-            "rate": 0.2239,
-            "median_days": 3.0,
+            "hits": 2,
+            "rate": 0.0625,
+            "median_days": 3.5,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 21,
-            "rate": 0.3134,
-            "median_days": 10.0,
+            "hits": 3,
+            "rate": 0.0938,
+            "median_days": 8.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 29,
-            "rate": 0.4328,
-            "median_days": 11.0,
+            "hits": 6,
+            "rate": 0.1875,
+            "median_days": 16.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 6,
-            "rate": 0.0896,
+            "hits": 4,
+            "rate": 0.125,
             "median_days": 27.0,
             "move": 0.15,
             "min_days": 22,
@@ -1525,19 +1410,137 @@
       "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 573,
-        "bear": 314,
-        "none": 563,
-        "bull_rate": 0.3952,
-        "bear_rate": 0.2166,
-        "base_rate_any": 0.6117,
-        "avg_days_to_target": 14.93
+        "resolved": 1383,
+        "bull": 376,
+        "bear": 145,
+        "none": 862,
+        "bull_rate": 0.2719,
+        "bear_rate": 0.1048,
+        "base_rate_any": 0.3767,
+        "avg_days_to_target": 18.31
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
+      "live_audit": {
+        "signals": 0,
+        "hits": 0,
+        "last_checked": null
+      }
+    },
+    "MU": {
+      "status": "watch",
+      "strategy": "zscore_meanrev",
+      "params": {
+        "z": 1.5
+      },
+      "oos": {
+        "n": 21,
+        "hits": 10,
+        "precision": 0.47619047619047616,
+        "wilson_lb": 0.28343712296762946,
+        "avg_signed_return": 0.09042695827677286,
+        "avg_signed_excursion": 0.21608409139063195,
+        "avg_days_to_target": 8.1,
+        "bull_share": 0.7142857142857143,
+        "direction_accuracy_excl_none": 0.6666666666666666,
+        "fast_hits": 9,
+        "slow_hits": 1,
+        "fast_rate": 0.42857142857142855,
+        "slow_rate": 0.047619047619047616,
+        "median_days_fast": 6.0,
+        "median_days_slow": 22.0,
+        "categories": {
+          "turbo": {
+            "hits": 7,
+            "rate": 0.3333,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 9,
+            "rate": 0.4286,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 9,
+            "rate": 0.4286,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.0476,
+            "median_days": 22.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
+      },
+      "lift": 1.77,
+      "param_stability": 0.75,
+      "category": {
+        "name": null,
+        "cats": {
+          "turbo": {
+            "hits": 7,
+            "rate": 0.3333,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 9,
+            "rate": 0.4286,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 9,
+            "rate": 0.4286,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 1,
+            "rate": 0.0476,
+            "median_days": 22.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
+      },
+      "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
+      "period": [
+        "2021-01-04",
+        "2026-12-03"
+      ],
+      "label_stats": {
+        "resolved": 1383,
+        "bull": 437,
+        "bear": 210,
+        "none": 736,
+        "bull_rate": 0.316,
+        "bear_rate": 0.1518,
+        "base_rate_any": 0.4678,
+        "avg_days_to_target": 13.61
+      },
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1552,49 +1555,49 @@
         "lookback": 10
       },
       "oos": {
-        "n": 14,
-        "hits": 10,
-        "precision": 0.7142857142857143,
-        "wilson_lb": 0.4535045882751561,
-        "avg_signed_return": 0.031222551422045046,
-        "avg_signed_excursion": 0.3771652392077089,
-        "avg_days_to_target": 11.8,
-        "bull_share": 0.5,
-        "direction_accuracy_excl_none": 0.7142857142857143,
-        "fast_hits": 8,
+        "n": 15,
+        "hits": 11,
+        "precision": 0.7333333333333333,
+        "wilson_lb": 0.48049110342313245,
+        "avg_signed_return": 0.06826414179467746,
+        "avg_signed_excursion": 0.4000638311486131,
+        "avg_days_to_target": 10.909090909090908,
+        "bull_share": 0.4666666666666667,
+        "direction_accuracy_excl_none": 0.7333333333333333,
+        "fast_hits": 9,
         "slow_hits": 2,
-        "fast_rate": 0.5714285714285714,
-        "slow_rate": 0.14285714285714285,
-        "median_days_fast": 5.0,
+        "fast_rate": 0.6,
+        "slow_rate": 0.13333333333333333,
+        "median_days_fast": 4.0,
         "median_days_slow": 27.5,
         "categories": {
           "turbo": {
-            "hits": 6,
-            "rate": 0.4286,
-            "median_days": 3.5,
+            "hits": 7,
+            "rate": 0.4667,
+            "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 6,
-            "rate": 0.4286,
+            "hits": 7,
+            "rate": 0.4667,
             "median_days": 4.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 8,
-            "rate": 0.5714,
-            "median_days": 5.0,
+            "hits": 9,
+            "rate": 0.6,
+            "median_days": 4.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
             "hits": 2,
-            "rate": 0.1429,
+            "rate": 0.1333,
             "median_days": 27.5,
             "move": 0.15,
             "min_days": 22,
@@ -1602,38 +1605,38 @@
           }
         }
       },
-      "lift": 1.488,
+      "lift": 1.537,
       "param_stability": 0.75,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 6,
-            "rate": 0.4286,
-            "median_days": 3.5,
+            "hits": 7,
+            "rate": 0.4667,
+            "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 6,
-            "rate": 0.4286,
+            "hits": 7,
+            "rate": 0.4667,
             "median_days": 4.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 8,
-            "rate": 0.5714,
-            "median_days": 5.0,
+            "hits": 9,
+            "rate": 0.6,
+            "median_days": 4.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
             "hits": 2,
-            "rate": 0.1429,
+            "rate": 0.1333,
             "median_days": 27.5,
             "move": 0.15,
             "min_days": 22,
@@ -1644,19 +1647,19 @@
       "verdict": "qualified",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 764,
-        "bear": 628,
+        "resolved": 1452,
+        "bull": 763,
+        "bear": 631,
         "none": 58,
-        "bull_rate": 0.5269,
-        "bear_rate": 0.4331,
-        "base_rate_any": 0.96,
+        "bull_rate": 0.5255,
+        "bear_rate": 0.4346,
+        "base_rate_any": 0.9601,
         "avg_days_to_target": 8.69
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1671,20 +1674,20 @@
       },
       "oos": {
         "n": 24,
-        "hits": 19,
-        "precision": 0.7916666666666666,
-        "wilson_lb": 0.5952915551476453,
-        "avg_signed_return": 0.13663710283285832,
-        "avg_signed_excursion": 0.40090264180801105,
-        "avg_days_to_target": 10.421052631578947,
+        "hits": 17,
+        "precision": 0.7083333333333334,
+        "wilson_lb": 0.5083193634129031,
+        "avg_signed_return": 0.14582199211233274,
+        "avg_signed_excursion": 0.3537789334539467,
+        "avg_days_to_target": 9.235294117647058,
         "bull_share": 0.5416666666666666,
-        "direction_accuracy_excl_none": 0.7916666666666666,
-        "fast_hits": 17,
-        "slow_hits": 2,
-        "fast_rate": 0.7083333333333334,
-        "slow_rate": 0.08333333333333333,
+        "direction_accuracy_excl_none": 0.7727272727272727,
+        "fast_hits": 16,
+        "slow_hits": 1,
+        "fast_rate": 0.6666666666666666,
+        "slow_rate": 0.041666666666666664,
         "median_days_fast": 7.0,
-        "median_days_slow": 29.5,
+        "median_days_slow": 33.0,
         "categories": {
           "turbo": {
             "hits": 10,
@@ -1695,32 +1698,32 @@
             "max_days": 5
           },
           "rapid": {
-            "hits": 16,
-            "rate": 0.6667,
+            "hits": 15,
+            "rate": 0.625,
             "median_days": 7.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 17,
-            "rate": 0.7083,
+            "hits": 16,
+            "rate": 0.6667,
             "median_days": 7.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 2,
-            "rate": 0.0833,
-            "median_days": 29.5,
+            "hits": 1,
+            "rate": 0.0417,
+            "median_days": 33.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.606,
+      "lift": 1.687,
       "param_stability": 1.0,
       "category": {
         "name": null,
@@ -1734,25 +1737,25 @@
             "max_days": 5
           },
           "rapid": {
-            "hits": 16,
-            "rate": 0.6667,
+            "hits": 15,
+            "rate": 0.625,
             "median_days": 7.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 17,
-            "rate": 0.7083,
+            "hits": 16,
+            "rate": 0.6667,
             "median_days": 7.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 2,
-            "rate": 0.0833,
-            "median_days": 29.5,
+            "hits": 1,
+            "rate": 0.0417,
+            "median_days": 33.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
@@ -1762,19 +1765,19 @@
       "verdict": "qualified",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 649,
-        "bear": 792,
-        "none": 9,
-        "bull_rate": 0.4476,
-        "bear_rate": 0.5462,
-        "base_rate_any": 0.9938,
-        "avg_days_to_target": 8.42
+        "resolved": 1383,
+        "bull": 548,
+        "bear": 619,
+        "none": 216,
+        "bull_rate": 0.3962,
+        "bear_rate": 0.4476,
+        "base_rate_any": 0.8438,
+        "avg_days_to_target": 7.81
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1782,117 +1785,117 @@
       }
     },
     "RGTI": {
-      "status": "active",
-      "strategy": "vol_regime_momentum",
+      "status": "watch",
+      "strategy": "gap_momentum",
       "params": {
-        "calm": 0.4
+        "gap": 0.06
       },
       "oos": {
-        "n": 14,
-        "hits": 10,
-        "precision": 0.7142857142857143,
-        "wilson_lb": 0.4535045882751561,
-        "avg_signed_return": 0.22894573223533213,
-        "avg_signed_excursion": 0.43384573043208924,
-        "avg_days_to_target": 7.1,
-        "bull_share": 0.5,
-        "direction_accuracy_excl_none": 0.7142857142857143,
-        "fast_hits": 10,
-        "slow_hits": 0,
-        "fast_rate": 0.7142857142857143,
-        "slow_rate": 0.0,
-        "median_days_fast": 7.5,
-        "median_days_slow": NaN,
+        "n": 79,
+        "hits": 40,
+        "precision": 0.5063291139240507,
+        "wilson_lb": 0.3983720753430729,
+        "avg_signed_return": 0.09008244330962603,
+        "avg_signed_excursion": 0.6082478891055355,
+        "avg_days_to_target": 6.375,
+        "bull_share": 0.6075949367088608,
+        "direction_accuracy_excl_none": 0.5633802816901409,
+        "fast_hits": 37,
+        "slow_hits": 3,
+        "fast_rate": 0.46835443037974683,
+        "slow_rate": 0.0379746835443038,
+        "median_days_fast": 3.0,
+        "median_days_slow": 23.0,
         "categories": {
           "turbo": {
-            "hits": 5,
-            "rate": 0.3571,
+            "hits": 34,
+            "rate": 0.4304,
             "median_days": 2.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 9,
-            "rate": 0.6429,
-            "median_days": 7.0,
+            "hits": 39,
+            "rate": 0.4937,
+            "median_days": 3.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 10,
-            "rate": 0.7143,
-            "median_days": 7.5,
+            "hits": 41,
+            "rate": 0.519,
+            "median_days": 3.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 0,
-            "rate": 0.0,
-            "median_days": NaN,
+            "hits": 5,
+            "rate": 0.0633,
+            "median_days": 24.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.646,
-      "param_stability": 0.667,
+      "lift": 1.302,
+      "param_stability": 0.5,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 5,
-            "rate": 0.3571,
+            "hits": 34,
+            "rate": 0.4304,
             "median_days": 2.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 9,
-            "rate": 0.6429,
-            "median_days": 7.0,
+            "hits": 39,
+            "rate": 0.4937,
+            "median_days": 3.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 10,
-            "rate": 0.7143,
-            "median_days": 7.5,
+            "hits": 41,
+            "rate": 0.519,
+            "median_days": 3.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 0,
-            "rate": 0.0,
-            "median_days": NaN,
+            "hits": 5,
+            "rate": 0.0633,
+            "median_days": 24.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "verdict": "qualified",
+      "verdict": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate",
       "period": [
         "2021-04-22",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1375,
-        "bull": 597,
-        "bear": 596,
-        "none": 182,
-        "bull_rate": 0.4342,
-        "bear_rate": 0.4335,
-        "base_rate_any": 0.8676,
-        "avg_days_to_target": 8.79
+        "resolved": 1323,
+        "bull": 492,
+        "bear": 549,
+        "none": 282,
+        "bull_rate": 0.3719,
+        "bear_rate": 0.415,
+        "base_rate_any": 0.7868,
+        "avg_days_to_target": 8.35
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -1907,17 +1910,17 @@
       },
       "oos": {
         "n": 18,
-        "hits": 15,
-        "precision": 0.8333333333333334,
-        "wilson_lb": 0.6077750036164077,
-        "avg_signed_return": 0.13037783604649267,
-        "avg_signed_excursion": 0.2979799099847597,
-        "avg_days_to_target": 8.933333333333334,
+        "hits": 14,
+        "precision": 0.7777777777777778,
+        "wilson_lb": 0.547849735476945,
+        "avg_signed_return": 0.06078653758287141,
+        "avg_signed_excursion": 0.21330225146131118,
+        "avg_days_to_target": 8.285714285714286,
         "bull_share": 0.5555555555555556,
-        "direction_accuracy_excl_none": 0.8333333333333334,
-        "fast_hits": 15,
+        "direction_accuracy_excl_none": 0.875,
+        "fast_hits": 14,
         "slow_hits": 0,
-        "fast_rate": 0.8333333333333334,
+        "fast_rate": 0.7777777777777778,
         "slow_rate": 0.0,
         "median_days_fast": 5.0,
         "median_days_slow": NaN,
@@ -1939,8 +1942,8 @@
             "max_days": 15
           },
           "fast": {
-            "hits": 15,
-            "rate": 0.8333,
+            "hits": 14,
+            "rate": 0.7778,
             "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
@@ -1956,10 +1959,10 @@
           }
         }
       },
-      "lift": 1.698,
+      "lift": 1.827,
       "param_stability": 1.0,
       "category": {
-        "name": "fast",
+        "name": null,
         "cats": {
           "turbo": {
             "hits": 10,
@@ -1978,8 +1981,8 @@
             "max_days": 15
           },
           "fast": {
-            "hits": 15,
-            "rate": 0.8333,
+            "hits": 14,
+            "rate": 0.7778,
             "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
@@ -1998,19 +2001,19 @@
       "verdict": "qualified",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 739,
-        "bear": 677,
-        "none": 34,
-        "bull_rate": 0.5097,
-        "bear_rate": 0.4669,
-        "base_rate_any": 0.9766,
-        "avg_days_to_target": 9.42
+        "resolved": 1383,
+        "bull": 646,
+        "bear": 517,
+        "none": 220,
+        "bull_rate": 0.4671,
+        "bear_rate": 0.3738,
+        "base_rate_any": 0.8409,
+        "avg_days_to_target": 8.83
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -2024,89 +2027,89 @@
         "z": 2.5
       },
       "oos": {
-        "n": 12,
+        "n": 13,
         "hits": 10,
-        "precision": 0.8333333333333334,
-        "wilson_lb": 0.5519636426153274,
-        "avg_signed_return": 0.10885926154205355,
-        "avg_signed_excursion": 0.294899060574995,
-        "avg_days_to_target": 13.1,
+        "precision": 0.7692307692307693,
+        "wilson_lb": 0.49743126004873084,
+        "avg_signed_return": 0.10763025722216105,
+        "avg_signed_excursion": 0.30876908077702514,
+        "avg_days_to_target": 9.7,
         "bull_share": 0.0,
-        "direction_accuracy_excl_none": 0.8333333333333334,
-        "fast_hits": 7,
-        "slow_hits": 3,
-        "fast_rate": 0.5833333333333334,
-        "slow_rate": 0.25,
-        "median_days_fast": 7.0,
-        "median_days_slow": 25.0,
+        "direction_accuracy_excl_none": 0.7692307692307693,
+        "fast_hits": 8,
+        "slow_hits": 2,
+        "fast_rate": 0.6153846153846154,
+        "slow_rate": 0.15384615384615385,
+        "median_days_fast": 3.0,
+        "median_days_slow": 24.5,
         "categories": {
           "turbo": {
-            "hits": 4,
-            "rate": 0.3333,
-            "median_days": 3.5,
+            "hits": 7,
+            "rate": 0.5385,
+            "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 7,
-            "rate": 0.5833,
-            "median_days": 7.0,
+            "hits": 8,
+            "rate": 0.6154,
+            "median_days": 3.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 8,
-            "rate": 0.6667,
-            "median_days": 8.0,
+            "hits": 9,
+            "rate": 0.6923,
+            "median_days": 3.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 3,
-            "rate": 0.25,
-            "median_days": 25.0,
+            "hits": 2,
+            "rate": 0.1538,
+            "median_days": 24.5,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.468,
+      "lift": 1.374,
       "param_stability": 0.75,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 4,
-            "rate": 0.3333,
-            "median_days": 3.5,
+            "hits": 7,
+            "rate": 0.5385,
+            "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 7,
-            "rate": 0.5833,
-            "median_days": 7.0,
+            "hits": 8,
+            "rate": 0.6154,
+            "median_days": 3.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 8,
-            "rate": 0.6667,
-            "median_days": 8.0,
+            "hits": 9,
+            "rate": 0.6923,
+            "median_days": 3.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 3,
-            "rate": 0.25,
-            "median_days": 25.0,
+            "hits": 2,
+            "rate": 0.1538,
+            "median_days": 24.5,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
@@ -2116,19 +2119,19 @@
       "verdict": "qualified",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 581,
-        "bear": 823,
-        "none": 46,
-        "bull_rate": 0.4007,
-        "bear_rate": 0.5676,
-        "base_rate_any": 0.9683,
-        "avg_days_to_target": 9.87
+        "resolved": 1452,
+        "bull": 590,
+        "bear": 813,
+        "none": 49,
+        "bull_rate": 0.4063,
+        "bear_rate": 0.5599,
+        "base_rate_any": 0.9663,
+        "avg_days_to_target": 9.89
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -2139,7 +2142,7 @@
       "status": "active",
       "strategy": "zscore_meanrev",
       "params": {
-        "z": 2.5
+        "z": 1.5
       },
       "oos": {
         "n": 20,
@@ -2192,7 +2195,7 @@
           }
         }
       },
-      "lift": 1.691,
+      "lift": 1.694,
       "param_stability": 0.5,
       "category": {
         "name": null,
@@ -2234,19 +2237,19 @@
       "verdict": "qualified",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 611,
-        "bear": 654,
-        "none": 185,
-        "bull_rate": 0.4214,
-        "bear_rate": 0.451,
-        "base_rate_any": 0.8724,
-        "avg_days_to_target": 11.58
+        "resolved": 1452,
+        "bull": 607,
+        "bear": 655,
+        "none": 190,
+        "bull_rate": 0.418,
+        "bear_rate": 0.4511,
+        "base_rate_any": 0.8691,
+        "avg_days_to_target": 11.52
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -2255,117 +2258,118 @@
     },
     "HUT": {
       "status": "watch",
-      "strategy": "range_expansion",
+      "strategy": "ema_cross",
       "params": {
-        "mult": 1.5,
-        "move": 0.04
+        "fast": 12,
+        "slow": 50,
+        "trend_filter": 0
       },
       "oos": {
-        "n": 24,
-        "hits": 16,
-        "precision": 0.6666666666666666,
-        "wilson_lb": 0.46705959494080457,
-        "avg_signed_return": 0.11486625507750292,
-        "avg_signed_excursion": 0.3449957436166315,
-        "avg_days_to_target": 12.25,
-        "bull_share": 0.625,
-        "direction_accuracy_excl_none": 0.6666666666666666,
-        "fast_hits": 13,
-        "slow_hits": 3,
-        "fast_rate": 0.5416666666666666,
-        "slow_rate": 0.125,
-        "median_days_fast": 7.0,
-        "median_days_slow": 31.0,
+        "n": 17,
+        "hits": 11,
+        "precision": 0.6470588235294118,
+        "wilson_lb": 0.4129996672121183,
+        "avg_signed_return": 0.10325182291843181,
+        "avg_signed_excursion": 0.28724460538432506,
+        "avg_days_to_target": 11.272727272727273,
+        "bull_share": 0.47058823529411764,
+        "direction_accuracy_excl_none": 0.7333333333333333,
+        "fast_hits": 10,
+        "slow_hits": 1,
+        "fast_rate": 0.5882352941176471,
+        "slow_rate": 0.058823529411764705,
+        "median_days_fast": 9.0,
+        "median_days_slow": 30.0,
         "categories": {
           "turbo": {
             "hits": 6,
-            "rate": 0.25,
-            "median_days": 3.5,
+            "rate": 0.3529,
+            "median_days": 2.5,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 12,
-            "rate": 0.5,
-            "median_days": 6.5,
+            "hits": 7,
+            "rate": 0.4118,
+            "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 13,
-            "rate": 0.5417,
-            "median_days": 7.0,
+            "hits": 10,
+            "rate": 0.5882,
+            "median_days": 9.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 4,
-            "rate": 0.1667,
-            "median_days": 28.0,
+            "hits": 1,
+            "rate": 0.0588,
+            "median_days": 30.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.275,
-      "param_stability": 0.667,
+      "lift": 1.515,
+      "param_stability": 0.5,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
             "hits": 6,
-            "rate": 0.25,
-            "median_days": 3.5,
+            "rate": 0.3529,
+            "median_days": 2.5,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 12,
-            "rate": 0.5,
-            "median_days": 6.5,
+            "hits": 7,
+            "rate": 0.4118,
+            "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 13,
-            "rate": 0.5417,
-            "median_days": 7.0,
+            "hits": 10,
+            "rate": 0.5882,
+            "median_days": 9.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 4,
-            "rate": 0.1667,
-            "median_days": 28.0,
+            "hits": 1,
+            "rate": 0.0588,
+            "median_days": 30.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "verdict": "failed:min_lift_vs_base_rate",
+      "verdict": "failed:min_wilson_lower_bound",
       "period": [
-        "2023-12-01",
-        "2026-11-27"
+        "2021-11-17",
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 717,
-        "bull": 432,
-        "bear": 280,
-        "none": 5,
-        "bull_rate": 0.6025,
-        "bear_rate": 0.3905,
-        "base_rate_any": 0.993,
-        "avg_days_to_target": 9.16
+        "resolved": 1180,
+        "bull": 543,
+        "bear": 469,
+        "none": 168,
+        "bull_rate": 0.4602,
+        "bear_rate": 0.3975,
+        "base_rate_any": 0.8576,
+        "avg_days_to_target": 8.05
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -2374,55 +2378,55 @@
     },
     "KEEL": {
       "status": "active",
-      "strategy": "range_expansion",
+      "strategy": "squeeze_breakout",
       "params": {
-        "mult": 2.0,
-        "move": 0.04
+        "squeeze_pct": 0.3,
+        "lookback": 5
       },
       "oos": {
-        "n": 24,
-        "hits": 17,
-        "precision": 0.7083333333333334,
-        "wilson_lb": 0.5083193634129031,
-        "avg_signed_return": 0.26139352911063,
-        "avg_signed_excursion": 0.5825924094916325,
-        "avg_days_to_target": 8.117647058823529,
-        "bull_share": 0.8333333333333334,
-        "direction_accuracy_excl_none": 0.7391304347826086,
-        "fast_hits": 16,
+        "n": 11,
+        "hits": 9,
+        "precision": 0.8181818181818182,
+        "wilson_lb": 0.5230138624217553,
+        "avg_signed_return": 0.2782599024704348,
+        "avg_signed_excursion": 0.4356955728902046,
+        "avg_days_to_target": 11.666666666666666,
+        "bull_share": 0.45454545454545453,
+        "direction_accuracy_excl_none": 0.8181818181818182,
+        "fast_hits": 8,
         "slow_hits": 1,
-        "fast_rate": 0.6666666666666666,
-        "slow_rate": 0.041666666666666664,
-        "median_days_fast": 7.0,
+        "fast_rate": 0.7272727272727273,
+        "slow_rate": 0.09090909090909091,
+        "median_days_fast": 10.0,
         "median_days_slow": 24.0,
         "categories": {
           "turbo": {
-            "hits": 9,
-            "rate": 0.375,
-            "median_days": 2.0,
+            "hits": 4,
+            "rate": 0.3636,
+            "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 15,
-            "rate": 0.625,
-            "median_days": 6.0,
+            "hits": 8,
+            "rate": 0.7273,
+            "median_days": 8.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 16,
-            "rate": 0.6667,
-            "median_days": 7.0,
+            "hits": 9,
+            "rate": 0.8182,
+            "median_days": 9.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
             "hits": 1,
-            "rate": 0.0417,
+            "rate": 0.0909,
             "median_days": 24.0,
             "move": 0.15,
             "min_days": 22,
@@ -2430,38 +2434,38 @@
           }
         }
       },
-      "lift": 1.551,
+      "lift": 1.661,
       "param_stability": 1.0,
       "category": {
-        "name": null,
+        "name": "fast",
         "cats": {
           "turbo": {
-            "hits": 9,
-            "rate": 0.375,
-            "median_days": 2.0,
+            "hits": 4,
+            "rate": 0.3636,
+            "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 15,
-            "rate": 0.625,
-            "median_days": 6.0,
+            "hits": 8,
+            "rate": 0.7273,
+            "median_days": 8.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 16,
-            "rate": 0.6667,
-            "median_days": 7.0,
+            "hits": 9,
+            "rate": 0.8182,
+            "median_days": 9.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
             "hits": 1,
-            "rate": 0.0417,
+            "rate": 0.0909,
             "median_days": 24.0,
             "move": 0.15,
             "min_days": 22,
@@ -2472,19 +2476,19 @@
       "verdict": "qualified",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 639,
-        "bear": 779,
-        "none": 32,
-        "bull_rate": 0.4407,
-        "bear_rate": 0.5372,
-        "base_rate_any": 0.9779,
-        "avg_days_to_target": 9.14
+        "resolved": 1452,
+        "bull": 634,
+        "bear": 783,
+        "none": 35,
+        "bull_rate": 0.4366,
+        "bear_rate": 0.5393,
+        "base_rate_any": 0.9759,
+        "avg_days_to_target": 9.13
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -2493,119 +2497,117 @@
     },
     "ASST": {
       "status": "watch",
-      "strategy": "macd_trend",
+      "strategy": "range_expansion",
       "params": {
-        "fast": 20,
-        "slow": 50,
-        "signal": 9,
-        "adx_filter": 0
+        "mult": 2.0,
+        "move": 0.04
       },
       "oos": {
-        "n": 17,
-        "hits": 12,
-        "precision": 0.7058823529411765,
-        "wilson_lb": 0.468664666737861,
-        "avg_signed_return": 0.5172130681450491,
-        "avg_signed_excursion": 2.6409330253449887,
-        "avg_days_to_target": 8.5,
-        "bull_share": 0.5294117647058824,
-        "direction_accuracy_excl_none": 0.7058823529411765,
+        "n": 16,
+        "hits": 11,
+        "precision": 0.6875,
+        "wilson_lb": 0.4440393186673406,
+        "avg_signed_return": 0.5800979727199902,
+        "avg_signed_excursion": 1.3341983283108791,
+        "avg_days_to_target": 4.363636363636363,
+        "bull_share": 0.875,
+        "direction_accuracy_excl_none": 0.6875,
         "fast_hits": 11,
-        "slow_hits": 1,
-        "fast_rate": 0.6470588235294118,
-        "slow_rate": 0.058823529411764705,
-        "median_days_fast": 7.0,
-        "median_days_slow": 23.0,
+        "slow_hits": 0,
+        "fast_rate": 0.6875,
+        "slow_rate": 0.0,
+        "median_days_fast": 1.0,
+        "median_days_slow": NaN,
         "categories": {
           "turbo": {
-            "hits": 6,
-            "rate": 0.3529,
+            "hits": 8,
+            "rate": 0.5,
             "median_days": 1.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 10,
-            "rate": 0.5882,
-            "median_days": 6.5,
+            "hits": 11,
+            "rate": 0.6875,
+            "median_days": 1.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
             "hits": 11,
-            "rate": 0.6471,
-            "median_days": 7.0,
+            "rate": 0.6875,
+            "median_days": 1.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 4,
-            "rate": 0.2353,
-            "median_days": 28.5,
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.438,
-      "param_stability": 0.333,
+      "lift": 1.738,
+      "param_stability": 1.0,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 6,
-            "rate": 0.3529,
+            "hits": 8,
+            "rate": 0.5,
             "median_days": 1.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 10,
-            "rate": 0.5882,
-            "median_days": 6.5,
+            "hits": 11,
+            "rate": 0.6875,
+            "median_days": 1.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
             "hits": 11,
-            "rate": 0.6471,
-            "median_days": 7.0,
+            "rate": 0.6875,
+            "median_days": 1.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 4,
-            "rate": 0.2353,
-            "median_days": 28.5,
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "verdict": "failed:param_stability",
+      "verdict": "failed:min_wilson_lower_bound",
       "period": [
         "2023-02-03",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 925,
-        "bull": 431,
-        "bear": 480,
-        "none": 14,
-        "bull_rate": 0.4659,
-        "bear_rate": 0.5189,
-        "base_rate_any": 0.9849,
-        "avg_days_to_target": 7.26
+        "resolved": 897,
+        "bull": 343,
+        "bear": 438,
+        "none": 116,
+        "bull_rate": 0.3824,
+        "bear_rate": 0.4883,
+        "base_rate_any": 0.8707,
+        "avg_days_to_target": 6.1
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -2622,89 +2624,89 @@
         "adx_filter": 0
       },
       "oos": {
-        "n": 62,
+        "n": 64,
         "hits": 34,
-        "precision": 0.5483870967741935,
-        "wilson_lb": 0.4253229453059872,
-        "avg_signed_return": 0.04173284448642689,
-        "avg_signed_excursion": 0.30842266962911885,
+        "precision": 0.53125,
+        "wilson_lb": 0.41071875000475133,
+        "avg_signed_return": 0.03903006160076708,
+        "avg_signed_excursion": 0.2951644201328145,
         "avg_days_to_target": 9.411764705882353,
         "bull_share": 0.5,
-        "direction_accuracy_excl_none": 0.6296296296296297,
+        "direction_accuracy_excl_none": 0.6181818181818182,
         "fast_hits": 32,
         "slow_hits": 2,
-        "fast_rate": 0.5161290322580645,
-        "slow_rate": 0.03225806451612903,
+        "fast_rate": 0.5,
+        "slow_rate": 0.03125,
         "median_days_fast": 7.0,
         "median_days_slow": 26.0,
         "categories": {
           "turbo": {
             "hits": 16,
-            "rate": 0.2581,
+            "rate": 0.25,
             "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 28,
-            "rate": 0.4516,
-            "median_days": 6.5,
+            "hits": 29,
+            "rate": 0.4531,
+            "median_days": 7.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 33,
-            "rate": 0.5323,
-            "median_days": 7.0,
+            "hits": 34,
+            "rate": 0.5312,
+            "median_days": 7.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 4,
-            "rate": 0.0645,
-            "median_days": 25.5,
+            "hits": 3,
+            "rate": 0.0469,
+            "median_days": 26.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.236,
+      "lift": 1.217,
       "param_stability": 1.0,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
             "hits": 16,
-            "rate": 0.2581,
+            "rate": 0.25,
             "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 28,
-            "rate": 0.4516,
-            "median_days": 6.5,
+            "hits": 29,
+            "rate": 0.4531,
+            "median_days": 7.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 33,
-            "rate": 0.5323,
-            "median_days": 7.0,
+            "hits": 34,
+            "rate": 0.5312,
+            "median_days": 7.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 4,
-            "rate": 0.0645,
-            "median_days": 25.5,
+            "hits": 3,
+            "rate": 0.0469,
+            "median_days": 26.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
@@ -2714,19 +2716,19 @@
       "verdict": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 731,
-        "bear": 556,
-        "none": 163,
-        "bull_rate": 0.5041,
-        "bear_rate": 0.3834,
-        "base_rate_any": 0.8876,
-        "avg_days_to_target": 11.02
+        "resolved": 1452,
+        "bull": 709,
+        "bear": 559,
+        "none": 184,
+        "bull_rate": 0.4883,
+        "bear_rate": 0.385,
+        "base_rate_any": 0.8733,
+        "avg_days_to_target": 10.88
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -2740,25 +2742,25 @@
         "calm": 0.6
       },
       "oos": {
-        "n": 20,
+        "n": 21,
         "hits": 14,
-        "precision": 0.7,
-        "wilson_lb": 0.4810232237710205,
-        "avg_signed_return": -0.012973541951993961,
-        "avg_signed_excursion": 0.3239628592346839,
+        "precision": 0.6666666666666666,
+        "wilson_lb": 0.45373075657210293,
+        "avg_signed_return": -0.028495994233451463,
+        "avg_signed_excursion": 0.31302539586765243,
         "avg_days_to_target": 9.785714285714286,
-        "bull_share": 0.5,
-        "direction_accuracy_excl_none": 0.7,
+        "bull_share": 0.47619047619047616,
+        "direction_accuracy_excl_none": 0.6666666666666666,
         "fast_hits": 13,
         "slow_hits": 1,
-        "fast_rate": 0.65,
-        "slow_rate": 0.05,
+        "fast_rate": 0.6190476190476191,
+        "slow_rate": 0.047619047619047616,
         "median_days_fast": 8.0,
         "median_days_slow": 23.0,
         "categories": {
           "turbo": {
             "hits": 7,
-            "rate": 0.35,
+            "rate": 0.3333,
             "median_days": 4.0,
             "move": 0.11,
             "min_days": 1,
@@ -2766,7 +2768,7 @@
           },
           "rapid": {
             "hits": 11,
-            "rate": 0.55,
+            "rate": 0.5238,
             "median_days": 8.0,
             "move": 0.15,
             "min_days": 1,
@@ -2774,7 +2776,7 @@
           },
           "fast": {
             "hits": 13,
-            "rate": 0.65,
+            "rate": 0.619,
             "median_days": 8.0,
             "move": 0.15,
             "min_days": 1,
@@ -2782,7 +2784,7 @@
           },
           "slow": {
             "hits": 2,
-            "rate": 0.1,
+            "rate": 0.0952,
             "median_days": 24.0,
             "move": 0.15,
             "min_days": 22,
@@ -2790,14 +2792,14 @@
           }
         }
       },
-      "lift": 1.441,
+      "lift": 1.366,
       "param_stability": 0.5,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
             "hits": 7,
-            "rate": 0.35,
+            "rate": 0.3333,
             "median_days": 4.0,
             "move": 0.11,
             "min_days": 1,
@@ -2805,7 +2807,7 @@
           },
           "rapid": {
             "hits": 11,
-            "rate": 0.55,
+            "rate": 0.5238,
             "median_days": 8.0,
             "move": 0.15,
             "min_days": 1,
@@ -2813,7 +2815,7 @@
           },
           "fast": {
             "hits": 13,
-            "rate": 0.65,
+            "rate": 0.619,
             "median_days": 8.0,
             "move": 0.15,
             "min_days": 1,
@@ -2821,7 +2823,7 @@
           },
           "slow": {
             "hits": 2,
-            "rate": 0.1,
+            "rate": 0.0952,
             "median_days": 24.0,
             "move": 0.15,
             "min_days": 22,
@@ -2832,19 +2834,19 @@
       "verdict": "qualified",
       "period": [
         "2022-08-09",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1048,
-        "bull": 451,
-        "bear": 567,
+        "resolved": 1050,
+        "bull": 455,
+        "bear": 565,
         "none": 30,
-        "bull_rate": 0.4303,
-        "bear_rate": 0.541,
+        "bull_rate": 0.4333,
+        "bear_rate": 0.5381,
         "base_rate_any": 0.9714,
         "avg_days_to_target": 10.24
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -2852,118 +2854,117 @@
       }
     },
     "ASTS": {
-      "status": "active",
-      "strategy": "donchian_breakout",
+      "status": "watch",
+      "strategy": "keltner_breakout",
       "params": {
-        "n": 20,
-        "trend_filter": 0
+        "n": 10
       },
       "oos": {
-        "n": 24,
-        "hits": 17,
-        "precision": 0.7083333333333334,
-        "wilson_lb": 0.5083193634129031,
-        "avg_signed_return": 0.2371307066689957,
-        "avg_signed_excursion": 0.4387839185054312,
-        "avg_days_to_target": 13.352941176470589,
-        "bull_share": 0.5416666666666666,
-        "direction_accuracy_excl_none": 0.7083333333333334,
-        "fast_hits": 14,
-        "slow_hits": 3,
-        "fast_rate": 0.5833333333333334,
-        "slow_rate": 0.125,
-        "median_days_fast": 9.0,
-        "median_days_slow": 31.0,
+        "n": 17,
+        "hits": 10,
+        "precision": 0.5882352941176471,
+        "wilson_lb": 0.3600507438551554,
+        "avg_signed_return": 0.005096106630696484,
+        "avg_signed_excursion": 0.3118731169086227,
+        "avg_days_to_target": 8.9,
+        "bull_share": 0.47058823529411764,
+        "direction_accuracy_excl_none": 0.7142857142857143,
+        "fast_hits": 10,
+        "slow_hits": 0,
+        "fast_rate": 0.5882352941176471,
+        "slow_rate": 0.0,
+        "median_days_fast": 5.0,
+        "median_days_slow": NaN,
         "categories": {
           "turbo": {
-            "hits": 7,
-            "rate": 0.2917,
-            "median_days": 5.0,
+            "hits": 8,
+            "rate": 0.4706,
+            "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 12,
-            "rate": 0.5,
-            "median_days": 8.0,
+            "hits": 7,
+            "rate": 0.4118,
+            "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 15,
-            "rate": 0.625,
-            "median_days": 9.0,
+            "hits": 11,
+            "rate": 0.6471,
+            "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 4,
-            "rate": 0.1667,
-            "median_days": 31.5,
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.478,
+      "lift": 1.462,
       "param_stability": 1.0,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 7,
-            "rate": 0.2917,
-            "median_days": 5.0,
+            "hits": 8,
+            "rate": 0.4706,
+            "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 12,
-            "rate": 0.5,
-            "median_days": 8.0,
+            "hits": 7,
+            "rate": 0.4118,
+            "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 15,
-            "rate": 0.625,
-            "median_days": 9.0,
+            "hits": 11,
+            "rate": 0.6471,
+            "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 4,
-            "rate": 0.1667,
-            "median_days": 31.5,
+            "hits": 0,
+            "rate": 0.0,
+            "median_days": NaN,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "verdict": "qualified",
+      "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 692,
-        "bear": 698,
-        "none": 60,
-        "bull_rate": 0.4772,
-        "bear_rate": 0.4814,
-        "base_rate_any": 0.9586,
-        "avg_days_to_target": 10.13
+        "resolved": 1389,
+        "bull": 562,
+        "bear": 556,
+        "none": 271,
+        "bull_rate": 0.4046,
+        "bear_rate": 0.4003,
+        "base_rate_any": 0.8049,
+        "avg_days_to_target": 9.37
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -2971,55 +2972,56 @@
       }
     },
     "KOPN": {
-      "status": "active",
-      "strategy": "adx_trend",
+      "status": "watch",
+      "strategy": "range_expansion",
       "params": {
-        "adx": 20
+        "mult": 2.0,
+        "move": 0.04
       },
       "oos": {
-        "n": 28,
-        "hits": 19,
-        "precision": 0.6785714285714286,
-        "wilson_lb": 0.4933850455563118,
-        "avg_signed_return": 0.08938527988634429,
-        "avg_signed_excursion": 0.2832036724701662,
-        "avg_days_to_target": 10.052631578947368,
-        "bull_share": 0.5,
-        "direction_accuracy_excl_none": 0.7037037037037037,
-        "fast_hits": 16,
-        "slow_hits": 3,
-        "fast_rate": 0.5714285714285714,
-        "slow_rate": 0.10714285714285714,
-        "median_days_fast": 6.5,
+        "n": 30,
+        "hits": 16,
+        "precision": 0.5333333333333333,
+        "wilson_lb": 0.36142013281525043,
+        "avg_signed_return": 0.03988477596733099,
+        "avg_signed_excursion": 0.21981540916242612,
+        "avg_days_to_target": 6.4375,
+        "bull_share": 0.7333333333333333,
+        "direction_accuracy_excl_none": 0.6666666666666666,
+        "fast_hits": 15,
+        "slow_hits": 1,
+        "fast_rate": 0.5,
+        "slow_rate": 0.03333333333333333,
+        "median_days_fast": 5.0,
         "median_days_slow": 24.0,
         "categories": {
           "turbo": {
-            "hits": 11,
-            "rate": 0.3929,
-            "median_days": 4.0,
+            "hits": 12,
+            "rate": 0.4,
+            "median_days": 2.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 14,
-            "rate": 0.5,
-            "median_days": 5.5,
+            "hits": 16,
+            "rate": 0.5333,
+            "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 16,
-            "rate": 0.5714,
-            "median_days": 6.5,
+            "hits": 17,
+            "rate": 0.5667,
+            "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 3,
-            "rate": 0.1071,
+            "hits": 1,
+            "rate": 0.0333,
             "median_days": 24.0,
             "move": 0.15,
             "min_days": 22,
@@ -3027,38 +3029,38 @@
           }
         }
       },
-      "lift": 1.426,
-      "param_stability": 1.0,
+      "lift": 1.471,
+      "param_stability": 0.75,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 11,
-            "rate": 0.3929,
-            "median_days": 4.0,
+            "hits": 12,
+            "rate": 0.4,
+            "median_days": 2.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 14,
-            "rate": 0.5,
-            "median_days": 5.5,
+            "hits": 16,
+            "rate": 0.5333,
+            "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 16,
-            "rate": 0.5714,
-            "median_days": 6.5,
+            "hits": 17,
+            "rate": 0.5667,
+            "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 3,
-            "rate": 0.1071,
+            "hits": 1,
+            "rate": 0.0333,
             "median_days": 24.0,
             "move": 0.15,
             "min_days": 22,
@@ -3066,22 +3068,22 @@
           }
         }
       },
-      "verdict": "qualified",
+      "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 677,
-        "bear": 703,
-        "none": 70,
-        "bull_rate": 0.4669,
-        "bear_rate": 0.4848,
-        "base_rate_any": 0.9517,
-        "avg_days_to_target": 10.66
+        "resolved": 1383,
+        "bull": 480,
+        "bear": 560,
+        "none": 343,
+        "bull_rate": 0.3471,
+        "bear_rate": 0.4049,
+        "base_rate_any": 0.752,
+        "avg_days_to_target": 9.52
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -3092,114 +3094,114 @@
       "status": "watch",
       "strategy": "zscore_meanrev",
       "params": {
-        "z": 2.0
+        "z": 1.5
       },
       "oos": {
-        "n": 23,
-        "hits": 15,
-        "precision": 0.6521739130434783,
-        "wilson_lb": 0.4488997690689163,
-        "avg_signed_return": 0.11369902134517428,
-        "avg_signed_excursion": 0.2535562018559937,
-        "avg_days_to_target": 15.2,
-        "bull_share": 0.043478260869565216,
-        "direction_accuracy_excl_none": 0.6521739130434783,
-        "fast_hits": 10,
-        "slow_hits": 5,
-        "fast_rate": 0.43478260869565216,
-        "slow_rate": 0.21739130434782608,
-        "median_days_fast": 11.0,
-        "median_days_slow": 24.0,
+        "n": 22,
+        "hits": 10,
+        "precision": 0.45454545454545453,
+        "wilson_lb": 0.26920014432004846,
+        "avg_signed_return": 0.09945255010178405,
+        "avg_signed_excursion": 0.21343447912658983,
+        "avg_days_to_target": 12.4,
+        "bull_share": 0.045454545454545456,
+        "direction_accuracy_excl_none": 0.625,
+        "fast_hits": 8,
+        "slow_hits": 2,
+        "fast_rate": 0.36363636363636365,
+        "slow_rate": 0.09090909090909091,
+        "median_days_fast": 7.5,
+        "median_days_slow": 23.0,
         "categories": {
           "turbo": {
             "hits": 6,
-            "rate": 0.2609,
+            "rate": 0.2727,
             "median_days": 3.5,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 8,
-            "rate": 0.3478,
-            "median_days": 7.5,
+            "hits": 6,
+            "rate": 0.2727,
+            "median_days": 6.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 12,
-            "rate": 0.5217,
-            "median_days": 14.0,
+            "hits": 9,
+            "rate": 0.4091,
+            "median_days": 8.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 5,
-            "rate": 0.2174,
-            "median_days": 24.0,
+            "hits": 2,
+            "rate": 0.0909,
+            "median_days": 23.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.131,
+      "lift": 0.979,
       "param_stability": 0.5,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
             "hits": 6,
-            "rate": 0.2609,
+            "rate": 0.2727,
             "median_days": 3.5,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 8,
-            "rate": 0.3478,
-            "median_days": 7.5,
+            "hits": 6,
+            "rate": 0.2727,
+            "median_days": 6.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 12,
-            "rate": 0.5217,
-            "median_days": 14.0,
+            "hits": 9,
+            "rate": 0.4091,
+            "median_days": 8.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 5,
-            "rate": 0.2174,
-            "median_days": 24.0,
+            "hits": 2,
+            "rate": 0.0909,
+            "median_days": 23.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "verdict": "failed:min_wilson_lower_bound,min_lift_vs_base_rate",
+      "verdict": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 483,
-        "bear": 852,
-        "none": 115,
-        "bull_rate": 0.3331,
-        "bear_rate": 0.5876,
-        "base_rate_any": 0.9207,
-        "avg_days_to_target": 12.04
+        "resolved": 1386,
+        "bull": 341,
+        "bear": 658,
+        "none": 387,
+        "bull_rate": 0.246,
+        "bear_rate": 0.4747,
+        "base_rate_any": 0.7208,
+        "avg_days_to_target": 10.95
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -3213,49 +3215,49 @@
         "gap": 0.04
       },
       "oos": {
-        "n": 81,
-        "hits": 45,
-        "precision": 0.5555555555555556,
-        "wilson_lb": 0.4472737929727802,
-        "avg_signed_return": 0.05544892574040062,
-        "avg_signed_excursion": 0.2757731816974273,
-        "avg_days_to_target": 9.71111111111111,
-        "bull_share": 0.6172839506172839,
-        "direction_accuracy_excl_none": 0.5769230769230769,
-        "fast_hits": 41,
+        "n": 79,
+        "hits": 34,
+        "precision": 0.43037974683544306,
+        "wilson_lb": 0.32693647655482955,
+        "avg_signed_return": 0.04187688116526082,
+        "avg_signed_excursion": 0.20962218644315006,
+        "avg_days_to_target": 9.970588235294118,
+        "bull_share": 0.6075949367088608,
+        "direction_accuracy_excl_none": 0.5230769230769231,
+        "fast_hits": 30,
         "slow_hits": 4,
-        "fast_rate": 0.5061728395061729,
-        "slow_rate": 0.04938271604938271,
-        "median_days_fast": 7.0,
+        "fast_rate": 0.379746835443038,
+        "slow_rate": 0.05063291139240506,
+        "median_days_fast": 5.0,
         "median_days_slow": 26.5,
         "categories": {
           "turbo": {
-            "hits": 28,
-            "rate": 0.3457,
+            "hits": 24,
+            "rate": 0.3038,
             "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 40,
-            "rate": 0.4938,
-            "median_days": 6.5,
+            "hits": 28,
+            "rate": 0.3544,
+            "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 45,
-            "rate": 0.5556,
-            "median_days": 8.0,
+            "hits": 33,
+            "rate": 0.4177,
+            "median_days": 6.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 7,
-            "rate": 0.0864,
+            "hits": 6,
+            "rate": 0.0759,
             "median_days": 26.0,
             "move": 0.15,
             "min_days": 22,
@@ -3263,38 +3265,38 @@
           }
         }
       },
-      "lift": 1.213,
+      "lift": 1.132,
       "param_stability": 1.0,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 28,
-            "rate": 0.3457,
+            "hits": 24,
+            "rate": 0.3038,
             "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 40,
-            "rate": 0.4938,
-            "median_days": 6.5,
+            "hits": 28,
+            "rate": 0.3544,
+            "median_days": 5.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 45,
-            "rate": 0.5556,
-            "median_days": 8.0,
+            "hits": 33,
+            "rate": 0.4177,
+            "median_days": 6.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 7,
-            "rate": 0.0864,
+            "hits": 6,
+            "rate": 0.0759,
             "median_days": 26.0,
             "move": 0.15,
             "min_days": 22,
@@ -3305,19 +3307,19 @@
       "verdict": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 638,
-        "bear": 706,
-        "none": 106,
-        "bull_rate": 0.44,
-        "bear_rate": 0.4869,
-        "base_rate_any": 0.9269,
-        "avg_days_to_target": 11.82
+        "resolved": 1386,
+        "bull": 501,
+        "bear": 567,
+        "none": 318,
+        "bull_rate": 0.3615,
+        "bear_rate": 0.4091,
+        "base_rate_any": 0.7706,
+        "avg_days_to_target": 11.14
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -3325,118 +3327,117 @@
       }
     },
     "HIVE": {
-      "status": "active",
-      "strategy": "range_expansion",
+      "status": "watch",
+      "strategy": "supertrend",
       "params": {
-        "mult": 2.0,
-        "move": 0.02
+        "k": 3.0
       },
       "oos": {
-        "n": 22,
-        "hits": 17,
-        "precision": 0.7727272727272727,
-        "wilson_lb": 0.5655964393704065,
-        "avg_signed_return": 0.018653406957647355,
-        "avg_signed_excursion": 0.3753045382175497,
-        "avg_days_to_target": 8.176470588235293,
-        "bull_share": 0.7272727272727273,
-        "direction_accuracy_excl_none": 0.7727272727272727,
-        "fast_hits": 17,
-        "slow_hits": 0,
-        "fast_rate": 0.7727272727272727,
-        "slow_rate": 0.0,
-        "median_days_fast": 7.0,
-        "median_days_slow": NaN,
+        "n": 24,
+        "hits": 15,
+        "precision": 0.625,
+        "wilson_lb": 0.42709619037907065,
+        "avg_signed_return": 0.09976501884613054,
+        "avg_signed_excursion": 0.27465293817350395,
+        "avg_days_to_target": 11.2,
+        "bull_share": 0.5,
+        "direction_accuracy_excl_none": 0.7894736842105263,
+        "fast_hits": 14,
+        "slow_hits": 1,
+        "fast_rate": 0.5833333333333334,
+        "slow_rate": 0.041666666666666664,
+        "median_days_fast": 11.5,
+        "median_days_slow": 27.0,
         "categories": {
           "turbo": {
             "hits": 9,
-            "rate": 0.4091,
-            "median_days": 2.0,
+            "rate": 0.375,
+            "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 16,
-            "rate": 0.7273,
-            "median_days": 6.5,
+            "hits": 12,
+            "rate": 0.5,
+            "median_days": 8.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 17,
-            "rate": 0.7727,
-            "median_days": 7.0,
+            "hits": 15,
+            "rate": 0.625,
+            "median_days": 14.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 0,
-            "rate": 0.0,
-            "median_days": NaN,
+            "hits": 1,
+            "rate": 0.0417,
+            "median_days": 27.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.591,
+      "lift": 1.488,
       "param_stability": 1.0,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
             "hits": 9,
-            "rate": 0.4091,
-            "median_days": 2.0,
+            "rate": 0.375,
+            "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 16,
-            "rate": 0.7273,
-            "median_days": 6.5,
+            "hits": 12,
+            "rate": 0.5,
+            "median_days": 8.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 17,
-            "rate": 0.7727,
-            "median_days": 7.0,
+            "hits": 15,
+            "rate": 0.625,
+            "median_days": 14.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 0,
-            "rate": 0.0,
-            "median_days": NaN,
+            "hits": 1,
+            "rate": 0.0417,
+            "median_days": 27.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "verdict": "qualified",
+      "verdict": "failed:min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 710,
-        "bear": 688,
-        "none": 52,
-        "bull_rate": 0.4897,
-        "bear_rate": 0.4745,
-        "base_rate_any": 0.9641,
-        "avg_days_to_target": 9.74
+        "resolved": 1386,
+        "bull": 563,
+        "bear": 601,
+        "none": 222,
+        "bull_rate": 0.4062,
+        "bear_rate": 0.4336,
+        "base_rate_any": 0.8398,
+        "avg_days_to_target": 8.77
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -3452,111 +3453,111 @@
         "trend_filter": 1
       },
       "oos": {
-        "n": 27,
-        "hits": 14,
-        "precision": 0.5185185185185185,
-        "wilson_lb": 0.33985324586210425,
-        "avg_signed_return": 0.09324991046537001,
-        "avg_signed_excursion": 0.23954318326216736,
-        "avg_days_to_target": 13.785714285714286,
-        "bull_share": 0.4444444444444444,
-        "direction_accuracy_excl_none": 0.7,
-        "fast_hits": 11,
-        "slow_hits": 3,
-        "fast_rate": 0.4074074074074074,
-        "slow_rate": 0.1111111111111111,
-        "median_days_fast": 10.0,
-        "median_days_slow": 29.0,
+        "n": 26,
+        "hits": 12,
+        "precision": 0.46153846153846156,
+        "wilson_lb": 0.28755582695234905,
+        "avg_signed_return": 0.08079785621881903,
+        "avg_signed_excursion": 0.2112848513279318,
+        "avg_days_to_target": 14.083333333333334,
+        "bull_share": 0.46153846153846156,
+        "direction_accuracy_excl_none": 0.7058823529411765,
+        "fast_hits": 10,
+        "slow_hits": 2,
+        "fast_rate": 0.38461538461538464,
+        "slow_rate": 0.07692307692307693,
+        "median_days_fast": 11.0,
+        "median_days_slow": 30.5,
         "categories": {
           "turbo": {
-            "hits": 4,
-            "rate": 0.1481,
-            "median_days": 2.5,
+            "hits": 3,
+            "rate": 0.1154,
+            "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 10,
-            "rate": 0.3704,
-            "median_days": 8.5,
+            "hits": 9,
+            "rate": 0.3462,
+            "median_days": 10.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 12,
-            "rate": 0.4444,
+            "hits": 11,
+            "rate": 0.4231,
             "median_days": 10.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 4,
-            "rate": 0.1481,
-            "median_days": 26.5,
+            "hits": 3,
+            "rate": 0.1154,
+            "median_days": 29.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.168,
+      "lift": 1.395,
       "param_stability": 0.75,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 4,
-            "rate": 0.1481,
-            "median_days": 2.5,
+            "hits": 3,
+            "rate": 0.1154,
+            "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 10,
-            "rate": 0.3704,
-            "median_days": 8.5,
+            "hits": 9,
+            "rate": 0.3462,
+            "median_days": 10.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 12,
-            "rate": 0.4444,
+            "hits": 11,
+            "rate": 0.4231,
             "median_days": 10.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 4,
-            "rate": 0.1481,
-            "median_days": 26.5,
+            "hits": 3,
+            "rate": 0.1154,
+            "median_days": 29.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "verdict": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate",
+      "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 572,
-        "bear": 701,
-        "none": 177,
-        "bull_rate": 0.3945,
-        "bear_rate": 0.4834,
-        "base_rate_any": 0.8779,
-        "avg_days_to_target": 12.49
+        "resolved": 1383,
+        "bull": 409,
+        "bear": 499,
+        "none": 475,
+        "bull_rate": 0.2957,
+        "bear_rate": 0.3608,
+        "base_rate_any": 0.6565,
+        "avg_days_to_target": 11.53
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -3575,11 +3576,11 @@
         "hits": 6,
         "precision": 0.75,
         "wilson_lb": 0.40926987910258916,
-        "avg_signed_return": 0.16977314003510127,
-        "avg_signed_excursion": 0.31781828754640895,
+        "avg_signed_return": 0.1537334841848833,
+        "avg_signed_excursion": 0.28138086431318976,
         "avg_days_to_target": 13.666666666666666,
         "bull_share": 0.625,
-        "direction_accuracy_excl_none": 0.75,
+        "direction_accuracy_excl_none": 0.8571428571428571,
         "fast_hits": 4,
         "slow_hits": 2,
         "fast_rate": 0.5,
@@ -3621,7 +3622,7 @@
           }
         }
       },
-      "lift": 1.694,
+      "lift": 2.407,
       "param_stability": 0.75,
       "category": {
         "name": null,
@@ -3663,19 +3664,19 @@
       "verdict": "failed:min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 645,
-        "bear": 637,
-        "none": 168,
-        "bull_rate": 0.4448,
-        "bear_rate": 0.4393,
-        "base_rate_any": 0.8841,
-        "avg_days_to_target": 13.45
+        "resolved": 1386,
+        "bull": 411,
+        "bear": 467,
+        "none": 508,
+        "bull_rate": 0.2965,
+        "bear_rate": 0.3369,
+        "base_rate_any": 0.6335,
+        "avg_days_to_target": 11.98
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -3683,119 +3684,117 @@
       }
     },
     "ACHR": {
-      "status": "active",
-      "strategy": "ema_cross",
+      "status": "watch",
+      "strategy": "gap_momentum",
       "params": {
-        "fast": 8,
-        "slow": 34,
-        "trend_filter": 0
+        "gap": 0.04
       },
       "oos": {
-        "n": 22,
-        "hits": 16,
-        "precision": 0.7272727272727273,
-        "wilson_lb": 0.5184787630099803,
-        "avg_signed_return": 0.0610725144569277,
-        "avg_signed_excursion": 0.2413997295446775,
-        "avg_days_to_target": 14.5625,
-        "bull_share": 0.45454545454545453,
-        "direction_accuracy_excl_none": 0.7619047619047619,
-        "fast_hits": 13,
+        "n": 55,
+        "hits": 27,
+        "precision": 0.4909090909090909,
+        "wilson_lb": 0.3637656048710159,
+        "avg_signed_return": 0.0793358815710555,
+        "avg_signed_excursion": 0.22289577547371572,
+        "avg_days_to_target": 10.222222222222221,
+        "bull_share": 0.6363636363636364,
+        "direction_accuracy_excl_none": 0.6136363636363636,
+        "fast_hits": 24,
         "slow_hits": 3,
-        "fast_rate": 0.5909090909090909,
-        "slow_rate": 0.13636363636363635,
-        "median_days_fast": 12.0,
-        "median_days_slow": 23.0,
+        "fast_rate": 0.43636363636363634,
+        "slow_rate": 0.05454545454545454,
+        "median_days_fast": 7.0,
+        "median_days_slow": 26.0,
         "categories": {
           "turbo": {
-            "hits": 6,
-            "rate": 0.2727,
-            "median_days": 3.0,
+            "hits": 16,
+            "rate": 0.2909,
+            "median_days": 3.5,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 9,
-            "rate": 0.4091,
+            "hits": 21,
+            "rate": 0.3818,
             "median_days": 7.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 14,
-            "rate": 0.6364,
-            "median_days": 12.5,
+            "hits": 26,
+            "rate": 0.4727,
+            "median_days": 7.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
             "hits": 4,
-            "rate": 0.1818,
-            "median_days": 25.5,
+            "rate": 0.0727,
+            "median_days": 26.5,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.688,
-      "param_stability": 0.5,
+      "lift": 1.492,
+      "param_stability": 1.0,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 6,
-            "rate": 0.2727,
-            "median_days": 3.0,
+            "hits": 16,
+            "rate": 0.2909,
+            "median_days": 3.5,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 9,
-            "rate": 0.4091,
+            "hits": 21,
+            "rate": 0.3818,
             "median_days": 7.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 14,
-            "rate": 0.6364,
-            "median_days": 12.5,
+            "hits": 26,
+            "rate": 0.4727,
+            "median_days": 7.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
             "hits": 4,
-            "rate": 0.1818,
-            "median_days": 25.5,
+            "rate": 0.0727,
+            "median_days": 26.5,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "verdict": "qualified",
+      "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 574,
-        "bear": 667,
-        "none": 209,
-        "bull_rate": 0.3959,
-        "bear_rate": 0.46,
-        "base_rate_any": 0.8559,
-        "avg_days_to_target": 12.52
+        "resolved": 1395,
+        "bull": 432,
+        "bear": 506,
+        "none": 457,
+        "bull_rate": 0.3097,
+        "bear_rate": 0.3627,
+        "base_rate_any": 0.6724,
+        "avg_days_to_target": 10.99
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -3804,116 +3803,117 @@
     },
     "NAK": {
       "status": "watch",
-      "strategy": "zscore_meanrev",
+      "strategy": "range_expansion",
       "params": {
-        "z": 2.5
+        "mult": 1.5,
+        "move": 0.02
       },
       "oos": {
-        "n": 12,
-        "hits": 8,
-        "precision": 0.6666666666666666,
-        "wilson_lb": 0.3906175873976139,
-        "avg_signed_return": -0.05917088223272113,
-        "avg_signed_excursion": 0.19881523917885344,
-        "avg_days_to_target": 5.75,
-        "bull_share": 0.5833333333333334,
-        "direction_accuracy_excl_none": 0.6666666666666666,
-        "fast_hits": 8,
-        "slow_hits": 0,
-        "fast_rate": 0.6666666666666666,
-        "slow_rate": 0.0,
-        "median_days_fast": 4.5,
-        "median_days_slow": NaN,
+        "n": 84,
+        "hits": 39,
+        "precision": 0.4642857142857143,
+        "wilson_lb": 0.36154050446577934,
+        "avg_signed_return": 0.039998956257439384,
+        "avg_signed_excursion": 0.27771005412978844,
+        "avg_days_to_target": 8.666666666666666,
+        "bull_share": 0.6428571428571429,
+        "direction_accuracy_excl_none": 0.5652173913043478,
+        "fast_hits": 37,
+        "slow_hits": 2,
+        "fast_rate": 0.44047619047619047,
+        "slow_rate": 0.023809523809523808,
+        "median_days_fast": 7.0,
+        "median_days_slow": 29.5,
         "categories": {
           "turbo": {
-            "hits": 5,
-            "rate": 0.4167,
+            "hits": 25,
+            "rate": 0.2976,
             "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 8,
-            "rate": 0.6667,
-            "median_days": 4.5,
+            "hits": 37,
+            "rate": 0.4405,
+            "median_days": 7.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 8,
-            "rate": 0.6667,
-            "median_days": 4.5,
+            "hits": 41,
+            "rate": 0.4881,
+            "median_days": 7.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 0,
-            "rate": 0.0,
-            "median_days": NaN,
+            "hits": 5,
+            "rate": 0.0595,
+            "median_days": 30.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "lift": 1.555,
+      "lift": 1.318,
       "param_stability": 0.75,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 5,
-            "rate": 0.4167,
+            "hits": 25,
+            "rate": 0.2976,
             "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 8,
-            "rate": 0.6667,
-            "median_days": 4.5,
+            "hits": 37,
+            "rate": 0.4405,
+            "median_days": 7.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 8,
-            "rate": 0.6667,
-            "median_days": 4.5,
+            "hits": 41,
+            "rate": 0.4881,
+            "median_days": 7.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 0,
-            "rate": 0.0,
-            "median_days": NaN,
+            "hits": 5,
+            "rate": 0.0595,
+            "median_days": 30.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
           }
         }
       },
-      "verdict": "failed:min_wilson_lower_bound",
+      "verdict": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 711,
-        "bear": 497,
-        "none": 242,
-        "bull_rate": 0.4903,
-        "bear_rate": 0.3428,
-        "base_rate_any": 0.8331,
-        "avg_days_to_target": 13.56
+        "resolved": 1383,
+        "bull": 541,
+        "bear": 390,
+        "none": 452,
+        "bull_rate": 0.3912,
+        "bear_rate": 0.282,
+        "base_rate_any": 0.6732,
+        "avg_days_to_target": 11.64
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -3930,42 +3930,42 @@
         "adx_filter": 20
       },
       "oos": {
-        "n": 10,
-        "hits": 8,
-        "precision": 0.8,
-        "wilson_lb": 0.49015684672072346,
-        "avg_signed_return": 0.17371680702610717,
-        "avg_signed_excursion": 0.41743536407577686,
-        "avg_days_to_target": 4.625,
-        "bull_share": 0.5,
-        "direction_accuracy_excl_none": 0.8,
-        "fast_hits": 8,
+        "n": 9,
+        "hits": 7,
+        "precision": 0.7777777777777778,
+        "wilson_lb": 0.4525833436728054,
+        "avg_signed_return": 0.18516843283846274,
+        "avg_signed_excursion": 0.4261761700973871,
+        "avg_days_to_target": 5.142857142857143,
+        "bull_share": 0.5555555555555556,
+        "direction_accuracy_excl_none": 0.7777777777777778,
+        "fast_hits": 7,
         "slow_hits": 0,
-        "fast_rate": 0.8,
+        "fast_rate": 0.7777777777777778,
         "slow_rate": 0.0,
-        "median_days_fast": 3.5,
+        "median_days_fast": 6.0,
         "median_days_slow": NaN,
         "categories": {
           "turbo": {
-            "hits": 5,
-            "rate": 0.5,
+            "hits": 4,
+            "rate": 0.4444,
             "median_days": 1.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 8,
-            "rate": 0.8,
-            "median_days": 3.5,
+            "hits": 7,
+            "rate": 0.7778,
+            "median_days": 6.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 8,
-            "rate": 0.8,
-            "median_days": 3.5,
+            "hits": 7,
+            "rate": 0.7778,
+            "median_days": 6.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
@@ -3980,31 +3980,31 @@
           }
         }
       },
-      "lift": 1.6,
+      "lift": 1.57,
       "param_stability": 1.0,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 5,
-            "rate": 0.5,
+            "hits": 4,
+            "rate": 0.4444,
             "median_days": 1.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 8,
-            "rate": 0.8,
-            "median_days": 3.5,
+            "hits": 7,
+            "rate": 0.7778,
+            "median_days": 6.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 8,
-            "rate": 0.8,
-            "median_days": 3.5,
+            "hits": 7,
+            "rate": 0.7778,
+            "median_days": 6.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
@@ -4022,19 +4022,19 @@
       "verdict": "qualified",
       "period": [
         "2024-09-18",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 518,
+        "resolved": 520,
         "bull": 239,
-        "bear": 279,
+        "bear": 281,
         "none": 0,
-        "bull_rate": 0.4614,
-        "bear_rate": 0.5386,
+        "bull_rate": 0.4596,
+        "bear_rate": 0.5404,
         "base_rate_any": 1.0,
-        "avg_days_to_target": 6.08
+        "avg_days_to_target": 6.09
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -4042,55 +4042,55 @@
       }
     },
     "PCT": {
-      "status": "active",
+      "status": "watch",
       "strategy": "gap_momentum",
       "params": {
         "gap": 0.04
       },
       "oos": {
-        "n": 27,
-        "hits": 18,
-        "precision": 0.6666666666666666,
-        "wilson_lb": 0.47824419872105484,
-        "avg_signed_return": 0.05966336602270347,
-        "avg_signed_excursion": 0.3839701335131401,
-        "avg_days_to_target": 11.11111111111111,
-        "bull_share": 0.5925925925925926,
-        "direction_accuracy_excl_none": 0.6923076923076923,
-        "fast_hits": 16,
+        "n": 24,
+        "hits": 14,
+        "precision": 0.5833333333333334,
+        "wilson_lb": 0.3883433764938864,
+        "avg_signed_return": 0.11229269854677511,
+        "avg_signed_excursion": 0.29078785806851526,
+        "avg_days_to_target": 11.857142857142858,
+        "bull_share": 0.6666666666666666,
+        "direction_accuracy_excl_none": 0.8235294117647058,
+        "fast_hits": 12,
         "slow_hits": 2,
-        "fast_rate": 0.5925925925925926,
-        "slow_rate": 0.07407407407407407,
-        "median_days_fast": 8.5,
+        "fast_rate": 0.5,
+        "slow_rate": 0.08333333333333333,
+        "median_days_fast": 10.0,
         "median_days_slow": 25.0,
         "categories": {
           "turbo": {
-            "hits": 9,
-            "rate": 0.3333,
+            "hits": 7,
+            "rate": 0.2917,
             "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 13,
-            "rate": 0.4815,
-            "median_days": 7.0,
+            "hits": 10,
+            "rate": 0.4167,
+            "median_days": 8.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 17,
-            "rate": 0.6296,
-            "median_days": 9.0,
+            "hits": 12,
+            "rate": 0.5,
+            "median_days": 10.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
             "hits": 2,
-            "rate": 0.0741,
+            "rate": 0.0833,
             "median_days": 25.0,
             "move": 0.15,
             "min_days": 22,
@@ -4098,158 +4098,39 @@
           }
         }
       },
-      "lift": 1.45,
+      "lift": 1.517,
       "param_stability": 0.5,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 9,
-            "rate": 0.3333,
+            "hits": 7,
+            "rate": 0.2917,
             "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 13,
-            "rate": 0.4815,
-            "median_days": 7.0,
+            "hits": 10,
+            "rate": 0.4167,
+            "median_days": 8.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 17,
-            "rate": 0.6296,
-            "median_days": 9.0,
+            "hits": 12,
+            "rate": 0.5,
+            "median_days": 10.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
             "hits": 2,
-            "rate": 0.0741,
+            "rate": 0.0833,
             "median_days": 25.0,
-            "move": 0.15,
-            "min_days": 22,
-            "max_days": 33
-          }
-        }
-      },
-      "verdict": "qualified",
-      "period": [
-        "2021-01-04",
-        "2026-11-27"
-      ],
-      "label_stats": {
-        "resolved": 1450,
-        "bull": 587,
-        "bear": 783,
-        "none": 80,
-        "bull_rate": 0.4048,
-        "bear_rate": 0.54,
-        "base_rate_any": 0.9448,
-        "avg_days_to_target": 10.86
-      },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
-      "live_audit": {
-        "signals": 0,
-        "hits": 0,
-        "last_checked": null
-      }
-    },
-    "REPL": {
-      "status": "watch",
-      "strategy": "range_expansion",
-      "params": {
-        "mult": 2.0,
-        "move": 0.02
-      },
-      "oos": {
-        "n": 48,
-        "hits": 28,
-        "precision": 0.5833333333333334,
-        "wilson_lb": 0.44281082215364653,
-        "avg_signed_return": 0.09143594819922672,
-        "avg_signed_excursion": 0.3712485746829433,
-        "avg_days_to_target": 9.821428571428571,
-        "bull_share": 0.5833333333333334,
-        "direction_accuracy_excl_none": 0.6666666666666666,
-        "fast_hits": 24,
-        "slow_hits": 4,
-        "fast_rate": 0.5,
-        "slow_rate": 0.08333333333333333,
-        "median_days_fast": 5.5,
-        "median_days_slow": 27.5,
-        "categories": {
-          "turbo": {
-            "hits": 15,
-            "rate": 0.3125,
-            "median_days": 3.0,
-            "move": 0.11,
-            "min_days": 1,
-            "max_days": 5
-          },
-          "rapid": {
-            "hits": 21,
-            "rate": 0.4375,
-            "median_days": 5.0,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 15
-          },
-          "fast": {
-            "hits": 24,
-            "rate": 0.5,
-            "median_days": 5.5,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 21
-          },
-          "slow": {
-            "hits": 5,
-            "rate": 0.1042,
-            "median_days": 28.0,
-            "move": 0.15,
-            "min_days": 22,
-            "max_days": 33
-          }
-        }
-      },
-      "lift": 1.411,
-      "param_stability": 0.5,
-      "category": {
-        "name": null,
-        "cats": {
-          "turbo": {
-            "hits": 15,
-            "rate": 0.3125,
-            "median_days": 3.0,
-            "move": 0.11,
-            "min_days": 1,
-            "max_days": 5
-          },
-          "rapid": {
-            "hits": 21,
-            "rate": 0.4375,
-            "median_days": 5.0,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 15
-          },
-          "fast": {
-            "hits": 24,
-            "rate": 0.5,
-            "median_days": 5.5,
-            "move": 0.15,
-            "min_days": 1,
-            "max_days": 21
-          },
-          "slow": {
-            "hits": 5,
-            "rate": 0.1042,
-            "median_days": 28.0,
             "move": 0.15,
             "min_days": 22,
             "max_days": 33
@@ -4259,19 +4140,138 @@
       "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 556,
-        "bear": 660,
-        "none": 234,
-        "bull_rate": 0.3834,
-        "bear_rate": 0.4552,
-        "base_rate_any": 0.8386,
-        "avg_days_to_target": 13.93
+        "resolved": 1386,
+        "bull": 504,
+        "bear": 591,
+        "none": 291,
+        "bull_rate": 0.3636,
+        "bear_rate": 0.4264,
+        "base_rate_any": 0.79,
+        "avg_days_to_target": 10.19
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
+      "live_audit": {
+        "signals": 0,
+        "hits": 0,
+        "last_checked": null
+      }
+    },
+    "REPL": {
+      "status": "watch",
+      "strategy": "volume_thrust",
+      "params": {
+        "move": 0.08,
+        "vol_mult": 1.5
+      },
+      "oos": {
+        "n": 30,
+        "hits": 17,
+        "precision": 0.5666666666666667,
+        "wilson_lb": 0.39197009545408734,
+        "avg_signed_return": 0.18440170666316857,
+        "avg_signed_excursion": 0.5154968046880618,
+        "avg_days_to_target": 9.823529411764707,
+        "bull_share": 0.6666666666666666,
+        "direction_accuracy_excl_none": 0.5862068965517241,
+        "fast_hits": 14,
+        "slow_hits": 3,
+        "fast_rate": 0.4666666666666667,
+        "slow_rate": 0.1,
+        "median_days_fast": 5.0,
+        "median_days_slow": 28.0,
+        "categories": {
+          "turbo": {
+            "hits": 10,
+            "rate": 0.3333,
+            "median_days": 1.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 13,
+            "rate": 0.4333,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 14,
+            "rate": 0.4667,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 3,
+            "rate": 0.1,
+            "median_days": 28.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
+      },
+      "lift": 1.739,
+      "param_stability": 0.25,
+      "category": {
+        "name": null,
+        "cats": {
+          "turbo": {
+            "hits": 10,
+            "rate": 0.3333,
+            "median_days": 1.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 13,
+            "rate": 0.4333,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 14,
+            "rate": 0.4667,
+            "median_days": 5.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 3,
+            "rate": 0.1,
+            "median_days": 28.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
+      },
+      "verdict": "failed:min_oos_precision,min_wilson_lower_bound,param_stability",
+      "period": [
+        "2021-01-04",
+        "2026-12-03"
+      ],
+      "label_stats": {
+        "resolved": 1386,
+        "bull": 420,
+        "bear": 515,
+        "none": 451,
+        "bull_rate": 0.303,
+        "bear_rate": 0.3716,
+        "base_rate_any": 0.6746,
+        "avg_days_to_target": 12.49
+      },
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -4289,11 +4289,11 @@
         "hits": 9,
         "precision": 0.75,
         "wilson_lb": 0.4676896608793401,
-        "avg_signed_return": 0.05261528215110644,
-        "avg_signed_excursion": 0.1833160889726385,
+        "avg_signed_return": 0.039313066157304545,
+        "avg_signed_excursion": 0.17875207944774907,
         "avg_days_to_target": 13.555555555555555,
         "bull_share": 0.5,
-        "direction_accuracy_excl_none": 0.8181818181818182,
+        "direction_accuracy_excl_none": 0.9,
         "fast_hits": 8,
         "slow_hits": 1,
         "fast_rate": 0.6666666666666666,
@@ -4335,7 +4335,7 @@
           }
         }
       },
-      "lift": 1.786,
+      "lift": 2.363,
       "param_stability": 1.0,
       "category": {
         "name": null,
@@ -4376,20 +4376,20 @@
       },
       "verdict": "qualified",
       "period": [
-        "2021-11-29",
-        "2026-11-27"
+        "2021-11-17",
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1222,
-        "bull": 592,
-        "bear": 434,
-        "none": 196,
-        "bull_rate": 0.4845,
-        "bear_rate": 0.3552,
-        "base_rate_any": 0.8396,
-        "avg_days_to_target": 14.47
+        "resolved": 1177,
+        "bull": 413,
+        "bear": 334,
+        "none": 430,
+        "bull_rate": 0.3509,
+        "bear_rate": 0.2838,
+        "base_rate_any": 0.6347,
+        "avg_days_to_target": 13.92
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -4397,26 +4397,26 @@
       }
     },
     "ENPH": {
-      "status": "active",
+      "status": "watch",
       "strategy": "adx_trend",
       "params": {
         "adx": 20
       },
       "oos": {
         "n": 12,
-        "hits": 9,
-        "precision": 0.75,
-        "wilson_lb": 0.4676896608793401,
-        "avg_signed_return": 0.07856822781871503,
-        "avg_signed_excursion": 0.21612975646294344,
-        "avg_days_to_target": 15.666666666666666,
+        "hits": 8,
+        "precision": 0.6666666666666666,
+        "wilson_lb": 0.3906175873976139,
+        "avg_signed_return": 0.06445020931530054,
+        "avg_signed_excursion": 0.17661505543085346,
+        "avg_days_to_target": 16.625,
         "bull_share": 0.4166666666666667,
-        "direction_accuracy_excl_none": 0.9,
-        "fast_hits": 7,
+        "direction_accuracy_excl_none": 1.0,
+        "fast_hits": 6,
         "slow_hits": 2,
-        "fast_rate": 0.5833333333333334,
+        "fast_rate": 0.5,
         "slow_rate": 0.16666666666666666,
-        "median_days_fast": 10.0,
+        "median_days_fast": 12.0,
         "median_days_slow": 29.5,
         "categories": {
           "turbo": {
@@ -4428,17 +4428,17 @@
             "max_days": 5
           },
           "rapid": {
-            "hits": 5,
-            "rate": 0.4167,
-            "median_days": 8.0,
+            "hits": 4,
+            "rate": 0.3333,
+            "median_days": 7.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 7,
-            "rate": 0.5833,
-            "median_days": 10.0,
+            "hits": 6,
+            "rate": 0.5,
+            "median_days": 12.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
@@ -4453,7 +4453,7 @@
           }
         }
       },
-      "lift": 1.76,
+      "lift": 2.09,
       "param_stability": 1.0,
       "category": {
         "name": null,
@@ -4467,17 +4467,17 @@
             "max_days": 5
           },
           "rapid": {
-            "hits": 5,
-            "rate": 0.4167,
-            "median_days": 8.0,
+            "hits": 4,
+            "rate": 0.3333,
+            "median_days": 7.5,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 7,
-            "rate": 0.5833,
-            "median_days": 10.0,
+            "hits": 6,
+            "rate": 0.5,
+            "median_days": 12.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
@@ -4492,22 +4492,22 @@
           }
         }
       },
-      "verdict": "qualified",
+      "verdict": "failed:min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 460,
-        "bear": 731,
-        "none": 259,
-        "bull_rate": 0.3172,
-        "bear_rate": 0.5041,
-        "base_rate_any": 0.8214,
-        "avg_days_to_target": 13.95
+        "resolved": 1386,
+        "bull": 319,
+        "bear": 530,
+        "none": 537,
+        "bull_rate": 0.2302,
+        "bear_rate": 0.3824,
+        "base_rate_any": 0.6126,
+        "avg_days_to_target": 13.39
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -4519,54 +4519,54 @@
       "strategy": "macd_trend",
       "params": {
         "fast": 20,
-        "slow": 26,
+        "slow": 50,
         "signal": 9,
         "adx_filter": 0
       },
       "oos": {
-        "n": 59,
-        "hits": 27,
-        "precision": 0.4576271186440678,
-        "wilson_lb": 0.33701102140242434,
-        "avg_signed_return": -0.021344064957689493,
-        "avg_signed_excursion": 0.14790455659593402,
-        "avg_days_to_target": 15.148148148148149,
-        "bull_share": 0.5254237288135594,
-        "direction_accuracy_excl_none": 0.54,
-        "fast_hits": 20,
-        "slow_hits": 7,
-        "fast_rate": 0.3389830508474576,
-        "slow_rate": 0.11864406779661017,
-        "median_days_fast": 11.0,
-        "median_days_slow": 27.0,
+        "n": 44,
+        "hits": 17,
+        "precision": 0.38636363636363635,
+        "wilson_lb": 0.25720998886701985,
+        "avg_signed_return": -0.003334695925032123,
+        "avg_signed_excursion": 0.11963521614697589,
+        "avg_days_to_target": 16.705882352941178,
+        "bull_share": 0.5227272727272727,
+        "direction_accuracy_excl_none": 0.5862068965517241,
+        "fast_hits": 12,
+        "slow_hits": 5,
+        "fast_rate": 0.2727272727272727,
+        "slow_rate": 0.11363636363636363,
+        "median_days_fast": 13.0,
+        "median_days_slow": 26.0,
         "categories": {
           "turbo": {
-            "hits": 6,
-            "rate": 0.1017,
-            "median_days": 3.0,
+            "hits": 2,
+            "rate": 0.0455,
+            "median_days": 3.5,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 15,
-            "rate": 0.2542,
+            "hits": 8,
+            "rate": 0.1818,
             "median_days": 10.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 20,
-            "rate": 0.339,
-            "median_days": 11.0,
+            "hits": 12,
+            "rate": 0.2727,
+            "median_days": 13.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 7,
-            "rate": 0.1186,
+            "hits": 6,
+            "rate": 0.1364,
             "median_days": 27.0,
             "move": 0.15,
             "min_days": 22,
@@ -4574,38 +4574,38 @@
           }
         }
       },
-      "lift": 1.132,
-      "param_stability": 0.75,
+      "lift": 1.529,
+      "param_stability": 1.0,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 6,
-            "rate": 0.1017,
-            "median_days": 3.0,
+            "hits": 2,
+            "rate": 0.0455,
+            "median_days": 3.5,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 15,
-            "rate": 0.2542,
+            "hits": 8,
+            "rate": 0.1818,
             "median_days": 10.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 20,
-            "rate": 0.339,
-            "median_days": 11.0,
+            "hits": 12,
+            "rate": 0.2727,
+            "median_days": 13.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 7,
-            "rate": 0.1186,
+            "hits": 6,
+            "rate": 0.1364,
             "median_days": 27.0,
             "move": 0.15,
             "min_days": 22,
@@ -4613,22 +4613,22 @@
           }
         }
       },
-      "verdict": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate",
+      "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 496,
-        "bear": 686,
-        "none": 268,
-        "bull_rate": 0.3421,
-        "bear_rate": 0.4731,
-        "base_rate_any": 0.8152,
-        "avg_days_to_target": 15.96
+        "resolved": 1383,
+        "bull": 358,
+        "bear": 340,
+        "none": 685,
+        "bull_rate": 0.2589,
+        "bear_rate": 0.2458,
+        "base_rate_any": 0.5047,
+        "avg_days_to_target": 14.85
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -4636,47 +4636,47 @@
       }
     },
     "VRT": {
-      "status": "active",
+      "status": "watch",
       "strategy": "zscore_meanrev",
       "params": {
-        "z": 2.0
+        "z": 1.5
       },
       "oos": {
-        "n": 17,
+        "n": 19,
         "hits": 12,
-        "precision": 0.7058823529411765,
-        "wilson_lb": 0.468664666737861,
-        "avg_signed_return": 0.09430847637533422,
-        "avg_signed_excursion": 0.21172077655597069,
-        "avg_days_to_target": 13.5,
-        "bull_share": 1.0,
-        "direction_accuracy_excl_none": 0.8571428571428571,
+        "precision": 0.631578947368421,
+        "wilson_lb": 0.41039157498156714,
+        "avg_signed_return": 0.07621846440469651,
+        "avg_signed_excursion": 0.1640146570821203,
+        "avg_days_to_target": 14.333333333333334,
+        "bull_share": 0.9473684210526315,
+        "direction_accuracy_excl_none": 0.9230769230769231,
         "fast_hits": 9,
         "slow_hits": 3,
-        "fast_rate": 0.5294117647058824,
-        "slow_rate": 0.17647058823529413,
+        "fast_rate": 0.47368421052631576,
+        "slow_rate": 0.15789473684210525,
         "median_days_fast": 10.0,
         "median_days_slow": 24.0,
         "categories": {
           "turbo": {
-            "hits": 5,
-            "rate": 0.2941,
+            "hits": 4,
+            "rate": 0.2105,
             "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 9,
-            "rate": 0.5294,
-            "median_days": 10.0,
+            "hits": 8,
+            "rate": 0.4211,
+            "median_days": 9.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
             "hits": 9,
-            "rate": 0.5294,
+            "rate": 0.4737,
             "median_days": 10.0,
             "move": 0.15,
             "min_days": 1,
@@ -4684,7 +4684,7 @@
           },
           "slow": {
             "hits": 3,
-            "rate": 0.1765,
+            "rate": 0.1579,
             "median_days": 24.0,
             "move": 0.15,
             "min_days": 22,
@@ -4692,30 +4692,30 @@
           }
         }
       },
-      "lift": 1.479,
-      "param_stability": 0.5,
+      "lift": 1.898,
+      "param_stability": 0.75,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 5,
-            "rate": 0.2941,
+            "hits": 4,
+            "rate": 0.2105,
             "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 9,
-            "rate": 0.5294,
-            "median_days": 10.0,
+            "hits": 8,
+            "rate": 0.4211,
+            "median_days": 9.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
             "hits": 9,
-            "rate": 0.5294,
+            "rate": 0.4737,
             "median_days": 10.0,
             "move": 0.15,
             "min_days": 1,
@@ -4723,7 +4723,7 @@
           },
           "slow": {
             "hits": 3,
-            "rate": 0.1765,
+            "rate": 0.1579,
             "median_days": 24.0,
             "move": 0.15,
             "min_days": 22,
@@ -4731,22 +4731,22 @@
           }
         }
       },
-      "verdict": "qualified",
+      "verdict": "failed:min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 692,
-        "bear": 390,
-        "none": 368,
-        "bull_rate": 0.4772,
-        "bear_rate": 0.269,
-        "base_rate_any": 0.7462,
-        "avg_days_to_target": 15.49
+        "resolved": 1383,
+        "bull": 471,
+        "bear": 264,
+        "none": 648,
+        "bull_rate": 0.3406,
+        "bear_rate": 0.1909,
+        "base_rate_any": 0.5315,
+        "avg_days_to_target": 15.23
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -4755,55 +4755,69 @@
     },
     "VFC": {
       "status": "watch",
-      "strategy": "squeeze_breakout",
+      "strategy": "ensemble_k2",
       "params": {
-        "squeeze_pct": 0.2,
-        "lookback": 5
+        "k": 2,
+        "members": [
+          {
+            "strategy": "vol_regime_momentum",
+            "params": {
+              "calm": 0.6
+            }
+          },
+          {
+            "strategy": "volume_thrust",
+            "params": {
+              "move": 0.05,
+              "vol_mult": 1.5
+            }
+          }
+        ]
       },
       "oos": {
-        "n": 13,
-        "hits": 9,
-        "precision": 0.6923076923076923,
-        "wilson_lb": 0.4236888781333764,
-        "avg_signed_return": 0.08761321673496344,
-        "avg_signed_excursion": 0.20044760614989895,
-        "avg_days_to_target": 18.0,
-        "bull_share": 0.5384615384615384,
-        "direction_accuracy_excl_none": 0.75,
-        "fast_hits": 6,
-        "slow_hits": 3,
-        "fast_rate": 0.46153846153846156,
-        "slow_rate": 0.23076923076923078,
-        "median_days_fast": 10.5,
+        "n": 11,
+        "hits": 8,
+        "precision": 0.7272727272727273,
+        "wilson_lb": 0.4343497069897538,
+        "avg_signed_return": 0.13198975698366477,
+        "avg_signed_excursion": 0.22735098468005965,
+        "avg_days_to_target": 11.875,
+        "bull_share": 0.2727272727272727,
+        "direction_accuracy_excl_none": 1.0,
+        "fast_hits": 7,
+        "slow_hits": 1,
+        "fast_rate": 0.6363636363636364,
+        "slow_rate": 0.09090909090909091,
+        "median_days_fast": 8.0,
         "median_days_slow": 31.0,
         "categories": {
           "turbo": {
-            "hits": 1,
-            "rate": 0.0769,
+            "hits": 3,
+            "rate": 0.2727,
             "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 4,
-            "rate": 0.3077,
-            "median_days": 7.5,
+            "hits": 5,
+            "rate": 0.4545,
+            "median_days": 3.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 6,
-            "rate": 0.4615,
-            "median_days": 10.5,
+            "hits": 7,
+            "rate": 0.6364,
+            "median_days": 8.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 3,
-            "rate": 0.2308,
+            "hits": 1,
+            "rate": 0.0909,
             "median_days": 31.0,
             "move": 0.15,
             "min_days": 22,
@@ -4811,38 +4825,38 @@
           }
         }
       },
-      "lift": 2.45,
+      "lift": 3.425,
       "param_stability": 0.75,
       "category": {
         "name": null,
         "cats": {
           "turbo": {
-            "hits": 1,
-            "rate": 0.0769,
+            "hits": 3,
+            "rate": 0.2727,
             "median_days": 3.0,
             "move": 0.11,
             "min_days": 1,
             "max_days": 5
           },
           "rapid": {
-            "hits": 4,
-            "rate": 0.3077,
-            "median_days": 7.5,
+            "hits": 5,
+            "rate": 0.4545,
+            "median_days": 3.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 15
           },
           "fast": {
-            "hits": 6,
-            "rate": 0.4615,
-            "median_days": 10.5,
+            "hits": 7,
+            "rate": 0.6364,
+            "median_days": 8.0,
             "move": 0.15,
             "min_days": 1,
             "max_days": 21
           },
           "slow": {
-            "hits": 3,
-            "rate": 0.2308,
+            "hits": 1,
+            "rate": 0.0909,
             "median_days": 31.0,
             "move": 0.15,
             "min_days": 22,
@@ -4853,19 +4867,19 @@
       "verdict": "failed:min_wilson_lower_bound",
       "period": [
         "2021-01-04",
-        "2026-11-27"
+        "2026-12-03"
       ],
       "label_stats": {
-        "resolved": 1450,
-        "bull": 370,
-        "bear": 456,
-        "none": 624,
-        "bull_rate": 0.2552,
-        "bear_rate": 0.3145,
-        "base_rate_any": 0.5697,
-        "avg_days_to_target": 17.76
+        "resolved": 1386,
+        "bull": 279,
+        "bear": 300,
+        "none": 807,
+        "bull_rate": 0.2013,
+        "bear_rate": 0.2165,
+        "base_rate_any": 0.4177,
+        "avg_days_to_target": 16.44
       },
-      "research_run_at": "2026-11-30T03:54:56+00:00",
+      "research_run_at": "2026-12-04T14:39:48+00:00",
       "live_audit": {
         "signals": 0,
         "hits": 0,
@@ -4873,15 +4887,241 @@
       }
     },
     "AMD": {
-      "status": "unqualified",
-      "reason": "insufficient_history",
-      "updated_at": "2026-11-30T03:54:56+00:00"
+      "status": "watch",
+      "strategy": "gap_momentum",
+      "params": {
+        "gap": 0.04
+      },
+      "oos": {
+        "n": 36,
+        "hits": 14,
+        "precision": 0.3888888888888889,
+        "wilson_lb": 0.24784655417822946,
+        "avg_signed_return": 0.01719408307042654,
+        "avg_signed_excursion": 0.1334035678819067,
+        "avg_days_to_target": 14.571428571428571,
+        "bull_share": 0.5555555555555556,
+        "direction_accuracy_excl_none": 0.6086956521739131,
+        "fast_hits": 10,
+        "slow_hits": 4,
+        "fast_rate": 0.2777777777777778,
+        "slow_rate": 0.1111111111111111,
+        "median_days_fast": 8.0,
+        "median_days_slow": 26.0,
+        "categories": {
+          "turbo": {
+            "hits": 5,
+            "rate": 0.1389,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 7,
+            "rate": 0.1944,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 10,
+            "rate": 0.2778,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 4,
+            "rate": 0.1111,
+            "median_days": 26.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
+      },
+      "lift": 1.262,
+      "param_stability": 1.0,
+      "category": {
+        "name": null,
+        "cats": {
+          "turbo": {
+            "hits": 5,
+            "rate": 0.1389,
+            "median_days": 3.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 7,
+            "rate": 0.1944,
+            "median_days": 6.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 10,
+            "rate": 0.2778,
+            "median_days": 8.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 4,
+            "rate": 0.1111,
+            "median_days": 26.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
+      },
+      "verdict": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate",
+      "period": [
+        "2021-11-15",
+        "2026-12-03"
+      ],
+      "label_stats": {
+        "resolved": 1176,
+        "bull": 417,
+        "bear": 294,
+        "none": 465,
+        "bull_rate": 0.3546,
+        "bear_rate": 0.25,
+        "base_rate_any": 0.6046,
+        "avg_days_to_target": 15.06
+      },
+      "research_run_at": "2026-12-04T14:39:48+00:00",
+      "live_audit": {
+        "signals": 0,
+        "hits": 0,
+        "last_checked": null
+      }
     },
     "MSTR": {
-      "status": "unqualified",
-      "reason": "insufficient_history",
-      "updated_at": "2026-11-30T03:54:56+00:00"
+      "status": "watch",
+      "strategy": "zscore_meanrev",
+      "params": {
+        "z": 1.5
+      },
+      "oos": {
+        "n": 33,
+        "hits": 19,
+        "precision": 0.5757575757575758,
+        "wilson_lb": 0.4080697369146003,
+        "avg_signed_return": 0.09428439980206464,
+        "avg_signed_excursion": 0.2146863103150184,
+        "avg_days_to_target": 14.105263157894736,
+        "bull_share": 0.7878787878787878,
+        "direction_accuracy_excl_none": 0.7037037037037037,
+        "fast_hits": 16,
+        "slow_hits": 3,
+        "fast_rate": 0.48484848484848486,
+        "slow_rate": 0.09090909090909091,
+        "median_days_fast": 11.5,
+        "median_days_slow": 24.0,
+        "categories": {
+          "turbo": {
+            "hits": 5,
+            "rate": 0.1515,
+            "median_days": 4.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 12,
+            "rate": 0.3636,
+            "median_days": 10.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 16,
+            "rate": 0.4848,
+            "median_days": 11.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 3,
+            "rate": 0.0909,
+            "median_days": 24.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
+      },
+      "lift": 1.387,
+      "param_stability": 1.0,
+      "category": {
+        "name": null,
+        "cats": {
+          "turbo": {
+            "hits": 5,
+            "rate": 0.1515,
+            "median_days": 4.0,
+            "move": 0.11,
+            "min_days": 1,
+            "max_days": 5
+          },
+          "rapid": {
+            "hits": 12,
+            "rate": 0.3636,
+            "median_days": 10.0,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 15
+          },
+          "fast": {
+            "hits": 16,
+            "rate": 0.4848,
+            "median_days": 11.5,
+            "move": 0.15,
+            "min_days": 1,
+            "max_days": 21
+          },
+          "slow": {
+            "hits": 3,
+            "rate": 0.0909,
+            "median_days": 24.0,
+            "move": 0.15,
+            "min_days": 22,
+            "max_days": 33
+          }
+        }
+      },
+      "verdict": "failed:min_oos_precision,min_wilson_lower_bound",
+      "period": [
+        "2021-11-15",
+        "2026-12-03"
+      ],
+      "label_stats": {
+        "resolved": 1176,
+        "bull": 508,
+        "bear": 414,
+        "none": 254,
+        "bull_rate": 0.432,
+        "bear_rate": 0.352,
+        "base_rate_any": 0.784,
+        "avg_days_to_target": 10.23
+      },
+      "research_run_at": "2026-12-04T14:39:48+00:00",
+      "live_audit": {
+        "signals": 0,
+        "hits": 0,
+        "last_checked": null
+      }
     }
   },
-  "updated_at_utc": "2026-11-30T03:54:56+00:00"
+  "updated_at_utc": "2026-12-04T14:40:04+00:00"
 }

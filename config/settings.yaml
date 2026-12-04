@@ -57,12 +57,40 @@ validation:
   min_wilson_lower_bound: 0.45
   min_lift_vs_base_rate: 1.35
 
+trend_suspension:
+  # Operator decision 2026-12-04: ALL trend analysis stops inside a risk-event
+  # window. A running trend ends on the last bar BEFORE the window; analysis
+  # restarts on the first bar AFTER it, as a fresh trend (new trend_start,
+  # announced as a new signal). Previously the earnings gate only suppressed
+  # NEW stances and let existing trends run through the report.
+  enabled: true
+  # Research mirror. When true, walk-forward scoring uses the same mask AND
+  # truncates any forward label path that would cross a window, so a trend
+  # that live would have ended is never scored on post-event prices.
+  research_aware: true
+  circuit_breaker:
+    # NYSE market-wide halt thresholds (S&P 500 vs previous close). No
+    # intraday feed here, so SPY's daily LOW vs the prior close is the proxy;
+    # it is conservative and may flag a near-miss as a Level 1 day.
+    benchmark: "SPY"
+    levels:
+      - level: 3
+        drop: -0.20
+      - level: 2
+        drop: -0.13
+      - level: 1
+        drop: -0.07
+    # Window = halt day + this many following trading days, for EVERY symbol.
+    days_after: 1
+  earnings:
+    # Report day, plus this many trading days before / after it.
+    days_before: 1
+    days_after: 1
+
 earnings_blackout:
-  # Live announcement gate is ALWAYS on (signals.py). This switch governs the
-  # research mirror: exclude events triggered inside the report window from
-  # walk-forward precision, so the number that justifies promotion matches
-  # what the desk is allowed to trade. Turning it off reproduces the legacy
-  # (earnings-inclusive) statistics for comparison.
+  # Legacy switch, still honoured as a fallback by suspension.research_aware()
+  # so scripts/research_ab.py and older configs keep working. The live gate is
+  # now governed by trend_suspension above and is ALWAYS on.
   research_aware: true
 
 risk:

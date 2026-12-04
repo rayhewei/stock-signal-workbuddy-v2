@@ -194,29 +194,162 @@ The report carries the seed, the hypothesis count, the FDR level, every gate
 verdict, and the overlap score — so a discovery can be re-derived, audited, or
 rejected without trusting the run that produced it.
 
-## Earnings blackout (2026-11-13)
+## Trend-suspension windows (2026-12-04)
 
-A stance transition is only *news* if it survives the one event that
+The operator tightened the earnings rule and added a second, market-wide one:
+
+> Skip the period of the U.S. stock market circuit breaker: end all trend
+> analysis before the circuit breaker, and restart trend analysis after the
+> circuit breaker. End all trend analysis before earnings announcements, and
+> restart trend analysis after earnings announcements.
+
+This **replaces** the asymmetric 2026-11-13 blackout. The old rule only
+withheld the *announcement* of a new stance and let an existing trend end
+normally; the new rule stops trend analysis altogether inside a window. Three
+design choices were confirmed before implementation: detect market-wide halts
+from SPY daily bars, force termination + reset (rather than freezing a trend
+in place), and immediately re-run the full research layer.
+
+### Semantics
+
+Inside **any** suspension window all trend analysis stops:
+
+* Every stance is forced flat, so a running trend ends on the last bar
+  **before** the window. Nothing is carried across the event — a trend may
+  not survive it, and no `trend_start`, target price or success rate is
+  frozen in place.
+* On the **first bar after** the window analysis restarts. Because the
+  preceding bar was flat, a directional stance there is a genuine
+  transition: `is_new = True`, `trend_start` is dated to that bar, and
+  `trend_target_price` is re-anchored to that bar's close. The usual
+  seven-element Slack DM goes out. It is a **fresh trend, not a resumed
+  one**.
+
+Two window sources are merged into one mask (`stocklab/suspension.py`):
+
+| Source | Scope | Window |
+|---|---|---|
+| Earnings report | per symbol | day before + report day + day after (trading days) |
+| Market-wide circuit breaker | all symbols | halt day + `days_after` (default 1) trading day |
+
+`info()` reports the circuit breaker first: a market-wide halt is rarer and
+outranks a same-name earnings event when both land on one bar.
+
+### Circuit-breaker detection (`stocklab/circuit_breaker.py`)
+
+NYSE rule: a Level 1 / 2 / 3 halt fires when the S&P 500 falls 7% / 13% / 20%
+from the previous close during regular hours. This repo has no intraday feed,
+so the **daily low of SPY vs the prior close** is the proxy. A daily bar cannot
+say whether the decline happened before the 15:25 ET cutoff, so detection is
+deliberately conservative: it can flag a near-miss (2025-04-10 SPY low
+`-7.16%` but close `-4.38%` → Level 1). A false positive only *shortens* a
+trend; it never invents one. Thresholds are strictest-first, so a `-21%` day
+is Level 3.
+
+Real market-wide halts last happened in March 2020, before this dataset begins
+(2021-01-04), so today the detector mostly guards **future** bars: as
+`sync-data` appends SPY bars a new halt is picked up automatically, with no
+code change and no external dependency. The detected 2025-04-10 Level 1 day
+plus 2025-04-11 is the concrete replay case used in the tests.
+
+### Live implementation
+
+`signals.evaluate_entry()` copies the raw stance series into `sig_arr` and
+applies `suspension.mask()`:
+
+```python
+sig_arr = np.asarray(sig, dtype=float).copy()
+smask = suspension.mask(df["date"], symbol)
+if smask is not None and smask.any():
+    sig_arr[smask] = 0.0
+```
+
+The contiguous same-direction run is then traced on `sig_arr`, not on `sig`.
+The flat bars inside the window break the run, so an old trend ends on the
+last pre-window bar; the first directional bar afterwards sees `prev == 0`
+and becomes a new trend with its own start date and fixed target. Alerts
+carry a `suspension` field (type, relation, level) alongside the legacy
+`blackout` field, and the run payload carries a `trend_suspension` health
+block.
+
+### Research mirror
+
+Live and research use the **same** mask. `research.py`, `discovery.py`,
+`batch.py` and `scripts/research_ab.py` build `blocked` via
+`suspension.mask()` and pass it to `score_events()` (triggers inside a
+window are removed from walk-forward scoring) **and** to
+`labeling.forward_labels()` / `labeling.days_to_move()` (`blocked=`). The
+label functions truncate any forward path at the next suspension bar: a
+threshold touched before the window still counts as a hit, but a touch
+after the window is a miss or unresolved — a trend that live would have
+ended cannot borrow post-event prices to qualify. With no `blocked` mask
+the label functions reproduce legacy behaviour exactly, which is how the
+A/B script measures the effect rather than asserting it.
+
+### Configuration and failure contract
+
+`config/settings.yaml` gains a `trend_suspension` block: `enabled`,
+`research_aware`, `circuit_breaker` (`benchmark: SPY`, `levels`,
+`days_after: 1`) and `earnings` (`days_before: 1`, `days_after: 1`).
+`earnings_blackout.research_aware` is retained as a legacy fallback for the
+A/B script. The mask is a pure function of committed calendar data and
+committed SPY bars, so the same repository state reproduces the same
+research output byte for byte.
+
+Failure is **open, never fatal**: a missing/stale earnings calendar or
+missing SPY bars yields no window for that source, `mask()` returns `None`
+when neither source fires, and the caller's default path is preserved. The
+dashboard's 趋势暂停窗口 card shows the detected halt count, the most recent
+halt date and level, the window length, and whether the research mirror is
+on.
+
+### Measured effect of the full rerun (2026-12-04)
+
+The full 43-symbol registry was re-researched and re-audited immediately
+(`cli research` + `cli evolve`), then the dashboard rebuilt:
+
+* Registry: **19 active / 22 watch / 2 unqualified → 10 active / 33 watch**.
+  Active: `AAOI, AXTI, COHR, EOSE, KEEL, MSTU, RIOT, SBET, SOXL, TSLL`.
+  Only `RIOT` keeps a speed category (FAST); its OOS precision drops from
+  81.2% to 77.8% once paths crossing a window stop counting as hits.
+* Dashboard: 10 qualified, `trends = 0` in the 14-day lookback, data as of
+  2026-12-03, new 趋势暂停窗口 card with 2025-04-10 Level 1.
+* Replay check on 2025-04-14: 42 symbols carried the circuit-breaker mask;
+  all 19 then-active trends had `trend_start` on or after the restart bar —
+  none spanned the window. A 2026-12-03 postclose dry-run showed `CHPT`
+  forced flat on its report day.
+* Tests: +19 cases in `tests/test_suspension.py` (thresholds, boundaries,
+  weekend skip, merged masks, info priority, forced flat, restart re-anchor,
+  forward-path truncation); suite baseline **134 passed**.
+
+## Earnings blackout — historical record (2026-11-13, superseded 2026-12-04)
+
+> The three paragraphs below describe the **old asymmetric semantics** in
+> force before 2026-12-04, kept as the record of why the research mirror was
+> built and what it measured. The rule actually in force is the
+> trend-suspension window in the section above. The mechanics, the mirror
+> and the measured-effect tables that follow are unchanged historical results.
+
+A stance transition was only *news* if it survived the one event that
 manufactures ±15% moves without any strategy's help: the earnings report.
-The blackout window is the trading day **before** the report, the report day
+The blackout window was the trading day **before** the report, the report day
 itself, and the trading day **after** it (the after-leg exists because most
 releases land after the close and the market's first repricing bar is the
 next session).
 
-The asymmetry is deliberate: an EXISTING trend may end on any day, including
-the day before earnings — nothing is frozen. Only the *announcement* of a NEW
-stance is withheld, and it returns automatically the second trading day after
-the report. Alerts suppressed by the gate still appear as context rows
-(⏸ marker) with the report date named, so the operator sees what was
-withheld and why, not a hole in the digest.
+The asymmetry was deliberate at the time: an EXISTING trend could end on any
+day, including the day before earnings — nothing was frozen. Only the
+*announcement* of a NEW stance was withheld, and it returned automatically the
+second trading day after the report. Alerts suppressed by the gate still
+appeared as context rows (⏸ marker) with the report date named.
 
-The same gate governs shadow-rule evidence: a shadow signal born on an
-earnings bar never enters the live-precision log, because letting it in would
-inflate the very statistic that is supposed to decide promotion. Research
-(walk-forward, discovery, FDR) still runs on the full history including
-report bars — a deliberate, documented divergence between offline statistics
-and live announcements; closing it means blackout-aware labeling, which is
-listed as future work.
+The same gate governed shadow-rule evidence: a shadow signal born on an
+earnings bar never entered the live-precision log. Research (walk-forward,
+discovery, FDR) originally ran on the full history including report bars — a
+documented divergence between offline statistics and live announcements.
+That divergence was closed by the research mirror described below, whose
+measured effect is the historical record that motivated the stronger
+2026-12-04 suspension rule.
 
 Mechanics:
 
@@ -243,20 +376,23 @@ therefore clear the 60% precision gate partly on calendar luck and then go
 quiet in production for reasons that look like decay but are actually the
 gate doing its job.
 
-The mirror closes that loop: when `earnings_blackout.research_aware` is true
-(default in `config/settings.yaml`), an event whose trigger bar sits inside
-the blackout window is removed from walk-forward scoring entirely — not a
-hit, not a miss, not a sample. The exclusion applies to training folds,
-in-fold parameter selection, test folds, the pooled OOS statistic, and the
-in-sample "overfit exhibit", because each of those numbers is meant to
-describe the same rule the desk is allowed to trade.
+The mirror closed that loop: when the research-aware switch is on (default),
+an event whose trigger bar sits inside the blackout window is removed from
+walk-forward scoring entirely — not a hit, not a miss, not a sample. The
+exclusion applies to training folds, in-fold parameter selection, test folds,
+the pooled OOS statistic, and the in-sample "overfit exhibit", because each of
+those numbers is meant to describe the same rule the desk is allowed to trade.
+Since 2026-12-04 the active switch is `trend_suspension.research_aware` and
+the mask covers earnings **and** circuit breakers; `earnings_blackout.
+research_aware` remains only as the legacy fallback used by
+`scripts/research_ab.py` for the A/B comparison.
 
 Implementation notes:
 
-- The mask is a boolean array over the symbol's bars
-  (`earnings.blackout_mask`), threaded through `score_events` - the single
-  choke point every scoring path already goes through. There is no second
-  code path that could quietly ignore it.
+- The mask is a boolean array over the symbol's bars (`suspension.mask()`,
+  historically `earnings.blackout_mask`), threaded through `score_events` -
+  the single choke point every scoring path already goes through. There is no
+  second code path that could quietly ignore it.
 - It requires historical report dates. `python -m stocklab.cli
   calendar-history` scans the Nasdaq calendar forward from 2021-01-04
   (~1490 trading days, checkpointed every 25 days, resumable, failed days
@@ -398,7 +534,7 @@ Six survivors, four of them expressible only through the new vocabulary:
   Audit: 38% of its triggers sit inside a 21-day window that contains an
   earnings date - part of the edge is pre-earnings drift riding in the OUTCOME
   window (the trigger bars themselves are mirror-clean). The shadow period,
-  where the live blackout suppresses earnings-week signals, is exactly the
+  where the then-live blackout suppressed earnings-week signals, was exactly the
   test of how much edge remains without the calendar's help.
 - **LITE `disc_de7af1cc64`** - registered by the replication channel (pair corr
   0.527 with WDC, combined n=37), the mechanism's first production use.

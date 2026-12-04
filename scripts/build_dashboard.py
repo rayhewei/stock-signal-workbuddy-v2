@@ -29,8 +29,9 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import yaml
 
+from stocklab import circuit_breaker as cb
 from stocklab import earnings as em
-from stocklab import store
+from stocklab import store, suspension
 from stocklab.research import category_specs, load_settings
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -287,8 +288,18 @@ def collect() -> dict:
 
     val = settings["validation"]
     lab = settings["labeling"]
+    try:
+        _cb_cfg = suspension.config(settings).get("circuit_breaker") or {}
+        cb_health = cb.health(_cb_cfg)
+    except Exception as exc:  # noqa: BLE001 - dashboard must not die on a missing SPY frame
+        cb_health = {"status": "error", "error": type(exc).__name__}
     return {
         "generated_at": SNAPSHOT_AT.isoformat(timespec="minutes"),
+        "suspension": {
+            "enabled": suspension.enabled(settings),
+            "research_aware": suspension.research_aware(settings),
+            "circuit_breaker": cb_health,
+        },
         "labeling": {"horizon_days": lab["horizon_days"], "move_threshold": lab["move_threshold"]},
         "gates": val,
         "categories": specs,
@@ -738,14 +749,16 @@ def render_funnel(D: dict) -> str:
       <div class="kv"><span class="k">验证协议</span><span>嵌套 purged walk-forward · 5 折 · {D['gates'].get('embargo_days', 33)} 日禁运期</span></div>
       <div class="kv"><span class="k">手写策略</span><span>15 个策略 · 91 个参数组 / 每股 · Top-K 集成（K=2,3）</span></div>
       <div class="kv"><span class="k">自主发现规则目录</span><span><b class="big">{disc.get('rules_tested', '—')}</b> 条 / 每股（触发 12 × 确认 9 组合）</span></div>
-      <div class="note" style="border-top:none;padding-top:4px">最近一轮周度发现（{esc((disc.get('generated_at') or '')[:16])} UTC）：{disc.get('rules_tested', '—')} 规则 × 注册名单 → {disc.get('hypotheses', '—')} 个可检验假设（财报 bar 剔除后）→ {disc.get('fdr_significant', '—')} 个 BH-FDR q=0.10 显著 → {disc.get('passed_all_gates', '—')} 个过全部门槛入 shadow。</div>
+      <div class="note" style="border-top:none;padding-top:4px">最近一轮周度发现（{esc((disc.get('generated_at') or '')[:16])} UTC）：{disc.get('rules_tested', '—')} 规则 × 注册名单 → {disc.get('hypotheses', '—')} 个可检验假设（趋势暂停窗口 bar 剔除后）→ {disc.get('fdr_significant', '—')} 个 BH-FDR q=0.10 显著 → {disc.get('passed_all_gates', '—')} 个过全部门槛入 shadow。</div>
     </div>
     <div class="card">
       <div class="kv"><span class="k">标签定义</span><span>±{D['labeling']['move_threshold']*100:.0f}% · {D['labeling']['horizon_days']} 个交易日 · first-touch</span></div>
       <div class="kv"><span class="k">速度类别（严格优先级）</span><span>turbo → rapid → fast → slow</span></div>
       <div class="kv"><span class="k">合格硬门</span><span>n≥{D['gates'].get('min_oos_signals', 8)} · 精确度≥{pct(D['gates'].get('min_oos_precision'))} · Wilson LB≥{pct(D['gates'].get('min_wilson_lower_bound'))}</span></div>
       <div class="kv"><span class="k">　</span><span>lift≥{D['gates'].get('min_lift_vs_base_rate', 1.35)} · fold 一致性≥0.40</span></div>
-      <div class="kv"><span class="k">财报镜像</span><span>ON · 财报 bar 从统计与告警中剔除</span></div>
+      <div class="kv"><span class="k">趋势暂停窗口</span><span>ON · 财报 ±1 交易日 + 熔断日/次日，全市场</span></div>
+      <div class="kv"><span class="k">　</span><span>窗口内强制 flat：趋势结束于窗口前，重启于窗口后</span></div>
+      <div class="kv"><span class="k">研究层镜像</span><span>ON · 跨窗口的前向路径被截断，不借事件后价格</span></div>
       <div class="kv"><span class="k">shadow 晋升</span><span>≥8 live 信号 · 精确度≥60% · &lt;45% 退役</span></div>
       <div class="note" style="border-top:none;padding-top:4px">多重检验校正：BH-FDR q=0.10 在发现层全局执行一次；跨 symbol 复制通道允许同一规则在 ≥2 只高相关股票上过门后进入 shadow。</div>
     </div>
@@ -788,7 +801,7 @@ SVG = """
     <text x="24" y="30" fill="#57606a" font-size="12">GitHub Actions（宿主 · 无人值守调度）</text>
     <rect x="470" y="52" width="240" height="58" rx="8" fill="#f6f8fa" stroke="#0969da" stroke-width="1.5"/>
     <text x="590" y="76" fill="#0969da" font-size="13" font-weight="700" text-anchor="middle">StockData · git 数据仓库</text>
-    <text x="590" y="96" fill="#57606a" font-size="10.5" text-anchor="middle">OHLCV · quotes · 财报日历 · 信号档案</text>
+    <text x="590" y="96" fill="#57606a" font-size="10.5" text-anchor="middle">OHLCV · quotes · 财报/熔断 · 信号档案</text>
     <rect x="140" y="52" width="240" height="58" rx="8" fill="#f6f8fa" stroke="#1a7f37" stroke-width="1.5"/>
     <text x="260" y="76" fill="#1a7f37" font-size="13" font-weight="700" text-anchor="middle">① Data Sync</text>
     <text x="260" y="96" fill="#57606a" font-size="10.5" text-anchor="middle">收盘 +8h · 上游仓库镜像 · 固定 SHA</text>
@@ -797,7 +810,7 @@ SVG = """
     <text x="85" y="146" fill="#57606a" font-size="10.5" text-anchor="middle">stock-data-usa</text>
     <line x1="85" y1="164" x2="200" y2="110" stroke="#d0d7de" stroke-width="1.2" marker-end="url(#arr)"/>
     <rect x="170" y="120" width="110" height="44" rx="6" fill="#ffffff" stroke="#d0d7de"/>
-    <text x="225" y="146" fill="#57606a" font-size="10.5" text-anchor="middle">财报日历 API</text>
+    <text x="225" y="146" fill="#57606a" font-size="10.5" text-anchor="middle">财报日历 + SPY 熔断</text>
     <line x1="225" y1="120" x2="230" y2="110" stroke="#d0d7de" stroke-width="1.2"/>
     <rect x="470" y="150" width="150" height="52" rx="8" fill="#f6f8fa" stroke="#9a6700" stroke-width="1.5"/>
     <text x="545" y="172" fill="#9a6700" font-size="12" font-weight="700" text-anchor="middle">② Screen Agent</text>
@@ -823,7 +836,7 @@ SVG = """
     <text x="850" y="258" fill="#57606a" font-size="9.5" text-anchor="middle">晋升需 live 证据</text>
     <rect x="470" y="330" width="200" height="60" rx="8" fill="#f6f8fa" stroke="#1a7f37" stroke-width="1.5"/>
     <text x="570" y="352" fill="#1a7f37" font-size="12" font-weight="700" text-anchor="middle">⑤ Signal Agent</text>
-    <text x="570" y="370" fill="#57606a" font-size="10" text-anchor="middle">15:00 / 17:00 ET · blackout · 类别标注</text>
+    <text x="570" y="370" fill="#57606a" font-size="10" text-anchor="middle">15:00 / 17:00 ET · 趋势暂停窗口 · 类别标注</text>
     <line x1="700" y1="292" x2="620" y2="340" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
     <line x1="545" y1="110" x2="545" y2="330" stroke="#57606a" stroke-width="1.2" opacity="0.5"/>
     <line x1="545" y1="330" x2="470" y2="355" stroke="#57606a" stroke-width="1.2" opacity="0.5" marker-end="url(#arr)"/>
@@ -855,7 +868,7 @@ def render_llm() -> str:
         ("② Screen", "无 · 确定性代码", "stocklab/batch.py", "可行性筛选（bar 数 / 流动性 / 事件率）"),
         ("③ Research", "无 · 确定性代码", "stocklab/backtest.py", "嵌套 walk-forward + 速度类别统计，逐字节可复现"),
         ("④ Discovery", "无 · 确定性代码", "stocklab/discovery.py", "组合 DSL 枚举 + 精确二项检验 + BH-FDR"),
-        ("⑤ Signal", "无 · 确定性代码", "stocklab/signals.py", "规则求值 + 财报 blackout 闸门 + 类别标注"),
+        ("⑤ Signal", "无 · 确定性代码", "stocklab/signals.py", "规则求值 + 趋势暂停窗口（财报 / 熔断）+ 类别标注"),
         ("⑥ Evolve", "无 · 确定性代码", "stocklab/evolution.py", "live 绩效审计 + 升降级 + 发现层调度"),
     ]
     trs = "".join(
@@ -889,7 +902,7 @@ def render_status(D: dict) -> str:
     </div>
     <div class="card">
       <div><span class="dot g"></span><b>Signal Agent</b> — 每交易日 15:00 / 17:00 ET 两轮</div>
-      <div class="sub" style="margin:6px 0 4px">新趋势告警经 Slack DM 送达，含股票代码、方向、趋势起始日、⚡ 速度类别（阈值 / 窗口 / 中位天数 / 类别成功率）；财报 blackout 闸门始终开启</div>
+      <div class="sub" style="margin:6px 0 4px">新趋势告警经 Slack DM 送达，含股票代码、方向、趋势起始日、⚡ 速度类别（阈值 / 窗口 / 中位天数 / 类别成功率）、目标价；趋势暂停窗口内停止一切分析，窗口后以新趋势重启</div>
     </div>
     <div class="card">
       <div><span class="dot g"></span><b>Shadow Agent</b> — 每日随 postclose 积累 live 证据</div>
@@ -902,6 +915,11 @@ def render_status(D: dict) -> str:
     <div class="card">
       <div><span class="dot y"></span><b>速度类别观察</b> — 90% 门槛暂无达标者</div>
       <div class="sub" style="margin:6px 0 4px">turbo/rapid 的最接近者见①区卡片。随着新数据到达，周日 evolve 会重判全部 {D['active_count']} 只 active 股的类别归属</div>
+    </div>
+    <div class="card">
+      <div><span class="dot b"></span><b>趋势暂停窗口</b> — 财报 ±1 交易日 + 全市场熔断</div>
+      <div class="sub" style="margin:6px 0 4px">窗口内所有趋势分析停止（强制 flat），趋势在窗口前结束、窗口后以新 trend_start 重启并重新告警；研究层同步截断跨窗口的前向标签路径。熔断由 {esc(str(D['suspension']['circuit_breaker'].get('benchmark', 'SPY')))} 日线低点较前收盘 −7% / −13% / −20% 判定（Level 1/2/3），窗口 = 熔断日 + 后 {D['suspension']['circuit_breaker'].get('days_after', 1)} 交易日</div>
+      <div class="sub">当前检出 <b>{D['suspension']['circuit_breaker'].get('halts_detected', 0)}</b> 个熔断日（最近 {D['suspension']['circuit_breaker'].get('latest_halt') or '无'}，等级 {esc(str(D['suspension']['circuit_breaker'].get('levels_seen', [])))}）· 全市场窗口 {D['suspension']['circuit_breaker'].get('window_days', 0)} 个交易日 · 研究镜像 <b>{'ON' if D['suspension']['research_aware'] else 'OFF'}</b></div>
     </div>
     <div class="card">
       <div><span class="dot g"></span><b>数据新鲜度</b> — 合格股 {D['active_count']}/{D['active_count']} K 线齐平</div>
@@ -918,14 +936,15 @@ def build_html(D: dict) -> str:
         f'<span class="pill">速度类别 <b>4</b> 类 + 未分类</span>'
         f'<span class="pill">近{feed["lookback_days"]}日新趋势 <b id="trend-pill">{feed["count"]}</b> 个</span>'
         f'<span class="pill">Shadow <b>{len(D["shadow"])}</b> 条</span>'
-        f'<span class="pill">财报镜像 <b>ON</b></span>'
+        f'<span class="pill">趋势暂停窗口 <b>{"ON" if D["suspension"]["enabled"] else "OFF"}</b></span>'
         f'<span class="pill">K线数据 <b>至 {D["data_last"] or "n/a"}</b></span>'
     )
     g = D["gates"]
     footer = (
         f"合格门槛（全部 5 道硬门）：OOS n≥{g.get('min_oos_signals', 8)} · 精确度≥{pct(g.get('min_oos_precision'))} · "
         f"Wilson 95% 下界≥{pct(g.get('min_wilson_lower_bound'))} · lift≥{g.get('min_lift_vs_base_rate', 1.35)} · "
-        f"fold 一致性≥0.40，且 BH-FDR q=0.10 显著 · 财报 bar 从统计与告警中剔除（镜像口径）。"
+        f"fold 一致性≥0.40，且 BH-FDR q=0.10 显著 · 财报 ±1 交易日与全市场熔断日为趋势暂停窗口，"
+        f"窗口内停止分析、窗口后重启，统计与告警共用该镜像口径。"
         f"目标：识别 ±{D['labeling']['move_threshold']*100:.0f}% / {D['labeling']['horizon_days']} 交易日级别行情；"
         f"类别与精确度均为 OOS 估计而非保证。研究层为静态快照 —— 数据截至 {SNAPSHOT_AT:%Y-%m-%d %H:%M} UTC；"
         f"「每日新趋势」区块由 CI 每轮 signal 后重建，并在页面加载 / 定时 / 点击顶部刷新时重新读取数据源。"

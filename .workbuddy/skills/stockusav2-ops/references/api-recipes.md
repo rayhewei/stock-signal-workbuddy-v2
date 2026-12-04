@@ -90,3 +90,15 @@ for j in jobs:
 ## 已知 workflow id
 
 `signal-postclose` 曾以 `413085475` 触发 dispatch；id 会变，用 `/actions/workflows` 按 `name` 现查更稳妥。`workflow_id` 也可以直接传文件名（如 `signal-catchup.yml`），比数字 id 稳定。
+
+## 坑 6：读远端 JSON 别用 raw media + `r.json()`
+
+`Accept: application/vnd.github.raw` 拿到的字节里若含 `NaN` / 非标准 JSON，`json.load()`（simplejson）会抛 `JSONDecodeError`（`StockData/_reports/research_latest.json` 实测）。读 JSON 一律走 `/contents/{path}?ref=main` 的元数据 + base64：
+
+```python
+import base64
+meta = get(f"/contents/{path}?ref=main")
+obj = json.loads(base64.b64decode(meta["content"]).decode("utf-8"))
+```
+
+raw media 只用于取纯字节（ZIP / CSV / 大文件），不用于 JSON。

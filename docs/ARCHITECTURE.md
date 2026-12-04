@@ -142,6 +142,43 @@ workflows share the repo-wide `concurrency` group `stocklab-signal` with
 `cancel-in-progress: false`, so a replay cannot race a late normal run over the
 same artifact, git push or Slack DM.
 
+## Trend-suspension gate
+
+`stocklab/suspension.py` is the single choke point for risk-event windows. It
+merges two sources into one boolean mask over a symbol's bars:
+
+* `stocklab/earnings.py` — per-symbol report dates
+  (`StockData/calendar/earnings.json` + `earnings_history.json`), window =
+  1 trading day before + report day + 1 trading day after.
+* `stocklab/circuit_breaker.py` — market-wide halts derived from committed SPY
+  daily bars (`low / prev_close - 1` at `-7% / -13% / -20%` → Level 1/2/3,
+  strictest first), window = halt day + `days_after` trading days, applied to
+  **every** symbol. A daily bar cannot see the 15:25 ET cutoff, so a near-miss
+  such as 2025-04-10 (SPY low `-7.16%`, close `-4.38%`) is flagged Level 1;
+  false positives only shorten a trend, they never create one.
+
+`config/settings.yaml` → `trend_suspension` holds `enabled`, `research_aware`,
+the level table and the `days_before` / `days_after` legs.
+`earnings_blackout.research_aware` remains as a legacy fallback used by
+`scripts/research_ab.py`.
+
+The mask is consumed in two places, and both must stay in sync:
+
+| Consumer | Effect |
+|---|---|
+| `signals.evaluate_entry()` | `sig_arr[mask] = 0.0`; the contiguous run is traced on `sig_arr`, so a trend ends on the last pre-window bar and the first post-window directional bar is `is_new` with a fresh `trend_start` / `trend_target_price` |
+| `research.py`, `discovery.py`, `batch.py` | `score_events()` drops in-window triggers; `labeling.forward_labels()` / `days_to_move(blocked=)` truncate any forward path at the next suspension bar |
+
+Alerts carry `suspension` (type / relation / level) next to the legacy
+`blackout` field; the run payload carries `trend_suspension` health. The
+dashboard renders a 趋势暂停窗口 card with the detected halt count, most
+recent halt date and level, window length and mirror state.
+
+Degradation is open: a missing/stale calendar or missing SPY bars removes only
+that source's window; when neither fires `mask()` returns `None` and the
+default path is unchanged. See [docs/METHODOLOGY.md](METHODOLOGY.md) for the
+semantics and the 2026-12-04 rerun results.
+
 ## Pre-close vs post-close semantics
 
 | | Pre-close (15:00 ET) | Post-close (17:00 ET) |
@@ -171,6 +208,9 @@ interpretation should be read with that lag in mind.
 | Marker lost but postclose artifact committed | Artifact is trusted; marker backfilled without a duplicate DM |
 | No active symbols | Job exits cleanly with `reason: empty_registry` |
 | Data integrity warning | `verify` reports, `sync-data` still commits, evolution does not promote |
+| Earnings calendar missing or stale | Per-symbol window degrades to none; health note in the payload, pipeline continues |
+| SPY bars missing | No circuit-breaker window; the market-wide gate degrades open |
+| Circuit-breaker threshold crossed | All symbols forced flat on the halt day + 1 trading day; trends restart on the next bar with a new `trend_start` |
 
 A notification job that cannot reach Slack does **not** fail the pipeline — the signal
 is persisted and auditable, and the next run can be reconciled against it.

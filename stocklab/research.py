@@ -94,11 +94,36 @@ def research_symbol(
     features = indicators.build_features(df, store.read_benchmark())
     px = features["close"]
     lab_cfg = settings["labeling"]
+
+    # Unified trend-suspension mirror (earnings + market-wide circuit breaker),
+    # built BEFORE labeling so forward paths can be truncated at the first
+    # window. Live force-closes a trend on the last bar before an event; research
+    # must not let that trend borrow post-event prices to earn a hit.
+    from . import suspension
+
+    blocked = None
+    suspension_meta: dict[str, Any] = {"enabled": False}
+    if suspension.research_aware(settings):
+        try:
+            blocked = suspension.mask(df["date"], symbol, settings)
+        except Exception as exc:  # noqa: BLE001 - research must not die on calendar issues
+            blocked = None
+            suspension_meta = {"enabled": True, "error": type(exc).__name__}
+        if blocked is not None:
+            suspension_meta = {
+                "enabled": True,
+                "bars_masked": int(np.sum(blocked)),
+                "share_of_bars": round(float(np.mean(blocked)), 4),
+                "circuit_breaker": suspension.config(settings).get("circuit_breaker", {}),
+            }
+    blackout_meta = suspension_meta  # keep the report key stable for A/B tooling
+
     labels_df = labeling.forward_labels(
         px,
         horizon=int(lab_cfg["horizon_days"]),
         threshold=float(lab_cfg["move_threshold"]),
         mode=str(lab_cfg["direction_rule"]),
+        blocked=blocked,
     )
     labels = labels_df["label"].to_numpy(dtype=float)
     fwd_end = labels_df["fwd_end"].to_numpy(dtype=float)
@@ -118,27 +143,8 @@ def research_symbol(
         for ci, spec in enumerate(cat_specs):
             thr = spec["move_threshold"]
             if thr not in days_cache:
-                days_cache[thr] = labeling.days_to_move(px, thr, horizon)
+                days_cache[thr] = labeling.days_to_move(px, thr, horizon, blocked)
             cat_dtt[ci, :, 0], cat_dtt[ci, :, 1] = days_cache[thr]
-
-    # Earnings blackout, offline mirror. Live never announces a new stance on a
-    # report bar, so a research event triggered there is not evidence: excluding
-    # it keeps the statistic that justifies promotion identical to the rule the
-    # desk actually follows. Off by default; enabled per settings.
-    blocked = None
-    blackout_meta: dict[str, Any] = {"enabled": False}
-    if earnings_mod.research_aware(settings):
-        try:
-            blocked = earnings_mod.blackout_mask(df["date"], symbol)
-        except Exception as exc:  # noqa: BLE001 - research must not die on calendar issues
-            blocked = None
-            blackout_meta = {"enabled": True, "error": type(exc).__name__}
-        if blocked is not None:
-            blackout_meta = {
-                "enabled": True,
-                "bars_masked": int(np.sum(blocked)),
-                "share_of_bars": round(float(np.mean(blocked)), 4),
-            }
 
     bundles: dict[str, dict[str, dict]] = {}
     for spec in strategies.SPECS:

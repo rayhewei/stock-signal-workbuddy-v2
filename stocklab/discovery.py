@@ -380,22 +380,26 @@ def _prepare(symbol: str, settings: dict[str, Any]) -> tuple[pd.DataFrame, dict[
         return None
     feats = indicators.build_features(df, store.read_benchmark())
     lab_cfg = settings["labeling"]
+    # Same unified suspension mask as the core library: a discovered rule must
+    # be scored on the bars where the desk would actually have been allowed to
+    # act, and its forward path must not cross a risk-event window.
+    from . import suspension
+
+    blocked = None
+    if suspension.research_aware(settings):
+        try:
+            blocked = suspension.mask(df["date"], symbol, settings)
+        except Exception:  # noqa: BLE001
+            blocked = None
     labels_df = labeling.forward_labels(
         feats["close"],
         horizon=int(lab_cfg["horizon_days"]),
         threshold=float(lab_cfg["move_threshold"]),
         mode=str(lab_cfg["direction_rule"]),
+        blocked=blocked,
     )
     # Direction-matched base rates are per symbol, not per rule: compute once.
     summary = labeling.label_summary(labels_df)
-    # Same blackout mask as the core library: a discovered rule must be scored
-    # on the bars where the desk would actually have been allowed to act.
-    blocked = None
-    if earnings_mod.research_aware(settings):
-        try:
-            blocked = earnings_mod.blackout_mask(df["date"], symbol)
-        except Exception:  # noqa: BLE001
-            blocked = None
     arrs = {
         "labels": labels_df["label"].to_numpy(dtype=float),
         "fwd_end": labels_df["fwd_end"].to_numpy(dtype=float),
@@ -790,13 +794,13 @@ def shadow_scan(day: str | None = None) -> dict[str, Any]:
         if f"{key}::{bar_day}" in existing:
             continue
         # Shadow evidence must survive the same standard as live alerts: a
-        # signal born on an earnings bar is calendar noise, not rule skill,
-        # and letting it into the log would inflate live precision the same
-        # way it would inflate research precision.
+        # signal born inside a risk-event window (earnings OR circuit breaker)
+        # is calendar noise, not rule skill, and letting it into the log would
+        # inflate live precision the same way it inflates research precision.
         try:
-            from . import earnings as earnings_mod
+            from . import suspension
 
-            if earnings_mod.blackout_info(sym, bar_day) is not None:
+            if suspension.info(sym, bar_day) is not None:
                 blackout_skipped += 1
                 continue
         except Exception:  # noqa: BLE001 - gate failure must not kill the scan
@@ -819,7 +823,7 @@ def shadow_scan(day: str | None = None) -> dict[str, Any]:
                 fh.write(json.dumps(row) + "\n")
         store.log_line(f"shadow_scan {today}: {len(new_rows)} new shadow signals")
     if blackout_skipped:
-        store.log_line(f"shadow_scan {today}: {blackout_skipped} signals withheld (earnings blackout)")
+        store.log_line(f"shadow_scan {today}: {blackout_skipped} signals withheld (trend suspension window)")
     return {"scanned": len(rules), "new_signals": len(new_rows), "blackout_skipped": blackout_skipped}
 
 
