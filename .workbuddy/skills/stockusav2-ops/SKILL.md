@@ -29,7 +29,7 @@ agent_created: true
 2. 空跑时追加 `--logs <RUN_ID>` 看 guard 输出，并对照 `references/incidents.md` 第 1 条（整点 cron + 硬窗口，**太晚**）与第 7 条（job 落在下界之前，**太早**）事故——两者症状相同（绿色空跑），方向相反。
 3. 核对 `StockData/signals/` 最新档案日期与 `signals/_runs/` 的 `(交易日, session)` 标记。价格数据由 `sync-data` 在收盘 +8h 镜像上游仓库后提交（旧 `daily-ingest` 已于 2026-12-04 退役），所以「数据在涨、信号没有」是典型症状。远端 `_runs/` 可能比本地多（bot 提交），查标记一律以 REST `/contents/StockData/signals/_runs?ref=main` 为准。
 4. 检查 secrets `SLACK_BOT_TOKEN` / `SLACK_DM_USER_ID` 是否存在；`SLACK_CHANNEL_ID` 未配置属正常（代码默认走 DM）。
-5. 需要端到端确认时，用 REST API 对 workflow id 发 `dispatches`（手动触发带 `STOCKLAB_SKIP_GUARD=1`，只验证投递链路，**不检验 guard 逻辑**），再读 job 日志里的 `session=... tracked=... new=... slack=...`。
+5. 需要端到端确认时，用 REST API 对 workflow id 发 `dispatches`（inputs 值一律传字符串，见 `api-recipes.md` 坑 5；手动触发带 `STOCKLAB_SKIP_GUARD=1`，只验证投递链路，**不检验 guard 逻辑**），再读 job 日志里的 `session=... tracked=... new=... slack=...`。`signal-catchup` 不读 `STOCKLAB_SKIP_GUARD`，其 dispatch 只验证命令与幂等分支。
 6. 若 guard 日志是 `too early for postclose: before 16:30 ET`，属于「**太早**空跑」（12-01/12-02/12-04 真实发生过），与第 2 步的「太晚」相反：`job` 绿色但整天无档案。查 `signal-catchup` 是否在 ~19:47 ET 补齐；其判定用「最近**已收盘**交易日」+ marker/档案双证据，本地可用 `python -m stocklab.cli catch-up --dry-run` 看补跑计划（不写文件、不发 Slack）。
 
 ## 流程 2 — 修改后推送到 GitHub

@@ -81,6 +81,12 @@ for j in jobs:
 
 `git fetch` 常失败。用 `/git/ref/heads/main` 读远端 sha，用 `/git/commits/{sha}` 看最新 bot commit（`data: daily ingest YYYY-MM-DD`）。确认与本地改动文件无重叠后，用 `scripts/gh_push.py --from HEAD~1` 叠加推送，并核对输出的 tree 文件数。
 
+## 坑 5：`workflow_dispatch` 的 inputs 值一律传字符串
+
+`signal-catchup.yml` 的 `days` 声明为 `type: number`（UI 是数字框、防 shell 注入），但 REST `POST /actions/workflows/{id}/dispatches` 传 `{"inputs":{"days": 1}}` 会返回 **422 `Invalid value for input 'days'`**；改成 `{"inputs":{"days": "1"}}` 才是 204。boolean 同理传 `"true"`。省略 inputs 则走 workflow 默认值 / `${{ ... || 1 }}` fallback——这正是验证 schedule 事件路径的做法。
+
+另：即使 catch-up 是 no-op，`build_dashboard.py` 仍会因 `generated_at` 时间戳变化产生一个 bot commit（只含 7 个 dashboard 产物），远端 HEAD 前进一步；属正常行为，不要误判成代码被覆盖（回读 `/commits/{sha}` 看 files 即可）。
+
 ## 已知 workflow id
 
-`signal-postclose` 曾以 `413085475` 触发 dispatch；id 会变，用 `/actions/workflows` 按 `name` 现查更稳妥。
+`signal-postclose` 曾以 `413085475` 触发 dispatch；id 会变，用 `/actions/workflows` 按 `name` 现查更稳妥。`workflow_id` 也可以直接传文件名（如 `signal-catchup.yml`），比数字 id 稳定。
