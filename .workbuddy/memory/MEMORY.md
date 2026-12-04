@@ -21,7 +21,7 @@
 - Python：`/c/Users/rayhe/.workbuddy/binaries/python/envs/default/Scripts/python`（含 numpy/pandas/scipy/requests/pytest）；系统 python 缺依赖
 - `gh` CLI 未安装 → 查 CI 一律用 PAT + GitHub REST API
 - `github.com` 与 `raw.githubusercontent.com` 走本地代理 CONNECT 502，但 `api.github.com` 通 → **推送一律用 `scripts/gh_push.py --from HEAD~1`**；读上游文件用 `api.github.com/.../contents/<path>?ref=<sha>` + `Accept: application/vnd.github.raw`
-- 验证：`python -m pytest tests/ -q`（基线 101 passed）、`python -m compileall -q stocklab/ scripts/`、`node --check`、无头 Chrome 在 `/c/Program Files/Google/Chrome/Application/chrome.exe`
+- 验证：`python -m pytest tests/ -q`（基线 115 passed）、`python -m compileall -q stocklab/ scripts/`、`node --check`、无头 Chrome 在 `/c/Program Files/Google/Chrome/Application/chrome.exe`
 - 用户偏好：中文输出；改完要推送到 GitHub 并如实说明验证范围
 
 ## 核心语义
@@ -35,11 +35,12 @@
 - **Dashboard 新趋势**：只收 `active` 股、最新信号档案里仍成立、14 自然日回看，按 `(symbol, stance, trend_start)` 去重；用 `<script>` 标签而非 fetch，保证 `file://` 也能自动刷新
 
 ## CI / 调度
-- 4 个 workflow：`sync-data`（收盘 +8h）、`evolve`（周日）、`signal-preclose`、`signal-postclose`；旧 `daily-ingest` 已删除
-- cron 避开整点：`sync-data` EDT `11 4 * * 2-6` / EST `17 5 * * 2-6` UTC（= 次日 00:11 / 00:17 ET）；preclose `7 19`/`17 20`；postclose `27 21`/`37 22` UTC
+- 5 个 workflow：`sync-data`（收盘 +8h）、`evolve`（周日）、`signal-preclose`、`signal-postclose`、`signal-catchup`；旧 `daily-ingest` 已删除
+- cron 避开整点：`sync-data` EDT `11 4 * * 2-6` / EST `17 5 * * 2-6` UTC（= 次日 00:11 / 00:17 ET）；preclose `7 19`/`17 20`；postclose `27 21`/`37 22`；catchup `47 23 * * 1-5`/`53 0 * * 2-6`（≈19:47 ET）
 - `sync-data` guard 只有「收盘 +8h」下界、无上界，容忍 GitHub schedule 延迟；幂等靠固定 SHA + upsert + `_sync/state.json`
 - signal guard 不用 ±30min 硬窗口，改为「归属交易日 + session 最早时刻下界」；`(交易日, session)` marker 给双 DST cron 去重；手动 dispatch 强制重跑（`STOCKLAB_SKIP_GUARD=1`）
-- 每轮 signal 跑完 CI 重建 dashboard 并一起提交
+- **补跑**：guard 只容忍「太晚」，job 落在下界之前会绿色空跑且整天丢信号（12-01/12-02/12-04）。`signal-catchup` 用 `last_closed_trading_day()` + marker/已提交 postclose 档案双证据，皆无才 `signals.run(day=..., catch_up=True)`；只补 postclose，默认 `--days 1`（≤4）；档案在 marker 丢只 backfill 不重发 DM。三个 signal workflow 共用 `concurrency.group: stocklab-signal`
+- 每轮 signal / catch-up 跑完 CI 重建 dashboard 并一起提交
 
 ## 线上
 - 分享链接 `https://wbapp-wlfcdioaa3bmizfofusjrs.app.workbuddy.host/?sharecode=QWQ4RQKNFS`

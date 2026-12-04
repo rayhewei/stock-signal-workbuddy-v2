@@ -99,6 +99,7 @@ idempotency.**
 |---|---|---|
 | `signal-preclose` | `7 19`, `17 20` | trading day + run marker |
 | `signal-postclose` | `27 21`, `37 22` | trading day + run marker |
+| `signal-catchup` | `47 23`, `53 0` (`* * 2-6`) | last *closed* trading day + marker/artifact + 16:30 ET lower bound |
 | `sync-data` | `11 4`, `17 5` (`* * 2-6`) | 8h-after-close lower bound + pinned SHA |
 | `evolve` | `0 23 * * 0` | none |
 
@@ -112,6 +113,34 @@ writes the marker and the second DST cron skips it instead of sending a duplicat
 DM. Manual `workflow_dispatch` sets `STOCKLAB_SKIP_GUARD=1` to force a fresh run
 and rewrite the marker. The signal payload records `clock_et` and
 `schedule_lag_days` so a late run stays visible in the audit trail.
+
+### Replaying a too-early run
+
+Tolerating *late* arrivals does not help when GitHub queues a job **before** the
+session's lower bound. On 2026-12-01 / 12-02 / 12-04 the postclose job landed at
+05:00–12:48 ET, `guard()` printed `too early for postclose`, and the job exited
+0 — green, empty, and never retried. Those trading days have no signal artifact
+and no DM.
+
+`signal-catchup.yml` closes that hole. Roughly two hours after the regular
+postclose cron it asks `timeguard.last_closed_trading_day()` which session is
+already *over* (a pre-market run on Friday points at Thursday, not at a Friday
+session that has not opened yet). For that day, `stocklab/catchup.py` accepts
+either of two independent witnesses: the `(day, session)` marker, or a committed
+`signals/YYYY-MM-DD.json` whose `session` is `postclose`. When both are absent it
+calls the very same `signals.run(..., day=..., catch_up=True)`, writes the marker
+and flags the artifact for audit. An artifact without a marker merely backfills
+the marker — replaying it would send a duplicate DM. A marker without an
+artifact is a no-op. Lookback defaults to one day so a scheduled run never
+replays a backlog of stale alerts; manual `catch-up --days N` (max 4) is the
+deliberate backfill path.
+
+Only postclose is replayed. Preclose is a one-hour-before-close heads-up with no
+value after the close, and `signals.run` re-derives the stance from the settled
+bar on every run, so a missed preclose cannot lose a trend. All three signal
+workflows share the repo-wide `concurrency` group `stocklab-signal` with
+`cancel-in-progress: false`, so a replay cannot race a late normal run over the
+same artifact, git push or Slack DM.
 
 ## Pre-close vs post-close semantics
 
@@ -133,13 +162,15 @@ interpretation should be read with that lag in mind.
 
 | Failure | Behaviour |
 |---|---|
-| One data source blocked | Reconcile the rest; benched for the process |
-| All sources fail for a symbol | Symbol keeps last committed data; `source_health` records it |
+| Upstream price repo unreachable | `sync-data` is pinned to a commit SHA + upsert; the next run resumes from `_sync/state.json` |
+| Symbol missing from the upstream snapshot | Local frame keeps its last bar; the gap is recorded, not filled with a mismatched price scale |
 | Quote endpoint stalls | 8-way concurrent fetch, 10s timeout, falls back to cached quote |
 | Slack token/scope wrong | Signal still written to `StockData/signals/`; failure recorded in the run payload |
 | GitHub schedule run arrives hours late | Attributed to the correct trading day; still one signal and one DM |
+| GitHub schedules a run before its lower bound | Guard refuses (green no-op); `signal-catchup` replays the postclose session ~2h later |
+| Marker lost but postclose artifact committed | Artifact is trusted; marker backfilled without a duplicate DM |
 | No active symbols | Job exits cleanly with `reason: empty_registry` |
-| Data integrity warning | `verify` reports, ingest still commits, evolution does not promote |
+| Data integrity warning | `verify` reports, `sync-data` still commits, evolution does not promote |
 
 A notification job that cannot reach Slack does **not** fail the pipeline — the signal
 is persisted and auditable, and the next run can be reconciled against it.

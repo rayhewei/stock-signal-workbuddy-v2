@@ -26,10 +26,12 @@ API = f"https://api.github.com/repos/{REPO}"
 ROOT = Path(__file__).resolve().parents[4]
 PAT_FILE = ROOT / ".gh_pat.tmp"
 SIGNAL_DIR = ROOT / "StockData" / "signals"
-STEP_PREFIX = "Generate and"
+# The replay workflow names its step differently from the two scheduled runs.
+STEP_PREFIX = ("Generate and", "Replay skipped")
 LOG_KEYS = (
     "guard[", "session=", "slack=", "Traceback", "Error", "outside window",
     "No signal changes", "files changed", "create mode", "skipped",
+    "too early", "replayed", "backfilled", "catch_up", "days_checked",
 )
 
 

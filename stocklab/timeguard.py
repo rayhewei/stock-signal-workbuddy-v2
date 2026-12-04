@@ -17,6 +17,13 @@ delays it made *every* scheduled run a silent no-op: ``cmd_signal`` returned a
 normal exit code, so CI stayed green while no signal file and no Slack message
 were produced for weeks. Timing now comes from cron; correctness comes from the
 run marker.
+
+One delay direction is still not self-healing: when GitHub queues a job *before*
+the session lower bound, the guard correctly refuses it and that session is lost
+for good (observed 2026-12-01 / 12-02 / 12-04). ``last_closed_trading_day`` and
+``session_lower_bound`` exist so the separate ``signal-catchup`` workflow can
+replay exactly those missing sessions after the close, using the same clock
+semantics as the guard itself.
 """
 from __future__ import annotations
 
@@ -124,6 +131,15 @@ _EARLIEST = {
     "postclose": dt.time(16, 30),
 }
 
+# A session is "settled" only once its lower bound has passed. The replay job
+# uses this same instant, so attribution and eligibility can never disagree.
+_SESSION_CLOSE_BOUND = _EARLIEST["postclose"]
+
+
+def session_lower_bound(session: str) -> dt.time:
+    """Earliest ET instant at which ``session`` may legitimately run."""
+    return _EARLIEST.get(session, dt.time(9, 30))
+
 
 def bypassed() -> bool:
     """True when a manual / workflow_dispatch run asked to skip the guard."""
@@ -146,6 +162,28 @@ def trading_day_for_run(now: dt.datetime | None = None) -> dt.date:
             return day
         day -= dt.timedelta(days=1)
     raise RuntimeError("no trading day found within 10 days")
+
+
+def last_closed_trading_day(now: dt.datetime | None = None) -> dt.date:
+    """The most recent trading day whose post-close session has settled.
+
+    ``trading_day_for_run`` answers "which session does this *run* belong to";
+    a replay job needs the complementary question: "which session is already
+    *over* and can still be recovered". Before the post-close lower bound the
+    current calendar day has not traded yet, so a run landing at 05:42 ET on
+    Friday belongs to Thursday - attributing it to Friday would make the replay
+    wait for a Friday session that has not happened. Weekends and holidays roll
+    back exactly like ``trading_day_for_run``.
+    """
+    now = now or now_et()
+    day = now.date()
+    if now.time() < _SESSION_CLOSE_BOUND:
+        day -= dt.timedelta(days=1)
+    for _ in range(10):
+        if is_trading_day(day):
+            return day
+        day -= dt.timedelta(days=1)
+    raise RuntimeError("no closed trading day found within 10 days")
 
 
 def in_window(hhmm: str, tolerance_min: int = 30, now: dt.datetime | None = None) -> bool:
@@ -173,7 +211,7 @@ def guard(session: str, now: dt.datetime | None = None) -> tuple[bool, str]:
     now = now or now_et()
     day = trading_day_for_run(now)
     lag = (now.date() - day).days
-    earliest = _EARLIEST.get(session, dt.time(9, 30))
+    earliest = session_lower_bound(session)
     anchor = dt.datetime.combine(day, earliest, tzinfo=ET)
     if now < anchor:
         return False, f"too early for {session}: before {earliest:%H:%M} ET on {day} (now {now:%Y-%m-%d %H:%M} ET)"

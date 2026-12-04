@@ -58,3 +58,23 @@ GitHub Git Data API 的 tree 条目，删除文件必须给 `sha: None`；初版
 ## 6. 数据疑点（未结案）
 
 SLS 2026-11-17 单日 7.47 → 19.15（+156%），成交量 8M → 121M，OHLC 自洽，像真实消息面跳空；但 `quotes/SLS.json`（11-18 03:34 UTC 抓）仍显示 as_of 11-16 / last 7.47。该 bullish 信号由单日事件驱动，风险偏高，展示时不要当成稳定趋势。
+
+## 7. guard 判「太早」后整天丢信号（12-01 / 12-02 / 12-04）
+
+第 1 条事故修的是「job **太晚** + 硬窗口」；修完后还有反方向漏洞：GitHub 也会把 schedule 排到 session 下界**之前**。12-02 postclose job 日志：
+
+```
+guard[postclose]: too early for postclose: before 16:30 ET on 2026-12-02 (now 2026-12-02 12:48 ET)
+```
+
+`cmd_signal` 返回 `{"skipped": True}`、退出码 0 → job `success`、commit 步骤输出 `No signal changes.`，但 12-01 / 12-02 / 12-04 三个交易日既无 `signals/YYYY-MM-DD.json` 也无 Slack DM（远端 `_runs/` 里同样没有对应 marker，可与档案互相印证）。12-03 的 4 个 run 落在 15:08–16:45 ET，正常产出档案，所以缺口不是数据源问题。
+
+**根因**：`guard()` 只有「拒绝」没有「重试」；marker 是在成功跑完之后才写的，被拒绝的 session 永久没有第二次机会。`_MAX_CATCHUP_DAYS` 只拦陈旧，不解决太早。
+
+**修复（2026-12-04）**：
+- `timeguard` 新增 `last_closed_trading_day()`（16:30 ET 为界；凌晨 / 周末 / 假日回退到上一个真正已收盘的交易日）与 `session_lower_bound()`；补跑归属日与 guard 用同一时钟语义，避免「周五凌晨 05:42 被归属到尚未开盘的周五」。
+- 新增 `stocklab/catchup.py` + `cli catch-up`：对最近已收盘交易日检查 **marker 或已提交 postclose 档案**双证据，皆无才 `signals.run(day=..., catch_up=True)`；档案在 / marker 丢只 backfill marker（不重发 DM）；marker 在 / 档案丢 no-op。默认 `--days 1`，`--days N≤4` 仅手动补历史。只补 postclose（preclose 是时效性提醒，且 postclose 独立重算 stance）。
+- 新增 `signal-catchup.yml`（EDT `47 23 * * 1-5` / EST `53 0 * * 2-6` UTC ≈ 19:47 ET），三个 signal workflow 共用 `concurrency.group: stocklab-signal`，补跑不会与迟到的正常 job 抢档案 / push / DM。
+- `signals.run(catch_up=True)` 只给档案加 `catch_up: true` 审计字段，Slack 文案不变。
+
+**约定**：诊断「绿色空跑」先看 guard 日志里的 `too early` 还是 `late`，方向决定是第 1 条还是本条；`ci_status.py` 的 `STEP_PREFIX` 已包含 `Replay skipped`。

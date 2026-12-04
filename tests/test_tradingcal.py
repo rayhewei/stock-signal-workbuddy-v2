@@ -314,3 +314,29 @@ def test_cli_skips_the_second_cron_but_manual_dispatch_forces_a_rerun(tmp_path, 
     monkeypatch.setenv("STOCKLAB_SKIP_GUARD", "1")
     third = cli.cmd_signal(args)
     assert len(calls) == 2 and not third.get("skipped")
+
+
+# --------------------------------------------------------------------------- #
+# replay attribution: which session is already over and recoverable
+# --------------------------------------------------------------------------- #
+def test_last_closed_trading_day_rolls_premarket_back():
+    # Fri 12-04 07:32 ET: today has not traded yet, so the replayable session
+    # is Thursday's - not a Friday session that has not happened.
+    assert timeguard.last_closed_trading_day(_et(2026, 12, 4, 7, 32)) == D(2026, 12, 3)
+    # Fri 19:47 ET: today's postclose has settled.
+    assert timeguard.last_closed_trading_day(_et(2026, 12, 4, 19, 47)) == D(2026, 12, 4)
+    # Sat 00:30 ET -> Friday.
+    assert timeguard.last_closed_trading_day(_et(2026, 12, 5, 0, 30)) == D(2026, 12, 4)
+
+
+def test_last_closed_trading_day_skips_holidays():
+    # Thanksgiving Thu 11-26 is closed; Fri 11-27 premarket still points at Wed.
+    assert timeguard.last_closed_trading_day(_et(2026, 11, 26, 20, 0)) == D(2026, 11, 25)
+    assert timeguard.last_closed_trading_day(_et(2026, 11, 27, 8, 0)) == D(2026, 11, 25)
+    assert timeguard.last_closed_trading_day(_et(2026, 11, 27, 19, 47)) == D(2026, 11, 27)
+
+
+def test_session_lower_bound_matches_the_guard():
+    assert timeguard.session_lower_bound("preclose") == dt.time(14, 30)
+    assert timeguard.session_lower_bound("postclose") == dt.time(16, 30)
+    assert timeguard.session_lower_bound("unknown") == dt.time(9, 30)

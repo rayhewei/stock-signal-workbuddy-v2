@@ -38,7 +38,7 @@ example of a rule that scores **80% in-sample and 28.6% out-of-sample**.
 * **Slack notifications** — 15:00 ET and 17:00 ET, DST-correct, holiday-aware.
 * **Dashboard** — `dashboard.html` rebuilt by CI after every signal run, with a
   self-refreshing "daily new trends" table (`dashboard_trends.js`).
-* **GitHub Actions** — daily ingest, two daily signal runs, weekly evolution.
+* **GitHub Actions** — upstream price mirror, two daily signal runs, a post-close replay, weekly evolution.
 * **Self-evolution** — audits published signals against outcomes, demotes decaying
   rules, scouts new symbols with the same gates.
 
@@ -53,6 +53,7 @@ python -m stocklab.cli research               # walk-forward grid, writes regist
 python -m stocklab.cli status                 # what qualified and why
 
 python -m stocklab.cli signal --session preclose --dry-run
+python -m stocklab.cli catch-up --dry-run    # plan a replay; writes nothing, sends nothing
 python -m stocklab.cli evolve                 # audit + scout
 ```
 
@@ -70,6 +71,7 @@ live quote / same-day bar lookups the signal run needs.
 | `sync-data` | close + 8h (00:00 ET next day) | mirror upstream OHLCV, refresh earnings calendar, verify, commit |
 | `signal-preclose` | 15:00 | alert 1h before close |
 | `signal-postclose` | 17:00 | alert 1h after close |
+| `signal-catchup` | ~19:50 | replay a postclose session the scheduler skipped before 16:30 ET |
 | `evolve` | Sundays | audit, demote, scout, re-research |
 
 Both signal workflows schedule two UTC crons (one per DST offset), at minutes off
@@ -78,7 +80,20 @@ clock window — GitHub `schedule` runs can land hours late. It attributes the r
 its trading day, and a `(trading day, session)` marker under
 `StockData/signals/_runs/` stops the second cron from sending a duplicate DM.
 Times above are planned ET times; `clock_et` in each signal payload records the
-actual arrival. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
+actual arrival.
+
+A run that lands **before** its session lower bound is still refused — that is
+correct, but it used to leave the trading day with no signal at all.
+`signal-catchup` fires a couple of hours after the close and checks whether the
+most recent closed trading day produced a postclose run. If neither its
+`(day, session)` marker nor a committed postclose artifact exists, the session
+is replayed with `python -m stocklab.cli catch-up` (the artifact carries
+`catch_up: true` for audit). A marker found without an artifact is backfilled,
+and an artifact found without a marker is trusted rather than announced twice.
+Only postclose is replayed: preclose is a time-sensitive heads-up, and the
+postclose run re-derives the day's stance from the settled bar on its own. The
+three signal workflows share one `concurrency` group, so a replay can never
+race a late normal run. See [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md).
 
 ## Dashboard
 

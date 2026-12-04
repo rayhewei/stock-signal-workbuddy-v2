@@ -326,6 +326,7 @@ def run(
     refresh: bool = True,
     dry_run: bool = False,
     day: dt.date | None = None,
+    catch_up: bool = False,
 ) -> dict[str, Any]:
     from concurrent.futures import ThreadPoolExecutor
 
@@ -416,6 +417,11 @@ def run(
         payload["earnings_calendar"] = earnings_mod.calendar_meta()
     except Exception as exc:  # noqa: BLE001
         payload["earnings_calendar"] = {"status": "error", "error": type(exc).__name__}
+    # Only replayed sessions carry this flag, so a normal artifact is byte-for-
+    # byte unchanged and the audit trail can still tell a late alert from an
+    # on-time one. The Slack text itself is deliberately identical.
+    if catch_up:
+        payload["catch_up"] = True
     store.write_signals(today.isoformat(), payload)
 
     if not dry_run and alerts:

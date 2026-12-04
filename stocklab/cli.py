@@ -140,6 +140,13 @@ def cmd_signal(args: argparse.Namespace) -> dict[str, Any]:
     return result
 
 
+def cmd_catchup(args: argparse.Namespace) -> dict[str, Any]:
+    """Replay post-close sessions the scheduler skipped before their lower bound."""
+    from . import catchup
+
+    return catchup.run(days=args.days, dry_run=args.dry_run)
+
+
 def cmd_evolve(args: argparse.Namespace) -> dict[str, Any]:
     settings = research.load_settings()
     out = evolution.run(settings)
@@ -264,6 +271,11 @@ def main(argv: list[str] | None = None) -> int:
     ps.add_argument("--guard", action="store_true", help="attribute the run to a trading day and skip duplicate (day, session) runs")
     ps.set_defaults(func=cmd_signal)
 
+    pcu = sub.add_parser("catch-up", help="replay post-close sessions a too-early scheduled run skipped")
+    pcu.add_argument("--days", type=int, default=1, help="recent closed trading days to check (1-4)")
+    pcu.add_argument("--dry-run", action="store_true", help="report the plan without writing markers or sending Slack")
+    pcu.set_defaults(func=cmd_catchup)
+
     pe = sub.add_parser("evolve", help="audit live performance and scout new symbols")
     pe.set_defaults(func=cmd_evolve)
 
@@ -292,7 +304,7 @@ def main(argv: list[str] | None = None) -> int:
 
     args = p.parse_args(argv)
     result = args.func(args)
-    if args.cmd in {"sync-data", "verify", "simulate", "calendar", "calendar-history"}:
+    if args.cmd in {"sync-data", "verify", "simulate", "calendar", "calendar-history", "catch-up"}:
         print(json.dumps(result, indent=2, default=str)[:3000])
     return 0
 

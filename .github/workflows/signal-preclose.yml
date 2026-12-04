@@ -11,7 +11,8 @@ name: signal-preclose
 #     attributes the run to its trading day, and a (day, session) marker under
 #     StockData/signals/_runs/ de-duplicates the two DST crons.
 # Result: one alert per session even when the run lands hours late, instead of
-# the silent green no-op caused by the old +/-30 minute window.
+# the silent green no-op caused by the old +/-30 minute window. A run that lands
+# TOO EARLY is still refused; signal-catchup.yml recovers that session later.
 
 on:
   schedule:
@@ -22,8 +23,10 @@ on:
 permissions:
   contents: write
 
+# Shared with signal-postclose / signal-catchup: one signal job at a time, so a
+# replay cannot race a late normal run over the same artifact or Slack DM.
 concurrency:
-  group: stocklab-signal-preclose
+  group: stocklab-signal
   cancel-in-progress: false
 
 jobs:

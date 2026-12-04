@@ -136,13 +136,18 @@ def has_session_run(day: str, session: str) -> bool:
     return _run_marker_path(day, session).exists()
 
 
-def mark_session_run(day: str, session: str, result: dict[str, Any]) -> None:
+def mark_session_run(
+    day: str, session: str, result: dict[str, Any], note: str | None = None
+) -> None:
     """Record a completed run so the second DST cron cannot send a duplicate DM.
 
     Deliberately stores no ``alerts``: even if a future consumer accidentally
     globs this directory, it cannot mistake a marker for a signal payload. A
     failed Slack delivery is recorded but not retried automatically, which
-    avoids double-posting when a retry races a partial success.
+    avoids double-posting when a retry races a partial success. ``note`` marks
+    markers written by the replay job (``catch_up``) or backfilled from an
+    already-committed artifact (``backfilled_from_artifact``) - both are real
+    idempotency state, not a signal that was sent twice.
     """
     paths.ensure_dirs()
     marker = {
@@ -153,6 +158,8 @@ def mark_session_run(day: str, session: str, result: dict[str, Any]) -> None:
         "new_signals": result.get("new_signals", 0),
         "slack": result.get("slack", {}),
     }
+    if note:
+        marker["note"] = note
     _run_marker_path(day, session).write_text(
         json.dumps(marker, indent=2, default=str), encoding="utf-8"
     )

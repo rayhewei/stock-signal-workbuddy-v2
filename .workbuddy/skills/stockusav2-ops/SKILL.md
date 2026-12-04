@@ -26,10 +26,11 @@ agent_created: true
 ## 流程 1 — 诊断「signal job 停了 / Slack 没发」
 
 1. 运行 `<SKILL_DIR>/scripts/ci_status.py`，读 workflows 启用状态、最近 signal runs 以及 "Generate and send" 步骤耗时。**CI 全绿 ≠ 在干活**：该步骤耗时 0–2 秒即为空跑嫌疑。
-2. 空跑时追加 `--logs <RUN_ID>` 看 guard 输出，并对照 `references/incidents.md` 的「整点 cron + 硬窗口 guard」事故。
-3. 核对 `StockData/signals/` 最新档案日期与 `signals/_runs/` 的 `(交易日, session)` 标记。价格数据由 `sync-data` 在收盘 +8h 镜像上游仓库后提交（旧 `daily-ingest` 已于 2026-12-04 退役），所以「数据在涨、信号没有」是典型症状。
+2. 空跑时追加 `--logs <RUN_ID>` 看 guard 输出，并对照 `references/incidents.md` 第 1 条（整点 cron + 硬窗口，**太晚**）与第 7 条（job 落在下界之前，**太早**）事故——两者症状相同（绿色空跑），方向相反。
+3. 核对 `StockData/signals/` 最新档案日期与 `signals/_runs/` 的 `(交易日, session)` 标记。价格数据由 `sync-data` 在收盘 +8h 镜像上游仓库后提交（旧 `daily-ingest` 已于 2026-12-04 退役），所以「数据在涨、信号没有」是典型症状。远端 `_runs/` 可能比本地多（bot 提交），查标记一律以 REST `/contents/StockData/signals/_runs?ref=main` 为准。
 4. 检查 secrets `SLACK_BOT_TOKEN` / `SLACK_DM_USER_ID` 是否存在；`SLACK_CHANNEL_ID` 未配置属正常（代码默认走 DM）。
 5. 需要端到端确认时，用 REST API 对 workflow id 发 `dispatches`（手动触发带 `STOCKLAB_SKIP_GUARD=1`，只验证投递链路，**不检验 guard 逻辑**），再读 job 日志里的 `session=... tracked=... new=... slack=...`。
+6. 若 guard 日志是 `too early for postclose: before 16:30 ET`，属于「**太早**空跑」（12-01/12-02/12-04 真实发生过），与第 2 步的「太晚」相反：`job` 绿色但整天无档案。查 `signal-catchup` 是否在 ~19:47 ET 补齐；其判定用「最近**已收盘**交易日」+ marker/档案双证据，本地可用 `python -m stocklab.cli catch-up --dry-run` 看补跑计划（不写文件、不发 Slack）。
 
 ## 流程 2 — 修改后推送到 GitHub
 
@@ -48,7 +49,7 @@ agent_created: true
 
 ## 流程 4 — 每次改动的验证清单
 
-- `python -m pytest tests/ -q`（当前基线 101 passed）
+- `python -m pytest tests/ -q`（当前基线 115 passed）
 - `python -m compileall -q stocklab/ scripts/`
 - 若改了生成出的 JS：抽出 `<script>` 内容存临时文件后 `node --check`
 - 若改了页面：无头 Chrome `--headless=new --dump-dom "file:///D:/Software/WorkBuddy/StockUsaV2/dashboard_site/dashboard.html"`，grep `refresh-status` 与表格行确认 JS 真的重绘；必要时 `--screenshot` 看布局
@@ -64,6 +65,7 @@ agent_created: true
 - **成功率口径**：有速度类别取类别成功率，否则取 OOS precision；展示时注明来源。
 - **Dashboard 新趋势**：只收 `active` 股、最新信号档案里仍成立、14 自然日回看，按 `(symbol, stance, trend_start)` 去重；用 `<script>` 标签而非 `fetch`，保证 `file://` 也能自动刷新。
 - **guard**：不用 ±30min 硬窗口，判定「归属交易日 + session 最早时刻下界」；`(交易日, session)` marker 给双 DST cron 去重；cron 必须避开整点。`sync-data` 的 guard 只有下界（无上界），容忍 GitHub schedule 延迟。
+- **补跑（2026-12-04 起）**：guard 只能容忍「**太晚**」；job 落在下界**之前**会绿色跳过且整天无信号（12-01/12-02/12-04 发生过）。`signal-catchup.yml` 在 ~19:47 ET（EDT `47 23 * * 1-5` / EST `53 0 * * 2-6` UTC）跑 `cli catch-up`：对 `last_closed_trading_day()`（凌晨归属前一交易日）检查 postclose 的 **marker 或已提交 postclose 档案**双证据，两者皆无才用 `signals.run(day=..., catch_up=True)` 补跑并写 marker；档案在、marker 丢 → 只 backfill marker 不重发 DM；marker 在、档案丢 → no-op。只补 postclose（preclose 是时效性提醒且 postclose 会独立重算 stance）。默认 `--days 1`，`--days N≤4` 仅手动补历史（会重发旧 DM）。三个 signal workflow 共用 `concurrency.group: stocklab-signal`，避免补跑与迟到正常 job 抢档案 / git push / Slack。
 
 ## 附带资源
 

@@ -6,6 +6,7 @@ name: signal-postclose
 # Cron is UTC-only; both DST offsets are scheduled. Minutes are off the hour to
 # avoid GitHub's top-of-hour queue, the guard tolerates multi-hour schedule
 # delays, and a (trading day, session) marker de-duplicates the two crons.
+# A too-early guard-skipped run is recovered by signal-catchup.yml ~19:47 ET.
 
 on:
   schedule:
@@ -16,8 +17,10 @@ on:
 permissions:
   contents: write
 
+# Shared with signal-preclose / signal-catchup: one signal job at a time, so a
+# replay cannot race a late normal run over the same artifact or Slack DM.
 concurrency:
-  group: stocklab-signal-postclose
+  group: stocklab-signal
   cancel-in-progress: false
 
 jobs:
