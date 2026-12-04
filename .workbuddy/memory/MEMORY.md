@@ -47,9 +47,10 @@
 - `dashboard_site/` 是**静态上传快照**，线上要看新数据必须重新发布（发布为应用）；数据源 >36h 页面会提示「线上可能待重新发布」
 
 ## 状态（截至 2026-12-04）
-- 30 active（29 批处理 + AAOI core）；4 类别中仅 FAST 1 只（RIOT）；测试 **90 passed**
-- 换源前本地日线停在 2026-11-17；上游快照到 2026-11-30、增量到 2026-12-03，价格尺度连续
-- 看板 ① Ingest Agent 已改为 ① Data Sync（外部仓库镜像）
+- **合格股以远端注册表为准**：远端 `config/strategy_registry.json` 是 2026-11-30 周日 evolve 审计后的版本 → **19 active / 22 watch / 2 unqualified（AMD、MSTR）**，共 43 条目；4 类别中仅 FAST 1 只（RIOT 81.2%）。本地曾长期停留在 11-17 的旧版（30 active / 11 watch），12-04 已拉回对齐；**回答「合格股数量」前先核对远端 registry，别用本地旧文件**
+- 测试基线 **115 passed**；日线已追到 2026-12-03（换源前停在 11-17），价格尺度连续
+- 看板 ① Ingest Agent 已改为 ① Data Sync（外部仓库镜像）；线上静态快照 2026-12-04 已重新发布（19 active / 489 已研究 / 数据至 12-03）
+- 本地 `StockData/_reports/batch/research/`（489 份研究报告）与 `discovery/latest_premirror_*` 未入库，CI 环境读不到 → 远端 CI 重建的看板「发现层」会显示 0 / None；本地重建版才显示 489。两者注册表口径一致，仅该统计不同
 
 ## 已发生过的事故（详见 skill references）
 - 11-12～11-18 signal job 全绿空跑：整点 cron 延迟 + 硬窗口 guard 静默 return，导致 6 个交易日无信号、无 Slack DM
