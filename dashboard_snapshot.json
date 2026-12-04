@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T10:43+00:00",
+ "generated_at": "2026-12-04T11:13+00:00",
  "labeling": {
   "horizon_days": 33,
   "move_threshold": 0.15
@@ -175,7 +175,7 @@
     }
    },
    "last_day": "2026-12-03",
-   "last_px": 3.55,
+   "last_px": 3.549999952316284,
    "next_earnings": null
   },
   {
@@ -1100,7 +1100,7 @@
  },
  "data_last": "2026-12-03",
  "trends_feed": {
-  "generated_at": "2026-12-04T10:43:17+00:00",
+  "generated_at": "2026-12-04T11:13:50+00:00",
   "as_of": "2026-12-03",
   "lookback_days": 14,
   "signal_files": 10,
