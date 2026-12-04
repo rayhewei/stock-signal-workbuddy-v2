@@ -1,12 +1,12 @@
 {
   "symbol": "HIVE",
-  "market_status": "After-Hours",
+  "market_status": "Pre-Market",
   "regular": {
-    "last": 1.56,
-    "net_change": 0.03,
-    "change_pct": 0.0196,
-    "volume": 11858668.428654,
-    "as_of": "Dec 3, 2026 4:45 PM ET",
+    "last": 1.47,
+    "net_change": -0.07,
+    "change_pct": -0.0455,
+    "volume": 80134.0,
+    "as_of": "Dec 4, 2026 5:57 AM ET",
     "real_time": true
   },
   "extended": {
@@ -15,9 +15,9 @@
     "change_pct": -0.0438,
     "volume": NaN,
     "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
-    "real_time": true
+    "real_time": false
   },
-  "previous_close": 1.53,
-  "fetched_at_utc": "2026-12-03T21:45:59.271020+00:00",
+  "previous_close": 1.54,
+  "fetched_at_utc": "2026-12-04T11:01:04.951691+00:00",
   "source": "nasdaq_info"
 }

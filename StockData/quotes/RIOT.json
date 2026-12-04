@@ -1,12 +1,12 @@
 {
   "symbol": "RIOT",
-  "market_status": "After-Hours",
+  "market_status": "Pre-Market",
   "regular": {
-    "last": 20.46,
-    "net_change": 0.035,
-    "change_pct": 0.0017000000000000001,
-    "volume": 22072543.697512,
-    "as_of": "Dec 3, 2026 4:45 PM ET",
+    "last": 19.44,
+    "net_change": -0.97,
+    "change_pct": -0.0475,
+    "volume": 174670.361419,
+    "as_of": "Dec 4, 2026 5:58 AM ET",
     "real_time": true
   },
   "extended": {
@@ -17,7 +17,7 @@
     "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
     "real_time": false
   },
-  "previous_close": 20.425,
-  "fetched_at_utc": "2026-12-03T21:45:53.319030+00:00",
+  "previous_close": 20.41,
+  "fetched_at_utc": "2026-12-04T11:02:03.125510+00:00",
   "source": "nasdaq_info"
 }

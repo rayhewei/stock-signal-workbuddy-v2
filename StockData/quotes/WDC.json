@@ -1,12 +1,12 @@
 {
   "symbol": "WDC",
-  "market_status": "After-Hours",
+  "market_status": "Pre-Market",
   "regular": {
-    "last": 331.67,
-    "net_change": 1.89,
-    "change_pct": 0.005699999999999999,
-    "volume": 4761502.337733,
-    "as_of": "Dec 3, 2026 4:30 PM ET",
+    "last": 309.61,
+    "net_change": -19.995,
+    "change_pct": -0.060700000000000004,
+    "volume": 66123.378125,
+    "as_of": "Dec 4, 2026 6:02 AM ET",
     "real_time": true
   },
   "extended": {
@@ -17,7 +17,7 @@
     "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
     "real_time": false
   },
-  "previous_close": 329.78000000000003,
-  "fetched_at_utc": "2026-12-03T21:30:43.282410+00:00",
+  "previous_close": 329.605,
+  "fetched_at_utc": "2026-12-04T11:03:01.784910+00:00",
   "source": "nasdaq_info"
 }

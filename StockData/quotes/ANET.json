@@ -1,12 +1,12 @@
 {
   "symbol": "ANET",
-  "market_status": "After-Hours",
+  "market_status": "Pre-Market",
   "regular": {
-    "last": 202.15,
-    "net_change": 1.04,
-    "change_pct": 0.0052,
-    "volume": 9347595.436947,
-    "as_of": "Dec 3, 2026 4:45 PM ET",
+    "last": 193.6,
+    "net_change": -7.55,
+    "change_pct": -0.0375,
+    "volume": 31482.907159,
+    "as_of": "Dec 4, 2026 6:00 AM ET",
     "real_time": true
   },
   "extended": {
@@ -17,7 +17,7 @@
     "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
     "real_time": false
   },
-  "previous_close": 201.11,
-  "fetched_at_utc": "2026-12-03T21:45:50.704341+00:00",
+  "previous_close": 201.15,
+  "fetched_at_utc": "2026-12-04T11:00:24.605310+00:00",
   "source": "nasdaq_info"
 }

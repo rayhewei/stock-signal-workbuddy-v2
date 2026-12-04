@@ -1,12 +1,12 @@
 {
   "symbol": "ASST",
-  "market_status": "After-Hours",
+  "market_status": "Pre-Market",
   "regular": {
-    "last": 12.24,
-    "net_change": 0.515,
-    "change_pct": 0.043899999999999995,
-    "volume": 28024745.934601,
-    "as_of": "Dec 3, 2026 4:45 PM ET",
+    "last": 11.74,
+    "net_change": 0.01,
+    "change_pct": 0.0009,
+    "volume": 663714.942645,
+    "as_of": "Dec 4, 2026 6:00 AM ET",
     "real_time": true
   },
   "extended": {
@@ -17,7 +17,7 @@
     "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
     "real_time": false
   },
-  "previous_close": 11.725,
-  "fetched_at_utc": "2026-12-03T21:45:56.547964+00:00",
+  "previous_close": 11.73,
+  "fetched_at_utc": "2026-12-04T11:00:28.365051+00:00",
   "source": "nasdaq_info"
 }

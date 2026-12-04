@@ -1,12 +1,12 @@
 {
   "symbol": "MU",
-  "market_status": "After-Hours",
+  "market_status": "Pre-Market",
   "regular": {
-    "last": 771.2,
-    "net_change": 10.4,
-    "change_pct": 0.0137,
-    "volume": 34245071.445553,
-    "as_of": "Dec 3, 2026 4:45 PM ET",
+    "last": 727.5,
+    "net_change": -33.6,
+    "change_pct": -0.0441,
+    "volume": 969892.898213,
+    "as_of": "Dec 4, 2026 6:01 AM ET",
     "real_time": true
   },
   "extended": {
@@ -17,7 +17,7 @@
     "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
     "real_time": false
   },
-  "previous_close": 760.8000000000001,
-  "fetched_at_utc": "2026-12-03T21:45:51.913490+00:00",
+  "previous_close": 761.1,
+  "fetched_at_utc": "2026-12-04T11:01:38.111527+00:00",
   "source": "nasdaq_info"
 }

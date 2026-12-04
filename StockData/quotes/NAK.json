@@ -1,12 +1,12 @@
 {
   "symbol": "NAK",
-  "market_status": "After-Hours",
+  "market_status": "Pre-Market",
   "regular": {
-    "last": 0.3607,
-    "net_change": -0.0098,
-    "change_pct": -0.0265,
-    "volume": 10430584.92714,
-    "as_of": "Dec 3, 2026 4:45 PM ET",
+    "last": 0.381,
+    "net_change": 0.0077,
+    "change_pct": 0.0206,
+    "volume": 19862.245398,
+    "as_of": "Dec 4, 2026 5:49 AM ET",
     "real_time": true
   },
   "extended": {
@@ -17,7 +17,7 @@
     "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
     "real_time": false
   },
-  "previous_close": 0.3705,
-  "fetched_at_utc": "2026-12-03T21:46:00.691441+00:00",
+  "previous_close": 0.3733,
+  "fetched_at_utc": "2026-12-04T11:01:44.009477+00:00",
   "source": "nasdaq_info"
 }

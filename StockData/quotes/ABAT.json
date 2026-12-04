@@ -1,12 +1,12 @@
 {
   "symbol": "ABAT",
-  "market_status": "After-Hours",
+  "market_status": "Pre-Market",
   "regular": {
-    "last": 0.9897,
-    "net_change": 0.0081,
-    "change_pct": 0.0083,
-    "volume": 2469504.987229,
-    "as_of": "Dec 3, 2026 4:45 PM ET",
+    "last": 0.9809,
+    "net_change": -0.0005,
+    "change_pct": -0.0005,
+    "volume": 11624.0,
+    "as_of": "Dec 4, 2026 5:35 AM ET",
     "real_time": true
   },
   "extended": {
@@ -17,7 +17,7 @@
     "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
     "real_time": false
   },
-  "previous_close": 0.9816,
-  "fetched_at_utc": "2026-12-03T21:45:48.767662+00:00",
+  "previous_close": 0.9813999999999999,
+  "fetched_at_utc": "2026-12-04T10:59:38.545155+00:00",
   "source": "nasdaq_info"
 }
