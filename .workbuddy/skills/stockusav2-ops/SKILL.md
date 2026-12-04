@@ -48,7 +48,7 @@ agent_created: true
 
 ## 流程 4 — 每次改动的验证清单
 
-- `python -m pytest tests/ -q`（当前基线 90 passed）
+- `python -m pytest tests/ -q`（当前基线 101 passed）
 - `python -m compileall -q stocklab/ scripts/`
 - 若改了生成出的 JS：抽出 `<script>` 内容存临时文件后 `node --check`
 - 若改了页面：无头 Chrome `--headless=new --dump-dom "file:///D:/Software/WorkBuddy/StockUsaV2/dashboard_site/dashboard.html"`，grep `refresh-status` 与表格行确认 JS 真的重绘；必要时 `--screenshot` 看布局

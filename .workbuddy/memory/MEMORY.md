@@ -21,7 +21,7 @@
 - Python：`/c/Users/rayhe/.workbuddy/binaries/python/envs/default/Scripts/python`（含 numpy/pandas/scipy/requests/pytest）；系统 python 缺依赖
 - `gh` CLI 未安装 → 查 CI 一律用 PAT + GitHub REST API
 - `github.com` 与 `raw.githubusercontent.com` 走本地代理 CONNECT 502，但 `api.github.com` 通 → **推送一律用 `scripts/gh_push.py --from HEAD~1`**；读上游文件用 `api.github.com/.../contents/<path>?ref=<sha>` + `Accept: application/vnd.github.raw`
-- 验证：`python -m pytest tests/ -q`（基线 90 passed）、`python -m compileall -q stocklab/ scripts/`、`node --check`、无头 Chrome 在 `/c/Program Files/Google/Chrome/Application/chrome.exe`
+- 验证：`python -m pytest tests/ -q`（基线 101 passed）、`python -m compileall -q stocklab/ scripts/`、`node --check`、无头 Chrome 在 `/c/Program Files/Google/Chrome/Application/chrome.exe`
 - 用户偏好：中文输出；改完要推送到 GitHub 并如实说明验证范围
 
 ## 核心语义
