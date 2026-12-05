@@ -1,9 +1,23 @@
 {
  "days_failed": [],
  "earnings": {
+  "AA": [
+   {
+    "date": "2027-01-28",
+    "fiscal": "Dec/2026",
+    "time": "not-supplied"
+   }
+  ],
   "AAL": [
    {
     "date": "2027-01-26",
+    "fiscal": "Dec/2026",
+    "time": "not-supplied"
+   }
+  ],
+  "ABT": [
+   {
+    "date": "2027-01-28",
     "fiscal": "Dec/2026",
     "time": "not-supplied"
    }
@@ -12,7 +26,7 @@
    {
     "date": "2026-12-03",
     "fiscal": "Oct/2026",
-    "time": "after-hours"
+    "time": "not-supplied"
    }
   ],
   "CIEN": [
@@ -45,8 +59,8 @@
   ]
  },
  "scan_window": {
-  "from": "2026-11-27",
-  "to": "2027-02-02"
+  "from": "2026-11-28",
+  "to": "2027-02-03"
  },
- "updated_at_utc": "2026-12-04T11:04:55+00:00"
+ "updated_at_utc": "2026-12-05T13:15:27+00:00"
 }

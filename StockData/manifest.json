@@ -3,425 +3,425 @@
     "AA": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:05:10+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "AAL": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:05:11+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "AAOI": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:05:12+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "AAP": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:05:13+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "AAPL": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:05:13+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "ABAT": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:05:13+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "ABBV": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:05:13+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "ABNB": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:05:13+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "ABR": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:05:13+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "ABT": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:05:14+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "MARA": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:07:25+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "MU": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:07:34+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "SPY": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "c51bbf439c50",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:24:44+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "DAL": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:06:24+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "EL": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:06:28+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "LITE": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:07:20+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "TWLO": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "c51bbf439c50",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:31:28+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "ANET": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:06:06+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "WDC": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "c51bbf439c50",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:37:38+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "ACHR": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:05:14+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "ASST": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 962,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:06:10+00:00"
+      "rows": 963,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "ASTS": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:06:11+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "AXTI": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:06:12+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "BE": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:06:13+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "CHPT": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:06:19+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "COHR": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1266,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:06:21+00:00"
+      "rows": 1267,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "ENPH": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:06:28+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "EOSE": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:06:29+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "HIVE": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:06:44+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "HUT": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1266,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:06:51+00:00"
+      "rows": 1267,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "KEEL": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:07:10+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "KOPN": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:07:14+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "MSTU": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 555,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:07:31+00:00"
+      "rows": 556,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "NAK": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:07:35+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "PCT": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:09:06+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "REPL": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "c51bbf439c50",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:24:27+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "RGTI": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "c51bbf439c50",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1412,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:24:28+00:00"
+      "rows": 1413,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "RIOT": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "c51bbf439c50",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:24:29+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "SBET": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "c51bbf439c50",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:24:33+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "SEDG": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "c51bbf439c50",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:24:34+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "SLS": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "c51bbf439c50",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:24:37+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "SOXL": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "c51bbf439c50",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:24:41+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "TDOC": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "c51bbf439c50",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:29:00+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "TSLL": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "c51bbf439c50",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1085,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:31:27+00:00"
+      "rows": 1086,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "U": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "c51bbf439c50",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:31:29+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "VFC": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "c51bbf439c50",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:31:45+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "VRT": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "c51bbf439c50",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1487,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:31:47+00:00"
+      "rows": 1488,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "ACI": {
       "source": "external_sync",
@@ -633,11 +633,11 @@
     "AMD": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1268,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:06:03+00:00"
+      "rows": 2516,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "AMDL": {
       "source": "external_sync",
@@ -3135,11 +3135,11 @@
     "MSTR": {
       "source": "external_sync",
       "repo": "water80email/stock-data-usa",
-      "source_sha": "32b91cb3297a",
+      "source_sha": "47d3e4ca8f71",
       "snapshot_backfill": true,
-      "rows": 1268,
-      "last": "2026-12-03",
-      "updated_at_utc": "2026-12-04T11:07:31+00:00"
+      "rows": 2516,
+      "last": "2026-12-04",
+      "updated_at_utc": "2026-12-05T13:13:46+00:00"
     },
     "MT": {
       "source": "external_sync",
@@ -4888,5 +4888,5 @@
       "updated_at_utc": "2026-12-04T11:37:49+00:00"
     }
   },
-  "generated_at_utc": "2026-12-04T11:37:49+00:00"
+  "generated_at_utc": "2026-12-05T13:13:46+00:00"
 }
