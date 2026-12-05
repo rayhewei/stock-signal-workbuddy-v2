@@ -1,23 +1,16 @@
 {
   "symbol": "ABT",
-  "market_status": "Pre-Market",
+  "market_status": "Closed",
   "regular": {
-    "last": 103.1,
-    "net_change": 0.99,
-    "change_pct": 0.0097,
-    "volume": 7058.450842,
-    "as_of": "Dec 4, 2026 5:27 AM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 102.07,
-    "net_change": -4.01,
-    "change_pct": -0.0378,
-    "volume": NaN,
-    "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
+    "last": 103.81,
+    "net_change": 1.7,
+    "change_pct": 0.0166,
+    "volume": 7181337.492982,
+    "as_of": "Dec 4, 2026",
     "real_time": false
   },
+  "extended": null,
   "previous_close": 102.11,
-  "fetched_at_utc": "2026-12-04T11:00:06.623075+00:00",
+  "fetched_at_utc": "2026-12-05T01:43:23.693704+00:00",
   "source": "nasdaq_info"
 }

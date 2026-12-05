@@ -1,23 +1,16 @@
 {
   "symbol": "CHPT",
-  "market_status": "Pre-Market",
+  "market_status": "Closed",
   "regular": {
-    "last": 9.7703,
-    "net_change": 1.3303,
-    "change_pct": 0.1576,
-    "volume": 32062.895122,
-    "as_of": "Dec 4, 2026 6:00 AM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 8.435,
-    "net_change": -0.425,
-    "change_pct": -0.048,
-    "volume": NaN,
-    "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
+    "last": 9.41,
+    "net_change": 0.97,
+    "change_pct": 0.1149,
+    "volume": 9355426.374457,
+    "as_of": "Dec 4, 2026",
     "real_time": false
   },
-  "previous_close": 8.440000000000001,
-  "fetched_at_utc": "2026-12-04T11:00:49.076493+00:00",
+  "extended": null,
+  "previous_close": 8.44,
+  "fetched_at_utc": "2026-12-05T01:43:27.931205+00:00",
   "source": "nasdaq_info"
 }

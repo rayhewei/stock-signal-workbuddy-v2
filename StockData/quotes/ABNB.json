@@ -1,23 +1,16 @@
 {
   "symbol": "ABNB",
-  "market_status": "Pre-Market",
+  "market_status": "Closed",
   "regular": {
-    "last": 179.86,
-    "net_change": -2.32,
-    "change_pct": -0.0127,
-    "volume": 947.399514,
-    "as_of": "Dec 4, 2026 5:53 AM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 182.18,
-    "net_change": -2.14,
-    "change_pct": -0.0116,
-    "volume": NaN,
-    "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
+    "last": 180.5,
+    "net_change": -1.68,
+    "change_pct": -0.0092,
+    "volume": 2823607.172811,
+    "as_of": "Dec 4, 2026",
     "real_time": false
   },
+  "extended": null,
   "previous_close": 182.18,
-  "fetched_at_utc": "2026-12-04T10:59:53.986571+00:00",
+  "fetched_at_utc": "2026-12-05T01:43:20.941896+00:00",
   "source": "nasdaq_info"
 }

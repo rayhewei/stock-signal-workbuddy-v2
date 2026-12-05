@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-04T14:44+00:00",
+ "generated_at": "2026-12-05T01:43+00:00",
  "suspension": {
   "enabled": true,
   "research_aware": true,
@@ -678,11 +678,11 @@
   }
  ],
  "screen": {
-  "feasible": 489,
-  "total": 552
+  "feasible": null,
+  "total": null
  },
  "candidates": 552,
- "batch_examined": 489,
+ "batch_examined": 0,
  "discovery": {
   "generated_at": "2026-11-30T03:54:40+00:00",
   "rules_tested": 1080,
@@ -692,10 +692,10 @@
  },
  "data_last": "2026-12-03",
  "trends_feed": {
-  "generated_at": "2026-12-04T14:44:14+00:00",
-  "as_of": "2026-12-03",
+  "generated_at": "2026-12-05T01:43:41+00:00",
+  "as_of": "2026-12-04",
   "lookback_days": 14,
-  "signal_files": 10,
+  "signal_files": 11,
   "latest_run_new_count": 0,
   "flagged_new_count": 0,
   "count": 0,

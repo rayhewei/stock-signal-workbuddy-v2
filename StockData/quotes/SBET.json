@@ -1,23 +1,16 @@
 {
   "symbol": "SBET",
-  "market_status": "Pre-Market",
+  "market_status": "Closed",
   "regular": {
-    "last": 4.5,
-    "net_change": -0.09,
-    "change_pct": -0.0196,
-    "volume": 71538.004415,
-    "as_of": "Dec 4, 2026 6:00 AM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 4.6,
-    "net_change": -0.32,
-    "change_pct": -0.065,
-    "volume": NaN,
-    "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
+    "last": 4.3695,
+    "net_change": -0.2205,
+    "change_pct": -0.048,
+    "volume": 7633464.933927,
+    "as_of": "Dec 4, 2026",
     "real_time": false
   },
-  "previous_close": 4.59,
-  "fetched_at_utc": "2026-12-04T11:02:08.964985+00:00",
+  "extended": null,
+  "previous_close": 4.590000000000001,
+  "fetched_at_utc": "2026-12-05T01:43:25.435575+00:00",
   "source": "nasdaq_info"
 }

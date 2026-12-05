@@ -1,23 +1,16 @@
 {
   "symbol": "SLS",
-  "market_status": "Pre-Market",
+  "market_status": "Closed",
   "regular": {
-    "last": 17.65,
-    "net_change": -0.01,
-    "change_pct": -0.0006,
-    "volume": 28278.294072,
-    "as_of": "Dec 4, 2026 6:01 AM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 17.68,
-    "net_change": 1.01,
-    "change_pct": 0.060599999999999994,
-    "volume": NaN,
-    "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
+    "last": 18.07,
+    "net_change": 0.41,
+    "change_pct": 0.0232,
+    "volume": 8105211.212274,
+    "as_of": "Dec 4, 2026",
     "real_time": false
   },
+  "extended": null,
   "previous_close": 17.66,
-  "fetched_at_utc": "2026-12-04T11:02:17.460514+00:00",
+  "fetched_at_utc": "2026-12-05T01:43:26.574059+00:00",
   "source": "nasdaq_info"
 }

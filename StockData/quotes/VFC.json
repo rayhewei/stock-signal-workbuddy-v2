@@ -1,23 +1,16 @@
 {
   "symbol": "VFC",
-  "market_status": "Pre-Market",
+  "market_status": "Closed",
   "regular": {
-    "last": 19.6,
-    "net_change": -0.73,
-    "change_pct": -0.0359,
-    "volume": 11041145.716769,
-    "as_of": "Dec 3, 2026 7:47 PM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 19.49,
-    "net_change": -0.84,
-    "change_pct": -0.041299999999999996,
-    "volume": NaN,
-    "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
+    "last": 19.475,
+    "net_change": -0.005,
+    "change_pct": -0.0003,
+    "volume": 7626304.179692,
+    "as_of": "Dec 4, 2026",
     "real_time": false
   },
-  "previous_close": 20.330000000000002,
-  "fetched_at_utc": "2026-12-04T11:02:52.201458+00:00",
+  "extended": null,
+  "previous_close": 19.48,
+  "fetched_at_utc": "2026-12-05T01:43:34.535578+00:00",
   "source": "nasdaq_info"
 }

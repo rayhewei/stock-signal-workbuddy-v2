@@ -1,23 +1,16 @@
 {
   "symbol": "AAP",
-  "market_status": "Pre-Market",
+  "market_status": "Closed",
   "regular": {
-    "last": 42.9,
-    "net_change": -0.12,
-    "change_pct": -0.0028000000000000004,
-    "volume": 1.0,
-    "as_of": "Dec 4, 2026 4:00 AM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 43.03,
-    "net_change": 0.09,
-    "change_pct": 0.0021,
-    "volume": NaN,
-    "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
+    "last": 42.99,
+    "net_change": -0.03,
+    "change_pct": -0.0007000000000000001,
+    "volume": 1619387.052596,
+    "as_of": "Dec 4, 2026",
     "real_time": false
   },
-  "previous_close": 43.019999999999996,
-  "fetched_at_utc": "2026-12-04T10:59:25.015558+00:00",
+  "extended": null,
+  "previous_close": 43.02,
+  "fetched_at_utc": "2026-12-05T01:43:20.626333+00:00",
   "source": "nasdaq_info"
 }

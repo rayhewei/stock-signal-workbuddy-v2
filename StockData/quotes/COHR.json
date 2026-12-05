@@ -1,23 +1,16 @@
 {
   "symbol": "COHR",
-  "market_status": "Pre-Market",
+  "market_status": "Closed",
   "regular": {
-    "last": 252.69,
-    "net_change": -17.35,
-    "change_pct": -0.0642,
-    "volume": 127646.633283,
-    "as_of": "Dec 4, 2026 6:00 AM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 270.24,
-    "net_change": 9.6,
-    "change_pct": 0.0368,
-    "volume": NaN,
-    "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
+    "last": 244.315,
+    "net_change": -25.725,
+    "change_pct": -0.0953,
+    "volume": 9125466.800094,
+    "as_of": "Dec 4, 2026",
     "real_time": false
   },
+  "extended": null,
   "previous_close": 270.04,
-  "fetched_at_utc": "2026-12-04T11:00:52.634682+00:00",
+  "fetched_at_utc": "2026-12-05T01:43:31.776387+00:00",
   "source": "nasdaq_info"
 }

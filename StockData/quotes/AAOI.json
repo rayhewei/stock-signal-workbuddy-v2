@@ -1,23 +1,16 @@
 {
   "symbol": "AAOI",
-  "market_status": "Pre-Market",
+  "market_status": "Closed",
   "regular": {
-    "last": 41.08,
-    "net_change": -2.65,
-    "change_pct": -0.060599999999999994,
-    "volume": 239986.175083,
-    "as_of": "Dec 4, 2026 5:59 AM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 43.73,
-    "net_change": 0.73,
-    "change_pct": 0.017,
-    "volume": NaN,
-    "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
+    "last": 39.26,
+    "net_change": -4.47,
+    "change_pct": -0.10220000000000001,
+    "volume": 11010761.869556,
+    "as_of": "Dec 4, 2026",
     "real_time": false
   },
+  "extended": null,
   "previous_close": 43.73,
-  "fetched_at_utc": "2026-12-04T10:59:19.862257+00:00",
+  "fetched_at_utc": "2026-12-05T01:43:19.112166+00:00",
   "source": "nasdaq_info"
 }

@@ -1,23 +1,16 @@
 {
   "symbol": "BE",
-  "market_status": "Pre-Market",
+  "market_status": "Closed",
   "regular": {
-    "last": 211.8265,
-    "net_change": -15.3535,
-    "change_pct": -0.0676,
-    "volume": 430920.868096,
-    "as_of": "Dec 4, 2026 6:00 AM ET",
-    "real_time": true
-  },
-  "extended": {
-    "last": 227.32,
-    "net_change": 1.53,
-    "change_pct": 0.0068000000000000005,
-    "volume": NaN,
-    "as_of": "Closed at Dec 3, 2026 4:00 PM ET",
+    "last": 215.58,
+    "net_change": -11.6,
+    "change_pct": -0.051100000000000007,
+    "volume": 15380769.459397,
+    "as_of": "Dec 4, 2026",
     "real_time": false
   },
+  "extended": null,
   "previous_close": 227.18,
-  "fetched_at_utc": "2026-12-04T11:00:43.316167+00:00",
+  "fetched_at_utc": "2026-12-05T01:43:30.286690+00:00",
   "source": "nasdaq_info"
 }
