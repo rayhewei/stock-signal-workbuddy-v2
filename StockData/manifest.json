@@ -637,7 +637,7 @@
       "snapshot_backfill": true,
       "rows": 2516,
       "last": "2026-12-04",
-      "updated_at_utc": "2026-12-05T13:13:46+00:00"
+      "updated_at_utc": "2026-12-05T14:20:56+00:00"
     },
     "AMDL": {
       "source": "external_sync",
@@ -3139,7 +3139,7 @@
       "snapshot_backfill": true,
       "rows": 2516,
       "last": "2026-12-04",
-      "updated_at_utc": "2026-12-05T13:13:46+00:00"
+      "updated_at_utc": "2026-12-05T14:20:56+00:00"
     },
     "MT": {
       "source": "external_sync",
@@ -4888,5 +4888,5 @@
       "updated_at_utc": "2026-12-04T11:37:49+00:00"
     }
   },
-  "generated_at_utc": "2026-12-05T13:13:46+00:00"
+  "generated_at_utc": "2026-12-05T14:20:56+00:00"
 }

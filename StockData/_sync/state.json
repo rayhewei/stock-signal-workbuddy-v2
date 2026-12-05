@@ -1,6 +1,6 @@
 {
   "skipped": false,
-  "reason": "session 2026-12-04 due 2026-12-05 05:00 UTC, now 2026-12-05 13:13 UTC",
+  "reason": "session 2026-12-04 due 2026-12-05 05:00 UTC, now 2026-12-05 14:20 UTC",
   "source_repo": "water80email/stock-data-usa",
   "source_sha": "47d3e4ca8f716ddbe110b23cf01e5cfd7a20c740",
   "snapshot_blob_sha": "3439cf0ffe327848a8412bac94ec15b9b450f819",
@@ -13,38 +13,20 @@
     "2026-12-04"
   ],
   "symbols_targeted": 49,
-  "symbols_updated": 49,
-  "bars_added": 5079,
+  "symbols_updated": 2,
+  "bars_added": 5032,
   "updated": [
-    "AA",
-    "AAL",
-    "AAOI",
-    "AAP",
-    "AAPL",
-    "ABAT",
-    "ABBV",
-    "ABNB",
-    "ABR",
-    "ABT",
-    "ACHR",
     "AMD",
-    "ANET",
-    "ASST",
-    "ASTS",
-    "AXTI",
-    "BE",
-    "CHPT",
-    "COHR",
-    "DAL"
+    "MSTR"
   ],
   "failed": {},
   "dry_run": false,
-  "synced_at_utc": "2026-12-05T13:13:46+00:00",
+  "synced_at_utc": "2026-12-05T14:20:56+00:00",
   "sessions_done": [
     "2026-12-01",
     "2026-12-02",
     "2026-12-03",
     "2026-12-04"
   ],
-  "bars_added_total": 7252
+  "bars_added_total": 12284
 }
