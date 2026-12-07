@@ -48,7 +48,7 @@
 - `dashboard_site/` 是**静态上传快照**，线上要看新数据必须重新发布（发布为应用）；数据源 >36h 页面会提示「线上可能待重新发布」
 
 ## 状态（截至 2026-12-07）
-- **合格股口径**：回答「合格股数量」前先核对远端 `config/strategy_registry.json`，别用本地旧文件（本地曾长期停在 11-17 的 30 active 旧版）。11-30 周日 evolve 后远端为 **19 active / 22 watch / 2 unqualified（AMD、MSTR）/ 43 条目**；**2026-12-04 按新「趋势暂停窗口」语义全量重跑 `cli research` + `cli evolve` 后变为 10 active / 33 watch / 43 条目**（active：AAOI AXTI COHR EOSE KEEL MSTU RIOT SBET SOXL TSLL），仅 RIOT 保有 FAST 类别、OOS 81.2%→77.8%。该版本本地已重建看板，推送后远端才是新口径
+- **合格股口径**：回答「合格股数量」前先核对远端 `config/strategy_registry.json`，别用本地旧文件（本地曾长期停在 11-17 的 30 active 旧版）。11-30 周日 evolve 后远端为 **19 active / 22 watch / 2 unqualified（AMD、MSTR）/ 43 条目**；**2026-12-04 按新「趋势暂停窗口」语义全量重跑 `cli research` + `cli evolve` 后变为 10 active / 33 watch / 43 条目**（active：AAOI AXTI COHR EOSE KEEL MSTU RIOT SBET SOXL TSLL），仅 RIOT 保有 FAST 类别、OOS 81.2%→77.8%。该版本已推送并发布线上；**2026-12-07 远端周日 evolve 再审计后为 10 active / 31 watch / 2 unqualified（AMD、MSTR）/ 43 条目**，active 数不变，仅 watch/unqualified 分类变动；远端看板产物仍是 10/33，下次 CI 重建会刷新
 - 测试基线 **134 passed**（新增 19 例 `tests/test_suspension.py`）；日线已追到 2026-12-03（换源前停在 11-17），价格尺度连续
 - 看板 ① Ingest Agent 已改为 ① Data Sync；新增「趋势暂停窗口」卡片（熔断检出 2025-04-10 Level 1、研究镜像 ON）
 - **线上已同步为 10-active / 趋势暂停窗口版**（2026-12-07 用户「同步 / 发布」后覆盖，`verified: true`，链接不变）：`dashboard_site/` 是静态上传快照，之后每次改产物仍需本轮明确说「同步 / 发布」才会重新覆盖；数据源 >36h 页面会提示「线上可能待重新发布」
