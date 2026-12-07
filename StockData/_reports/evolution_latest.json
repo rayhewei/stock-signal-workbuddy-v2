@@ -18,7 +18,7 @@
       },
       {
         "symbol": "SMCI",
-        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
+        "reason": "no_local_data:ValueError"
       },
       {
         "symbol": "COIN",
@@ -30,7 +30,7 @@
       },
       {
         "symbol": "SOFI",
-        "reason": "failed:min_oos_precision,min_wilson_lower_bound"
+        "reason": "no_local_data:ValueError"
       },
       {
         "symbol": "RIVN",
@@ -38,11 +38,11 @@
       },
       {
         "symbol": "LCID",
-        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
+        "reason": "no_local_data:ValueError"
       },
       {
         "symbol": "AFRM",
-        "reason": "failed:min_oos_precision,min_wilson_lower_bound,min_lift_vs_base_rate"
+        "reason": "no_local_data:ValueError"
       }
     ]
   },
