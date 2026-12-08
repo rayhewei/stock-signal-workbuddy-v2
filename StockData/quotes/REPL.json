@@ -1,16 +1,23 @@
 {
   "symbol": "REPL",
-  "market_status": "Closed",
+  "market_status": "Global Trading Session",
   "regular": {
-    "last": 26.6,
-    "net_change": 0.91,
-    "change_pct": 0.0354,
-    "volume": 1905550.116623,
-    "as_of": "Dec 4, 2026",
+    "last": 26.9871,
+    "net_change": 0.3671,
+    "change_pct": 0.0138,
+    "volume": 2408281.790652,
+    "as_of": "Dec 7, 2026 7:51 PM ET",
+    "real_time": true
+  },
+  "extended": {
+    "last": 26.9,
+    "net_change": 0.28,
+    "change_pct": 0.0105,
+    "volume": NaN,
+    "as_of": "Closed at Dec 7, 2026 4:00 PM ET",
     "real_time": false
   },
-  "extended": null,
-  "previous_close": 25.69,
-  "fetched_at_utc": "2026-12-05T02:58:19.465940+00:00",
+  "previous_close": 26.62,
+  "fetched_at_utc": "2026-12-08T08:40:10.155721+00:00",
   "source": "nasdaq_info"
 }

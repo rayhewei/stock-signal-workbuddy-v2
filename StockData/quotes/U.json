@@ -1,16 +1,23 @@
 {
   "symbol": "U",
-  "market_status": "Closed",
+  "market_status": "Global Trading Session",
   "regular": {
-    "last": 50.03,
-    "net_change": -0.49,
-    "change_pct": -0.0097,
-    "volume": 7792407.271841,
-    "as_of": "Dec 4, 2026",
+    "last": 50.99,
+    "net_change": 0.54,
+    "change_pct": 0.010700000000000001,
+    "volume": 29704.0,
+    "as_of": "Dec 8, 2026 3:34 AM ET",
+    "real_time": true
+  },
+  "extended": {
+    "last": 50.4487,
+    "net_change": 0.4287,
+    "change_pct": 0.0086,
+    "volume": NaN,
+    "as_of": "Closed at Dec 7, 2026 4:00 PM ET",
     "real_time": false
   },
-  "extended": null,
-  "previous_close": 50.52,
-  "fetched_at_utc": "2026-12-05T02:58:17.317139+00:00",
+  "previous_close": 50.45,
+  "fetched_at_utc": "2026-12-08T08:40:06.040713+00:00",
   "source": "nasdaq_info"
 }

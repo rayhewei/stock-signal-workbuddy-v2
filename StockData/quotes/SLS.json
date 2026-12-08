@@ -1,16 +1,23 @@
 {
   "symbol": "SLS",
-  "market_status": "Closed",
+  "market_status": "Global Trading Session",
   "regular": {
-    "last": 18.07,
-    "net_change": 0.41,
-    "change_pct": 0.0232,
-    "volume": 8719779.302245,
-    "as_of": "Dec 4, 2026",
+    "last": 17.27,
+    "net_change": NaN,
+    "change_pct": NaN,
+    "volume": 6824.149827,
+    "as_of": "Dec 8, 2026 2:35 AM ET",
+    "real_time": true
+  },
+  "extended": {
+    "last": 17.29,
+    "net_change": -0.79,
+    "change_pct": -0.0437,
+    "volume": NaN,
+    "as_of": "Closed at Dec 7, 2026 4:00 PM ET",
     "real_time": false
   },
-  "extended": null,
-  "previous_close": 17.66,
-  "fetched_at_utc": "2026-12-05T02:58:14.094105+00:00",
+  "previous_close": NaN,
+  "fetched_at_utc": "2026-12-08T08:40:04.216978+00:00",
   "source": "nasdaq_info"
 }

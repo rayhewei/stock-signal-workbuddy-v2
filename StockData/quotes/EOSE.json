@@ -1,16 +1,23 @@
 {
   "symbol": "EOSE",
-  "market_status": "Closed",
+  "market_status": "Global Trading Session",
   "regular": {
-    "last": 1.69,
-    "net_change": -0.14,
-    "change_pct": -0.0765,
-    "volume": 12463620.181425,
-    "as_of": "Dec 4, 2026",
+    "last": 1.63,
+    "net_change": 0.05,
+    "change_pct": 0.0316,
+    "volume": 104075.174942,
+    "as_of": "Dec 8, 2026 3:37 AM ET",
+    "real_time": true
+  },
+  "extended": {
+    "last": 1.585,
+    "net_change": -0.105,
+    "change_pct": -0.0621,
+    "volume": NaN,
+    "as_of": "Closed at Dec 7, 2026 4:00 PM ET",
     "real_time": false
   },
-  "extended": null,
-  "previous_close": 1.83,
-  "fetched_at_utc": "2026-12-05T02:58:11.283657+00:00",
+  "previous_close": 1.5799999999999998,
+  "fetched_at_utc": "2026-12-08T08:40:00.683918+00:00",
   "source": "nasdaq_info"
 }

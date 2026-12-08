@@ -1,16 +1,23 @@
 {
   "symbol": "ANET",
-  "market_status": "Closed",
+  "market_status": "Global Trading Session",
   "regular": {
-    "last": 196.03,
-    "net_change": -5.12,
-    "change_pct": -0.0255,
-    "volume": 6204667.070526,
-    "as_of": "Dec 4, 2026",
+    "last": 194.54,
+    "net_change": 3.34,
+    "change_pct": 0.0175,
+    "volume": 13741.5037,
+    "as_of": "Dec 8, 2026 3:39 AM ET",
+    "real_time": true
+  },
+  "extended": {
+    "last": 191.1,
+    "net_change": -4.95,
+    "change_pct": -0.0252,
+    "volume": NaN,
+    "as_of": "Closed at Dec 7, 2026 4:00 PM ET",
     "real_time": false
   },
-  "extended": null,
-  "previous_close": 201.15,
-  "fetched_at_utc": "2026-12-05T02:58:11.199588+00:00",
+  "previous_close": 191.2,
+  "fetched_at_utc": "2026-12-08T08:40:00.611557+00:00",
   "source": "nasdaq_info"
 }

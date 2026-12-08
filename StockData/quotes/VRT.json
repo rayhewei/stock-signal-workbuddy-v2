@@ -1,16 +1,23 @@
 {
   "symbol": "VRT",
-  "market_status": "Closed",
+  "market_status": "Global Trading Session",
   "regular": {
-    "last": 191.53,
-    "net_change": -14.01,
-    "change_pct": -0.0682,
-    "volume": 6024634.497078,
-    "as_of": "Dec 4, 2026",
+    "last": 179.4,
+    "net_change": 4.63,
+    "change_pct": 0.0265,
+    "volume": 23451.323184,
+    "as_of": "Dec 8, 2026 3:39 AM ET",
+    "real_time": true
+  },
+  "extended": {
+    "last": 174.76,
+    "net_change": -16.78,
+    "change_pct": -0.0876,
+    "volume": NaN,
+    "as_of": "Closed at Dec 7, 2026 4:00 PM ET",
     "real_time": false
   },
-  "extended": null,
-  "previous_close": 205.54,
-  "fetched_at_utc": "2026-12-05T02:58:22.834738+00:00",
+  "previous_close": 174.77,
+  "fetched_at_utc": "2026-12-08T08:40:10.433516+00:00",
   "source": "nasdaq_info"
 }
