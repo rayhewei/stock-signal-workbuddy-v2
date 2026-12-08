@@ -34,6 +34,7 @@
 - **Slack DM 七要素**（硬性）：symbol、bullish/bearish、start date、expected end date、trading days、success rate、target price
 - **Dashboard 趋势表**：7 列，目标价列显示固定目标 + 起始价/现价/距现价%/已达标
 - **Dashboard 新趋势**：只收 `active` 股、最新信号档案里仍成立、14 自然日回看，按 `(symbol, stance, trend_start)` 去重；用 `<script>` 标签而非 fetch，保证 `file://` 也能自动刷新
+- **波动/振幅可预测性（2026-12-08，独立分析，未改生产）**：`scripts/analyze_volatility_5d.py` + `reports/volatility_5d.html`（50 只 / 5 日 ≥15% / 5 折 purged WF）。**「准确率 90%」是口径陷阱**：收盘口径「永远预测 NO」= 90.56%（基准率 9.44%）即达标；振幅口径 90% 不可达（上限 88.34%）；命中率 ≥90% 两口径都不可达（81.17% / 61.28%）。AUC 0.866 中 0.846 来自横截面「股票身份」，波动特征时序增益仅 +0.021，逐股 AUC 0.621。回答「能否达到 X% 准确率」必须先分清整体 accuracy 还是 precision，并对照基准率与「永远 NO」基线
 
 ## CI / 调度
 - 5 个 workflow：`sync-data`（收盘 +8h）、`evolve`（周日）、`signal-preclose`、`signal-postclose`、`signal-catchup`；旧 `daily-ingest` 已删除
