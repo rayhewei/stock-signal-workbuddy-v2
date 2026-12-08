@@ -44,6 +44,10 @@ example of a rule that scores **80% in-sample and 28.6% out-of-sample**.
 * **Trend-suspension windows** — earnings and market-wide circuit breakers halt
   all trend analysis, end running trends before the window, and restart a
   fresh trend on the first bar after it (below).
+* **Volatility agent** — a second, direction-agnostic agent that answers a
+  different question: *which ticker is about to move ≥15%, how soon, how big*.
+  It sends its own DM and only speaks when its calibrated probability clears the
+  accuracy bar (below).
 * **Slack notifications** — 15:00 ET and 17:00 ET, DST-correct, holiday-aware.
 * **Dashboard** — `dashboard.html` rebuilt by CI after every signal run, with a
   self-refreshing "daily new trends" table (`dashboard_trends.js`).
@@ -136,6 +140,49 @@ cannot be scored on post-event prices. A missing calendar or missing SPY bars
 degrade the gate open with a health note, never fatally. Full rules and the
 2026-12-04 rerun results are in
 [docs/METHODOLOGY.md](docs/METHODOLOGY.md#trend-suspension-windows-2026-12-04).
+
+## Volatility agent (2026-12-08)
+
+`stocklab/volagent.py`, CLI `vol-signal` / `vol-backtest`. Runs inside
+`sync-data.yml` right after the price mirror (it needs the ~550-name candidate
+pool that only that step fetches) and DMs the operator separately from the trend
+signals.
+
+It predicts **magnitude, not direction**: "SYM moves ≥15% within 5 sessions,
+typically in ~3, estimated ±23% (IQR 19–30%)". Direction is deliberately not
+claimed — at a five-session horizon the sign is close to a coin flip, and mixing
+it into the model hides the part that does work.
+
+### The accuracy bar is a rule, not a promise
+
+"90% accuracy" on a 11% base rate is a trap: predicting *no move* every day
+already scores 89%. So the number quoted is the **precision of the calls the
+agent actually makes**, and the agent is allowed to abstain:
+
+* a logistic model on 11 look-ahead-free volatility/amplitude features plus a
+  shrunk per-symbol prior;
+* an **isotonic calibration** map fitted on the last 35% of each training block
+  (the raw score is badly overconfident above 0.5 — 0.96 predicted vs 0.83
+  realised, which is fatal when the decision rule is "speak above 0.90");
+* it speaks only when the *calibrated* probability ≥ `target_accuracy`, and
+  never on a symbol whose own large-move rate is below `min_symbol_base_rate`;
+* correlated tickers are collapsed (SOXL/SOXS is one bet, not two).
+
+Measured out of sample, 2023-05 → 2026-11, 5 folds, expanding window, embargo =
+5 sessions: **245 calls, 93.1% hit rate, 95% Wilson lower bound 89.2%**, against
+an 11.2% unconditional base rate (lift 8.3×). Per fold: 89% / 80% / 97% / 91% /
+100%. It fires about **0.28 times per trading day** — silence is the default
+state, and that is the point.
+
+Re-measure any time (no tuning, no live calls):
+
+```bash
+python -m stocklab.cli vol-backtest      # writes StockData/_reports/vol_agent_backtest.json
+python -m stocklab.cli vol-signal --dry-run   # score today, print, send nothing
+```
+
+The DM prints its own falsification: the measured hit rate, its lower bound, the
+base rate it is being compared against, and the per-fold breakdown.
 
 ## Dashboard
 
@@ -265,6 +312,9 @@ docs/              methodology, architecture, agent organisation
   needs months to accumulate before the audit has anything to say.
 * Trend analysis is suspended across earnings windows and market-wide circuit breakers,
   so no trend ever spans a risk event.
+* The volatility agent states a hit rate, not a profit: a correctly predicted 20%
+  move says nothing about which way it goes, and the estimated magnitude is a
+  historical median, not a forecast path.
 * Price history is mirrored from one public repo at a pinned commit SHA; a missing
   upstream symbol keeps its last local bar rather than being filled with a mismatched price.
 * Not investment advice. Precision is measured, not guaranteed, and stops are heuristic.

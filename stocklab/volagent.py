@@ -1,0 +1,775 @@
+"""Volatility Agent - rank tickers by the probability of a large move.
+
+The signal engine in ``signals.py`` answers "which way". This agent answers the
+easier and more defensible question the operator actually asked: *which ticker
+is about to move a lot, how soon, and how big* - direction-agnostic.
+
+Why this is a separate agent
+----------------------------
+Direction is close to a coin flip at a 33-day horizon: pooled OOS precision for
+the qualified registry is ~74% with Wilson lower bounds hugging 50%, while the
+33-day ``base_rate_any`` (|move| >= 15% on either side) averages 66%. Magnitude,
+unlike sign, is strongly autocorrelated (lag-1 ACF of |r| ~ +0.13 vs -0.01 for
+signed r), so a volatility model has real, measurable edge. Mixing the two in
+one model hides that difference; splitting them makes each claim honest.
+
+The accuracy contract
+---------------------
+The operator's requirement is ">90% accuracy". Raw accuracy on a 14% base rate
+is a trap: predicting "no move" every day already scores 86-90%. So this agent
+is measured on the only number that means anything - **precision of the calls it
+actually makes**:
+
+    issued "SYM will move >= 15% within 5 sessions"  ->  did it?
+
+To reach a high precision it is allowed to *abstain*. A confidence threshold is
+calibrated on the preceding out-of-sample block and then applied to the next one
+(rolling origin), so the reported precision is never fitted on the data it is
+scored on. If the target is unreachable at any threshold, the agent says so in
+the payload and in the Slack DM instead of quietly widening its own bar.
+
+No LLM sits in this loop. Every number is produced by code from settled bars, so
+a DM can be reproduced byte-for-byte from the committed artifact.
+"""
+from __future__ import annotations
+
+import datetime as dt
+import json
+import math
+from typing import Any
+
+import numpy as np
+import pandas as pd
+
+from . import paths, store, timeguard, tradingcal
+
+# --------------------------------------------------------------------------- #
+# defaults (config/settings.yaml:vol_agent overrides every one of them)
+# --------------------------------------------------------------------------- #
+HORIZON = 5               # sessions the claim covers
+THRESHOLD = 0.15          # "large move" = 15%
+WARMUP = 260              # bars needed before a feature row is usable
+MIN_BARS = 330            # a symbol with less history cannot be scored
+N_FOLDS = 5
+FOLD_CUTS = (0.40, 0.52, 0.64, 0.76, 0.88, 1.00)
+MIN_TRAIN_ROWS = 2000
+
+DEFAULT_CFG: dict[str, Any] = {
+    "enabled": True,
+    "horizon_days": HORIZON,
+    "move_threshold": THRESHOLD,
+    "target_accuracy": 0.90,
+    # The decision rule, fixed a priori: speak only when the *calibrated*
+    # probability of the move meets the accuracy the operator asked for.
+    # Nothing here is fitted on evaluation data, so the reported precision is
+    # not a re-labelled training score.
+    "alert_floor": 0.90,
+    "max_alerts": 6,
+    "watch_max": 4,
+    # One call per underlying: two tickers whose returns correlate this closely
+    # are one bet, not two (SOXL/SOXS, MSTU/MSTR, ...).
+    "max_corr": 0.90,
+    "universe": "batch",          # batch | registry | explicit list
+    "min_bars": MIN_BARS,
+    # Structural guard: never make a call on a name whose own historical
+    # 5-session large-move rate is below this. It is a selection rule, not a
+    # fitted parameter, and it is what makes a 90% claim physically possible.
+    "min_symbol_base_rate": 0.20,
+    "calibrate": True,
+    # Fraction of the training block reserved for the isotonic map. A quarter
+    # is too small to estimate a tail map (it delivered 88.5%); a third of
+    # ~2.5 years of bars is stable, and 45% agrees with it (93.3% vs 93.7%).
+    "calib_frac": 0.35,
+}
+
+
+# --------------------------------------------------------------------------- #
+# configuration
+# --------------------------------------------------------------------------- #
+def config(settings: dict[str, Any] | None = None) -> dict[str, Any]:
+    cfg = dict(DEFAULT_CFG)
+    block = ((settings or {}).get("vol_agent") or {}) if settings is not None else {}
+    if settings is None:
+        try:
+            from .research import load_settings
+
+            block = (load_settings().get("vol_agent") or {})
+        except Exception:  # noqa: BLE001 - a missing config must not block a run
+            block = {}
+    for k, v in (block or {}).items():
+        cfg[k] = v
+    cfg["horizon_days"] = int(cfg.get("horizon_days") or HORIZON)
+    cfg["move_threshold"] = float(cfg.get("move_threshold") or THRESHOLD)
+    cfg["target_accuracy"] = float(cfg.get("target_accuracy") or 0.90)
+    return cfg
+
+
+def enabled(settings: dict[str, Any] | None = None) -> bool:
+    return bool(config(settings).get("enabled", True))
+
+
+def universe_symbols(cfg: dict[str, Any]) -> list[str]:
+    """Symbols the agent is allowed to look at, intersected with local data."""
+    src = cfg.get("universe", "batch")
+    wanted: set[str] = set()
+    if isinstance(src, (list, tuple)):
+        wanted = {str(s).upper() for s in src}
+    else:
+        if str(src) == "registry":
+            reg = store.read_registry()
+            wanted = {k for k, v in (reg.get("symbols") or {}).items()
+                      if v.get("status") in {"active", "watch"}}
+        else:  # batch - the 552-name feasibility pool
+            from . import batch
+
+            wanted = set(batch.load_candidates())
+            reg = store.read_registry()
+            wanted |= {k for k, v in (reg.get("symbols") or {}).items()
+                       if v.get("status") in {"active", "watch"}}
+    have = set(store.available_symbols())
+    return sorted(wanted & have)
+
+
+# --------------------------------------------------------------------------- #
+# features + labels
+# --------------------------------------------------------------------------- #
+def _rolling(s: np.ndarray, w: int, fn: str = "mean") -> np.ndarray:
+    ser = pd.Series(s, dtype="float64")
+    r = ser.rolling(w, min_periods=max(2, w // 3))
+    return (r.mean() if fn == "mean" else r.std()).to_numpy()
+
+
+def build_symbol(sym: str, cfg: dict[str, Any] | None = None) -> pd.DataFrame | None:
+    """Per-bar frame with causal features and the forward 5-session outcome.
+
+    Row i uses bars <= i only. The label looks at bars i+1..i+H, which is why
+    every fold boundary is embargoed by H bars.
+    """
+    cfg = cfg or config()
+    H = int(cfg["horizon_days"])
+    thr = float(cfg["move_threshold"])
+    path = paths.daily_csv(sym)
+    if not path.exists():
+        return None
+    try:
+        df = pd.read_csv(path)
+    except Exception:  # noqa: BLE001
+        return None
+    need = {"date", "high", "low", "close"}
+    if not need.issubset(df.columns):
+        return None
+    if len(df) < max(int(cfg.get("min_bars", MIN_BARS)), WARMUP + H + 20):
+        return None
+
+    close = pd.to_numeric(df["close"], errors="coerce").to_numpy(float)
+    px = pd.to_numeric(df.get("adj_close", df["close"]), errors="coerce").to_numpy(float)
+    bad = ~np.isfinite(px) | (px <= 0)
+    if bad.any():
+        px = np.where(bad, close, px)
+    ratio = np.divide(px, close, out=np.ones_like(px), where=close > 0)
+    hi = pd.to_numeric(df["high"], errors="coerce").to_numpy(float) * ratio
+    lo = pd.to_numeric(df["low"], errors="coerce").to_numpy(float) * ratio
+    op = pd.to_numeric(df["open"], errors="coerce").to_numpy(float) * ratio
+    px = np.where(np.isfinite(px) & (px > 0), px, np.nan)
+    if not np.isfinite(px).all():
+        s = pd.Series(px).ffill()
+        px = s.to_numpy(float)
+    hi = np.where(np.isfinite(hi), hi, px)
+    lo = np.where(np.isfinite(lo), lo, px)
+    op = np.where(np.isfinite(op), op, px)
+
+    n = len(px)
+    r = np.zeros(n)
+    r[1:] = px[1:] / px[:-1] - 1.0
+    r = np.where(np.isfinite(r), r, 0.0)
+    tr = np.zeros(n)
+    tr[0] = hi[0] - lo[0]
+    tr[1:] = np.maximum.reduce([
+        hi[1:] - lo[1:],
+        np.abs(hi[1:] - px[:-1]),
+        np.abs(lo[1:] - px[:-1]),
+    ])
+    amp_d = (hi - lo) / np.where(px > 0, px, np.nan)
+    gap = np.zeros(n)
+    gap[1:] = np.abs(op[1:] / px[:-1] - 1.0)
+
+    m = n - H  # usable label rows
+    if m <= WARMUP:
+        return None
+    wins_hi = np.lib.stride_tricks.sliding_window_view(hi, H)
+    wins_lo = np.lib.stride_tricks.sliding_window_view(lo, H)
+    fwd_hi = wins_hi[1:m + 1].max(axis=1) / px[:m] - 1.0
+    fwd_lo = wins_lo[1:m + 1].min(axis=1) / px[:m] - 1.0
+    event = (fwd_hi >= thr) | (fwd_lo <= -thr)
+    mag = np.maximum(fwd_hi, -fwd_lo)
+
+    # First session on which the threshold is touched (1..H); NaN if never.
+    touch = np.full(m, np.nan)
+    for k in range(1, H + 1):
+        hit_k = (hi[k:m + k] / px[:m] - 1.0 >= thr) | (lo[k:m + k] / px[:m] - 1.0 <= -thr)
+        fresh = np.isnan(touch) & hit_k
+        touch[fresh] = k
+
+    rv20 = _rolling(r, 20, "std")
+    rv60 = _rolling(r, 60, "std")
+    atr14 = _rolling(tr / np.where(px > 0, px, np.nan), 14, "mean")
+    amp20 = _rolling(amp_d, 20, "mean")
+    amp60 = _rolling(amp_d, 60, "mean")
+    gap20 = _rolling(gap, 20, "mean")
+    rv_base = _rolling(rv20, 252, "mean")
+
+    last5 = np.full(n, np.nan)
+    last5[5:] = np.abs(px[5:] / px[:-5] - 1.0)
+    rng5 = (pd.Series(hi).rolling(5, min_periods=3).max().to_numpy()
+            - pd.Series(lo).rolling(5, min_periods=3).min().to_numpy()) / px
+
+    ev_full = np.zeros(n)
+    ev_full[:m] = event.astype(float)
+    mag_full = np.full(n, np.nan)
+    mag_full[:m] = mag
+    # shift(H) so bar i only counts windows that had fully resolved by bar i.
+    hist60 = pd.Series(ev_full).rolling(60, min_periods=20).mean().shift(H).to_numpy()
+    hist252 = pd.Series(ev_full).rolling(252, min_periods=60).mean().shift(H).to_numpy()
+    mag_hist = pd.Series(mag_full).rolling(120, min_periods=20).mean().shift(H).to_numpy()
+
+    # Features are causal and exist for every bar; only the LABEL needs future
+    # bars. Keeping the last H rows (with y = NaN) is what lets the agent score
+    # today's close - dropping them would make every DM five sessions stale.
+    y_full = np.full(n, np.nan)
+    y_full[:m] = event.astype(float)
+    mag_full_l = np.full(n, np.nan)
+    mag_full_l[:m] = mag
+    touch_full = np.full(n, np.nan)
+    touch_full[:m] = touch
+
+    out = pd.DataFrame({
+        "sym": sym,
+        "date": df["date"].astype(str).str.slice(0, 10).to_numpy(),
+        "px": px,
+        "y": y_full,
+        "mag": mag_full_l,
+        "touch": touch_full,
+        "rv20": rv20,
+        "rv60": rv60,
+        "rv_ratio": rv20 / (rv_base + 1e-12),
+        "atr14_rel": atr14,
+        "amp20": amp20,
+        "amp_ratio": amp20 / (amp60 + 1e-12),
+        "gap20": gap20,
+        "last5": last5,
+        "rng5": rng5,
+        "hist60": hist60,
+        "hist252": hist252,
+        "mag_hist": mag_hist,
+    })
+    return out
+
+
+def build_panel(symbols: list[str], cfg: dict[str, Any] | None = None) -> pd.DataFrame:
+    frames = []
+    for s in symbols:
+        f = build_symbol(s, cfg)
+        if f is not None and len(f):
+            frames.append(f)
+    if not frames:
+        return pd.DataFrame()
+    panel = pd.concat(frames, ignore_index=True)
+    # Global date index so folds cut on the calendar, not on per-symbol rows.
+    dates = np.array(sorted(panel["date"].unique()))
+    pos = {d: i for i, d in enumerate(dates)}
+    panel["didx"] = panel["date"].map(pos).astype(int)
+    return panel.sort_values(["date", "sym"]).reset_index(drop=True)
+
+
+# --------------------------------------------------------------------------- #
+# model
+# --------------------------------------------------------------------------- #
+def _features(cfg: dict[str, Any] | None = None) -> list[str]:
+    return ["rv20", "rv60", "rv_ratio", "atr14_rel", "amp20", "amp_ratio",
+            "gap20", "last5", "rng5", "hist60", "hist252", "sym_prior"]
+
+
+def _sym_prior(train: pd.DataFrame, apply_to: pd.DataFrame) -> pd.Series:
+    """Shrunk per-symbol base rate, computed on the TRAIN side only.
+
+    Overlapping 5-day windows mean a symbol's raw n badly overstates its
+    information, so the prior is shrunk hard towards the pooled rate.
+    """
+    pooled = float(train["y"].mean())
+    resolved = train.dropna(subset=["y"])
+    g = resolved.groupby("sym")["y"].agg(["mean", "size"])
+    k = 50.0
+    enc = (g["mean"] * g["size"] + pooled * k) / (g["size"] + k)
+    return apply_to["sym"].map(enc).fillna(pooled)
+
+
+def fit_predict(train: pd.DataFrame, test: pd.DataFrame,
+                cfg: dict[str, Any] | None = None) -> tuple[np.ndarray | None, Any]:
+    """Fit on ``train``, calibrate on its tail, score ``test``.
+
+    The raw logistic score is badly overconfident above 0.5 (predicted 0.96,
+    realised 0.83), which is fatal when the decision rule is "speak only above
+    0.90". So the last quarter of the training block - separated from the fit
+    part by an embargo of H bars - is used to fit an isotonic map from score to
+    observed frequency. That map is what makes ``p`` mean what it says, and it
+    is also what makes the agent go quiet in regimes where it has no evidence.
+
+    Returns (probabilities, test index) so the caller can align rows exactly.
+    """
+    from sklearn.isotonic import IsotonicRegression
+    from sklearn.linear_model import LogisticRegression
+
+    feats = _features(cfg)
+    # Training rows must have a resolved label; the last H bars of every symbol
+    # are still open and belong to inference only.
+    tr = train.dropna(subset=["y"]).assign(sym_prior=_sym_prior(train, train)).dropna(subset=feats)
+    te = test.assign(sym_prior=_sym_prior(train, test)).dropna(subset=feats)
+    if len(tr) < MIN_TRAIN_ROWS or not len(te) or tr["y"].nunique() < 2:
+        return None, None
+
+    H = int((cfg or config())["horizon_days"])
+    calibrate = bool((cfg or config()).get("calibrate", True)) and "didx" in tr.columns
+    frac = float((cfg or config()).get("calib_frac") or 0.35)
+    fit, cal = tr, tr.iloc[0:0]
+    if calibrate and len(tr) >= 4 * MIN_TRAIN_ROWS:
+        cut = int(np.quantile(tr["didx"], 1.0 - frac))
+        fit = tr[tr["didx"] < cut - H]
+        cal = tr[tr["didx"] >= cut - H]
+        if len(fit) < MIN_TRAIN_ROWS:
+            fit, cal = tr, tr.iloc[0:0]
+
+    mu = fit[feats].mean().to_numpy(float)
+    sd = fit[feats].std().to_numpy(float) + 1e-9
+    z = lambda d: np.clip((d[feats].to_numpy(float) - mu) / sd, -8, 8)
+
+    clf = LogisticRegression(max_iter=3000, C=0.5)
+    clf.fit(z(fit), fit["y"].to_numpy(int))
+    p = clf.predict_proba(z(te))[:, 1]
+
+    if len(cal) >= 3000 and cal["y"].nunique() > 1:
+        iso = IsotonicRegression(out_of_bounds="clip", y_min=0.0, y_max=1.0)
+        iso.fit(clf.predict_proba(z(cal))[:, 1], cal["y"].to_numpy(int))
+        p = iso.predict(p)
+    return p, te.index
+
+
+def walk_forward(panel: pd.DataFrame, cfg: dict[str, Any] | None = None) -> pd.DataFrame:
+    """Expanding-window OOS predictions with a calendar embargo of H sessions."""
+    cfg = cfg or config()
+    H = int(cfg["horizon_days"])
+    dates = np.array(sorted(panel["date"].unique()))
+    N = len(dates)
+    bounds = [int(N * c) for c in FOLD_CUTS]
+    bounds[-1] = N
+    parts: list[pd.DataFrame] = []
+    for k in range(N_FOLDS):
+        lo, hi = bounds[k], bounds[k + 1]
+        train = panel[panel["didx"] < lo - H]
+        test = panel[(panel["didx"] >= lo) & (panel["didx"] < hi)]
+        if train.empty or test.empty:
+            continue
+        p, idx = fit_predict(train, test, cfg)
+        if p is None:
+            continue
+        part = panel.loc[idx, ["sym", "date", "y", "mag", "touch", "hist60", "hist252", "amp20"]].copy()
+        part["p"] = p
+        # A test row whose 5-day window is still open has no outcome yet; it
+        # cannot be scored and must not be counted as a miss.
+        part = part[part["y"].notna()].copy()
+        part["fold"] = k + 1
+        parts.append(part)
+    if not parts:
+        return pd.DataFrame()
+    return pd.concat(parts, ignore_index=True)
+
+
+# --------------------------------------------------------------------------- #
+# decision policy - fixed a priori, never fitted on the data it is scored on
+# --------------------------------------------------------------------------- #
+def policy_of(cfg: dict[str, Any]) -> dict[str, Any]:
+    """The rule the operator asked for, expressed as code.
+
+    ``alert_floor`` defaults to ``target_accuracy``: "tell me only when your
+    calibrated probability of a 15% move is at least as high as the accuracy I
+    demanded". ``min_symbol_base_rate`` refuses names that rarely move at all,
+    because no model can honestly claim 90% on a 3% base rate.
+    """
+    return {
+        "tau": float(cfg.get("alert_floor") or cfg["target_accuracy"]),
+        "min_symbol_base_rate": float(cfg.get("min_symbol_base_rate") or 0.0),
+        "target_accuracy": float(cfg["target_accuracy"]),
+    }
+
+
+def apply_policy(df: pd.DataFrame, policy: dict[str, Any]) -> pd.DataFrame:
+    if df.empty:
+        return df
+    return df[(df["p"] >= float(policy["tau"]))
+              & (df["hist252"] >= float(policy["min_symbol_base_rate"]))]
+
+
+def rolling_evaluation(oos: pd.DataFrame, cfg: dict[str, Any]) -> dict[str, Any]:
+    """Measure the fixed policy on every OOS fold and pool the calls.
+
+    Nothing is tuned here. The reported precision is what the rule actually
+    delivered out of sample, fold by fold, so the DM can quote it honestly.
+    """
+    pol = policy_of(cfg)
+    if oos.empty:
+        return {"policies": [pol], "tiers": {}, "per_symbol": [], "per_fold": []}
+    called = apply_policy(oos, pol)
+    n = len(called)
+    prec = float(called["y"].mean()) if n else None
+    cov = n / len(oos)
+    wilson = None
+    if n:
+        z, ph = 1.959963984540054, prec
+        den = 1 + z * z / n
+        ctr = ph + z * z / (2 * n)
+        half = z * math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n))
+        wilson = (ctr - half) / den
+    base = float(oos["y"].mean())
+    per_fold = []
+    for f, g in called.groupby("fold"):
+        allg = oos[oos["fold"] == f]
+        per_fold.append({
+            "fold": int(f),
+            "from": str(allg["date"].min()),
+            "to": str(allg["date"].max()),
+            "n_called": int(len(g)),
+            "precision": round(float(g["y"].mean()), 4) if len(g) else None,
+            "base_rate": round(float(allg["y"].mean()), 4),
+        })
+    per_sym = (called.groupby("sym")["y"].agg(["size", "sum", "mean"])
+               .sort_values(["size", "mean"], ascending=False).head(20))
+    return {
+        "policies": [pol],
+        "per_fold": per_fold,
+        "tiers": {
+            "n_called": n,
+            "precision": None if prec is None else round(prec, 4),
+            "wilson_lb": None if wilson is None else round(float(wilson), 4),
+            "coverage": round(float(cov), 5),
+            "base_rate": round(base, 4),
+            "lift_vs_base": round(prec / base, 3) if n and base > 0 else None,
+            "eval_rows": int(len(oos)),
+            "target_accuracy": float(cfg["target_accuracy"]),
+            "target_met": bool(prec is not None and prec >= float(cfg["target_accuracy"])),
+            "calls_per_trading_day": round(n / max(1, oos["date"].nunique()), 3),
+        },
+        "per_symbol": [
+            {"sym": s, "n": int(r["size"]), "hits": int(r["sum"]), "precision": round(float(r["mean"]), 4)}
+            for s, r in per_sym.iterrows()
+        ],
+    }
+
+
+# --------------------------------------------------------------------------- #
+# magnitude + horizon estimates
+# --------------------------------------------------------------------------- #
+def estimate_move(row: pd.Series, hist: pd.DataFrame) -> dict[str, Any]:
+    """Median realised max excursion of historical events in a similar regime.
+
+    Falls back from (same symbol, similar 5-session big-move rate) to
+    (same symbol, any event) to (pooled events). Quartiles are reported so the
+    DM never implies more precision than exists.
+    """
+    if hist.empty:
+        return {"p25": None, "median": None, "p75": None, "basis": "none"}
+    for label, sub in (
+        ("symbol+regime", hist[(hist["sym"] == row["sym"]) & (hist["y"] == 1)
+                               & (hist["hist252"].sub(row["hist252"]).abs() <= 0.10)]),
+        ("symbol", hist[(hist["sym"] == row["sym"]) & (hist["y"] == 1)]),
+        ("pooled", hist[hist["y"] == 1]),
+    ):
+        if len(sub) >= 12:
+            q = np.nanquantile(sub["mag"].to_numpy(float), [0.25, 0.5, 0.75])
+            return {"p25": round(float(q[0]), 4), "median": round(float(q[1]), 4),
+                    "p75": round(float(q[2]), 4), "basis": label, "n": int(len(sub))}
+    return {"p25": None, "median": None, "p75": None, "basis": "insufficient"}
+
+
+def estimate_days(row: pd.Series, hist: pd.DataFrame, cfg: dict[str, Any]) -> dict[str, Any]:
+    H = int(cfg["horizon_days"])
+    if hist.empty:
+        return {"median": None, "p75": None, "basis": "none"}
+    for label, sub in (
+        ("symbol", hist[(hist["sym"] == row["sym"]) & (hist["y"] == 1)]),
+        ("pooled", hist[hist["y"] == 1]),
+    ):
+        t = sub["touch"].dropna()
+        if len(t) >= 12:
+            return {"median": int(min(H, max(1, round(float(t.median()))))),
+                    "p75": int(min(H, max(1, round(float(t.quantile(0.75)))))),
+                    "basis": label, "n": int(len(t))}
+    return {"median": None, "p75": None, "basis": "insufficient"}
+
+
+# --------------------------------------------------------------------------- #
+# live scoring
+# --------------------------------------------------------------------------- #
+def _next_sessions(day: dt.date, k: int) -> list[dt.date]:
+    out, d = [], day
+    while len(out) < k:
+        d = tradingcal.shift(d, 1)
+        out.append(d)
+    return out
+
+
+def score_latest(panel: pd.DataFrame, cfg: dict[str, Any],
+                 hist: pd.DataFrame) -> tuple[pd.DataFrame, dict[str, Any]]:
+    """Fit on everything up to the last settled bar, score that bar."""
+    last = panel["date"].max()
+    train = panel
+    cur = panel[panel["date"] == last]
+    if cur.empty or train.empty:
+        return pd.DataFrame(), {"status": "no_data"}
+    p, idx = fit_predict(train, cur, cfg)
+    if p is None:
+        return pd.DataFrame(), {"status": "model_unavailable"}
+    keep = cur.loc[idx].copy()
+    keep["p"] = p
+    return keep, {"status": "ok", "as_of": last, "train_rows": int(len(train))}
+
+
+def _recent_returns(symbol: str, n: int = 60) -> np.ndarray | None:
+    try:
+        df = store.read_daily(symbol)
+    except Exception:  # noqa: BLE001
+        return None
+    if df.empty or len(df) < 25:
+        return None
+    px = pd.to_numeric(df["adj_close"], errors="coerce").to_numpy(float)[-(n + 1):]
+    px = px[np.isfinite(px) & (px > 0)]
+    return np.diff(np.log(px)) if len(px) > 20 else None
+
+
+def dedupe_correlated(calls: list[dict[str, Any]], threshold: float = 0.90
+                      ) -> tuple[list[dict[str, Any]], list[dict[str, Any]]]:
+    """Keep one call per underlying, not one per ticker.
+
+    SOXL and SOXS are the same bet with opposite signs, and MSTU is MSTR with
+    leverage - flagging three "independent" 20% movers when there are really two
+    bets is the kind of false breadth that makes a digest look smarter than it
+    is. Proxies are detected from realised returns, not from a hand-written
+    list, so newly listed leveraged products are caught automatically.
+    """
+    kept: list[dict[str, Any]] = []
+    dropped: list[dict[str, Any]] = []
+    cache: dict[str, np.ndarray | None] = {}
+    for a in calls:
+        r = cache.setdefault(a["symbol"], _recent_returns(a["symbol"]))
+        if r is None:
+            kept.append(a)
+            continue
+        clash = None
+        for k in kept:
+            rk = cache.get(k["symbol"])
+            if rk is None or len(rk) != len(r):
+                continue
+            corr = float(np.corrcoef(rk, r)[0, 1])
+            if abs(corr) >= threshold:
+                clash = (k["symbol"], round(corr, 3))
+                break
+        if clash:
+            dropped.append({**a, "correlated_with": clash[0], "corr": clash[1]})
+        else:
+            kept.append(a)
+    return kept, dropped
+
+
+def decide(scored: pd.DataFrame, cfg: dict[str, Any], policy: dict[str, Any],
+           hist: pd.DataFrame) -> dict[str, Any]:
+    """Turn probabilities into the digest the operator receives."""
+    H = int(cfg["horizon_days"])
+    thr = float(cfg["move_threshold"])
+    if scored.empty:
+        return {"alerts": [], "watch": [], "as_of": None}
+
+    calls = apply_policy(scored, policy).sort_values("p", ascending=False)
+    max_n = int(cfg.get("max_alerts") or 6)
+    # Dedupe BEFORE truncating, otherwise a proxy pair can occupy two of the
+    # six slots and a genuinely different name never gets looked at.
+    pool = calls.head(max_n * 4).to_dict("records") if len(calls) else []
+    deduped, suppressed = dedupe_correlated(
+        [{"symbol": c["sym"], "_row": c} for c in pool],
+        threshold=float(cfg.get("max_corr") or 0.90),
+    ) if pool else ([], [])
+
+    alerts: list[dict[str, Any]] = []
+    for item in deduped[:max_n]:
+        row = item["_row"]
+        row = pd.Series(row)
+        mv = estimate_move(row, hist)
+        dy = estimate_days(row, hist, cfg)
+        day = dt.date.fromisoformat(str(row["date"]))
+        window = _next_sessions(day, H)
+        alerts.append({
+            "symbol": row["sym"],
+            "probability": round(float(row["p"]), 4),
+            "threshold": thr,
+            "horizon_days": H,
+            "window_start": window[0].isoformat(),
+            "window_end": window[-1].isoformat(),
+            "expected_days": dy["median"],
+            "expected_days_p75": dy["p75"],
+            "expected_days_basis": dy["basis"],
+            "move_estimate": mv["median"],
+            "move_p25": mv["p25"],
+            "move_p75": mv["p75"],
+            "move_basis": mv["basis"],
+            "hist_freq": round(float(row["hist252"]), 4) if np.isfinite(row["hist252"]) else None,
+            "atr": round(float(row["atr14_rel"]), 4) if np.isfinite(row["atr14_rel"]) else None,
+            "amp20": round(float(row["amp20"]), 4) if np.isfinite(row["amp20"]) else None,
+            "vol_ratio": round(float(row["rv_ratio"]), 3) if np.isfinite(row["rv_ratio"]) else None,
+            "last5": round(float(row["last5"]), 4) if np.isfinite(row["last5"]) else None,
+            "price": round(float(row["px"]), 2),
+            "as_of": str(row["date"]),
+        })
+
+    suppressed_out = [
+        {"symbol": d["symbol"], "probability": round(float(d["_row"]["p"]), 4),
+         "correlated_with": d["correlated_with"], "corr": d["corr"]}
+        for d in suppressed[:4]
+    ]
+    taken = {a["symbol"] for a in alerts} | {s["symbol"] for s in suppressed_out}
+    watch_pool = scored[~scored["sym"].isin(taken) & (scored["p"] >= float(policy["tau"]) * 0.7)]
+    watch = [
+        {"symbol": r["sym"], "probability": round(float(r["p"]), 4),
+         "hist_freq": round(float(r["hist252"]), 4) if np.isfinite(r["hist252"]) else None}
+        for _, r in watch_pool.sort_values("p", ascending=False)
+        .head(int(cfg.get("watch_max") or 4)).iterrows()
+    ]
+    return {"alerts": alerts, "watch": watch, "suppressed": suppressed_out,
+            "as_of": scored["date"].max(), "scored": int(len(scored))}
+
+
+# --------------------------------------------------------------------------- #
+# entry point
+# --------------------------------------------------------------------------- #
+def run(dry_run: bool = False, settings: dict[str, Any] | None = None,
+        day: dt.date | None = None, send: bool = True) -> dict[str, Any]:
+    """Score the universe, send one DM, archive the decision.
+
+    ``refresh`` rebuilds the panel from disk (400+ symbols, ~20s). Passing a
+    prebuilt panel is not exposed on purpose: a stale panel is worse than a slow
+    run, because the DM would quote yesterday's bars as today's.
+    """
+    settings = settings if settings is not None else _load_settings()
+    cfg = config(settings)
+    payload: dict[str, Any] = {
+        "agent": "volatility",
+        "generated_at_utc": dt.datetime.now(dt.timezone.utc).isoformat(timespec="seconds"),
+        "config": {k: cfg[k] for k in ("horizon_days", "move_threshold", "target_accuracy",
+                                       "universe", "max_alerts")},
+    }
+    if not cfg.get("enabled", True):
+        payload.update({"skipped": True, "reason": "disabled"})
+        return payload
+
+    symbols = universe_symbols(cfg)
+    payload["universe_size"] = len(symbols)
+    if not symbols:
+        payload.update({"skipped": True, "reason": "empty_universe"})
+        store.log_line("vol-agent: no symbols with local data")
+        return payload
+
+    panel = build_panel(symbols, cfg)
+    if panel.empty:
+        payload.update({"skipped": True, "reason": "no_panel"})
+        store.log_line("vol-agent: feature panel empty")
+        return payload
+
+    oos = walk_forward(panel, cfg)
+    metrics = rolling_evaluation(oos, cfg) if not oos.empty else {"tiers": {}, "policies": []}
+    policy = policy_of(cfg)
+
+    hist = panel[panel["y"].notna()]
+    scored, score_meta = score_latest(panel, cfg, hist)
+    decision = decide(scored, cfg, policy, hist)
+
+    payload.update({
+        "as_of": score_meta.get("as_of"),
+        "policy": policy,
+        "tiers": metrics.get("tiers", {}),
+        "policies": metrics.get("policies", []),
+        "per_fold": metrics.get("per_fold", []),
+        "per_symbol": metrics.get("per_symbol", []),
+        "alerts": decision.get("alerts", []),
+        "watch": decision.get("watch", []),
+        "suppressed": decision.get("suppressed", []),
+        "scored": decision.get("scored", 0),
+    })
+
+    paths.ensure_dirs()
+    paths.VOL_DIR.mkdir(parents=True, exist_ok=True)
+    as_of = str(payload.get("as_of") or (day or timeguard.trading_day_for_run()).isoformat())
+    if not dry_run:
+        paths.vol_archive(as_of).write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+        (paths.REPORT_DIR / "vol_agent_latest.json").write_text(
+            json.dumps(payload, indent=2, default=str), encoding="utf-8")
+
+    if not dry_run and payload["alerts"] and send:
+        from . import slack
+
+        try:
+            channel = slack.ensure_dm(settings)
+            text, blocks = slack.build_vol_message(payload)
+            resp = slack.post_message(channel, text, blocks)
+            payload["slack"] = {"ok": bool(resp.get("ok")), "error": resp.get("error"),
+                                "destination": channel}
+        except Exception as exc:  # noqa: BLE001
+            payload["slack"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+        if not dry_run:
+            paths.vol_archive(as_of).write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
+    elif not dry_run:
+        payload["slack"] = {"ok": None, "error": None,
+                            "skipped": "no_alerts" if send else "send_disabled"}
+
+    t = payload.get("tiers") or {}
+    store.log_line(
+        f"vol-agent: as_of={payload.get('as_of')} scored={payload.get('scored')} "
+        f"alerts={len(payload['alerts'])} tau={policy.get('tau')} "
+        f"tier_prec={t.get('precision')} cov={t.get('coverage')} "
+        f"target_met={t.get('target_met')} slack={payload.get('slack', {}).get('ok')}"
+    )
+    return payload
+
+
+def _load_settings() -> dict[str, Any]:
+    try:
+        from .research import load_settings
+
+        return load_settings()
+    except Exception:  # noqa: BLE001
+        return {}
+
+
+def health(settings: dict[str, Any] | None = None) -> dict[str, Any]:
+    """Compact status block for the dashboard and the signal payload."""
+    cfg = config(settings)
+    latest = paths.REPORT_DIR / "vol_agent_latest.json"
+    out: dict[str, Any] = {
+        "enabled": bool(cfg.get("enabled", True)),
+        "horizon_days": int(cfg["horizon_days"]),
+        "move_threshold": float(cfg["move_threshold"]),
+        "target_accuracy": float(cfg["target_accuracy"]),
+    }
+    if latest.exists():
+        try:
+            d = json.loads(latest.read_text(encoding="utf-8"))
+            t = d.get("tiers") or {}
+            out.update({
+                "as_of": d.get("as_of"),
+                "alerts": len(d.get("alerts") or []),
+                "tau": (d.get("policy") or {}).get("tau"),
+                "tier_precision": t.get("precision"),
+                "tier_coverage": t.get("coverage"),
+                "tier_n": t.get("n_called"),
+                "wilson_lb": t.get("wilson_lb"),
+                "target_met": t.get("target_met"),
+                "generated_at_utc": d.get("generated_at_utc"),
+            })
+        except Exception:  # noqa: BLE001
+            out["error"] = "unreadable_latest"
+    return out

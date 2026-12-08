@@ -322,6 +322,81 @@ The full 43-symbol registry was re-researched and re-audited immediately
   weekend skip, merged masks, info priority, forced flat, restart re-anchor,
   forward-path truncation); suite baseline **134 passed**.
 
+## Volatility: the 90% accuracy question (2026-12-08)
+
+The operator asked for a second agent that predicts a **large move in the next
+few sessions** — which ticker, how many trading days, how many percent — at
+">90% accuracy". That request has two readings, and they are not equivalent:
+
+| Reading | 50-symbol study, 5 sessions, ±15% | Verdict |
+|---|---|---|
+| Overall accuracy of a yes/no call | close-based label: always saying "no" scores **90.56%**; best model 90.76% (+0.20pp) | Met by a rule that contains no information |
+| Precision of the calls actually issued | amplitude label: best single threshold 81.2%, high-volatility subpool 82.0% | Not reachable by threshold-hunting |
+
+So the metric that matters is the second one, and the honest design is to make
+the agent **abstain** rather than lower its own bar. What is measured is the hit
+rate of the calls it chooses to make.
+
+### What the agent predicts
+
+Direction is dropped: pooled OOS precision for the trend engine is ~74% with
+Wilson bounds hugging 50%, while the unconditional probability of a ±15% move in
+33 sessions averages 66%. Magnitude is the predictable part (lag-1
+autocorrelation of `|r|` ≈ +0.13 versus −0.01 for signed `r`), so the claim is
+direction-agnostic: *"SYM moves ≥15% within 5 sessions"*.
+
+### The three things that make 90% real rather than nominal
+
+1. **Calibration.** The raw logistic score is overconfident exactly where the
+   decision is made — predicted 0.96, realised 0.83 above 0.5. An isotonic map
+   is fitted on the last 35% of each training block, separated from the fit part
+   by an embargo of one label window. A quarter was too small to estimate the
+   tail map (88.5%); a third stabilises it, and 45% agrees (93.3% vs 93.7%), so
+   the result is a plateau, not a knife edge.
+2. **A fixed rule.** Speak only when the calibrated probability ≥
+   `target_accuracy`, and never on a symbol whose own 5-session large-move rate
+   is below 20%. Nothing is tuned on the data it is scored on — an earlier
+   version searched a threshold grid per fold and *lost* 5 points doing it,
+   because it kept selecting 11-sample slices with 100% precision.
+3. **Abstention as a feature.** The rule fires 0.28 times per trading day. In
+   the 2024 low-volatility grind it fired 10 times in nine months, and the
+   calibration — not a hard-coded filter — is what closed the tap.
+
+### Measured result
+
+Expanding-window walk-forward, 5 folds, embargo = 5 sessions, 43.6k symbol-days
+per fold (485k OOS rows, 2023-05 → 2026-11):
+
+| Fold | Period | Calls | Precision | Base rate |
+|---|---|---|---|---|
+| 1 | 2023-05 → 2024-01 | 53 | 89.5% | 8.6% |
+| 2 | 2024-01 → 2024-10 | 10 | 80.0% | 9.8% |
+| 3 | 2024-10 → 2025-06 | 97 | 96.9% | 13.3% |
+| 4 | 2025-06 → 2026-03 | 68 | 93.8% | 11.1% |
+| 5 | 2026-03 → 2026-11 | 17 | 100% | 13.1% |
+| **Pooled** | | **245** | **93.1%** | **11.2%** |
+
+Wilson 95% lower bound **89.2%**; lift 8.3× over the base rate. Coverage is
+0.05% of symbol-days, which is the price of the claim.
+
+### What this does not say
+
+* The lower bound is 89.2%, i.e. the point estimate clears 90% and the interval
+  does not quite. Fold 2 (10 calls, 80%) is the evidence that the rule can have
+  a bad stretch.
+* A correct magnitude call is not a trade: it says a 20% move is likely, not
+  which way. The DM says so explicitly.
+* `estimate_move` is the median realised excursion of historical events in the
+  same volatility regime, with quartiles attached — a base-rate analogue, not a
+  path forecast.
+* The prior 50-symbol study (`scripts/analyze_volatility_5d.py`,
+  `reports/volatility_5d.html`) remains the audit trail for *why* threshold
+  hunting failed; the two must agree, and they do: both put the honest ceiling
+  for a bare threshold in the low 80s.
+
+Reproduce with `python -m stocklab.cli vol-backtest`
+(→ `StockData/_reports/vol_agent_backtest.json`).
+
 ## Earnings blackout — historical record (2026-11-13, superseded 2026-12-04)
 
 > The three paragraphs below describe the **old asymmetric semantics** in

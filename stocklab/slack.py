@@ -347,3 +347,125 @@ def build_signal_message(alerts: list[dict], session: str, meta: dict[str, Any])
         }
     )
     return head, blocks
+
+
+# --------------------------------------------------------------------------- #
+# volatility agent digest
+# --------------------------------------------------------------------------- #
+def _vol_line(a: dict) -> str:
+    """One call, in the operator's own words: ticker, when, how big."""
+    thr = float(a.get("threshold") or 0.15)
+    H = int(a.get("horizon_days") or 5)
+    parts = [
+        f"*{a['symbol']}*  \u2014  {thr * 100:.0f}%+ move within *{H} sessions*",
+        f"window *{a.get('window_start')}* \u2192 *{a.get('window_end')}*",
+    ]
+    days = a.get("expected_days")
+    if days:
+        p75 = a.get("expected_days_p75")
+        txt = f"typically ~*{days}* session{'s' if days != 1 else ''}"
+        if p75 and p75 != days:
+            txt += f" (75% by {p75})"
+        parts.append(txt)
+    mv = a.get("move_estimate")
+    if mv is not None and mv == mv:
+        lo, hi = a.get("move_p25"), a.get("move_p75")
+        rng = f" (IQR {lo * 100:.1f}\u2013{hi * 100:.1f}%)" if lo and hi else ""
+        parts.append(f"est. move *\u00b1{mv * 100:.1f}%*{rng}")
+    p = a.get("probability")
+    if p is not None and p == p:
+        parts.append(f"p=*{p * 100:.1f}%*")
+    return "  \u00b7  ".join(parts)
+
+
+def _vol_why(a: dict) -> str:
+    bits = []
+    hf = a.get("hist_freq")
+    if hf is not None:
+        bits.append(f"5d big-move rate {hf * 100:.1f}%")
+    if a.get("atr"):
+        bits.append(f"ATR {a['atr'] * 100:.1f}%")
+    if a.get("amp20"):
+        bits.append(f"20d range {a['amp20'] * 100:.1f}%")
+    if a.get("vol_ratio"):
+        bits.append(f"vol {a['vol_ratio']:.1f}\u00d7 normal")
+    if a.get("last5") is not None:
+        bits.append(f"last 5d {a['last5'] * 100:+.1f}%")
+    return "  \u00b7  ".join(bits)
+
+
+def build_vol_message(payload: dict) -> tuple[str, list[dict]]:
+    """Digest for the volatility agent.
+
+    Every claim in this message is falsifiable and the falsification is printed
+    underneath it: the accuracy line is the measured out-of-sample precision of
+    exactly this rule, not of the model in the abstract.
+    """
+    alerts = payload.get("alerts") or []
+    tiers = payload.get("tiers") or {}
+    policy = payload.get("policy") or {}
+    as_of = payload.get("as_of") or "n/a"
+    H = (payload.get("config") or {}).get("horizon_days") or 5
+
+    prec = tiers.get("precision")
+    n = tiers.get("n_called")
+    lb = tiers.get("wilson_lb")
+    target = tiers.get("target_accuracy") or policy.get("target_accuracy")
+    base = tiers.get("base_rate")
+    met = tiers.get("target_met")
+
+    head = (f"*Volatility agent*  |  close {as_of}  |  {len(alerts)} call"
+            f"{'s' if len(alerts) != 1 else ''}  |  looking {H} sessions ahead")
+
+    blocks: list[dict] = [
+        {"type": "header", "text": {"type": "plain_text",
+                                    "text": "StockLab - large-move watch", "emoji": True}},
+        {"type": "context", "elements": [{"type": "mrkdwn", "text": head}]},
+        {"type": "divider"},
+    ]
+
+    for a in alerts:
+        lines = [_vol_line(a)]
+        why = _vol_why(a)
+        if why:
+            lines.append(f"_{why}_")
+        lines.append("size for a two-way move; this is a volatility call, not a direction call")
+        blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": "\n".join(lines)}})
+
+    watch = payload.get("watch") or []
+    if watch:
+        w = "  \u00b7  ".join(f"{x['symbol']} {x['probability'] * 100:.0f}%" for x in watch)
+        blocks.append({"type": "context", "elements": [
+            {"type": "mrkdwn", "text": f"next in line (below the {policy.get('tau', 0) * 100:.0f}% bar): {w}"}]})
+
+    sup = payload.get("suppressed") or []
+    if sup:
+        s = "  \u00b7  ".join(
+            f"{x['symbol']} (\u03c1{x['corr']:+.2f} vs {x['correlated_with']})" for x in sup)
+        blocks.append({"type": "context", "elements": [
+            {"type": "mrkdwn", "text": f"same bet, not a second one - suppressed: {s}"}]})
+
+    blocks.append({"type": "divider"})
+
+    if prec is not None:
+        verdict = "target met" if met else "TARGET MISSED"
+        acc = (f"Measured on this exact rule, out of sample: *{prec * 100:.1f}%* "
+               f"({int(round(prec * n))}/{n} calls reached \u00b115% within {H} sessions)")
+        acc += f"  |  95% lower bound {lb * 100:.1f}%  |  target {target * 100:.0f}% \u2192 {verdict}"
+        if base is not None:
+            acc += f"\nUnconditional base rate over the same bars: {base * 100:.1f}% (lift {tiers.get('lift_vs_base')}\u00d7)"
+        blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": acc}})
+
+    folds = payload.get("per_fold") or []
+    if folds:
+        f = "  ".join(f"f{x['fold']}:{x['n_called']}@{x['precision'] * 100:.0f}%"
+                      for x in folds if x.get("n_called"))
+        blocks.append({"type": "context", "elements": [
+            {"type": "mrkdwn", "text": f"per-fold (calls@precision): {f}"}]})
+
+    blocks.append({"type": "context", "elements": [{
+        "type": "mrkdwn",
+        "text": ("Direction is deliberately not claimed: at this horizon the sign is close to a coin flip. "
+                 "Past calibration does not guarantee future accuracy. Not investment advice."),
+    }]})
+    return head, blocks

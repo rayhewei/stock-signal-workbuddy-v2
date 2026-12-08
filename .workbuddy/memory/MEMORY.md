@@ -22,7 +22,7 @@
 - Python：`/c/Users/rayhe/.workbuddy/binaries/python/envs/default/Scripts/python`（含 numpy/pandas/scipy/requests/pytest）；系统 python 缺依赖
 - `gh` CLI 未安装 → 查 CI 一律用 PAT + GitHub REST API
 - `github.com` 与 `raw.githubusercontent.com` 走本地代理 CONNECT 502，但 `api.github.com` 通 → **推送一律用 `scripts/gh_push.py --from HEAD~1`**；读上游文件用 `api.github.com/.../contents/<path>?ref=<sha>` + `Accept: application/vnd.github.raw`
-- 验证：`python -m pytest tests/ -q`（基线 134 passed，含 19 例 `tests/test_suspension.py`）、`python -m compileall -q stocklab/ scripts/`、`node --check`、无头 Chrome 在 `/c/Program Files/Google/Chrome/Application/chrome.exe`
+- 验证：`python -m pytest tests/ -q`（基线 148 passed，含 19 例 `tests/test_suspension.py` + 14 例 `tests/test_volagent.py`）、`python -m compileall -q stocklab/ scripts/`、`node --check`、无头 Chrome 在 `/c/Program Files/Google/Chrome/Application/chrome.exe`
 - 用户偏好：中文输出；改完要推送到 GitHub 并如实说明验证范围
 
 ## 核心语义
@@ -34,6 +34,7 @@
 - **Slack DM 七要素**（硬性）：symbol、bullish/bearish、start date、expected end date、trading days、success rate、target price
 - **Dashboard 趋势表**：7 列，目标价列显示固定目标 + 起始价/现价/距现价%/已达标
 - **Dashboard 新趋势**：只收 `active` 股、最新信号档案里仍成立、14 自然日回看，按 `(symbol, stance, trend_start)` 去重；用 `<script>` 标签而非 fetch，保证 `file://` 也能自动刷新
+- **波动 agent（2026-12-08 起，生产）**：`stocklab/volagent.py`，预测「某票 5 个交易日内动 ±15%」的**幅度**（不预测方向）。`cli vol-signal` 跑在 `sync-data.yml` 同一 job（候选池 552 只由 `sync-data` 抓取但不入库，独立 workflow 只会看到 43 只受监控股 → 静默换模型）。配置 `settings.yaml: vol_agent`。要点：① **isotonic 校准**（训练块后 35%，与拟合段隔 embargo）是达到 90% 的关键 —— 原始概率 p>0.5 处过信（预测 0.96/实际 0.83）；② 规则先验固定 `alert_floor=0.90`、`min_symbol_base_rate=0.20`，**不做 OOS 阈值搜索**（搜过，精度反从 93% 掉到 88%）；③ |ρ|≥0.9 去重（SOXL/SOXS 同一注）。实测 245 次告警 / **93.1% 命中 / Wilson 下界 89.2%** / 基准率 11.2% / 每交易日 0.28 次（2023-05~2026-11，5 折 expanding WF）。归档 `StockData/vol/<day>.json`（不放 `signals/`，否则 evolution 会误扫）
 - **波动/振幅可预测性（2026-12-08，独立分析，未改生产）**：`scripts/analyze_volatility_5d.py` + `reports/volatility_5d.html`（50 只 / 5 日 ≥15% / 5 折 purged WF）。**「准确率 90%」是口径陷阱**：收盘口径「永远预测 NO」= 90.56%（基准率 9.44%）即达标；振幅口径 90% 不可达（上限 88.34%）；命中率 ≥90% 两口径都不可达（81.17% / 61.28%）。AUC 0.866 中 0.846 来自横截面「股票身份」，波动特征时序增益仅 +0.021，逐股 AUC 0.621。回答「能否达到 X% 准确率」必须先分清整体 accuracy 还是 precision，并对照基准率与「永远 NO」基线
 
 ## CI / 调度
@@ -50,7 +51,7 @@
 
 ## 状态（截至 2026-12-07）
 - **合格股口径**：回答「合格股数量」前先核对远端 `config/strategy_registry.json`，别用本地旧文件（本地曾长期停在 11-17 的 30 active 旧版）。11-30 周日 evolve 后远端为 **19 active / 22 watch / 2 unqualified（AMD、MSTR）/ 43 条目**；**2026-12-04 按新「趋势暂停窗口」语义全量重跑 `cli research` + `cli evolve` 后变为 10 active / 33 watch / 43 条目**（active：AAOI AXTI COHR EOSE KEEL MSTU RIOT SBET SOXL TSLL），仅 RIOT 保有 FAST 类别、OOS 81.2%→77.8%。该版本已推送并发布线上；**2026-12-07 远端周日 evolve 再审计后为 10 active / 31 watch / 2 unqualified（AMD、MSTR）/ 43 条目**，active 数不变，仅 watch/unqualified 分类变动；远端看板产物仍是 10/33，下次 CI 重建会刷新
-- 测试基线 **134 passed**（新增 19 例 `tests/test_suspension.py`）；日线已追到 2026-12-03（换源前停在 11-17），价格尺度连续
+- 测试基线 **148 passed**（新增 19 例 `tests/test_suspension.py` + 14 例 `tests/test_volagent.py`）；日线已追到 2026-12-03（换源前停在 11-17），价格尺度连续
 - 看板 ① Ingest Agent 已改为 ① Data Sync；新增「趋势暂停窗口」卡片（熔断检出 2025-04-10 Level 1、研究镜像 ON）
 - **线上已同步为 10-active / 趋势暂停窗口版**（2026-12-07 用户「同步 / 发布」后覆盖，`verified: true`，链接不变）：`dashboard_site/` 是静态上传快照，之后每次改产物仍需本轮明确说「同步 / 发布」才会重新覆盖；数据源 >36h 页面会提示「线上可能待重新发布」
 - 本地 `StockData/_reports/batch/research/`（489 份研究报告）与 `discovery/latest_premirror_*` 未入库，CI 环境读不到 → 远端 CI 重建的看板「发现层」会显示 0 / None；本地重建版才显示 489。两者注册表口径一致，仅该统计不同

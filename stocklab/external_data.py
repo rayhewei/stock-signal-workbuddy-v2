@@ -172,12 +172,26 @@ def normalize(df: pd.DataFrame, with_volume: bool) -> pd.DataFrame:
 def target_symbols() -> list[str]:
     """Already-stored frames plus every symbol the live system needs.
 
-    In CI only the gitignore whitelist is present, so this naturally converges
-    on the monitored set. A freshly promoted symbol with no local frame gets
-    bootstrapped from the upstream snapshot.
+    In CI only the gitignore whitelist is present, so the monitored set would be
+    the whole answer - except that the volatility agent scores a pool of ~550
+    candidates and a pooled model calibrated on 43 low-volatility names is not
+    the model that was measured. Those frames are fetched but deliberately NOT
+    whitelisted in .gitignore: they are inputs, not artifacts, and re-deriving
+    them from the upstream snapshot is cheaper than storing 46 MB of CSV in git.
     """
     local = {p.stem for p in paths.DAILY_DIR.glob("*.parquet")}
-    return sorted(local | set(universe.tracked_symbols()))
+    wanted = set(local) | set(universe.tracked_symbols())
+    try:
+        from . import volagent
+
+        cfg = volagent.config()
+        if str(cfg.get("universe")) == "batch":
+            from . import batch
+
+            wanted |= set(batch.load_candidates())
+    except Exception:  # noqa: BLE001 - a vol-agent misconfig must not stop pricing
+        pass
+    return sorted(wanted)
 
 
 def _read_state() -> dict[str, Any]:

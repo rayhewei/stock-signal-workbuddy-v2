@@ -1,0 +1,76 @@
+name: vol-alert
+
+# Manual switch for the volatility agent. The DAILY run lives inside
+# sync-data.yml, immediately after the price mirror, because the agent scores a
+# ~550-symbol candidate pool that sync-data fetches but does not commit - a
+# separate scheduled job would start from a clean checkout, see only the 43
+# monitored names, and score a different model than the one that was measured.
+#
+# Use this workflow to re-send a DM on demand (e.g. after changing a threshold)
+# or to re-measure the shipped rule without touching anything.
+
+on:
+  workflow_dispatch:
+    inputs:
+      mode:
+        description: "signal = score and DM now; backtest = re-measure the rule only"
+        required: false
+        type: choice
+        options: ["signal", "backtest"]
+        default: "signal"
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stocklab-data
+  cancel-in-progress: false
+
+jobs:
+  vol:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    env:
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+      SLACK_DM_USER_ID: ${{ secrets.SLACK_DM_USER_ID }}
+      SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+      # A manual run is an explicit operator action: bypass the day marker so a
+      # second DM on the same session is possible.
+      STOCKLAB_SKIP_GUARD: "1"
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # The candidate pool is not committed; fetch it before scoring so the
+      # model sees the same 550 names it was calibrated on.
+      - name: Fetch candidate pool
+        run: python -m stocklab.cli sync-data --force
+
+      - name: Run volatility agent
+        if: ${{ github.event.inputs.mode != 'backtest' }}
+        run: python -m stocklab.cli vol-signal
+
+      - name: Re-measure the rule out of sample
+        if: ${{ github.event.inputs.mode == 'backtest' }}
+        run: python -m stocklab.cli vol-backtest
+
+      - name: Commit artifacts
+        if: always()
+        run: |
+          git config user.name "stocklab-bot"
+          git config user.email "stocklab-bot@users.noreply.github.com"
+          git add StockData
+          if git diff --cached --quiet; then
+            echo "No changes."
+          else
+            git commit -m "vol: agent run $(date -u +%Y-%m-%d)"
+            git push
+          fi

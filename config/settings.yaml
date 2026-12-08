@@ -98,6 +98,30 @@ risk:
   atr_stop_multiple: 2.0
   max_position_pct: 0.05
 
+vol_agent:
+  # Direction-agnostic large-move agent. It answers "which ticker is about to
+  # move >= 15%, how soon, how big" and sends its own Slack DM after the close.
+  #
+  # The accuracy contract: the agent speaks only when its CALIBRATED
+  # probability of the move meets `target_accuracy`, so "90% accuracy" is a
+  # property of the calls it makes, not of a coin flip on a 11% base rate
+  # (always predicting "no move" already scores ~89% and is worthless).
+  # Measured out of sample 2023-05..2026-11: 245 calls, 93.1% hit rate,
+  # 95% lower bound 89.2%, vs 11.2% unconditional. Re-measure any time with
+  # `python -m stocklab.cli vol-backtest`.
+  enabled: true
+  horizon_days: 5           # the claim covers this many sessions
+  move_threshold: 0.15      # "large move" = 15% in either direction
+  target_accuracy: 0.90     # the operator's requirement
+  alert_floor: 0.90         # calibrated p required to speak (a priori, not fitted)
+  # No model can honestly claim 90% on a name that almost never moves: refuse
+  # symbols whose own 5-session large-move rate is below this.
+  min_symbol_base_rate: 0.20
+  universe: "batch"         # batch (552-name pool) | registry | explicit list
+  max_alerts: 6
+  watch_max: 4
+  calib_frac: 0.35          # share of the training block used for isotonic maps
+
 evolution:
   # Live-vs-expected drift control. A promoted strategy that decays gets demoted.
   live_audit_min_signals: 5

@@ -147,6 +147,57 @@ def cmd_catchup(args: argparse.Namespace) -> dict[str, Any]:
     return catchup.run(days=args.days, dry_run=args.dry_run)
 
 
+def cmd_vol_signal(args: argparse.Namespace) -> dict[str, Any]:
+    """Volatility agent: who is about to move >= 15%, how soon, how big.
+
+    Runs on the morning after the close, once ``sync-data`` has landed the
+    settled bar, so it is attributed to the last CLOSED trading day - not to
+    the calendar day of the run. ``guard("postclose")`` would refuse such a run
+    as "too early", which is why this command carries its own idempotency rule.
+    """
+    from . import volagent
+
+    settings = research.load_settings()
+    day = None
+    if args.guard:
+        from . import timeguard
+
+        now = timeguard.now_et()
+        day = timeguard.last_closed_trading_day(now)
+        if not timeguard.bypassed() and store.has_session_run(day.isoformat(), "vol"):
+            reason = f"already ran vol for trading day {day}"
+            store.log_line(f"guard[vol]: {reason}")
+            return {"skipped": True, "reason": reason, "session": "vol",
+                    "trading_day_et": day.isoformat()}
+        store.log_line(f"guard[vol]: trading day {day} (now {now:%Y-%m-%d %H:%M} ET)")
+    result = volagent.run(dry_run=args.dry_run, settings=settings, day=day,
+                          send=not getattr(args, "no_send", False))
+    if args.guard and not args.dry_run and day and not result.get("skipped"):
+        store.mark_session_run(day.isoformat(), "vol", {"alerts": len(result.get("alerts") or [])})
+    return result
+
+
+def cmd_vol_backtest(args: argparse.Namespace) -> dict[str, Any]:
+    """Re-measure the shipped rule out of sample (no tuning, no live calls)."""
+    from . import volagent
+
+    settings = research.load_settings()
+    cfg = volagent.config(settings)
+    syms = args.symbols or volagent.universe_symbols(cfg)
+    panel = volagent.build_panel(syms, cfg)
+    oos = volagent.walk_forward(panel, cfg)
+    ev = volagent.rolling_evaluation(oos, cfg)
+    paths.ensure_dirs()
+    (paths.REPORT_DIR / "vol_agent_backtest.json").write_text(
+        json.dumps(ev, indent=2, default=str), encoding="utf-8")
+    t = ev.get("tiers") or {}
+    store.log_line(
+        f"vol-backtest: symbols={len(syms)} rows={t.get('eval_rows')} calls={t.get('n_called')} "
+        f"precision={t.get('precision')} lb={t.get('wilson_lb')} target_met={t.get('target_met')}"
+    )
+    return ev
+
+
 def cmd_evolve(args: argparse.Namespace) -> dict[str, Any]:
     settings = research.load_settings()
     out = evolution.run(settings)
@@ -275,6 +326,18 @@ def main(argv: list[str] | None = None) -> int:
     pcu.add_argument("--days", type=int, default=1, help="recent closed trading days to check (1-4)")
     pcu.add_argument("--dry-run", action="store_true", help="report the plan without writing markers or sending Slack")
     pcu.set_defaults(func=cmd_catchup)
+
+    pvs = sub.add_parser("vol-signal", help="volatility agent: who moves >=15% next, how soon, how big")
+    pvs.add_argument("--dry-run", action="store_true", help="score and print without writing or DMs")
+    pvs.add_argument("--no-send", action="store_true",
+                     help="write the artifacts but skip the Slack DM (local verification)")
+    pvs.add_argument("--guard", action="store_true",
+                     help="attribute the run to a trading day and skip a duplicate (day, vol) run")
+    pvs.set_defaults(func=cmd_vol_signal)
+
+    pvb = sub.add_parser("vol-backtest", help="re-measure the volatility rule out of sample")
+    pvb.add_argument("--symbols", nargs="*")
+    pvb.set_defaults(func=cmd_vol_backtest)
 
     pe = sub.add_parser("evolve", help="audit live performance and scout new symbols")
     pe.set_defaults(func=cmd_evolve)

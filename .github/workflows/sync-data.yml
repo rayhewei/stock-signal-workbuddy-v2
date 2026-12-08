@@ -47,6 +47,11 @@ jobs:
       # Manual runs bypass the 8h lower bound; --force additionally forces a
       # snapshot backfill. Both are explicit operator actions.
       STOCKLAB_SKIP_GUARD: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+      # The volatility agent sends its own DM from this job: it needs the wide
+      # candidate pool that only this step fetches.
+      SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+      SLACK_DM_USER_ID: ${{ secrets.SLACK_DM_USER_ID }}
+      SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
     steps:
       - uses: actions/checkout@v4
 
@@ -78,6 +83,16 @@ jobs:
 
       - name: Verify data integrity
         run: python -m stocklab.cli verify
+
+      # Direction-agnostic large-move agent. Runs here rather than in its own
+      # workflow because its 550-symbol candidate pool is fetched (not
+      # committed) by the step above: a separate job would start from a fresh
+      # checkout with only the 43 monitored names and silently score a
+      # different model than the one that was measured.
+      - name: Volatility agent (large-move calls)
+        if: always()
+        timeout-minutes: 20
+        run: python -m stocklab.cli vol-signal --guard
 
       - name: Commit dataset
         run: |

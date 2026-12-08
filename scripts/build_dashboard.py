@@ -31,7 +31,7 @@ import yaml
 
 from stocklab import circuit_breaker as cb
 from stocklab import earnings as em
-from stocklab import store, suspension
+from stocklab import store, suspension, volagent
 from stocklab.research import category_specs, load_settings
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -300,6 +300,7 @@ def collect() -> dict:
             "research_aware": suspension.research_aware(settings),
             "circuit_breaker": cb_health,
         },
+        "vol": volagent.health(settings),
         "labeling": {"horizon_days": lab["horizon_days"], "move_threshold": lab["move_threshold"]},
         "gates": val,
         "categories": specs,
@@ -842,7 +843,7 @@ SVG = """
     <line x1="545" y1="330" x2="470" y2="355" stroke="#57606a" stroke-width="1.2" opacity="0.5" marker-end="url(#arr)"/>
     <rect x="200" y="330" width="170" height="60" rx="8" fill="#f6f8fa" stroke="#9a6700" stroke-width="1.5"/>
     <text x="285" y="352" fill="#9a6700" font-size="12" font-weight="700" text-anchor="middle">Slack DM</text>
-    <text x="285" y="370" fill="#57606a" font-size="10" text-anchor="middle">新趋势 · 起始日 · 速度类别</text>
+    <text x="285" y="370" fill="#57606a" font-size="10" text-anchor="middle">新趋势 / 大幅波动 · 起始日 · 类别</text>
     <line x1="470" y1="360" x2="370" y2="360" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
     <rect x="760" y="330" width="240" height="60" rx="8" fill="#f6f8fa" stroke="#1b7c83" stroke-width="1.5"/>
     <text x="880" y="352" fill="#1b7c83" font-size="12" font-weight="700" text-anchor="middle">⑥ Evolve Agent（每周日 23:00 UTC）</text>
@@ -850,6 +851,11 @@ SVG = """
     <line x1="880" y1="330" x2="880" y2="292" stroke="#1b7c83" stroke-width="1.2" marker-end="url(#arr)"/>
     <line x1="760" y1="360" x2="670" y2="360" stroke="#1b7c83" stroke-width="1.2" stroke-dasharray="4 4" marker-end="url(#arr)"/>
     <text x="715" y="352" fill="#57606a" font-size="9.5" text-anchor="middle">审计告警绩效</text>
+    <rect x="196" y="240" width="244" height="52" rx="8" fill="#f6f8fa" stroke="#bf3989" stroke-width="1.5"/>
+    <text x="318" y="262" fill="#bf3989" font-size="12" font-weight="700" text-anchor="middle">⑦ Volatility Agent</text>
+    <text x="318" y="280" fill="#57606a" font-size="10" text-anchor="middle">550 候选 · 5 日 ±15% 概率 · 方向无关</text>
+    <line x1="480" y1="112" x2="372" y2="240" stroke="#bf3989" stroke-width="1.2" opacity="0.65" stroke-dasharray="4 4" marker-end="url(#arr)"/>
+    <line x1="318" y1="292" x2="300" y2="330" stroke="#bf3989" stroke-width="1.2" marker-end="url(#arr)"/>
   </svg>
 """
 
@@ -870,6 +876,7 @@ def render_llm() -> str:
         ("④ Discovery", "无 · 确定性代码", "stocklab/discovery.py", "组合 DSL 枚举 + 精确二项检验 + BH-FDR"),
         ("⑤ Signal", "无 · 确定性代码", "stocklab/signals.py", "规则求值 + 趋势暂停窗口（财报 / 熔断）+ 类别标注"),
         ("⑥ Evolve", "无 · 确定性代码", "stocklab/evolution.py", "live 绩效审计 + 升降级 + 发现层调度"),
+        ("⑦ Volatility", "无 · 确定性代码", "stocklab/volagent.py", "无前视波动/振幅特征 + 池化模型 + isotonic 校准 + 选择性弃权"),
     ]
     trs = "".join(
         f'<tr><td>{a}</td><td><span class="tag ok">{b}</span></td><td class="mono">{c}</td><td>{d}</td></tr>'
@@ -887,6 +894,23 @@ def render_llm() -> str:
   <div class="note">设计动机：金融决策链路里每个数字都要可复现、可审计。确定性代码 + git 版本化数据 = 同一仓库状态逐字节复现同一研究结论。</div>
   </div>
 </section>"""
+
+
+def _vol_card_detail(v: dict) -> str:
+    """Honest one-liner: the measured hit rate of the calls, with its bound."""
+    if not v or not v.get("enabled", True):
+        return "已关闭（config: vol_agent.enabled）"
+    if v.get("tier_precision") is None:
+        return "尚无实测记录：运行 <code>vol-signal</code> 后写入"
+    p = v["tier_precision"] * 100
+    lb = v.get("wilson_lb")
+    lb_txt = f"（95% 下界 {lb * 100:.1f}%）" if lb is not None else ""
+    verdict = "达标" if v.get("target_met") else "未达标"
+    return (
+        f"实测 {p:.1f}%{lb_txt} · {v.get('tier_n', 0)} 次告警 · "
+        f"门槛 p≥{(v.get('tau') or 0) * 100:.0f}% · {verdict} · "
+        f"最近 {v.get('tier_n', 0) and (v.get('as_of') or 'n/a')}"
+    )
 
 
 def render_status(D: dict) -> str:
@@ -917,6 +941,11 @@ def render_status(D: dict) -> str:
       <div class="sub" style="margin:6px 0 4px">turbo/rapid 的最接近者见①区卡片。随着新数据到达，周日 evolve 会重判全部 {D['active_count']} 只 active 股的类别归属</div>
     </div>
     <div class="card">
+      <div><span class="dot y"></span><b>Volatility Agent</b> — 收盘后独立 Slack DM</div>
+      <div class="sub" style="margin:6px 0 4px">方向无关的大幅波动预测：哪只票会在 {D['vol'].get('horizon_days', 5)} 个交易日内动 {D['vol'].get('move_threshold', 0.15) * 100:.0f}%+、大概几天到、幅度多大。只有校准概率 ≥ 目标准确率 {D['vol'].get('target_accuracy', 0.9) * 100:.0f}% 时才发声，否则弃权</div>
+      <div class="sub">{_vol_card_detail(D['vol'])}</div>
+    </div>
+    <div class="card">
       <div><span class="dot b"></span><b>趋势暂停窗口</b> — 财报 ±1 交易日 + 全市场熔断</div>
       <div class="sub" style="margin:6px 0 4px">窗口内所有趋势分析停止（强制 flat），趋势在窗口前结束、窗口后以新 trend_start 重启并重新告警；研究层同步截断跨窗口的前向标签路径。熔断由 {esc(str(D['suspension']['circuit_breaker'].get('benchmark', 'SPY')))} 日线低点较前收盘 −7% / −13% / −20% 判定（Level 1/2/3），窗口 = 熔断日 + 后 {D['suspension']['circuit_breaker'].get('days_after', 1)} 交易日</div>
       <div class="sub">当前检出 <b>{D['suspension']['circuit_breaker'].get('halts_detected', 0)}</b> 个熔断日（最近 {D['suspension']['circuit_breaker'].get('latest_halt') or '无'}，等级 {esc(str(D['suspension']['circuit_breaker'].get('levels_seen', [])))}）· 全市场窗口 {D['suspension']['circuit_breaker'].get('window_days', 0)} 个交易日 · 研究镜像 <b>{'ON' if D['suspension']['research_aware'] else 'OFF'}</b></div>
@@ -937,6 +966,7 @@ def build_html(D: dict) -> str:
         f'<span class="pill">近{feed["lookback_days"]}日新趋势 <b id="trend-pill">{feed["count"]}</b> 个</span>'
         f'<span class="pill">Shadow <b>{len(D["shadow"])}</b> 条</span>'
         f'<span class="pill">趋势暂停窗口 <b>{"ON" if D["suspension"]["enabled"] else "OFF"}</b></span>'
+        f'<span class="pill">波动 agent <b>{("实测 " + format(D["vol"]["tier_precision"] * 100, ".1f") + "%") if D.get("vol", {}).get("tier_precision") is not None else "待运行"}</b></span>'
         f'<span class="pill">K线数据 <b>至 {D["data_last"] or "n/a"}</b></span>'
     )
     g = D["gates"]

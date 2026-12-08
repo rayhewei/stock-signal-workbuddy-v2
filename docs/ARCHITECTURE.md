@@ -179,6 +179,40 @@ that source's window; when neither fires `mask()` returns `None` and the
 default path is unchanged. See [docs/METHODOLOGY.md](METHODOLOGY.md) for the
 semantics and the 2026-12-04 rerun results.
 
+## Volatility agent (separate question, separate process)
+
+`signals.py` answers "which way". `stocklab/volagent.py` answers "how much, how
+soon", which is the easier question and a different pipeline:
+
+```
+store.read_daily ──▶ build_symbol(causal features + forward label)
+                        │
+                        ▼
+                  build_panel  ──▶  walk_forward ──▶ rolling_evaluation (fixed rule)
+                        │                                    │
+                        └──────────▶ score_latest ──▶ decide ──▶ slack.build_vol_message
+```
+
+* **Universe** = `candidates_batch.yaml` (552 names) ∩ local bars. These frames
+  are fetched by `sync-data` and deliberately **not** whitelisted in
+  `.gitignore`: they are inputs, and re-deriving 46 MB of CSV from the upstream
+  snapshot is cheaper than storing it. This is why the agent runs inside
+  `sync-data.yml` rather than in its own workflow — a clean checkout would only
+  contain the 43 committed names and would score a different model.
+* **`config/settings.yaml` → `vol_agent`** holds the horizon, threshold, target
+  accuracy, alert floor, base-rate guard and universe selector.
+* **Archives** go to `StockData/vol/<trading-day>.json` (kept out of
+  `StockData/signals/` because `evolution` globs that directory expecting stance
+  payloads) plus `StockData/_reports/vol_agent_latest.json` for the dashboard.
+* **Idempotency** uses the shared `(trading day, "vol")` marker in
+  `StockData/signals/_runs/`, attributed to `last_closed_trading_day()` — the
+  agent runs the morning after the close, which `guard("postclose")` would
+  reject as "too early".
+
+Degradation: a too-small panel, a model that cannot fit, or an empty candidate
+set each return `skipped` with a `reason`; the payload and the log line always
+name which one.
+
 ## Pre-close vs post-close semantics
 
 | | Pre-close (15:00 ET) | Post-close (17:00 ET) |
@@ -211,6 +245,9 @@ interpretation should be read with that lag in mind.
 | Earnings calendar missing or stale | Per-symbol window degrades to none; health note in the payload, pipeline continues |
 | SPY bars missing | No circuit-breaker window; the market-wide gate degrades open |
 | Circuit-breaker threshold crossed | All symbols forced flat on the halt day + 1 trading day; trends restart on the next bar with a new `trend_start` |
+| Volatility agent: no calibrated probability above the floor | It sends nothing. Silence is the designed outcome, not a failure |
+| Volatility agent: candidate pool not fetched (sync skipped) | Panel covers only committed symbols; the run logs the smaller universe and its DM quotes the accuracy measured on the full one, so the gap is visible |
+| Volatility agent: Slack unreachable | Decision still archived to `StockData/vol/<day>.json`; delivery verdict in the payload |
 
 A notification job that cannot reach Slack does **not** fail the pipeline — the signal
 is persisted and auditable, and the next run can be reconciled against it.
