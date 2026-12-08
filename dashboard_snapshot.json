@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T06:45+00:00",
+ "generated_at": "2026-12-08T07:10+00:00",
  "suspension": {
   "enabled": true,
   "research_aware": true,
@@ -732,7 +732,7 @@
  },
  "data_last": "2026-12-04",
  "trends_feed": {
-  "generated_at": "2026-12-08T06:45:58+00:00",
+  "generated_at": "2026-12-08T07:10:07+00:00",
   "as_of": "2026-12-04",
   "lookback_days": 14,
   "signal_files": 11,
