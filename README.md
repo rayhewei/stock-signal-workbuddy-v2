@@ -195,6 +195,15 @@ locally-built panel whose history started in 2021-01, so the fold boundaries
 landed differently; re-running against the data production actually sees moved it
 to 86%. The shipped numbers are the ones above.
 
+**The obvious missing feature was tested and did not rescue the number.** The
+model is price-only, so it is blind to earnings — yet an earnings date inside the
+window raises the ±15% rate from 10.2% to **27.8%**. Adding `d_ern` /
+`ern_in_win` to the feature set gives 87.1% on 310 calls instead of 86.2% on 290:
+one point, inside one standard error. Knowing a report is due makes a big move
+three times more likely without making its direction predictable, and direction is
+what a ±15% excursion measures. Details in
+[docs/METHODOLOGY.md](docs/METHODOLOGY.md#the-obvious-missing-feature-tested).
+
 Re-measure any time (no tuning, no live calls):
 
 ```bash

@@ -416,6 +416,47 @@ the agent does deliver is a 7.5× lift over the 11.4% base rate, published
 alongside its own measured precision, so the reader can judge the claim without
 trusting it.
 
+### The obvious missing feature, tested
+
+The feature set is entirely price-derived, which means the agent is structurally
+blind to the one thing that manufactures ±15% five-session moves: the earnings
+report. `StockData/calendar/earnings_history.json` already covers 454 of the 554
+names back to 2021-01 (10,334 events), so the gap was measurable rather than
+theoretical.
+
+**The label notices earnings, enormously.** Splitting the same 818k OOS rows by
+whether an earnings date falls inside the five-session window:
+
+| | rows | P(±15% move) |
+|---|---|---|
+| earnings inside the window | 41,112 | **27.8%** |
+| no earnings in the window | 622,639 | 10.2% |
+
+A 2.7× lift from a calendar field that costs nothing to know. And the shipped
+model barely touches it: of 170 calls on symbols with a calendar, only **3** sit
+inside an earnings window (all three hit); 127 sit more than 21 sessions away.
+That is not a coincidence — pre-earnings price action is quiet by construction,
+so a volatility-feature model sees nothing to speak about, then the report moves
+the stock.
+
+So the feature was added and the panel re-measured, same rule, same folds,
+`d_ern` (sessions to the next report, clipped at 60) and `ern_in_win`:
+
+| features | calls | precision | 95% LB | at floor 0.92 |
+|---|---|---|---|---|
+| 11 price features (shipped) | 290 | 86.2% | 81.8% | 88.8% (232) |
+| + earnings proximity | 310 | **87.1%** | 82.9% | 89.8% (244) |
+
+**One point, on twenty extra calls.** The mechanism is real and the direction is
+right, but the gain is inside one standard error and does not move the ceiling.
+The explanation is uncomfortable and worth stating: knowing that a report is due
+tells you a large move is three times more likely, but not which way it goes —
+and the sign is what a ±15% excursion measures. Within earnings windows the
+outcome is close to a coin flip on direction, so the extra information raises the
+base rate without raising the discriminability the 90% bar needs. Earnings
+features are therefore *not* shipped: a one-point gain on 300 calls, selected on
+the same rows that measure it, is exactly the trade this document argues against.
+
 ### What this does not say
 
 * The lower bound is 81.8%: even the point estimate does not clear 90%, and the
