@@ -13,21 +13,10 @@
     "2026-12-04",
     "2026-12-07"
   ],
-  "symbols_targeted": 562,
-  "symbols_updated": 556,
-  "bars_added": 1203146,
+  "symbols_targeted": 556,
+  "symbols_updated": 509,
+  "bars_added": 1203099,
   "updated": [
-    "AA",
-    "AAL",
-    "AAOI",
-    "AAP",
-    "AAPL",
-    "ABAT",
-    "ABBV",
-    "ABNB",
-    "ABR",
-    "ABT",
-    "ACHR",
     "ACI",
     "ACN",
     "ADBE",
@@ -36,11 +25,22 @@
     "ADP",
     "ADSK",
     "AEM",
-    "AEO"
+    "AEO",
+    "AES",
+    "AFL",
+    "AFRM",
+    "AG",
+    "AGNC",
+    "AI",
+    "AIG",
+    "AKAM",
+    "ALB",
+    "ALGN",
+    "ALT"
   ],
   "failed": {},
   "dry_run": false,
-  "synced_at_utc": "2026-12-08T09:11:43+00:00",
+  "synced_at_utc": "2026-12-08T10:52:57+00:00",
   "sessions_done": [
     "2026-12-01",
     "2026-12-02",
@@ -48,5 +48,5 @@
     "2026-12-04",
     "2026-12-07"
   ],
-  "bars_added_total": 1215430
+  "bars_added_total": 2418529
 }

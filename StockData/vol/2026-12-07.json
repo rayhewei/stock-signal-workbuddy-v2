@@ -1,6 +1,6 @@
 {
   "agent": "volatility",
-  "generated_at_utc": "2026-12-08T09:13:21+00:00",
+  "generated_at_utc": "2026-12-08T10:52:59+00:00",
   "config": {
     "horizon_days": 5,
     "move_threshold": 0.15,
@@ -9,12 +9,39 @@
     "max_alerts": 6
   },
   "universe_size": 556,
+  "focus_scored": 11,
   "as_of": "2026-12-07",
   "policy": {
     "tau": 0.9,
     "min_symbol_base_rate": 0.2,
-    "target_accuracy": 0.9
+    "target_accuracy": 0.9,
+    "focus": [
+      "AAOI",
+      "AXTI",
+      "COHR",
+      "EOSE",
+      "KEEL",
+      "MSTU",
+      "RIOT",
+      "SBET",
+      "SOXL",
+      "U",
+      "VFC"
+    ]
   },
+  "focus": [
+    "AAOI",
+    "AXTI",
+    "COHR",
+    "EOSE",
+    "KEEL",
+    "MSTU",
+    "RIOT",
+    "SBET",
+    "SOXL",
+    "U",
+    "VFC"
+  ],
   "tiers": {
     "n_called": 190,
     "precision": 0.8579,
@@ -27,11 +54,51 @@
     "target_met": false,
     "calls_per_trading_day": 0.126
   },
+  "focus_tiers": {
+    "n_called": 5,
+    "precision": 0.4,
+    "wilson_lb": 0.1176,
+    "coverage": 0.00035,
+    "base_rate": 0.4235,
+    "lift_vs_base": 0.945,
+    "eval_rows": 14203,
+    "target_accuracy": 0.9,
+    "target_met": false,
+    "calls_per_trading_day": 0.004,
+    "symbols": [
+      "AAOI",
+      "AXTI",
+      "COHR",
+      "EOSE",
+      "KEEL",
+      "MSTU",
+      "RIOT",
+      "SBET",
+      "SOXL",
+      "U",
+      "VFC"
+    ],
+    "reliable": false,
+    "symbols_with_data": 11
+  },
   "policies": [
     {
       "tau": 0.9,
       "min_symbol_base_rate": 0.2,
-      "target_accuracy": 0.9
+      "target_accuracy": 0.9,
+      "focus": [
+        "AAOI",
+        "AXTI",
+        "COHR",
+        "EOSE",
+        "KEEL",
+        "MSTU",
+        "RIOT",
+        "SBET",
+        "SOXL",
+        "U",
+        "VFC"
+      ]
     }
   ],
   "per_fold": [
@@ -58,6 +125,64 @@
       "n_called": 35,
       "precision": 0.9143,
       "base_rate": 0.1256
+    }
+  ],
+  "floor_curve": [
+    {
+      "floor": 0.85,
+      "n_called": 596,
+      "precision": 0.844,
+      "wilson_lb": 0.8126,
+      "calls_per_trading_day": 0.3958
+    },
+    {
+      "floor": 0.9,
+      "n_called": 190,
+      "precision": 0.8579,
+      "wilson_lb": 0.8011,
+      "calls_per_trading_day": 0.1262
+    },
+    {
+      "floor": 0.92,
+      "n_called": 166,
+      "precision": 0.8614,
+      "wilson_lb": 0.8007,
+      "calls_per_trading_day": 0.1102
+    },
+    {
+      "floor": 0.94,
+      "n_called": 155,
+      "precision": 0.871,
+      "wilson_lb": 0.8091,
+      "calls_per_trading_day": 0.1029
+    },
+    {
+      "floor": 0.95,
+      "n_called": 114,
+      "precision": 0.8596,
+      "wilson_lb": 0.7841,
+      "calls_per_trading_day": 0.0757
+    },
+    {
+      "floor": 0.96,
+      "n_called": 17,
+      "precision": 0.7059,
+      "wilson_lb": 0.4687,
+      "calls_per_trading_day": 0.0113
+    },
+    {
+      "floor": 0.97,
+      "n_called": 17,
+      "precision": 0.7059,
+      "wilson_lb": 0.4687,
+      "calls_per_trading_day": 0.0113
+    },
+    {
+      "floor": 0.98,
+      "n_called": 17,
+      "precision": 0.7059,
+      "wilson_lb": 0.4687,
+      "calls_per_trading_day": 0.0113
     }
   ],
   "per_symbol": [
@@ -202,24 +327,24 @@
   ],
   "watch": [
     {
-      "symbol": "NAK",
-      "probability": 0.8886,
-      "hist_freq": 0.4881
-    },
-    {
       "symbol": "SOXL",
       "probability": 0.8723,
       "hist_freq": 0.75
     },
     {
-      "symbol": "AMDL",
-      "probability": 0.8658,
-      "hist_freq": 0.7262
+      "symbol": "AAOI",
+      "probability": 0.7189,
+      "hist_freq": 0.7579
     },
     {
-      "symbol": "SOXS",
-      "probability": 0.8658,
-      "hist_freq": 0.7341
+      "symbol": "AXTI",
+      "probability": 0.7189,
+      "hist_freq": 0.8929
+    },
+    {
+      "symbol": "KEEL",
+      "probability": 0.7189,
+      "hist_freq": 0.6071
     }
   ],
   "suppressed": [],
