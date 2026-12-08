@@ -1,6 +1,6 @@
 {
   "agent": "volatility",
-  "generated_at_utc": "2026-12-08T09:02:06+00:00",
+  "generated_at_utc": "2026-12-08T09:13:21+00:00",
   "config": {
     "horizon_days": 5,
     "move_threshold": 0.15,
@@ -8,24 +8,24 @@
     "universe": "batch",
     "max_alerts": 6
   },
-  "universe_size": 551,
-  "as_of": "2026-12-03",
+  "universe_size": 556,
+  "as_of": "2026-12-07",
   "policy": {
     "tau": 0.9,
     "min_symbol_base_rate": 0.2,
     "target_accuracy": 0.9
   },
   "tiers": {
-    "n_called": 245,
-    "precision": 0.9306,
-    "wilson_lb": 0.8917,
-    "coverage": 0.00051,
-    "base_rate": 0.112,
-    "lift_vs_base": 8.311,
-    "eval_rows": 484766,
+    "n_called": 190,
+    "precision": 0.8579,
+    "wilson_lb": 0.8011,
+    "coverage": 0.00023,
+    "base_rate": 0.1133,
+    "lift_vs_base": 7.575,
+    "eval_rows": 815344,
     "target_accuracy": 0.9,
-    "target_met": true,
-    "calls_per_trading_day": 0.276
+    "target_met": false,
+    "calls_per_trading_day": 0.126
   },
   "policies": [
     {
@@ -37,75 +37,47 @@
   "per_fold": [
     {
       "fold": 1,
-      "from": "2023-05-15",
-      "to": "2024-01-30",
-      "n_called": 53,
-      "precision": 0.8868,
-      "base_rate": 0.0857
+      "from": "2020-12-01",
+      "to": "2022-02-10",
+      "n_called": 133,
+      "precision": 0.8722,
+      "base_rate": 0.0959
     },
     {
       "fold": 2,
-      "from": "2024-01-31",
-      "to": "2024-10-14",
-      "n_called": 10,
-      "precision": 0.8,
-      "base_rate": 0.0986
-    },
-    {
-      "fold": 3,
-      "from": "2024-10-15",
-      "to": "2025-07-03",
-      "n_called": 97,
-      "precision": 0.9691,
-      "base_rate": 0.1322
-    },
-    {
-      "fold": 4,
-      "from": "2025-07-07",
-      "to": "2026-03-19",
-      "n_called": 68,
-      "precision": 0.9118,
-      "base_rate": 0.111
+      "from": "2022-02-11",
+      "to": "2023-04-26",
+      "n_called": 22,
+      "precision": 0.6818,
+      "base_rate": 0.1336
     },
     {
       "fold": 5,
-      "from": "2026-03-20",
-      "to": "2026-11-25",
-      "n_called": 17,
-      "precision": 1.0,
-      "base_rate": 0.1327
+      "from": "2025-09-24",
+      "to": "2026-11-30",
+      "n_called": 35,
+      "precision": 0.9143,
+      "base_rate": 0.1256
     }
   ],
   "per_symbol": [
     {
-      "sym": "ASST",
-      "n": 104,
-      "hits": 92,
-      "precision": 0.8846
+      "sym": "RCAT",
+      "n": 52,
+      "hits": 43,
+      "precision": 0.8269
     },
     {
-      "sym": "SBET",
-      "n": 39,
-      "hits": 37,
-      "precision": 0.9487
-    },
-    {
-      "sym": "SMCX",
-      "n": 21,
-      "hits": 21,
+      "sym": "GME",
+      "n": 23,
+      "hits": 23,
       "precision": 1.0
     },
     {
-      "sym": "QUBT",
-      "n": 16,
-      "hits": 15,
-      "precision": 0.9375
-    },
-    {
-      "sym": "RGTI",
+      "sym": "BTBT",
       "n": 15,
-      "hits": 15,
-      "precision": 1.0
+      "hits": 14,
+      "precision": 0.9333
     },
     {
       "sym": "BYND",
@@ -114,52 +86,88 @@
       "precision": 1.0
     },
     {
-      "sym": "ONDS",
-      "n": 11,
-      "hits": 11,
+      "sym": "QUBT",
+      "n": 13,
+      "hits": 12,
+      "precision": 0.9231
+    },
+    {
+      "sym": "AMC",
+      "n": 13,
+      "hits": 10,
+      "precision": 0.7692
+    },
+    {
+      "sym": "ANVS",
+      "n": 10,
+      "hits": 8,
+      "precision": 0.8
+    },
+    {
+      "sym": "APLD",
+      "n": 9,
+      "hits": 8,
+      "precision": 0.8889
+    },
+    {
+      "sym": "SMCX",
+      "n": 8,
+      "hits": 8,
+      "precision": 1.0
+    },
+    {
+      "sym": "SBET",
+      "n": 5,
+      "hits": 2,
+      "precision": 0.4
+    },
+    {
+      "sym": "EH",
+      "n": 4,
+      "hits": 4,
       "precision": 1.0
     },
     {
       "sym": "RANI",
-      "n": 8,
-      "hits": 6,
-      "precision": 0.75
-    },
-    {
-      "sym": "CGC",
-      "n": 7,
-      "hits": 7,
+      "n": 4,
+      "hits": 4,
       "precision": 1.0
     },
     {
-      "sym": "OPEN",
-      "n": 5,
-      "hits": 5,
+      "sym": "REPL",
+      "n": 4,
+      "hits": 4,
       "precision": 1.0
     },
     {
-      "sym": "ABAT",
-      "n": 1,
-      "hits": 1,
+      "sym": "UPST",
+      "n": 4,
+      "hits": 4,
       "precision": 1.0
     },
     {
-      "sym": "MSTU",
-      "n": 1,
-      "hits": 1,
+      "sym": "NFE",
+      "n": 4,
+      "hits": 0,
+      "precision": 0.0
+    },
+    {
+      "sym": "ASST",
+      "n": 3,
+      "hits": 2,
+      "precision": 0.6667
+    },
+    {
+      "sym": "ALT",
+      "n": 2,
+      "hits": 2,
       "precision": 1.0
     },
     {
-      "sym": "SOXL",
-      "n": 1,
-      "hits": 1,
-      "precision": 1.0
-    },
-    {
-      "sym": "SPCE",
-      "n": 1,
-      "hits": 1,
-      "precision": 1.0
+      "sym": "MVIS",
+      "n": 2,
+      "hits": 0,
+      "precision": 0.0
     },
     {
       "sym": "WULF",
@@ -171,78 +179,49 @@
   "alerts": [
     {
       "symbol": "MSTU",
-      "probability": 0.905,
+      "probability": 0.9091,
       "threshold": 0.15,
       "horizon_days": 5,
-      "window_start": "2026-12-04",
-      "window_end": "2026-12-10",
+      "window_start": "2026-12-08",
+      "window_end": "2026-12-14",
       "expected_days": 2,
       "expected_days_p75": 3,
       "expected_days_basis": "symbol",
-      "move_estimate": 0.2321,
-      "move_p25": 0.1909,
-      "move_p75": 0.2999,
+      "move_estimate": 0.2327,
+      "move_p25": 0.1914,
+      "move_p75": 0.3083,
       "move_basis": "symbol+regime",
       "hist_freq": 0.8373,
-      "atr": 0.2076,
-      "amp20": 0.1482,
-      "vol_ratio": 1.171,
-      "last5": 0.2505,
-      "price": 7.0,
-      "as_of": "2026-12-03"
-    },
-    {
-      "symbol": "SOXL",
-      "probability": 0.905,
-      "threshold": 0.15,
-      "horizon_days": 5,
-      "window_start": "2026-12-04",
-      "window_end": "2026-12-10",
-      "expected_days": 3,
-      "expected_days_p75": 4,
-      "expected_days_basis": "symbol",
-      "move_estimate": 0.2423,
-      "move_p25": 0.1938,
-      "move_p75": 0.3321,
-      "move_basis": "symbol+regime",
-      "hist_freq": 0.75,
-      "atr": 0.22,
-      "amp20": 0.1744,
-      "vol_ratio": 2.119,
-      "last5": 0.4872,
-      "price": 47.62,
-      "as_of": "2026-12-03"
+      "atr": 0.2109,
+      "amp20": 0.1475,
+      "vol_ratio": 1.181,
+      "last5": 0.3717,
+      "price": 5.78,
+      "as_of": "2026-12-07"
     }
   ],
   "watch": [
     {
+      "symbol": "NAK",
+      "probability": 0.8886,
+      "hist_freq": 0.4881
+    },
+    {
+      "symbol": "SOXL",
+      "probability": 0.8723,
+      "hist_freq": 0.75
+    },
+    {
       "symbol": "AMDL",
-      "probability": 0.8761,
-      "hist_freq": 0.7222
+      "probability": 0.8658,
+      "hist_freq": 0.7262
     },
-    {
-      "symbol": "ANVS",
-      "probability": 0.8368,
-      "hist_freq": 0.4087
-    },
-    {
-      "symbol": "CONL",
-      "probability": 0.8368,
-      "hist_freq": 0.754
-    },
-    {
-      "symbol": "SMCX",
-      "probability": 0.8368,
-      "hist_freq": 0.7857
-    }
-  ],
-  "suppressed": [
     {
       "symbol": "SOXS",
-      "probability": 0.905,
-      "correlated_with": "SOXL",
-      "corr": -0.966
+      "probability": 0.8658,
+      "hist_freq": 0.7341
     }
   ],
-  "scored": 542
+  "suppressed": [],
+  "scored": 546
 }

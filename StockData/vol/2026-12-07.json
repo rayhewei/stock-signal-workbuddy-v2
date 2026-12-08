@@ -1,0 +1,232 @@
+{
+  "agent": "volatility",
+  "generated_at_utc": "2026-12-08T09:13:21+00:00",
+  "config": {
+    "horizon_days": 5,
+    "move_threshold": 0.15,
+    "target_accuracy": 0.9,
+    "universe": "batch",
+    "max_alerts": 6
+  },
+  "universe_size": 556,
+  "as_of": "2026-12-07",
+  "policy": {
+    "tau": 0.9,
+    "min_symbol_base_rate": 0.2,
+    "target_accuracy": 0.9
+  },
+  "tiers": {
+    "n_called": 190,
+    "precision": 0.8579,
+    "wilson_lb": 0.8011,
+    "coverage": 0.00023,
+    "base_rate": 0.1133,
+    "lift_vs_base": 7.575,
+    "eval_rows": 815344,
+    "target_accuracy": 0.9,
+    "target_met": false,
+    "calls_per_trading_day": 0.126
+  },
+  "policies": [
+    {
+      "tau": 0.9,
+      "min_symbol_base_rate": 0.2,
+      "target_accuracy": 0.9
+    }
+  ],
+  "per_fold": [
+    {
+      "fold": 1,
+      "from": "2020-12-01",
+      "to": "2022-02-10",
+      "n_called": 133,
+      "precision": 0.8722,
+      "base_rate": 0.0959
+    },
+    {
+      "fold": 2,
+      "from": "2022-02-11",
+      "to": "2023-04-26",
+      "n_called": 22,
+      "precision": 0.6818,
+      "base_rate": 0.1336
+    },
+    {
+      "fold": 5,
+      "from": "2025-09-24",
+      "to": "2026-11-30",
+      "n_called": 35,
+      "precision": 0.9143,
+      "base_rate": 0.1256
+    }
+  ],
+  "per_symbol": [
+    {
+      "sym": "RCAT",
+      "n": 52,
+      "hits": 43,
+      "precision": 0.8269
+    },
+    {
+      "sym": "GME",
+      "n": 23,
+      "hits": 23,
+      "precision": 1.0
+    },
+    {
+      "sym": "BTBT",
+      "n": 15,
+      "hits": 14,
+      "precision": 0.9333
+    },
+    {
+      "sym": "BYND",
+      "n": 14,
+      "hits": 14,
+      "precision": 1.0
+    },
+    {
+      "sym": "QUBT",
+      "n": 13,
+      "hits": 12,
+      "precision": 0.9231
+    },
+    {
+      "sym": "AMC",
+      "n": 13,
+      "hits": 10,
+      "precision": 0.7692
+    },
+    {
+      "sym": "ANVS",
+      "n": 10,
+      "hits": 8,
+      "precision": 0.8
+    },
+    {
+      "sym": "APLD",
+      "n": 9,
+      "hits": 8,
+      "precision": 0.8889
+    },
+    {
+      "sym": "SMCX",
+      "n": 8,
+      "hits": 8,
+      "precision": 1.0
+    },
+    {
+      "sym": "SBET",
+      "n": 5,
+      "hits": 2,
+      "precision": 0.4
+    },
+    {
+      "sym": "EH",
+      "n": 4,
+      "hits": 4,
+      "precision": 1.0
+    },
+    {
+      "sym": "RANI",
+      "n": 4,
+      "hits": 4,
+      "precision": 1.0
+    },
+    {
+      "sym": "REPL",
+      "n": 4,
+      "hits": 4,
+      "precision": 1.0
+    },
+    {
+      "sym": "UPST",
+      "n": 4,
+      "hits": 4,
+      "precision": 1.0
+    },
+    {
+      "sym": "NFE",
+      "n": 4,
+      "hits": 0,
+      "precision": 0.0
+    },
+    {
+      "sym": "ASST",
+      "n": 3,
+      "hits": 2,
+      "precision": 0.6667
+    },
+    {
+      "sym": "ALT",
+      "n": 2,
+      "hits": 2,
+      "precision": 1.0
+    },
+    {
+      "sym": "MVIS",
+      "n": 2,
+      "hits": 0,
+      "precision": 0.0
+    },
+    {
+      "sym": "WULF",
+      "n": 1,
+      "hits": 1,
+      "precision": 1.0
+    }
+  ],
+  "alerts": [
+    {
+      "symbol": "MSTU",
+      "probability": 0.9091,
+      "threshold": 0.15,
+      "horizon_days": 5,
+      "window_start": "2026-12-08",
+      "window_end": "2026-12-14",
+      "expected_days": 2,
+      "expected_days_p75": 3,
+      "expected_days_basis": "symbol",
+      "move_estimate": 0.2327,
+      "move_p25": 0.1914,
+      "move_p75": 0.3083,
+      "move_basis": "symbol+regime",
+      "hist_freq": 0.8373,
+      "atr": 0.2109,
+      "amp20": 0.1475,
+      "vol_ratio": 1.181,
+      "last5": 0.3717,
+      "price": 5.78,
+      "as_of": "2026-12-07"
+    }
+  ],
+  "watch": [
+    {
+      "symbol": "NAK",
+      "probability": 0.8886,
+      "hist_freq": 0.4881
+    },
+    {
+      "symbol": "SOXL",
+      "probability": 0.8723,
+      "hist_freq": 0.75
+    },
+    {
+      "symbol": "AMDL",
+      "probability": 0.8658,
+      "hist_freq": 0.7262
+    },
+    {
+      "symbol": "SOXS",
+      "probability": 0.8658,
+      "hist_freq": 0.7341
+    }
+  ],
+  "suppressed": [],
+  "scored": 546,
+  "slack": {
+    "ok": true,
+    "error": null,
+    "destination": "U057TNKNXPW"
+  }
+}
