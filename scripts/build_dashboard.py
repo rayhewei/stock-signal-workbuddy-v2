@@ -905,11 +905,11 @@ def _vol_card_detail(v: dict) -> str:
     p = v["tier_precision"] * 100
     lb = v.get("wilson_lb")
     lb_txt = f"（95% 下界 {lb * 100:.1f}%）" if lb is not None else ""
-    verdict = "达标" if v.get("target_met") else "未达标"
+    verdict = "达标" if v.get("target_met") else "未达标（90% 目标不可达，曲线 0.94 见顶约 89%）"
     return (
         f"实测 {p:.1f}%{lb_txt} · {v.get('tier_n', 0)} 次告警 · "
         f"门槛 p≥{(v.get('tau') or 0) * 100:.0f}% · {verdict} · "
-        f"最近 {v.get('tier_n', 0) and (v.get('as_of') or 'n/a')}"
+        f"口径：CI 实跑至 {v.get('as_of') or 'n/a'}（本地同源重建用 vol-backtest 复算）"
     )
 
 

@@ -106,9 +106,15 @@ vol_agent:
   # probability of the move meets `target_accuracy`, so "90% accuracy" is a
   # property of the calls it makes, not of a coin flip on a 11% base rate
   # (always predicting "no move" already scores ~89% and is worthless).
-  # Measured out of sample 2023-05..2026-11: 245 calls, 93.1% hit rate,
-  # 95% lower bound 89.2%, vs 11.2% unconditional. Re-measure any time with
-  # `python -m stocklab.cli vol-backtest`.
+  # Measured out of sample on the data production actually syncs (upstream
+  # snapshot, 2016-12..2026-11, 554 symbols, 5 expanding folds):
+  #   290 calls, 86.2% hit rate, 95% lower bound 81.8%, vs 11.4% unconditional
+  #   (lift 7.5x), 0.19 calls per trading day.
+  # That is BELOW the 90% contract. Raising the floor does not fix it: the
+  # measured curve peaks at 89.0% (floor 0.94, 164 calls) and falls after that
+  # on thin samples. The ceiling is the label's own noise, not the threshold -
+  # see docs/METHODOLOGY.md for the full curve and the ~89% ceiling argument.
+  # Re-measure any time with `python -m stocklab.cli vol-backtest`.
   enabled: true
   horizon_days: 5           # the claim covers this many sessions
   move_threshold: 0.15      # "large move" = 15% in either direction

@@ -345,45 +345,83 @@ Wilson bounds hugging 50%, while the unconditional probability of a ±15% move i
 autocorrelation of `|r|` ≈ +0.13 versus −0.01 for signed `r`), so the claim is
 direction-agnostic: *"SYM moves ≥15% within 5 sessions"*.
 
-### The three things that make 90% real rather than nominal
+### The three things that keep the number honest
 
 1. **Calibration.** The raw logistic score is overconfident exactly where the
    decision is made — predicted 0.96, realised 0.83 above 0.5. An isotonic map
    is fitted on the last 35% of each training block, separated from the fit part
-   by an embargo of one label window. A quarter was too small to estimate the
-   tail map (88.5%); a third stabilises it, and 45% agrees (93.3% vs 93.7%), so
-   the result is a plateau, not a knife edge.
+   by an embargo of one label window. The choice is not load-bearing: 25% of the
+   block gives 86.9% on 289 calls, 35% gives 86.2% on 290, 45% gives 87.8% on
+   311 — a plateau inside one standard error, so the shipped value is the middle
+   of a range rather than a tuned optimum. (Shipping 45% for its extra 1.6 points
+   would be selecting on the evaluation set, which is the mistake this file
+   exists to avoid.)
 2. **A fixed rule.** Speak only when the calibrated probability ≥
    `target_accuracy`, and never on a symbol whose own 5-session large-move rate
    is below 20%. Nothing is tuned on the data it is scored on — an earlier
    version searched a threshold grid per fold and *lost* 5 points doing it,
    because it kept selecting 11-sample slices with 100% precision.
-3. **Abstention as a feature.** The rule fires 0.28 times per trading day. In
-   the 2024 low-volatility grind it fired 10 times in nine months, and the
-   calibration — not a hard-coded filter — is what closed the tap.
+3. **Abstention as a feature.** The shipped rule fires 0.19 times per trading day.
+   In the 2024 low-volatility grind it fired zero times in fourteen months, and
+   the calibration — not a hard-coded filter — is what closed the tap.
 
 ### Measured result
 
-Expanding-window walk-forward, 5 folds, embargo = 5 sessions, 43.6k symbol-days
-per fold (485k OOS rows, 2023-05 → 2026-11):
+Expanding-window walk-forward, 5 folds, embargo = 5 sessions, 554 symbols,
+164k symbol-days per fold (818k OOS rows, 1,503 OOS sessions,
+2020-11 → 2026-11). The panel is rebuilt from the **upstream snapshot that
+production syncs**, not from the local price directory, because the two have
+different start dates and therefore different fold boundaries — that mismatch is
+exactly what produced an earlier, wrong 93.1% headline.
 
 | Fold | Period | Calls | Precision | Base rate |
 |---|---|---|---|---|
-| 1 | 2023-05 → 2024-01 | 53 | 89.5% | 8.6% |
-| 2 | 2024-01 → 2024-10 | 10 | 80.0% | 9.8% |
-| 3 | 2024-10 → 2025-06 | 97 | 96.9% | 13.3% |
-| 4 | 2025-06 → 2026-03 | 68 | 93.8% | 11.1% |
-| 5 | 2026-03 → 2026-11 | 17 | 100% | 13.1% |
-| **Pooled** | | **245** | **93.1%** | **11.2%** |
+| 1 | 2020-11 → 2022-02 | 192 | 89.1% | 10.3% |
+| 2 | 2022-02 → 2023-04 | 60 | 73.3% | 13.4% |
+| 3 | 2023-04 → 2024-07 | 0 | — | 8.8% |
+| 4 | 2024-07 → 2025-09 | 0 | — | 12.2% |
+| 5 | 2025-09 → 2026-11 | 38 | 92.1% | 12.4% |
+| **Pooled** | | **290** | **86.2%** | **11.4%** |
 
-Wilson 95% lower bound **89.2%**; lift 8.3× over the base rate. Coverage is
-0.05% of symbol-days, which is the price of the claim.
+Wilson 95% lower bound **81.8%**; lift 7.5× over the base rate. Coverage is
+0.035% of symbol-days, which is the price of the claim.
+
+### 90% is not reached, and the curve says why
+
+The floor is not a knob that buys accuracy, because every step up also shrinks
+the sample the estimate rests on:
+
+| Alert floor | Calls | Precision | 95% lower bound |
+|---|---|---|---|
+| 0.85 | 1021 | 86.0% | 83.7% |
+| 0.88 | 462 | 84.9% | 81.3% |
+| **0.90 (shipped)** | **290** | **86.2%** | **81.8%** |
+| 0.92 | 232 | 88.8% | 84.1% |
+| 0.94 | 164 | 89.0% | 83.3% |
+| 0.96 | 153 | 88.9% | 82.9% |
+| 0.97 | 25 | 80.0% | 60.9% |
+| 0.98 | 23 | 78.3% | 58.1% |
+
+The curve is flat-topped at ~89% and then collapses: five points above the
+shipped floor buys 2.8 points of precision and loses 126 of 290 calls; five more
+loses 8.9 points. That is the signature of a ceiling, not of a badly placed
+threshold. The ceiling belongs to the label: a ±15% excursion inside a fixed
+five-session window is partly decided by news the features cannot contain, and
+the two zero-call folds show the model correctly refusing to guess in regimes
+where its evidence base is thin.
+
+**So the honest statement of the contract is 86.2%, not 90%**, disclosed in the
+DM itself (`target 90% → TARGET MISSED`) rather than quietly rounded up. What
+the agent does deliver is a 7.5× lift over the 11.4% base rate, published
+alongside its own measured precision, so the reader can judge the claim without
+trusting it.
 
 ### What this does not say
 
-* The lower bound is 89.2%, i.e. the point estimate clears 90% and the interval
-  does not quite. Fold 2 (10 calls, 80%) is the evidence that the rule can have
-  a bad stretch.
+* The lower bound is 81.8%: even the point estimate does not clear 90%, and the
+  interval is wide because 290 calls is not a lot. Fold 2 (60 calls, 73.3%) is
+  the evidence that the rule can have a long bad stretch — it is also the fold
+  that a threshold search would have quietly deleted.
 * A correct magnitude call is not a trade: it says a 20% move is likely, not
   which way. The DM says so explicitly.
 * `estimate_move` is the median realised excursion of historical events in the
@@ -392,7 +430,9 @@ Wilson 95% lower bound **89.2%**; lift 8.3× over the base rate. Coverage is
 * The prior 50-symbol study (`scripts/analyze_volatility_5d.py`,
   `reports/volatility_5d.html`) remains the audit trail for *why* threshold
   hunting failed; the two must agree, and they do: both put the honest ceiling
-  for a bare threshold in the low 80s.
+  for a bare threshold in the high 80s at best, and 90% out of reach on
+  accuracy-of-calls while remaining trivially reachable, and worthless, on
+  overall accuracy (always answering "no move" scores 88.6% at this base rate).
 
 Reproduce with `python -m stocklab.cli vol-backtest`
 (→ `StockData/_reports/vol_agent_backtest.json`).

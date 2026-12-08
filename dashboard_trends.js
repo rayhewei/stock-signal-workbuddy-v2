@@ -1,5 +1,5 @@
 window.__STOCKLAB_TRENDS__ = {
- "generated_at": "2026-12-08T09:02:48+00:00",
+ "generated_at": "2026-12-08T09:27:49+00:00",
  "as_of": "2026-12-03",
  "lookback_days": 14,
  "signal_files": 10,

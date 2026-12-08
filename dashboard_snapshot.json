@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-08T09:02+00:00",
+ "generated_at": "2026-12-08T09:27+00:00",
  "suspension": {
   "enabled": true,
   "research_aware": true,
@@ -20,15 +20,15 @@
   "horizon_days": 5,
   "move_threshold": 0.15,
   "target_accuracy": 0.9,
-  "as_of": "2026-12-03",
-  "alerts": 2,
+  "as_of": "2026-12-07",
+  "alerts": 1,
   "tau": 0.9,
-  "tier_precision": 0.9306,
-  "tier_coverage": 0.00051,
-  "tier_n": 245,
-  "wilson_lb": 0.8917,
-  "target_met": true,
-  "generated_at_utc": "2026-12-08T09:02:06+00:00"
+  "tier_precision": 0.8579,
+  "tier_coverage": 0.00023,
+  "tier_n": 190,
+  "wilson_lb": 0.8011,
+  "target_met": false,
+  "generated_at_utc": "2026-12-08T09:13:21+00:00"
  },
  "labeling": {
   "horizon_days": 33,
@@ -707,7 +707,7 @@
  },
  "data_last": "2026-12-03",
  "trends_feed": {
-  "generated_at": "2026-12-08T09:02:48+00:00",
+  "generated_at": "2026-12-08T09:27:49+00:00",
   "as_of": "2026-12-03",
   "lookback_days": 14,
   "signal_files": 10,

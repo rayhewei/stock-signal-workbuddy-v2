@@ -168,11 +168,32 @@ agent actually makes**, and the agent is allowed to abstain:
   never on a symbol whose own large-move rate is below `min_symbol_base_rate`;
 * correlated tickers are collapsed (SOXL/SOXS is one bet, not two).
 
-Measured out of sample, 2023-05 → 2026-11, 5 folds, expanding window, embargo =
-5 sessions: **245 calls, 93.1% hit rate, 95% Wilson lower bound 89.2%**, against
-an 11.2% unconditional base rate (lift 8.3×). Per fold: 89% / 80% / 97% / 91% /
-100%. It fires about **0.28 times per trading day** — silence is the default
-state, and that is the point.
+Measured out of sample on the production data (the upstream snapshot, 2016-12 →
+2026-11, 554 symbols, 5 expanding folds, embargo = 5 sessions): **290 calls,
+86.2% hit rate, 95% Wilson lower bound 81.8%**, against an 11.4% unconditional
+base rate (lift 7.5×). The live CI run on the same replayed panel produced
+**85.8% on 190 calls** — the two reconstructions agree, which is the useful part.
+It fires about **0.19 times per trading day**; silence is the default state.
+
+**90% is not reached, and the curve says it cannot be reached this way:**
+
+| confidence floor | calls | precision | 95% LB |
+|---|---|---|---|
+| 0.85 | 1021 | 85.99% | 83.7% |
+| 0.90 (shipped) | 290 | 86.21% | 81.8% |
+| 0.92 | 232 | 88.79% | 84.1% |
+| 0.94 | 164 | 89.02% | 83.3% |
+| 0.97 | 25 | 80.00% | 60.9% |
+
+The curve flattens at ~89% and then degrades — raising the floor further just
+shrinks the sample. Per fold: 89.1% (192 calls) / 73.3% (60) / 92.1% (38); two
+of the five folds never clear the floor at all. The 2022 drawdown is where the
+model loses its calibration, and that is the honest ceiling of this design.
+
+An earlier note in this file claimed 93.1%. That number was measured on a
+locally-built panel whose history started in 2021-01, so the fold boundaries
+landed differently; re-running against the data production actually sees moved it
+to 86%. The shipped numbers are the ones above.
 
 Re-measure any time (no tuning, no live calls):
 

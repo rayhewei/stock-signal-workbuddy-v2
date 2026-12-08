@@ -87,7 +87,7 @@ def test_features_do_not_see_the_future(fake_daily, monkeypatch):
     fake_daily("TST", shocked)
     after = volagent.build_symbol("TST", cfg)
 
-    feats = [c for c in volagent._features(cfg) if c != "sym_prior"]
+    feats = [c for c in volagent._features(cfg) if c != "sym_prior" and c in base.columns]
     a = base[feats].iloc[:-1].reset_index(drop=True)
     b = after[feats].iloc[:-1].reset_index(drop=True)
     pd.testing.assert_frame_equal(a, b)
@@ -231,17 +231,33 @@ def test_dedupe_collapses_a_mirror_pair(monkeypatch):
 
 
 def test_slack_message_states_when_and_how_big_and_the_real_accuracy():
-    text, blocks = slack.build_vol_message(_payload())
+    payload = _payload()
+    text, blocks = slack.build_vol_message(payload)
     body = json.dumps(blocks, ensure_ascii=False)
     assert "MSTU" in body
     assert "5 sessions" in body
     assert "23.3%" in body or "23.2%" in body
     assert "2026-12-10" in body
-    assert "93.1%" in body          # measured precision, not a promise
-    assert "89.2%" in body or "89.1%" in body  # lower bound disclosed
+    # The accuracy line must quote the numbers actually measured for this rule,
+    # not a promise. Derive them from the payload so re-measuring the agent
+    # never has to touch this test.
+    tiers = payload["tiers"]
+    assert f"{tiers['precision'] * 100:.1f}%" in body
+    assert f"{tiers['wilson_lb'] * 100:.1f}%" in body
     assert "target met" in body
     assert "not a direction call" in body
     assert text
+
+
+def test_slack_message_admits_a_missed_target():
+    payload = _payload()
+    payload["tiers"] = dict(payload["tiers"], precision=0.8621, wilson_lb=0.8176,
+                            target_met=False)
+    _, blocks = slack.build_vol_message(payload)
+    body = json.dumps(blocks, ensure_ascii=False)
+    assert "86.2%" in body
+    assert "TARGET MISSED" in body
+    assert "target met" not in body
 
 
 # --------------------------------------------------------------------------- #

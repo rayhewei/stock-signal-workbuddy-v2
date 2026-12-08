@@ -139,22 +139,28 @@ def _rolling(s: np.ndarray, w: int, fn: str = "mean") -> np.ndarray:
     return (r.mean() if fn == "mean" else r.std()).to_numpy()
 
 
-def build_symbol(sym: str, cfg: dict[str, Any] | None = None) -> pd.DataFrame | None:
+def build_symbol(sym: str, cfg: dict[str, Any] | None = None,
+                 df: pd.DataFrame | None = None) -> pd.DataFrame | None:
     """Per-bar frame with causal features and the forward 5-session outcome.
 
     Row i uses bars <= i only. The label looks at bars i+1..i+H, which is why
     every fold boundary is embargoed by H bars.
+
+    ``df`` lets a caller score frames that are not on disk (the upstream
+    snapshot is read into memory during research), so the measurement can be
+    reproduced against exactly the data production will see.
     """
     cfg = cfg or config()
     H = int(cfg["horizon_days"])
     thr = float(cfg["move_threshold"])
-    path = paths.daily_csv(sym)
-    if not path.exists():
-        return None
-    try:
-        df = pd.read_csv(path)
-    except Exception:  # noqa: BLE001
-        return None
+    if df is None:
+        path = paths.daily_csv(sym)
+        if not path.exists():
+            return None
+        try:
+            df = pd.read_csv(path)
+        except Exception:  # noqa: BLE001
+            return None
     need = {"date", "high", "low", "close"}
     if not need.issubset(df.columns):
         return None
@@ -265,15 +271,16 @@ def build_symbol(sym: str, cfg: dict[str, Any] | None = None) -> pd.DataFrame | 
     return out
 
 
-def build_panel(symbols: list[str], cfg: dict[str, Any] | None = None) -> pd.DataFrame:
-    frames = []
+def build_panel(symbols: list[str], cfg: dict[str, Any] | None = None,
+                frames: dict[str, pd.DataFrame] | None = None) -> pd.DataFrame:
+    out = []
     for s in symbols:
-        f = build_symbol(s, cfg)
+        f = build_symbol(s, cfg, df=(frames or {}).get(s))
         if f is not None and len(f):
-            frames.append(f)
-    if not frames:
+            out.append(f)
+    if not out:
         return pd.DataFrame()
-    panel = pd.concat(frames, ignore_index=True)
+    panel = pd.concat(out, ignore_index=True)
     # Global date index so folds cut on the calendar, not on per-symbol rows.
     dates = np.array(sorted(panel["date"].unique()))
     pos = {d: i for i, d in enumerate(dates)}
@@ -281,14 +288,14 @@ def build_panel(symbols: list[str], cfg: dict[str, Any] | None = None) -> pd.Dat
     return panel.sort_values(["date", "sym"]).reset_index(drop=True)
 
 
-# --------------------------------------------------------------------------- #
-# model
-# --------------------------------------------------------------------------- #
 def _features(cfg: dict[str, Any] | None = None) -> list[str]:
     return ["rv20", "rv60", "rv_ratio", "atr14_rel", "amp20", "amp_ratio",
             "gap20", "last5", "rng5", "hist60", "hist252", "sym_prior"]
 
 
+# --------------------------------------------------------------------------- #
+# model
+# --------------------------------------------------------------------------- #
 def _sym_prior(train: pd.DataFrame, apply_to: pd.DataFrame) -> pd.Series:
     """Shrunk per-symbol base rate, computed on the TRAIN side only.
 
@@ -408,6 +415,42 @@ def apply_policy(df: pd.DataFrame, policy: dict[str, Any]) -> pd.DataFrame:
               & (df["hist252"] >= float(policy["min_symbol_base_rate"]))]
 
 
+def floor_curve(oos: pd.DataFrame, cfg: dict[str, Any],
+                floors: tuple[float, ...] = (0.85, 0.90, 0.92, 0.94, 0.95, 0.96, 0.97, 0.98)
+                ) -> list[dict[str, Any]]:
+    """Precision actually delivered at each possible confidence floor.
+
+    Published instead of a single tuned number: it shows what the operator is
+    buying with each extra point of precision, and makes clear where the curve
+    stops improving (a flat tail means the model has no more resolution there).
+    """
+    if oos.empty:
+        return []
+    out = []
+    for f in floors:
+        pol = {"tau": f, "min_symbol_base_rate": float(cfg.get("min_symbol_base_rate") or 0.0)}
+        called = apply_policy(oos, pol)
+        n = len(called)
+        if n < 5:
+            out.append({"floor": f, "n_called": n, "precision": None, "wilson_lb": None})
+            continue
+        p = float(called["y"].mean())
+        out.append({
+            "floor": f, "n_called": n, "precision": round(p, 4),
+            "wilson_lb": round(_wilson(p, n), 4),
+            "calls_per_trading_day": round(n / max(1, oos["date"].nunique()), 4),
+        })
+    return out
+
+
+def _wilson(p: float, n: int) -> float:
+    z = 1.959963984540054
+    den = 1 + z * z / n
+    ctr = p + z * z / (2 * n)
+    half = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n))
+    return (ctr - half) / den
+
+
 def rolling_evaluation(oos: pd.DataFrame, cfg: dict[str, Any]) -> dict[str, Any]:
     """Measure the fixed policy on every OOS fold and pool the calls.
 
@@ -461,6 +504,7 @@ def rolling_evaluation(oos: pd.DataFrame, cfg: dict[str, Any]) -> dict[str, Any]
             {"sym": s, "n": int(r["size"]), "hits": int(r["sum"]), "precision": round(float(r["mean"]), 4)}
             for s, r in per_sym.iterrows()
         ],
+        "floor_curve": floor_curve(oos, cfg),
     }
 
 
@@ -694,6 +738,7 @@ def run(dry_run: bool = False, settings: dict[str, Any] | None = None,
         "tiers": metrics.get("tiers", {}),
         "policies": metrics.get("policies", []),
         "per_fold": metrics.get("per_fold", []),
+        "floor_curve": metrics.get("floor_curve", []),
         "per_symbol": metrics.get("per_symbol", []),
         "alerts": decision.get("alerts", []),
         "watch": decision.get("watch", []),
