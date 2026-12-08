@@ -49,7 +49,7 @@ agent_created: true
 
 ## 流程 4 — 每次改动的验证清单
 
-- `python -m pytest tests/ -q`（当前基线 148 passed）
+- `python -m pytest tests/ -q`（当前基线 154 passed）
 - `python -m compileall -q stocklab/ scripts/`
 - 若改了生成出的 JS：抽出 `<script>` 内容存临时文件后 `node --check`
 - 若改了页面：无头 Chrome `--headless=new --dump-dom "file:///D:/Software/WorkBuddy/StockUsaV2/dashboard_site/dashboard.html"`，grep `refresh-status` 与表格行确认 JS 真的重绘；必要时 `--screenshot` 看布局
@@ -66,18 +66,29 @@ agent_created: true
 
 ## 流程 6 — 改波动 agent（volagent）后怎么验
 
-`stocklab/volagent.py` 是**方向无关**的大幅波动 agent，`cli vol-signal`（每日随 `sync-data` 跑）与 `cli vol-backtest`（只重测、不发 DM）。
+`stocklab/volagent.py` 是**方向无关**的大幅波动 agent，`cli vol-signal`（每日随 `vol-move-monitor` 跑）与 `cli vol-backtest`（只重测、不发 DM）。
 
 1. 改了特征/标签/校准 → `python -m stocklab.cli vol-backtest`，看 `StockData/_reports/vol_agent_backtest.json` 的 `tiers.precision` / `wilson_lb` / `per_fold`。**任何一次改动都要重报数字**，不要把旧 93% 套到新口径上。
 2. 只看「发出告警的命中率」，不要用整体 accuracy —— 基准率 11% 时「永远说不」就有 89%，那是零信息量。
 3. 本地看输出用 `vol-signal --no-send`（写产物不发 DM），再 `python scripts/build_dashboard.py` 刷新看板卡片。
 4. 门槛 `alert_floor` / `min_symbol_base_rate` 是**先验固定**的，不要在 OOS 上网格搜索——试过一次，按折搜出来的阈值把精度从 93% 拉到 88%。
+5. 改 `vol_agent.focus`（告警白名单）后，先确认两件事：`tiers`（全池、规则本身的精度）**不该变**，`focus_tiers`（白名单内实际收到的告警）会变，且 `n_called < 40` 时 DM 会自动改口成 "unmeasured"——如果改完 `focus_tiers.reliable` 翻成 true，说明样本刚过线，下界一定要一起念。
+
+## 流程 7 — 恢复 / 调整监控（2026-12-08 之后）
+
+**当前只有一个 workflow：`vol-move-monitor`**（`.github/workflows/vol-move-monitor.yml`），每日收盘 +8h 同步行情 → verify → `vol-signal --guard` → 提交数据与档案。原来的 `sync-data` / `signal-preclose` / `signal-postclose` / `signal-catchup` / `evolve` 已在 2026-12-08 全部删除（提交 `f55c8eb`，远端 `108667d375`），趋势链路现在**完全不在 GitHub 上跑**。
+
+- 恢复旧的定时监控：`git revert f55c8eb` 后推送；或把 `%TEMP%\stockusav2_workflows_backup_20261208\*.yml` 拷回 `.github/workflows/`（本机留了副本）。
+- 改告警名单：编辑 `config/settings.yaml` → `vol_agent.focus`（大小写不敏感，`policy_of` 会归一），不要动 `universe`（那是**训练集**，改成 11 只会把模型毁掉）。
+- 名单怎么来的：远端 `config/strategy_registry.json` 里 `status ∈ {active, watch}` 且 `oos.precision ≥ 0.70`，2026-12-08 为 11 只（AAOI AXTI COHR EOSE KEEL MSTU RIOT SBET SOXL U VFC）。改阈值必须重新核对远端注册表，别用本地旧文件。
+- 手动跑一次：`POST /actions/workflows/vol-move-monitor.yml/dispatches`（`inputs` 值传字符串，`STOCKLAB_SKIP_GUARD=1` 会绕过时钟 guard），或本地 `python -m stocklab.cli vol-signal --no-send`。
+- ⚠️ **这套系统的失败是安静的**：数据不动就不发 DM，所以「没消息」既可能是没机会，也可能是流水线死了。停监控期间不要用「今天没收到 DM」当活着的证据。
 
 ## 语义速查（用户反复追问的口径）
 
 - **数据源（2026-12-04 起）**：日线不再自抓。`sync-data` 在**收盘 +8h**（16:00 ET + 8h = 次日 00:00 ET；EDT `11 4` / EST `17 5` UTC，`* * 2-6`）以**固定 commit SHA** 镜像 `water80email/stock-data-usa`：`snapshot/daily_prices.zip` 只补本地最后一根 bar 之后的历史缺口（`adjusted_close`→`adj_close`，空值回退 `close`，无 volume），`data/daily/YYYY-MM-DD.csv` 按日期 upsert 增量。快照**不覆盖**已有本地 bar（保住已注册策略的历史复权口径）。`StockData/_sync/state.json` 记录快照 blob SHA 与已读 session，重复跑是 no-op。`sources.py` 只剩 signal 运行时需要的 `fetch_today_bar` / `fetch_nasdaq_quote`。
 - **趋势暂停窗口（2026-12-04 起，取代旧 earnings blackout）**：配置 `config/settings.yaml` → `trend_suspension`（`enabled` / `research_aware` / `circuit_breaker` / `earnings`）。窗口内**停止全部趋势分析**：`signals.evaluate_entry()` 把 `sig_arr[mask]=0.0`，已有趋势在窗口前最后一根 bar 结束；窗口后第一根方向 bar 因 `prev=0` 成为 `is_new=True`、`trend_start` 重置到该 bar、`trend_target_price` 重新锚定 → 是**新趋势不是续接**。两类窗口合并：① 财报（per symbol）前 1 交易日 + 当天 + 后 1 交易日；② 全市场熔断（所有 symbol）熔断日 + `days_after=1` 交易日，由 `circuit_breaker.py` 用 **SPY 日线 low / 前收** 在 `-7% / -13% / -20%` 三级阈值（strictest-first）保守检测（日线看不到 15:25 ET 截止，近失如 2025-04-10 low -7.16% 也判 Level 1；误报只会**缩短**趋势不会凭空造一个）。真实熔断在 2020-03，早于数据集起点 2021-01-04 → 主要防未来 bar，`sync-data` 追加 SPY 后自动生效。`info()` 熔断优先于财报；`blackout` 字段保留兼容，新增 `suspension` 字段与 payload `trend_suspension` 健康块。研究层用**同一个 mask**：`score_events()` 剔除窗口内 trigger，`labeling.forward_labels()/days_to_move(blocked=)` 在下一个暂停 bar 截断 forward path（窗口前触及阈值仍算 hit，窗口后才触及不算）；`blocked=None` 完全复现旧口径（A/B 用）。日历/SPY 缺失 → 该来源窗口为空、`mask()` 返回 None，fail-open 不阻断流水线；`earnings_blackout.research_aware` 是 legacy fallback。全量重跑后注册表 19 active → **10 active / 33 watch**（RIOT OOS 81.2%→77.8%），看板新增「趋势暂停窗口」卡片。财报日历刷新是 `sync-data` 里独立一步（`cli calendar`），不是行情抓取。
-- **波动 agent（2026-12-08 起）**：`stocklab/volagent.py`，预测「某票 5 个交易日内动 ±15%」的**幅度**（方向不预测）。配置 `settings.yaml: vol_agent`。关键点：① 校准（isotonic，训练块后 35%，与拟合段隔一个 embargo）是概率能当门槛用的前提，原始概率在 p>0.5 处过信（预测 0.96 实际 0.83）；② 规则固定 `alert_floor=0.90`，不做 OOS 阈值搜索（搜过，精度反降）；③ `min_symbol_base_rate=0.20` 拒绝几乎不动的票；④ 相关性去重（|ρ|≥0.9 视为同一注，SOXL/SOXS）；⑤ 候选池 552 只由 `sync-data.target_symbols()` 抓取但**不入库**（46MB），所以 agent 必须跑在 `sync-data.yml` 同一个 job 里 —— 独立 workflow 从干净 checkout 起步只有 43 只受监控股，会静默换模型。**实测（生产同源快照 2016-12~2026-11、554 只、5 折）：290 次告警 / 86.2% 命中 / Wilson 下界 81.8% / 基准率 11.4%（lift 7.5×）/ 每交易日 0.19 次 —— 未达 90%；门槛曲线 0.94 见顶 89.0%，90% 不可达**。⚠️ 别用本地 `StockData/daily`（起点 2021-01）复算，折边界不同会得到偏高的 93.1%，必须用上游快照重建面板（`build_panel(..., frames=)`）。归档 `StockData/vol/<day>.json`（不放 `signals/`，否则 evolution 会当 stance 档案扫）。
+- **波动 agent（2026-12-08 起）**：`stocklab/volagent.py`，预测「某票 5 个交易日内动 ±15%」的**幅度**（方向不预测）。配置 `settings.yaml: vol_agent`。关键点：① 校准（isotonic，训练块后 35%，与拟合段隔一个 embargo）是概率能当门槛用的前提，原始概率在 p>0.5 处过信（预测 0.96 实际 0.83）；② 规则固定 `alert_floor=0.90`，不做 OOS 阈值搜索（搜过，精度反降）；③ `min_symbol_base_rate=0.20` 拒绝几乎不动的票；④ 相关性去重（|ρ|≥0.9 视为同一注，SOXL/SOXS）；⑤ 候选池（546 只，2026-12-08 清掉 6 只死标的后）由 `sync-data.target_symbols()` 抓取但**不入库**（46MB），所以 agent 必须跟 `sync-data` 跑在同一个 job 里（现为 `vol-move-monitor.yml`）—— 独立 job 从干净 checkout 起步只有 43 只受监控股，会静默换模型。⑥ **`focus` 白名单只限制「谁可以被告警」，不限制训练集**：11 只票只有几百行，喂不出模型。产出的 `tiers` 描述规则本身（全池），`focus_tiers` 描述白名单内的实际投递，`n_called<40` 时 DM 明确写 `unmeasured`，不编数字。**实测（生产同源快照 2016-12~2026-11、554 只、5 折）：290 次告警 / 86.2% 命中 / Wilson 下界 81.8% / 基准率 11.4%（lift 7.5×）/ 每交易日 0.19 次 —— 未达 90%；门槛曲线 0.94 见顶 89.0%，90% 不可达**。⚠️ 别用本地 `StockData/daily`（起点 2021-01）复算，折边界不同会得到偏高的 93.1%，必须用上游快照重建面板（`build_panel(..., frames=)`）。归档 `StockData/vol/<day>.json`（不放 `signals/`，否则 evolution 会当 stance 档案扫）。
 - **速度类别**（配置驱动、strictest-first）：TURBO ±11% ≤5d >90%；RAPID ±15% ≤15d >90%；FAST ±15% ≤21d >80%；SLOW ±15% 22–33d >80%；其余未分类。
 - **Slack DM 七要素**（硬性）：symbol、bullish/bearish、start date、expected end date、trading days、success rate、target price。
 - **目标价（两种，勿混淆）**：`trend_target_price` = `trend_start_price × (1 ± 类别幅度)`（TURBO ±11%，其余 ±15%），锚定起始 bar、趋势期间固定，是 Slack 核心行 `target ... (from start)` 与看板「目标价」列用的那个；`target_price` = 当日现价 ×(1 ± 15%)，是滚动止盈位，Slack 标 `rolling target ... (from now)`。旧信号档案没有 `trend_target_price`，由起始价现场推导。

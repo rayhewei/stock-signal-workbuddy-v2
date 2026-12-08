@@ -53,6 +53,9 @@ MIN_BARS = 330            # a symbol with less history cannot be scored
 N_FOLDS = 5
 FOLD_CUTS = (0.40, 0.52, 0.64, 0.76, 0.88, 1.00)
 MIN_TRAIN_ROWS = 2000
+# Below this many out-of-sample calls on the focus list, its realised precision
+# is reported as n= with no claim attached: 11 symbols cannot support one.
+FOCUS_MIN_N = 40
 
 DEFAULT_CFG: dict[str, Any] = {
     "enabled": True,
@@ -70,6 +73,12 @@ DEFAULT_CFG: dict[str, Any] = {
     # are one bet, not two (SOXL/SOXS, MSTU/MSTR, ...).
     "max_corr": 0.90,
     "universe": "batch",          # batch | registry | explicit list
+    # Optional whitelist of symbols allowed to produce an *alert*. The model is
+    # still trained on the whole universe: narrowing training to a handful of
+    # names would cut the sample by ~50x and buy nothing, while narrowing the
+    # alert surface is exactly what an operator wants when they care about a
+    # short list. Empty list = alert on anything that clears the policy.
+    "focus": [],
     "min_bars": MIN_BARS,
     # Structural guard: never make a call on a name whose own historical
     # 5-session large-move rate is below this. It is a selection rule, not a
@@ -101,6 +110,7 @@ def config(settings: dict[str, Any] | None = None) -> dict[str, Any]:
     cfg["horizon_days"] = int(cfg.get("horizon_days") or HORIZON)
     cfg["move_threshold"] = float(cfg.get("move_threshold") or THRESHOLD)
     cfg["target_accuracy"] = float(cfg.get("target_accuracy") or 0.90)
+    cfg["focus"] = [str(s).strip().upper() for s in (cfg.get("focus") or []) if str(s).strip()]
     return cfg
 
 
@@ -405,14 +415,23 @@ def policy_of(cfg: dict[str, Any]) -> dict[str, Any]:
         "tau": float(cfg.get("alert_floor") or cfg["target_accuracy"]),
         "min_symbol_base_rate": float(cfg.get("min_symbol_base_rate") or 0.0),
         "target_accuracy": float(cfg["target_accuracy"]),
+        # A frozen whitelist. Held in the policy rather than applied afterwards
+        # so that the *reported* precision and the *sent* calls are filtered by
+        # the same rule - otherwise the DM would quote the universe's accuracy
+        # while making calls on a hand-picked subset.
+        "focus": tuple(str(s).strip().upper() for s in (cfg.get("focus") or ()) if str(s).strip()),
     }
 
 
 def apply_policy(df: pd.DataFrame, policy: dict[str, Any]) -> pd.DataFrame:
     if df.empty:
         return df
-    return df[(df["p"] >= float(policy["tau"]))
-              & (df["hist252"] >= float(policy["min_symbol_base_rate"]))]
+    out = df[(df["p"] >= float(policy["tau"]))
+             & (df["hist252"] >= float(policy["min_symbol_base_rate"]))]
+    focus = policy.get("focus") or ()
+    if len(focus):
+        out = out[out["sym"].astype(str).str.upper().isin(set(focus))]
+    return out
 
 
 def floor_curve(oos: pd.DataFrame, cfg: dict[str, Any],
@@ -451,26 +470,44 @@ def _wilson(p: float, n: int) -> float:
     return (ctr - half) / den
 
 
+def _tier_block(called: pd.DataFrame, universe: pd.DataFrame,
+                cfg: dict[str, Any]) -> dict[str, Any]:
+    """Precision / coverage / lift of one fixed rule on one call set."""
+    n = len(called)
+    prec = float(called["y"].mean()) if n else None
+    wilson = _wilson(prec, n) if n and prec is not None else None
+    base = float(universe["y"].mean()) if len(universe) else 0.0
+    return {
+        "n_called": n,
+        "precision": None if prec is None else round(prec, 4),
+        "wilson_lb": None if wilson is None else round(float(wilson), 4),
+        "coverage": round(float(n / len(universe)), 5) if len(universe) else None,
+        "base_rate": round(base, 4),
+        "lift_vs_base": round(prec / base, 3) if n and base > 0 else None,
+        "eval_rows": int(len(universe)),
+        "target_accuracy": float(cfg["target_accuracy"]),
+        "target_met": bool(prec is not None and prec >= float(cfg["target_accuracy"])),
+        "calls_per_trading_day": round(n / max(1, universe["date"].nunique()), 3),
+    }
+
+
 def rolling_evaluation(oos: pd.DataFrame, cfg: dict[str, Any]) -> dict[str, Any]:
     """Measure the fixed policy on every OOS fold and pool the calls.
 
     Nothing is tuned here. The reported precision is what the rule actually
     delivered out of sample, fold by fold, so the DM can quote it honestly.
+
+    Two numbers are produced when a ``focus`` whitelist is configured. The
+    headline one ignores the whitelist and describes the *rule* (thousands of
+    calls, tight interval); the focus one describes what the operator will
+    actually receive (few calls, so wide that it is reported but never used as
+    the headline claim, and suppressed below ``FOCUS_MIN_N``).
     """
     pol = policy_of(cfg)
     if oos.empty:
         return {"policies": [pol], "tiers": {}, "per_symbol": [], "per_fold": []}
-    called = apply_policy(oos, pol)
-    n = len(called)
-    prec = float(called["y"].mean()) if n else None
-    cov = n / len(oos)
-    wilson = None
-    if n:
-        z, ph = 1.959963984540054, prec
-        den = 1 + z * z / n
-        ctr = ph + z * z / (2 * n)
-        half = z * math.sqrt(ph * (1 - ph) / n + z * z / (4 * n * n))
-        wilson = (ctr - half) / den
+    wide = {k: v for k, v in pol.items() if k != "focus"}
+    called = apply_policy(oos, wide)
     base = float(oos["y"].mean())
     per_fold = []
     for f, g in called.groupby("fold"):
@@ -485,27 +522,26 @@ def rolling_evaluation(oos: pd.DataFrame, cfg: dict[str, Any]) -> dict[str, Any]
         })
     per_sym = (called.groupby("sym")["y"].agg(["size", "sum", "mean"])
                .sort_values(["size", "mean"], ascending=False).head(20))
-    return {
+    out = {
         "policies": [pol],
         "per_fold": per_fold,
-        "tiers": {
-            "n_called": n,
-            "precision": None if prec is None else round(prec, 4),
-            "wilson_lb": None if wilson is None else round(float(wilson), 4),
-            "coverage": round(float(cov), 5),
-            "base_rate": round(base, 4),
-            "lift_vs_base": round(prec / base, 3) if n and base > 0 else None,
-            "eval_rows": int(len(oos)),
-            "target_accuracy": float(cfg["target_accuracy"]),
-            "target_met": bool(prec is not None and prec >= float(cfg["target_accuracy"])),
-            "calls_per_trading_day": round(n / max(1, oos["date"].nunique()), 3),
-        },
+        "tiers": _tier_block(called, oos, cfg),
         "per_symbol": [
             {"sym": s, "n": int(r["size"]), "hits": int(r["sum"]), "precision": round(float(r["mean"]), 4)}
             for s, r in per_sym.iterrows()
         ],
         "floor_curve": floor_curve(oos, cfg),
     }
+    focus = pol.get("focus") or ()
+    if len(focus):
+        rows = oos[oos["sym"].astype(str).str.upper().isin(set(focus))]
+        fc = apply_policy(oos, pol)
+        fb = _tier_block(fc, rows, cfg)
+        fb["symbols"] = list(focus)
+        fb["reliable"] = bool(fb["n_called"] >= FOCUS_MIN_N)
+        fb["symbols_with_data"] = int(rows["sym"].nunique())
+        out["focus_tiers"] = fb
+    return out
 
 
 # --------------------------------------------------------------------------- #
@@ -631,8 +667,7 @@ def decide(scored: pd.DataFrame, cfg: dict[str, Any], policy: dict[str, Any],
         return {"alerts": [], "watch": [], "as_of": None}
 
     calls = apply_policy(scored, policy).sort_values("p", ascending=False)
-    max_n = int(cfg.get("max_alerts") or 6)
-    # Dedupe BEFORE truncating, otherwise a proxy pair can occupy two of the
+    max_n = int(cfg.get("max_alerts") or 6)    # Dedupe BEFORE truncating, otherwise a proxy pair can occupy two of the
     # six slots and a genuinely different name never gets looked at.
     pool = calls.head(max_n * 4).to_dict("records") if len(calls) else []
     deduped, suppressed = dedupe_correlated(
@@ -678,6 +713,11 @@ def decide(scored: pd.DataFrame, cfg: dict[str, Any], policy: dict[str, Any],
     ]
     taken = {a["symbol"] for a in alerts} | {s["symbol"] for s in suppressed_out}
     watch_pool = scored[~scored["sym"].isin(taken) & (scored["p"] >= float(policy["tau"]) * 0.7)]
+    focus = policy.get("focus") or ()
+    if len(focus):
+        # "next in line" must belong to the same list as the calls, otherwise
+        # the DM advertises names it is not allowed to call.
+        watch_pool = watch_pool[watch_pool["sym"].astype(str).str.upper().isin(set(focus))]
     watch = [
         {"symbol": r["sym"], "probability": round(float(r["p"]), 4),
          "hist_freq": round(float(r["hist252"]), 4) if np.isfinite(r["hist252"]) else None}
@@ -730,12 +770,18 @@ def run(dry_run: bool = False, settings: dict[str, Any] | None = None,
 
     hist = panel[panel["y"].notna()]
     scored, score_meta = score_latest(panel, cfg, hist)
+    focus = cfg.get("focus") or []
+    if focus and not scored.empty:
+        payload["focus_scored"] = int(
+            scored["sym"].astype(str).str.upper().isin(set(focus)).sum())
     decision = decide(scored, cfg, policy, hist)
 
     payload.update({
         "as_of": score_meta.get("as_of"),
         "policy": policy,
+        "focus": cfg.get("focus") or [],
         "tiers": metrics.get("tiers", {}),
+        "focus_tiers": metrics.get("focus_tiers") or {},
         "policies": metrics.get("policies", []),
         "per_fold": metrics.get("per_fold", []),
         "floor_curve": metrics.get("floor_curve", []),
@@ -799,6 +845,7 @@ def health(settings: dict[str, Any] | None = None) -> dict[str, Any]:
         "horizon_days": int(cfg["horizon_days"]),
         "move_threshold": float(cfg["move_threshold"]),
         "target_accuracy": float(cfg["target_accuracy"]),
+        "focus": list(cfg.get("focus") or []),
     }
     if latest.exists():
         try:
@@ -814,6 +861,7 @@ def health(settings: dict[str, Any] | None = None) -> dict[str, Any]:
                 "wilson_lb": t.get("wilson_lb"),
                 "target_met": t.get("target_met"),
                 "generated_at_utc": d.get("generated_at_utc"),
+                "focus": d.get("focus") or out.get("focus") or [],
             })
         except Exception:  # noqa: BLE001
             out["error"] = "unreadable_latest"

@@ -124,6 +124,24 @@ vol_agent:
   # symbols whose own 5-session large-move rate is below this.
   min_symbol_base_rate: 0.20
   universe: "batch"         # batch (546-name pool) | registry | explicit list
+  # Alert scope. The model trains on the whole pool (a handful of names cannot
+  # fit anything), but only these may produce a Slack call. Chosen on
+  # 2026-12-08 from the registry: status active|watch AND oos.precision >= 0.70
+  # (11 of 41). Recompute with:
+  #   python -c "..."  -> see docs/ARCHITECTURE.md, "alert scope"
+  # Leave empty to alert on anything the policy clears.
+  focus:
+    - AAOI
+    - AXTI
+    - COHR
+    - EOSE
+    - KEEL
+    - MSTU
+    - RIOT
+    - SBET
+    - SOXL
+    - U
+    - VFC
   max_alerts: 6
   watch_max: 4
   calib_frac: 0.35          # share of the training block used for isotonic maps

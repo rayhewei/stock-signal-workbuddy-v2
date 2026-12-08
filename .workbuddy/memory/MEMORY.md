@@ -38,12 +38,14 @@
 - **波动/振幅可预测性（2026-12-08，独立分析，未改生产）**：`scripts/analyze_volatility_5d.py` + `reports/volatility_5d.html`（50 只 / 5 日 ≥15% / 5 折 purged WF）。**「准确率 90%」是口径陷阱**：收盘口径「永远预测 NO」= 90.56%（基准率 9.44%）即达标；振幅口径 90% 不可达（上限 88.34%）；命中率 ≥90% 两口径都不可达（81.17% / 61.28%）。AUC 0.866 中 0.846 来自横截面「股票身份」，波动特征时序增益仅 +0.021，逐股 AUC 0.621。回答「能否达到 X% 准确率」必须先分清整体 accuracy 还是 precision，并对照基准率与「永远 NO」基线
 
 ## CI / 调度
-- 5 个 workflow：`sync-data`（收盘 +8h）、`evolve`（周日）、`signal-preclose`、`signal-postclose`、`signal-catchup`；旧 `daily-ingest` 已删除
+- **2026-12-08 起只剩 1 个 workflow：`vol-move-monitor`**（收盘 +8h；同步行情 → verify → `vol-signal --guard` → 提交数据与档案）。`sync-data` / `evolve` / `signal-preclose` / `signal-postclose` / `signal-catchup` 全部删除（提交 `f55c8eb` → 远端 `108667d375`，468 行）；趋势链路不再在 GitHub 上跑，数据冻结在 2026-12-07。恢复见 skill 流程 7
+- 以下调度口径是**已删除**那 5 个 workflow 的历史记录，恢复后才重新生效
 - cron 避开整点：`sync-data` EDT `11 4 * * 2-6` / EST `17 5 * * 2-6` UTC（= 次日 00:11 / 00:17 ET）；preclose `7 19`/`17 20`；postclose `27 21`/`37 22`；catchup `47 23 * * 1-5`/`53 0 * * 2-6`（≈19:47 ET）
 - `sync-data` guard 只有「收盘 +8h」下界、无上界，容忍 GitHub schedule 延迟；幂等靠固定 SHA + upsert + `_sync/state.json`
 - signal guard 不用 ±30min 硬窗口，改为「归属交易日 + session 最早时刻下界」；`(交易日, session)` marker 给双 DST cron 去重；手动 dispatch 强制重跑（`STOCKLAB_SKIP_GUARD=1`）
 - **补跑**：guard 只容忍「太晚」，job 落在下界之前会绿色空跑且整天丢信号（12-01/12-02/12-04）。`signal-catchup` 用 `last_closed_trading_day()` + marker/已提交 postclose 档案双证据，皆无才 `signals.run(day=..., catch_up=True)`；只补 postclose，默认 `--days 1`（≤4）；档案在 marker 丢只 backfill 不重发 DM。三个 signal workflow 共用 `concurrency.group: stocklab-signal`
-- 每轮 signal / catch-up 跑完 CI 重建 dashboard 并一起提交
+- 旧 signal / catch-up 跑完会 CI 重建 dashboard 并一起提交；现在没有任何 CI 重建，看板只有手动 `python scripts/build_dashboard.py` 才动
+- 备份：删掉的 6 个 yml 在 `%TEMP%\stockusav2_workflows_backup_20261208\`
 
 ## 线上
 - 分享链接 `https://wbapp-wlfcdioaa3bmizfofusjrs.app.workbuddy.host/?sharecode=QWQ4RQKNFS`

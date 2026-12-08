@@ -280,3 +280,86 @@ def test_run_is_dry_safe_on_synthetic_universe(monkeypatch, tmp_path):
     out = volagent.run(dry_run=True, settings={"vol_agent": {}})
     assert out["agent"] == "volatility"
     assert out["alerts"] == []
+
+
+# --------------------------------------------------------------------------- #
+# alert scope (the focus whitelist)
+# --------------------------------------------------------------------------- #
+def _oos_three():
+    return pd.DataFrame({
+        "sym": ["A", "A", "B", "B", "C", "C"],
+        "date": ["2024-01-02"] * 6,
+        "y": [1, 1, 1, 1, 0, 0],
+        "p": [0.95, 0.93, 0.96, 0.92, 0.97, 0.91],
+        "hist252": [0.5] * 6,
+        "fold": [1] * 6,
+    })
+
+
+def test_focus_narrows_the_calls_not_the_rule():
+    """The headline precision must keep describing the rule, not the subset."""
+    wide = volagent.rolling_evaluation(_oos_three(),
+                                       _cfg(alert_floor=0.90, min_symbol_base_rate=0.20))
+    assert wide["tiers"]["n_called"] == 6
+    assert "focus_tiers" not in wide
+
+    cfg = _cfg(alert_floor=0.90, min_symbol_base_rate=0.20, focus=["a", "b"])
+    focused = volagent.rolling_evaluation(_oos_three(), cfg)
+    assert focused["tiers"]["n_called"] == 6           # rule measurement unchanged
+    assert focused["tiers"]["precision"] == pytest.approx(4 / 6, abs=1e-3)
+    ft = focused["focus_tiers"]
+    assert ft["n_called"] == 4                         # only A and B
+    assert ft["precision"] == pytest.approx(1.0)
+    assert ft["symbols"] == ["A", "B"]
+    assert ft["reliable"] is False                     # 4 calls cannot support a rate
+    assert ft["base_rate"] == pytest.approx(1.0)
+
+
+def test_focus_is_case_insensitive_in_the_policy():
+    cfg = _cfg(focus=["a"])
+    assert volagent.policy_of(cfg)["focus"] == ("A",)
+
+
+def test_decide_never_calls_or_watches_outside_the_focus_list():
+    scored = pd.DataFrame({
+        "sym": ["MSTU", "SOXL"], "date": ["2026-12-03"] * 2, "px": [9.34, 32.0],
+        "p": [0.95, 0.93], "hist252": [0.83, 0.80], "hist60": [0.7, 0.7],
+        "atr14_rel": [0.17, 0.11], "amp20": [0.15, 0.12], "rv_ratio": [1.1, 0.9],
+        "last5": [0.24, 0.01], "rv60": [0.05, 0.02], "rv20": [0.05, 0.02],
+        "amp_ratio": [1.0, 1.0], "gap20": [0.02, 0.01], "rng5": [0.2, 0.05],
+        "mag_hist": [0.2, 0.05],
+    })
+    hist = pd.DataFrame({
+        "sym": ["MSTU"] * 20 + ["SOXL"] * 20,
+        "y": [1] * 40, "mag": [0.25] * 40,
+        "hist252": [0.83] * 20 + [0.80] * 20,
+        "touch": [2.0] * 40,
+    })
+    cfg = _cfg(focus=["SOXL"])
+    out = volagent.decide(scored, cfg, volagent.policy_of(cfg), hist)
+    assert [a["symbol"] for a in out["alerts"]] == ["SOXL"]
+    assert [w["symbol"] for w in out["watch"]] == []
+
+
+def test_slack_declares_the_scope_and_refuses_to_quote_it_below_the_floor():
+    p = _payload()
+    p["focus"] = ["MSTU", "SOXL"]
+    p["focus_tiers"] = {"n_called": 12, "precision": 1.0, "wilson_lb": 0.75,
+                        "base_rate": 0.5, "reliable": False}
+    text, blocks = slack.build_vol_message(p)
+    body = json.dumps(blocks, ensure_ascii=False)
+    assert "scope: 2 names only" in body
+    assert "MSTU, SOXL" in body
+    assert "unmeasured" in body
+    assert text
+
+
+def test_slack_quotes_the_scope_rate_when_the_sample_can_carry_it():
+    p = _payload()
+    p["focus"] = ["MSTU", "SOXL"]
+    p["focus_tiers"] = {"n_called": 88, "precision": 0.9205, "wilson_lb": 0.8459,
+                        "base_rate": 0.312, "reliable": True}
+    text, blocks = slack.build_vol_message(p)
+    body = json.dumps(blocks, ensure_ascii=False)
+    assert "92.0%" in body and "88 calls" in body
+    assert "unmeasured" not in body

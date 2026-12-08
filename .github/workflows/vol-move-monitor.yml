@@ -1,0 +1,102 @@
+name: vol-move-monitor
+
+# Continuous large-move monitoring for a fixed short list of names.
+#
+# Question it answers: which of the focus tickers is about to move >= 15% in
+# the next 5 sessions, how soon, and how big. Direction is not predicted and is
+# not claimed (see docs/METHODOLOGY.md).
+#
+# Scope: `vol_agent.focus` in config/settings.yaml. The model is trained on the
+# whole candidate pool on every run - the scope only limits which names may
+# produce a Slack call. Narrowing the *training* set to 11 names would drop the
+# sample from ~30k rows to a few hundred and produce a model nobody measured.
+#
+# Timing: eight hours after the 16:00 ET close, same as the upstream mirror it
+# depends on.
+#   EDT  16:00 ET = 20:00 UTC -> +8h = 04:00 UTC next day -> 04:11 UTC
+#   EST  16:00 ET = 21:00 UTC -> +8h = 05:00 UTC next day -> 05:17 UTC
+# UTC weekdays 2-6 are the calendar day after Mon-Fri US sessions. Minutes are
+# off the hour to avoid GitHub's top-of-hour queue. Both crons are registered
+# permanently and disambiguated by the (trading day, "vol") marker, so the DST
+# twin is a no-op rather than a second DM.
+
+on:
+  schedule:
+    - cron: "11 4 * * 2-6"   # EDT: 00:11 ET on the day after the session
+    - cron: "17 5 * * 2-6"   # EST: 00:17 ET on the day after the session
+  workflow_dispatch:
+    inputs:
+      force:
+        description: "Ignore the close+8h lower bound and force a snapshot backfill"
+        required: false
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: stocklab-data
+  cancel-in-progress: false
+
+jobs:
+  monitor:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    env:
+      # Raises the unauthenticated 60 req/h API ceiling; injected by Actions.
+      GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+      # A manual run is an explicit operator action: bypass the clock guard.
+      STOCKLAB_SKIP_GUARD: ${{ github.event_name == 'workflow_dispatch' && '1' || '0' }}
+      SLACK_BOT_TOKEN: ${{ secrets.SLACK_BOT_TOKEN }}
+      SLACK_DM_USER_ID: ${{ secrets.SLACK_DM_USER_ID }}
+      SLACK_CHANNEL_ID: ${{ secrets.SLACK_CHANNEL_ID }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      # The agent scores the latest settled bar, so the bar has to land first.
+      # This step also fetches the wide candidate pool from the upstream
+      # snapshot, which is what the model trains on - it must stay in the same
+      # job, because a separate workflow would start from a clean checkout with
+      # only the ~43 monitored names and silently score a different model.
+      - name: Mirror upstream daily bars
+        run: |
+          ARGS=""
+          if [ "${{ github.event.inputs.force }}" = "true" ]; then
+            ARGS="$ARGS --force"
+          fi
+          python -m stocklab.cli sync-data $ARGS
+
+      # Cheap, and it stops a corrupt bar from becoming a price claim in Slack.
+      - name: Verify data integrity
+        run: python -m stocklab.cli verify
+
+      # Fires only when a focus name clears the calibrated probability floor.
+      # Silence is the normal outcome: the rule averages ~0.2 calls per session
+      # across 550 names, and this scope is 11 of them.
+      - name: Volatility agent (large-move calls)
+        timeout-minutes: 20
+        run: python -m stocklab.cli vol-signal --guard
+
+      - name: Commit data and archive
+        # always(): a failing agent must never cost the day's price data - that
+        # is how the first CI run of this agent lost a day of bars.
+        if: always()
+        run: |
+          git config user.name "stocklab-bot"
+          git config user.email "stocklab-bot@users.noreply.github.com"
+          git add StockData
+          if git diff --cached --quiet; then
+            echo "No data changes."
+          else
+            git commit -m "data: sync upstream $(date -u +%Y-%m-%d)"
+            git push
+          fi

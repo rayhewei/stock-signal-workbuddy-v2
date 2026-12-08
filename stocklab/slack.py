@@ -421,8 +421,17 @@ def build_vol_message(payload: dict) -> tuple[str, list[dict]]:
         {"type": "header", "text": {"type": "plain_text",
                                     "text": "StockLab - large-move watch", "emoji": True}},
         {"type": "context", "elements": [{"type": "mrkdwn", "text": head}]},
-        {"type": "divider"},
     ]
+
+    focus = payload.get("focus") or []
+    if focus:
+        shown = ", ".join(focus)
+        blocks.append({"type": "context", "elements": [
+            {"type": "mrkdwn",
+             "text": (f"scope: {len(focus)} names only \u2014 {shown}. "
+                      f"The model is still trained on the whole pool; the scope only limits "
+                      f"which names may be called.")}]})
+    blocks.append({"type": "divider"})
 
     for a in alerts:
         lines = [_vol_line(a)]
@@ -457,6 +466,24 @@ def build_vol_message(payload: dict) -> tuple[str, list[dict]]:
         blocks.append({"type": "section", "text": {"type": "mrkdwn", "text": acc}})
 
     folds = payload.get("per_fold") or []
+    ft = payload.get("focus_tiers") or {}
+    if ft:
+        fn = int(ft.get("n_called") or 0)
+        fp = ft.get("precision")
+        if ft.get("reliable") and fp is not None:
+            flb = ft.get("wilson_lb")
+            txt = (f"Restricted to this scope: *{fp * 100:.1f}%* over {fn} calls"
+                   + (f", 95% lower bound {flb * 100:.1f}%" if flb is not None else "")
+                   + f"  |  base rate on these names {ft.get('base_rate', 0) * 100:.1f}%")
+        elif fn:
+            txt = (f"Restricted to this scope: only {fn} out-of-sample calls \u2014 below the "
+                   f"{40}-call floor, so this subset's accuracy is *unmeasured*. The number "
+                   f"above describes the rule, not these {len(payload.get('focus') or [])} names.")
+        else:
+            txt = ("Restricted to this scope: the rule has never fired on these names in "
+                   "backtest \u2014 any rate quoted here would be invented.")
+        blocks.append({"type": "context", "elements": [{"type": "mrkdwn", "text": txt}]})
+
     if folds:
         f = "  ".join(f"f{x['fold']}:{x['n_called']}@{x['precision'] * 100:.0f}%"
                       for x in folds if x.get("n_called"))

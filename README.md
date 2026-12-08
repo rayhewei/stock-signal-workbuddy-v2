@@ -79,13 +79,15 @@ pinned commit SHA: `snapshot/daily_prices.zip` backfills history gaps, and
 (multi-vendor HTTP scraping) is gone; `stocklab/sources.py` now holds only the
 live quote / same-day bar lookups the signal run needs.
 
+> **As of 2026-12-08 only one workflow exists.** `sync-data`, `signal-preclose`,
+> `signal-postclose`, `signal-catchup` and `evolve` were removed at the operator's
+> request, so the trend pipeline no longer runs on GitHub at all. The paragraphs
+> below are kept as a record of how it was scheduled, not as a description of
+> what is running; run the CLIs by hand to reproduce any of it.
+
 | Workflow | When (ET) | Purpose |
 |---|---|---|
-| `sync-data` | close + 8h (00:00 ET next day) | mirror upstream OHLCV, refresh earnings calendar, verify, commit |
-| `signal-preclose` | 15:00 | alert 1h before close |
-| `signal-postclose` | 17:00 | alert 1h after close |
-| `signal-catchup` | ~19:50 | replay a postclose session the scheduler skipped before 16:30 ET |
-| `evolve` | Sundays | audit, demote, scout, re-research |
+| `vol-move-monitor` | close + 8h (00:00 ET next day) | mirror upstream OHLCV, verify, score the focus list, DM, commit |
 
 Both signal workflows schedule two UTC crons (one per DST offset), at minutes off
 the hour to avoid GitHub's top-of-hour queue. The guard no longer enforces a tight
@@ -144,9 +146,11 @@ degrade the gate open with a health note, never fatally. Full rules and the
 ## Volatility agent (2026-12-08)
 
 `stocklab/volagent.py`, CLI `vol-signal` / `vol-backtest`. Runs inside
-`sync-data.yml` right after the price mirror (it needs the ~550-name candidate
-pool that only that step fetches) and DMs the operator separately from the trend
-signals.
+`vol-move-monitor.yml` right after the price mirror (it trains on the ~550-name
+candidate pool that only that step fetches) and DMs the operator separately from
+the trend signals. `vol_agent.focus` in `config/settings.yaml` limits which names
+may produce a call; the model still trains on the whole pool, because eleven names
+cannot fit anything.
 
 It predicts **magnitude, not direction**: "SYM moves ≥15% within 5 sessions,
 typically in ~3, estimated ±23% (IQR 19–30%)". Direction is deliberately not
@@ -219,8 +223,8 @@ base rate it is being compared against, and the per-fold breakdown.
 `python scripts/build_dashboard.py` regenerates `dashboard.html`,
 `dashboard_snapshot.json` and the trend feed (`dashboard_trends.js` /
 `dashboard_trends.json`), and mirrors them into `dashboard_site/` — the directory
-that gets published. Both signal workflows run it after the signal step and commit
-the result, so the page tracks the pipeline without a manual rebuild.
+that gets published. The CI signal workflows used to rebuild it after every run;
+since 2026-12-08 the page only moves when someone runs the script.
 
 The **每日新趋势** table answers "what started, when, and how reliable is it":
 
@@ -331,7 +335,7 @@ stocklab/          core package
 config/            universe, settings, registry, agent contracts
 StockData/         dataset committed for other agents to consume
 docs/              methodology, architecture, agent organisation
-.github/workflows/ four scheduled pipelines
+.github/workflows/ one scheduled pipeline (vol-move-monitor)
 ```
 
 ## Limits, stated plainly

@@ -95,13 +95,20 @@ file and no Slack DM were produced for six consecutive trading days.
 Current design: **off-hour crons + trading-day attribution + (day, session)
 idempotency.**
 
+> **Current state (2026-12-08).** Every workflow in the table below except
+> `vol-move-monitor` was deleted at the operator's request. The trend pipeline
+> does not run on GitHub any more, so no signal is produced unattended and the
+> data stops advancing at the last committed bar. The table is retained as the
+> scheduling record for anyone replaying a session by hand.
+
 | Workflow | Crons (UTC) | Gate |
 |---|---|---|
-| `signal-preclose` | `7 19`, `17 20` | trading day + run marker |
-| `signal-postclose` | `27 21`, `37 22` | trading day + run marker |
-| `signal-catchup` | `47 23`, `53 0` (`* * 2-6`) | last *closed* trading day + marker/artifact + 16:30 ET lower bound |
-| `sync-data` | `11 4`, `17 5` (`* * 2-6`) | 8h-after-close lower bound + pinned SHA |
-| `evolve` | `0 23 * * 0` | none |
+| `vol-move-monitor` | `11 4`, `17 5` (`* * 2-6`) | 8h-after-close lower bound + pinned SHA |
+| ~~`signal-preclose`~~ | `7 19`, `17 20` | trading day + run marker |
+| ~~`signal-postclose`~~ | `27 21`, `37 22` | trading day + run marker |
+| ~~`signal-catchup`~~ | `47 23`, `53 0` (`* * 2-6`) | last *closed* trading day + marker/artifact + 16:30 ET lower bound |
+| ~~`sync-data`~~ | `11 4`, `17 5` (`* * 2-6`) | 8h-after-close lower bound + pinned SHA (folded into `vol-move-monitor`) |
+| ~~`evolve`~~ | `0 23 * * 0` | none |
 
 Minutes are deliberately off the hour to avoid GitHub's scheduling peak.
 `timeguard.guard()` no longer enforces a clock window: it attributes the run to
@@ -197,8 +204,16 @@ store.read_daily ──▶ build_symbol(causal features + forward label)
   are fetched by `sync-data` and deliberately **not** whitelisted in
   `.gitignore`: they are inputs, and re-deriving 46 MB of CSV from the upstream
   snapshot is cheaper than storing it. This is why the agent runs inside
-  `sync-data.yml` rather than in its own workflow — a clean checkout would only
+  `vol-move-monitor.yml` rather than in its own job — a clean checkout would only
   contain the 43 committed names and would score a different model.
+* **Alert scope** = `vol_agent.focus` (11 names as of 2026-12-08: the registry
+  entries with `status in {active, watch}` and `oos.precision >= 0.70`). The
+  whitelist lives *inside* the policy object so that `apply_policy` filters the
+  calls and `rolling_evaluation` filters the measurement the same way. Two
+  numbers come out: `tiers` ignores the scope and describes the rule (hundreds
+  of calls, tight interval), `focus_tiers` describes what the operator actually
+  receives and is suppressed as "unmeasured" below `FOCUS_MIN_N = 40` calls.
+  Narrowing *training* to 11 names would be a different, much worse model.
 * **`config/settings.yaml` → `vol_agent`** holds the horizon, threshold, target
   accuracy, alert floor, base-rate guard and universe selector.
 * **Archives** go to `StockData/vol/<trading-day>.json` (kept out of
@@ -259,8 +274,9 @@ Nothing sensitive is committed; `.gitignore` blocks `.env` and key files.
 
 | Secret | Used by |
 |---|---|
-| `SLACK_BOT_TOKEN` | `signal-preclose`, `signal-postclose` |
+| `SLACK_BOT_TOKEN` | `vol-move-monitor` (and the removed signal workflows) |
 | `SLACK_CHANNEL_ID` | same |
+| `SLACK_DM_USER_ID` | `vol-move-monitor` — the DM target |
 
 `GITHUB_TOKEN` (provided by Actions) is used to commit data back; `permissions:
 contents: write` is granted per workflow.
