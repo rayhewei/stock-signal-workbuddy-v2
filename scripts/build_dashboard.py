@@ -815,7 +815,7 @@ SVG = """
     <line x1="225" y1="120" x2="230" y2="110" stroke="#d0d7de" stroke-width="1.2"/>
     <rect x="470" y="150" width="150" height="52" rx="8" fill="#f6f8fa" stroke="#9a6700" stroke-width="1.5"/>
     <text x="545" y="172" fill="#9a6700" font-size="12" font-weight="700" text-anchor="middle">② Screen Agent</text>
-    <text x="545" y="190" fill="#57606a" font-size="10" text-anchor="middle">552 候选 → 489 可行</text>
+    <text x="545" y="190" fill="#57606a" font-size="10" text-anchor="middle">__CAND__ 候选 · __EXAM__ 只已研究</text>
     <line x1="545" y1="110" x2="545" y2="150" stroke="#57606a" stroke-width="1.5" marker-end="url(#arr)"/>
     <rect x="660" y="150" width="180" height="52" rx="8" fill="#f6f8fa" stroke="#0969da" stroke-width="1.5"/>
     <text x="750" y="172" fill="#0969da" font-size="12" font-weight="700" text-anchor="middle">③ Research Agent</text>
@@ -853,18 +853,28 @@ SVG = """
     <text x="715" y="352" fill="#57606a" font-size="9.5" text-anchor="middle">审计告警绩效</text>
     <rect x="196" y="240" width="244" height="52" rx="8" fill="#f6f8fa" stroke="#bf3989" stroke-width="1.5"/>
     <text x="318" y="262" fill="#bf3989" font-size="12" font-weight="700" text-anchor="middle">⑦ Volatility Agent</text>
-    <text x="318" y="280" fill="#57606a" font-size="10" text-anchor="middle">550 候选 · 5 日 ±15% 概率 · 方向无关</text>
+    <text x="318" y="280" fill="#57606a" font-size="10" text-anchor="middle">__CAND__ 候选 · 5 日 ±15% 概率 · 方向无关</text>
     <line x1="480" y1="112" x2="372" y2="240" stroke="#bf3989" stroke-width="1.2" opacity="0.65" stroke-dasharray="4 4" marker-end="url(#arr)"/>
     <line x1="318" y1="292" x2="300" y2="330" stroke="#bf3989" stroke-width="1.2" marker-end="url(#arr)"/>
   </svg>
 """
 
 
+def _cand_count() -> int:
+    try:
+        cand = yaml.safe_load((ROOT / "config/candidates_batch.yaml").read_text(encoding="utf-8"))
+        return len([s for s in (cand.get("symbols") or []) if isinstance(s, str)])
+    except Exception:
+        return 0
+
+
 def render_agents() -> str:
+    examined = len(list((ROOT / "StockData/_reports/batch/research").glob("*.json")))
+    svg = SVG.replace("__CAND__", str(_cand_count())).replace("__EXAM__", str(examined))
     return f"""
 <section>
   <h2>⑤ Agent 协作结构<span class="n">全部运行于 GitHub Actions · 数据以 git 版本化为唯一真相源</span></h2>
-  <div class="card flow">{SVG}</div>
+  <div class="card flow">{svg}</div>
 </section>"""
 
 

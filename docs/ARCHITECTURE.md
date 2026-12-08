@@ -193,7 +193,7 @@ store.read_daily ──▶ build_symbol(causal features + forward label)
                         └──────────▶ score_latest ──▶ decide ──▶ slack.build_vol_message
 ```
 
-* **Universe** = `candidates_batch.yaml` (552 names) ∩ local bars. These frames
+* **Universe** = `candidates_batch.yaml` (546 names) ∩ local bars. These frames
   are fetched by `sync-data` and deliberately **not** whitelisted in
   `.gitignore`: they are inputs, and re-deriving 46 MB of CSV from the upstream
   snapshot is cheaper than storing it. This is why the agent runs inside

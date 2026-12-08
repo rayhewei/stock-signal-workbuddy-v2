@@ -119,7 +119,7 @@ def universe_symbols(cfg: dict[str, Any]) -> list[str]:
             reg = store.read_registry()
             wanted = {k for k, v in (reg.get("symbols") or {}).items()
                       if v.get("status") in {"active", "watch"}}
-        else:  # batch - the 552-name feasibility pool
+        else:  # batch - the 546-name feasibility pool
             from . import batch
 
             wanted = set(batch.load_candidates())

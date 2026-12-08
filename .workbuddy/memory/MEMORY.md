@@ -11,7 +11,7 @@
 - 注册表 `config/strategy_registry.json`：`symbols[].status = active|watch`，含 `oos`、`category`
 - 设置 `config/settings.yaml`：标签 15% / 33 交易日，embargo 33，`labeling.categories` 为配置驱动；`trend_suspension` 为风险窗口配置（见下）
 - **趋势暂停窗口**（2026-12-04 起）`stocklab/circuit_breaker.py` + `stocklab/suspension.py`；live / research / discovery / batch 共用同一 mask
-- 候选池 `config/candidates_batch.yaml`（552 symbols）
+- 候选池 `config/candidates_batch.yaml`（546 symbols，2026-12-08 清掉 6 只上游无数据的死标的）
 - 数据 `StockData/daily/*.{parquet,csv}`（`date,open,high,low,close,volume,adj_close`）；信号 `StockData/signals/YYYY-MM-DD.json`；幂等标记 `signals/_runs/`
 - **数据同步**（2026-12-04 起）`stocklab/external_data.py` + `cli sync-data`；checkpoint `StockData/_sync/state.json`；workflow `sync-data.yml`
 - 生成 `scripts/build_dashboard.py` → `dashboard.html`、`dashboard_snapshot.json`、`dashboard_trends.js/.json`、`dashboard_site/`

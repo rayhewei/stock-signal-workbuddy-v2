@@ -5,6 +5,9 @@
 version: 1
 added: "2026-11-11"
 symbols:
+  # 2026-12-08: removed BITF, COMM, LAZR, MPW, PSKY, SAVA - the upstream
+  # snapshot has no series for them (delisted or renamed), so they could
+  # never be scored. 552 -> 546.
   - ACHR
   - ACI
   - ACN
@@ -68,7 +71,6 @@ symbols:
   - BIIB
   - BILI
   - BILL
-  - BITF
   - BKNG
   - BLK
   - BMY
@@ -113,7 +115,6 @@ symbols:
   - CNQ
   - COF
   - COHR
-  - COMM
   - COP
   - COST
   - CPB
@@ -253,7 +254,6 @@ symbols:
   - KSS
   - KTOS
   - LAC
-  - LAZR
   - LCID
   - LDI
   - LEN
@@ -295,7 +295,6 @@ symbols:
   - MOS
   - MP
   - MPT
-  - MPW
   - MRK
   - MRNA
   - MRVL
@@ -357,7 +356,6 @@ symbols:
   - PNC
   - POET
   - PPG
-  - PSKY
   - PSX
   - PTON
   - PYPL
@@ -383,7 +381,6 @@ symbols:
   - RUN
   - SAP
   - SATS
-  - SAVA
   - SBET
   - SBUX
   - SCHW

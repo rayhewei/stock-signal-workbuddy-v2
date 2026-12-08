@@ -123,7 +123,7 @@ vol_agent:
   # No model can honestly claim 90% on a name that almost never moves: refuse
   # symbols whose own 5-session large-move rate is below this.
   min_symbol_base_rate: 0.20
-  universe: "batch"         # batch (552-name pool) | registry | explicit list
+  universe: "batch"         # batch (546-name pool) | registry | explicit list
   max_alerts: 6
   watch_max: 4
   calib_frac: 0.35          # share of the training block used for isotonic maps
