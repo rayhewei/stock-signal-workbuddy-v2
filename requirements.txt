@@ -4,3 +4,5 @@ pyarrow>=15.0
 requests>=2.31
 PyYAML>=6.0
 scipy>=1.11
+# Volatility agent (stocklab/volagent.py): logistic model + isotonic calibration.
+scikit-learn>=1.4
