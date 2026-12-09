@@ -101,7 +101,7 @@
 <header>
   <div>
     <h1>StockUsaV2 · 多 Agent 美股监控系统</h1>
-    <div class="sub">rayhewei/stock-signal-workbuddy-v2 · 静态快照生成于 2026-12-08 10:21 UTC（python scripts/build_dashboard.py）</div>
+    <div class="sub">rayhewei/stock-signal-workbuddy-v2 · 静态快照生成于 2026-12-09 10:52 UTC（python scripts/build_dashboard.py）</div>
   </div>
   <div class="headtools">
     <div class="refreshrow">
@@ -111,7 +111,7 @@
       </button>
       <span class="refreshstatus" id="refresh-status">准备加载…</span>
     </div>
-    <div class="pills"><span class="pill">合格股 <b>10</b> 只</span><span class="pill">速度类别 <b>4</b> 类 + 未分类</span><span class="pill">近14日新趋势 <b id="trend-pill">0</b> 个</span><span class="pill">Shadow <b>12</b> 条</span><span class="pill">趋势暂停窗口 <b>ON</b></span><span class="pill">波动 agent <b>实测 85.8%</b></span><span class="pill">K线数据 <b>至 2026-12-03</b></span></div>
+    <div class="pills"><span class="pill">合格股 <b>10</b> 只</span><span class="pill">速度类别 <b>4</b> 类 + 未分类</span><span class="pill">近14日新趋势 <b id="trend-pill">0</b> 个</span><span class="pill">Shadow <b>12</b> 条</span><span class="pill">趋势暂停窗口 <b>ON</b></span><span class="pill">波动 agent <b>实测 85.9%</b></span><span class="pill">K线数据 <b>至 2026-12-08</b></span></div>
   </div>
 </header>
 
@@ -123,7 +123,7 @@
     <tr><th>Symbol</th><th>方向</th><th>趋势起始日</th><th>目标价</th><th>成功率</th><th>识别日</th><th>速度类别</th></tr>
     <tbody id="trends-body"><tr><td colspan="7" class="empty">最近 14 天没有新识别的趋势</td></tr></tbody>
   </table>
-  <div class="trendmeta" id="trends-meta">信号截至 2026-12-03 · 共 0 个趋势 · 本轮新增 0 个 · 数据源生成于 2026-12-08 10:21 UTC · 扫描 10 个信号档案</div>
+  <div class="trendmeta" id="trends-meta">信号截至 2026-12-07 · 共 0 个趋势 · 本轮新增 0 个 · 数据源生成于 2026-12-09 10:52 UTC · 扫描 12 个信号档案</div>
   </div>
   <div class="note">「新趋势」= 合格股（active）在信号档案 <span class="mono">StockData/signals/*.json</span> 中最近 14 个自然日内起始、且在最新一轮信号里仍然成立的 bullish / bearish 立场，按（股票、方向、起始日）去重，按起始日倒序。
   已翻转为 flat 或降为 watch 的立场不会显示。<b>识别日</b>是系统首次记录该趋势的交易日；<b>成功率</b>在该股已归入速度类别时取类别成功率，否则取 OOS 精确度（表内注明口径）。
@@ -140,11 +140,11 @@
 </section>
 
 <section>
-  <h2>② 合格股全表（10 只 active）<span class="n">数据截至 2026-12-03 · 类别成功率/中位天数来自该股当前类别的 OOS 统计，未分类显示 —</span></h2>
+  <h2>② 合格股全表（10 只 active）<span class="n">数据截至 2026-12-08 · 类别成功率/中位天数来自该股当前类别的 OOS 统计，未分类显示 —</span></h2>
   <div class="card" style="padding:6px 10px">
   <table>
     <tr><th>Symbol</th><th>类别</th><th>入选策略</th><th>OOS 精确度</th><th>n</th><th>Wilson LB</th><th>lift</th><th>类别成功率</th><th>中位天数</th><th>最新bar</th><th>下次财报</th></tr>
-    <tr><td class="mono"><b>AAOI</b></td><td><span class="tag none">未分类</span></td><td class="mono">donchian_breakout</td><td class="num-up">73.9%</td><td>23</td><td>53.5%</td><td>1.92</td><td>—</td><td>—</td><td>12-03 · $43.73</td><td>—</td></tr><tr><td class="mono"><b>AXTI</b></td><td><span class="tag none">未分类</span></td><td class="mono">zscore_meanrev</td><td class="num-up">75.0%</td><td>20</td><td>53.1%</td><td>1.69</td><td>—</td><td>—</td><td>12-03 · $41.37</td><td>—</td></tr><tr><td class="mono"><b>COHR</b></td><td><span class="tag none">未分类</span></td><td class="mono">adx_trend</td><td class="num-up">75.0%</td><td>12</td><td>46.8%</td><td>2.36</td><td>—</td><td>—</td><td>12-03 · $270.04</td><td>—</td></tr><tr><td class="mono"><b>EOSE</b></td><td><span class="tag none">未分类</span></td><td class="mono">supertrend</td><td class="num-up">70.8%</td><td>24</td><td>50.8%</td><td>1.69</td><td>—</td><td>—</td><td>12-03 · $1.83</td><td>—</td></tr><tr><td class="mono"><b>KEEL</b></td><td><span class="tag fast">FAST</span></td><td class="mono">squeeze_breakout</td><td class="num-up">81.8%</td><td>11</td><td>52.3%</td><td>1.66</td><td>81.8%</td><td>9d</td><td>12-03 · $1.59</td><td>—</td></tr><tr><td class="mono"><b>MSTU</b></td><td><span class="tag none">未分类</span></td><td class="mono">macd_trend</td><td class="num-up">77.8%</td><td>9</td><td>45.3%</td><td>1.57</td><td>—</td><td>—</td><td>12-03 · $7.00</td><td>—</td></tr><tr><td class="mono"><b>RIOT</b></td><td><span class="tag none">未分类</span></td><td class="mono">keltner_breakout</td><td class="num-up">77.8%</td><td>18</td><td>54.8%</td><td>1.83</td><td>—</td><td>—</td><td>12-03 · $20.41</td><td>—</td></tr><tr><td class="mono"><b>SBET</b></td><td><span class="tag none">未分类</span></td><td class="mono">zscore_meanrev</td><td class="num-up">76.9%</td><td>13</td><td>49.7%</td><td>1.37</td><td>—</td><td>—</td><td>12-03 · $4.59</td><td>—</td></tr><tr><td class="mono"><b>SOXL</b></td><td><span class="tag none">未分类</span></td><td class="mono">squeeze_breakout</td><td class="num-up">73.3%</td><td>15</td><td>48.0%</td><td>1.54</td><td>—</td><td>—</td><td>12-03 · $47.62</td><td>—</td></tr><tr><td class="mono"><b>TSLL</b></td><td><span class="tag none">未分类</span></td><td class="mono">vol_regime_momentum</td><td class="num-up">66.7%</td><td>21</td><td>45.4%</td><td>1.37</td><td>—</td><td>—</td><td>12-03 · $11.93</td><td>—</td></tr>
+    <tr><td class="mono"><b>AAOI</b></td><td><span class="tag none">未分类</span></td><td class="mono">donchian_breakout</td><td class="num-up">73.9%</td><td>23</td><td>53.5%</td><td>1.92</td><td>—</td><td>—</td><td>12-08 · $35.22</td><td>—</td></tr><tr><td class="mono"><b>AXTI</b></td><td><span class="tag none">未分类</span></td><td class="mono">zscore_meanrev</td><td class="num-up">75.0%</td><td>20</td><td>53.1%</td><td>1.69</td><td>—</td><td>—</td><td>12-08 · $33.36</td><td>—</td></tr><tr><td class="mono"><b>COHR</b></td><td><span class="tag none">未分类</span></td><td class="mono">adx_trend</td><td class="num-up">75.0%</td><td>12</td><td>46.8%</td><td>2.36</td><td>—</td><td>—</td><td>12-08 · $230.50</td><td>—</td></tr><tr><td class="mono"><b>EOSE</b></td><td><span class="tag none">未分类</span></td><td class="mono">supertrend</td><td class="num-up">70.8%</td><td>24</td><td>50.8%</td><td>1.69</td><td>—</td><td>—</td><td>12-08 · $1.52</td><td>—</td></tr><tr><td class="mono"><b>KEEL</b></td><td><span class="tag fast">FAST</span></td><td class="mono">squeeze_breakout</td><td class="num-up">81.8%</td><td>11</td><td>52.3%</td><td>1.66</td><td>81.8%</td><td>9d</td><td>12-08 · $1.33</td><td>—</td></tr><tr><td class="mono"><b>MSTU</b></td><td><span class="tag none">未分类</span></td><td class="mono">macd_trend</td><td class="num-up">77.8%</td><td>9</td><td>45.3%</td><td>1.57</td><td>—</td><td>—</td><td>12-08 · $5.69</td><td>—</td></tr><tr><td class="mono"><b>RIOT</b></td><td><span class="tag none">未分类</span></td><td class="mono">keltner_breakout</td><td class="num-up">77.8%</td><td>18</td><td>54.8%</td><td>1.83</td><td>—</td><td>—</td><td>12-08 · $17.15</td><td>—</td></tr><tr><td class="mono"><b>SBET</b></td><td><span class="tag none">未分类</span></td><td class="mono">zscore_meanrev</td><td class="num-up">76.9%</td><td>13</td><td>49.7%</td><td>1.37</td><td>—</td><td>—</td><td>12-08 · $4.16</td><td>—</td></tr><tr><td class="mono"><b>SOXL</b></td><td><span class="tag none">未分类</span></td><td class="mono">squeeze_breakout</td><td class="num-up">73.3%</td><td>15</td><td>48.0%</td><td>1.54</td><td>—</td><td>—</td><td>12-08 · $32.65</td><td>—</td></tr><tr><td class="mono"><b>TSLL</b></td><td><span class="tag none">未分类</span></td><td class="mono">vol_regime_momentum</td><td class="num-up">66.7%</td><td>21</td><td>45.4%</td><td>1.37</td><td>—</td><td>—</td><td>12-08 · $8.66</td><td>—</td></tr>
   </table>
   <div class="note">另有多只 watch 状态候选（33 只）在注册表中跟踪，未过全部门槛不发告警。类别归属由周日 evolve 用最新数据重判——小样本股票（n&lt;15）的类别可能随数据延长而变化。</div>
   </div>
@@ -272,11 +272,11 @@
 </section>
 
 <section>
-  <h2>⑦ Agent 当前动态<span class="n">快照时刻：2026-12-08 05:21 ET · K 线数据至 2026-12-03</span></h2>
+  <h2>⑦ Agent 当前动态<span class="n">快照时刻：2026-12-09 05:52 ET · K 线数据至 2026-12-08</span></h2>
   <div class="cards" style="grid-template-columns:repeat(auto-fit,minmax(280px,1fr))">
     <div class="card">
       <div><span class="dot b"></span><b>Data Sync</b> — 收盘 +8h 自动镜像上游仓库</div>
-      <div class="sub" style="margin:6px 0 4px">Ingest Agent 已退役；日线取自 water80email/stock-data-usa（固定 commit SHA），快照补历史缺口 + 每日增量 upsert，K 线齐平至 2026-12-03</div>
+      <div class="sub" style="margin:6px 0 4px">Ingest Agent 已退役；日线取自 water80email/stock-data-usa（固定 commit SHA），快照补历史缺口 + 每日增量 upsert，K 线齐平至 2026-12-08</div>
     </div>
     <div class="card">
       <div><span class="dot g"></span><b>Signal Agent</b> — 每交易日 15:00 / 17:00 ET 两轮</div>
@@ -297,7 +297,7 @@
     <div class="card">
       <div><span class="dot y"></span><b>Volatility Agent</b> — 收盘后独立 Slack DM</div>
       <div class="sub" style="margin:6px 0 4px">方向无关的大幅波动预测：哪只票会在 5 个交易日内动 15%+、大概几天到、幅度多大。只有校准概率 ≥ 目标准确率 90% 时才发声，否则弃权</div>
-      <div class="sub">实测 85.8%（95% 下界 80.1%） · 190 次告警 · 门槛 p≥90% · 未达标（90% 目标不可达，曲线 0.94 见顶约 89%） · 口径：CI 实跑至 2026-12-07（本地同源重建用 vol-backtest 复算）</div>
+      <div class="sub">实测 85.9%（95% 下界 80.2%） · 191 次告警 · 门槛 p≥90% · 未达标（90% 目标不可达，曲线 0.94 见顶约 89%） · 口径：CI 实跑至 2026-12-08（本地同源重建用 vol-backtest 复算）</div>
     </div>
     <div class="card">
       <div><span class="dot b"></span><b>趋势暂停窗口</b> — 财报 ±1 交易日 + 全市场熔断</div>
@@ -306,13 +306,13 @@
     </div>
     <div class="card">
       <div><span class="dot g"></span><b>数据新鲜度</b> — 合格股 10/10 K 线齐平</div>
-      <div class="sub" style="margin:6px 0 4px">研究层最近一次全量重跑：489 只 · 本快照 2026-12-08 10:21 UTC 生成</div>
+      <div class="sub" style="margin:6px 0 4px">研究层最近一次全量重跑：489 只 · 本快照 2026-12-09 10:52 UTC 生成</div>
     </div>
   </div>
 </section>
 
 <footer class="sub" style="border-top:1px solid var(--border);padding-top:14px">
-  合格门槛（全部 5 道硬门）：OOS n≥8 · 精确度≥60.0% · Wilson 95% 下界≥45.0% · lift≥1.35 · fold 一致性≥0.40，且 BH-FDR q=0.10 显著 · 财报 ±1 交易日与全市场熔断日为趋势暂停窗口，窗口内停止分析、窗口后重启，统计与告警共用该镜像口径。目标：识别 ±15% / 33 交易日级别行情；类别与精确度均为 OOS 估计而非保证。研究层为静态快照 —— 数据截至 2026-12-08 10:21 UTC；「每日新趋势」区块由 CI 每轮 signal 后重建，并在页面加载 / 定时 / 点击顶部刷新时重新读取数据源。
+  合格门槛（全部 5 道硬门）：OOS n≥8 · 精确度≥60.0% · Wilson 95% 下界≥45.0% · lift≥1.35 · fold 一致性≥0.40，且 BH-FDR q=0.10 显著 · 财报 ±1 交易日与全市场熔断日为趋势暂停窗口，窗口内停止分析、窗口后重启，统计与告警共用该镜像口径。目标：识别 ±15% / 33 交易日级别行情；类别与精确度均为 OOS 估计而非保证。研究层为静态快照 —— 数据截至 2026-12-09 10:52 UTC；「每日新趋势」区块由 CI 每轮 signal 后重建，并在页面加载 / 定时 / 点击顶部刷新时重新读取数据源。
 </footer>
 
 </div>
