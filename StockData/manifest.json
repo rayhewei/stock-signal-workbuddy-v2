@@ -430,7 +430,7 @@
       "snapshot_backfill": true,
       "rows": 1620,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ACN": {
       "source": "external_sync",
@@ -439,7 +439,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ADBE": {
       "source": "external_sync",
@@ -448,7 +448,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ADI": {
       "source": "external_sync",
@@ -457,7 +457,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ADM": {
       "source": "external_sync",
@@ -466,7 +466,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ADP": {
       "source": "external_sync",
@@ -475,7 +475,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ADSK": {
       "source": "external_sync",
@@ -484,7 +484,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AEM": {
       "source": "external_sync",
@@ -493,7 +493,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AEO": {
       "source": "external_sync",
@@ -502,7 +502,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AES": {
       "source": "external_sync",
@@ -511,7 +511,7 @@
       "snapshot_backfill": true,
       "rows": 2514,
       "last": "2026-12-04",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AFL": {
       "source": "external_sync",
@@ -520,7 +520,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AFRM": {
       "source": "external_sync",
@@ -529,7 +529,7 @@
       "snapshot_backfill": true,
       "rows": 1482,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AG": {
       "source": "external_sync",
@@ -538,7 +538,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AGNC": {
       "source": "external_sync",
@@ -547,7 +547,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AI": {
       "source": "external_sync",
@@ -556,7 +556,7 @@
       "snapshot_backfill": true,
       "rows": 1505,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AIG": {
       "source": "external_sync",
@@ -565,7 +565,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AKAM": {
       "source": "external_sync",
@@ -574,7 +574,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ALB": {
       "source": "external_sync",
@@ -583,7 +583,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ALGN": {
       "source": "external_sync",
@@ -592,7 +592,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ALT": {
       "source": "external_sync",
@@ -601,7 +601,7 @@
       "snapshot_backfill": true,
       "rows": 2411,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AMAT": {
       "source": "external_sync",
@@ -610,7 +610,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AMBA": {
       "source": "external_sync",
@@ -619,7 +619,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AMC": {
       "source": "external_sync",
@@ -628,7 +628,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AMD": {
       "source": "external_sync",
@@ -637,7 +637,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AMDL": {
       "source": "external_sync",
@@ -646,7 +646,7 @@
       "snapshot_backfill": true,
       "rows": 684,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AMGN": {
       "source": "external_sync",
@@ -655,7 +655,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AMZN": {
       "source": "external_sync",
@@ -664,7 +664,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ANF": {
       "source": "external_sync",
@@ -673,7 +673,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ANVS": {
       "source": "external_sync",
@@ -682,7 +682,7 @@
       "snapshot_backfill": true,
       "rows": 1724,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "APA": {
       "source": "external_sync",
@@ -691,7 +691,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "APH": {
       "source": "external_sync",
@@ -700,7 +700,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "APLD": {
       "source": "external_sync",
@@ -709,7 +709,7 @@
       "snapshot_backfill": true,
       "rows": 1376,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "APO": {
       "source": "external_sync",
@@ -718,7 +718,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "APP": {
       "source": "external_sync",
@@ -727,7 +727,7 @@
       "snapshot_backfill": true,
       "rows": 1419,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "APT": {
       "source": "external_sync",
@@ -736,7 +736,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AR": {
       "source": "external_sync",
@@ -745,7 +745,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ARKK": {
       "source": "external_sync",
@@ -754,7 +754,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ASAN": {
       "source": "external_sync",
@@ -763,7 +763,7 @@
       "snapshot_backfill": true,
       "rows": 1554,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ASHR": {
       "source": "external_sync",
@@ -772,7 +772,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ASML": {
       "source": "external_sync",
@@ -781,7 +781,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ASO": {
       "source": "external_sync",
@@ -790,7 +790,7 @@
       "snapshot_backfill": true,
       "rows": 1552,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ATYR": {
       "source": "external_sync",
@@ -799,7 +799,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AUR": {
       "source": "external_sync",
@@ -808,7 +808,7 @@
       "snapshot_backfill": true,
       "rows": 1402,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AVAV": {
       "source": "external_sync",
@@ -817,7 +817,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AVGO": {
       "source": "external_sync",
@@ -826,7 +826,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "AXP": {
       "source": "external_sync",
@@ -835,7 +835,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "B": {
       "source": "external_sync",
@@ -844,7 +844,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BA": {
       "source": "external_sync",
@@ -853,7 +853,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BABA": {
       "source": "external_sync",
@@ -862,7 +862,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BAC": {
       "source": "external_sync",
@@ -871,7 +871,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BAX": {
       "source": "external_sync",
@@ -880,7 +880,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BB": {
       "source": "external_sync",
@@ -889,7 +889,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BBWI": {
       "source": "external_sync",
@@ -898,7 +898,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BBY": {
       "source": "external_sync",
@@ -907,7 +907,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BEKE": {
       "source": "external_sync",
@@ -916,7 +916,7 @@
       "snapshot_backfill": true,
       "rows": 1587,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BHC": {
       "source": "external_sync",
@@ -925,7 +925,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BIDU": {
       "source": "external_sync",
@@ -934,7 +934,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BIIB": {
       "source": "external_sync",
@@ -943,7 +943,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BILI": {
       "source": "external_sync",
@@ -952,7 +952,7 @@
       "snapshot_backfill": true,
       "rows": 2186,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BILL": {
       "source": "external_sync",
@@ -961,7 +961,7 @@
       "snapshot_backfill": true,
       "rows": 1755,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BKNG": {
       "source": "external_sync",
@@ -970,7 +970,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BLK": {
       "source": "external_sync",
@@ -979,7 +979,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BMY": {
       "source": "external_sync",
@@ -988,7 +988,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BP": {
       "source": "external_sync",
@@ -997,7 +997,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BSX": {
       "source": "external_sync",
@@ -1006,7 +1006,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BTBT": {
       "source": "external_sync",
@@ -1015,7 +1015,7 @@
       "snapshot_backfill": true,
       "rows": 2192,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BTG": {
       "source": "external_sync",
@@ -1024,7 +1024,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BTU": {
       "source": "external_sync",
@@ -1033,7 +1033,7 @@
       "snapshot_backfill": true,
       "rows": 2434,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BUD": {
       "source": "external_sync",
@@ -1042,7 +1042,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BURL": {
       "source": "external_sync",
@@ -1051,7 +1051,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BW": {
       "source": "external_sync",
@@ -1060,7 +1060,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BX": {
       "source": "external_sync",
@@ -1069,7 +1069,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "BYND": {
       "source": "external_sync",
@@ -1078,7 +1078,7 @@
       "snapshot_backfill": true,
       "rows": 1911,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "C": {
       "source": "external_sync",
@@ -1087,7 +1087,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CAG": {
       "source": "external_sync",
@@ -1096,7 +1096,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CAH": {
       "source": "external_sync",
@@ -1105,7 +1105,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CAR": {
       "source": "external_sync",
@@ -1114,7 +1114,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CAT": {
       "source": "external_sync",
@@ -1123,7 +1123,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CBOE": {
       "source": "external_sync",
@@ -1132,7 +1132,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CC": {
       "source": "external_sync",
@@ -1141,7 +1141,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CCJ": {
       "source": "external_sync",
@@ -1150,7 +1150,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CCL": {
       "source": "external_sync",
@@ -1159,7 +1159,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CDE": {
       "source": "external_sync",
@@ -1168,7 +1168,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CDNS": {
       "source": "external_sync",
@@ -1177,7 +1177,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CELH": {
       "source": "external_sync",
@@ -1186,7 +1186,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CF": {
       "source": "external_sync",
@@ -1195,7 +1195,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CGC": {
       "source": "external_sync",
@@ -1204,7 +1204,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CHTR": {
       "source": "external_sync",
@@ -1213,7 +1213,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CHWY": {
       "source": "external_sync",
@@ -1222,7 +1222,7 @@
       "snapshot_backfill": true,
       "rows": 1881,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CI": {
       "source": "external_sync",
@@ -1231,7 +1231,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CIEN": {
       "source": "external_sync",
@@ -1240,7 +1240,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CL": {
       "source": "external_sync",
@@ -1249,7 +1249,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CLF": {
       "source": "external_sync",
@@ -1258,7 +1258,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CLOV": {
       "source": "external_sync",
@@ -1267,7 +1267,7 @@
       "snapshot_backfill": true,
       "rows": 1630,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CLS": {
       "source": "external_sync",
@@ -1276,7 +1276,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CLSK": {
       "source": "external_sync",
@@ -1285,7 +1285,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CMCSA": {
       "source": "external_sync",
@@ -1294,7 +1294,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CME": {
       "source": "external_sync",
@@ -1303,7 +1303,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CMG": {
       "source": "external_sync",
@@ -1312,7 +1312,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CNC": {
       "source": "external_sync",
@@ -1321,7 +1321,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CNQ": {
       "source": "external_sync",
@@ -1330,7 +1330,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "COF": {
       "source": "external_sync",
@@ -1339,7 +1339,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CONL": {
       "source": "external_sync",
@@ -1348,7 +1348,7 @@
       "snapshot_backfill": true,
       "rows": 1087,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "COP": {
       "source": "external_sync",
@@ -1357,7 +1357,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "COST": {
       "source": "external_sync",
@@ -1366,7 +1366,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CPB": {
       "source": "external_sync",
@@ -1375,7 +1375,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CRH": {
       "source": "external_sync",
@@ -1384,7 +1384,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CRM": {
       "source": "external_sync",
@@ -1393,7 +1393,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CROX": {
       "source": "external_sync",
@@ -1402,7 +1402,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CRSP": {
       "source": "external_sync",
@@ -1411,7 +1411,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CRWD": {
       "source": "external_sync",
@@ -1420,7 +1420,7 @@
       "snapshot_backfill": true,
       "rows": 1883,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CSCO": {
       "source": "external_sync",
@@ -1429,7 +1429,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CSIQ": {
       "source": "external_sync",
@@ -1438,7 +1438,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CSX": {
       "source": "external_sync",
@@ -1447,7 +1447,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CTAS": {
       "source": "external_sync",
@@ -1456,7 +1456,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CVNA": {
       "source": "external_sync",
@@ -1465,7 +1465,7 @@
       "snapshot_backfill": true,
       "rows": 2416,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CVS": {
       "source": "external_sync",
@@ -1474,7 +1474,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CVX": {
       "source": "external_sync",
@@ -1483,7 +1483,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CZR": {
       "source": "external_sync",
@@ -1492,7 +1492,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DASH": {
       "source": "external_sync",
@@ -1501,7 +1501,7 @@
       "snapshot_backfill": true,
       "rows": 1505,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DBX": {
       "source": "external_sync",
@@ -1510,7 +1510,7 @@
       "snapshot_backfill": true,
       "rows": 2189,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DDD": {
       "source": "external_sync",
@@ -1519,7 +1519,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DDOG": {
       "source": "external_sync",
@@ -1528,7 +1528,7 @@
       "snapshot_backfill": true,
       "rows": 1814,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DE": {
       "source": "external_sync",
@@ -1537,7 +1537,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DECK": {
       "source": "external_sync",
@@ -1546,7 +1546,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DELL": {
       "source": "external_sync",
@@ -1555,7 +1555,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DG": {
       "source": "external_sync",
@@ -1564,7 +1564,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DHI": {
       "source": "external_sync",
@@ -1573,7 +1573,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DHR": {
       "source": "external_sync",
@@ -1582,7 +1582,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DIA": {
       "source": "external_sync",
@@ -1591,7 +1591,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DIS": {
       "source": "external_sync",
@@ -1600,7 +1600,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DKNG": {
       "source": "external_sync",
@@ -1609,7 +1609,7 @@
       "snapshot_backfill": true,
       "rows": 1853,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DKS": {
       "source": "external_sync",
@@ -1618,7 +1618,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DLR": {
       "source": "external_sync",
@@ -1627,7 +1627,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DLTR": {
       "source": "external_sync",
@@ -1636,7 +1636,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DNN": {
       "source": "external_sync",
@@ -1645,7 +1645,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DOCU": {
       "source": "external_sync",
@@ -1654,7 +1654,7 @@
       "snapshot_backfill": true,
       "rows": 2165,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DOW": {
       "source": "external_sync",
@@ -1663,7 +1663,7 @@
       "snapshot_backfill": true,
       "rows": 1941,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DRAM": {
       "source": "external_sync",
@@ -1672,7 +1672,7 @@
       "snapshot_backfill": true,
       "rows": 172,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DVN": {
       "source": "external_sync",
@@ -1681,7 +1681,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DXCM": {
       "source": "external_sync",
@@ -1690,7 +1690,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "EBAY": {
       "source": "external_sync",
@@ -1699,7 +1699,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "EEM": {
       "source": "external_sync",
@@ -1708,7 +1708,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "EFA": {
       "source": "external_sync",
@@ -1717,7 +1717,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "EH": {
       "source": "external_sync",
@@ -1726,7 +1726,7 @@
       "snapshot_backfill": true,
       "rows": 1755,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "EIX": {
       "source": "external_sync",
@@ -1735,7 +1735,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ELF": {
       "source": "external_sync",
@@ -1744,7 +1744,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "EMR": {
       "source": "external_sync",
@@ -1753,7 +1753,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "EOG": {
       "source": "external_sync",
@@ -1762,7 +1762,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "EPD": {
       "source": "external_sync",
@@ -1771,7 +1771,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "EQT": {
       "source": "external_sync",
@@ -1780,7 +1780,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ET": {
       "source": "external_sync",
@@ -1789,7 +1789,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ETN": {
       "source": "external_sync",
@@ -1798,7 +1798,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ETSY": {
       "source": "external_sync",
@@ -1807,7 +1807,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "EWJ": {
       "source": "external_sync",
@@ -1816,7 +1816,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "EWY": {
       "source": "external_sync",
@@ -1825,7 +1825,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "EWZ": {
       "source": "external_sync",
@@ -1834,7 +1834,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "EXPE": {
       "source": "external_sync",
@@ -1843,7 +1843,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "F": {
       "source": "external_sync",
@@ -1852,7 +1852,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "FCEL": {
       "source": "external_sync",
@@ -1861,7 +1861,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "FCX": {
       "source": "external_sync",
@@ -1870,7 +1870,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "FDX": {
       "source": "external_sync",
@@ -1879,7 +1879,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "FHN": {
       "source": "external_sync",
@@ -1888,7 +1888,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "FIS": {
       "source": "external_sync",
@@ -1897,7 +1897,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "FISV": {
       "source": "external_sync",
@@ -1906,7 +1906,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "FLO": {
       "source": "external_sync",
@@ -1915,7 +1915,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "FOXA": {
       "source": "external_sync",
@@ -1924,7 +1924,7 @@
       "snapshot_backfill": true,
       "rows": 1947,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "FSLR": {
       "source": "external_sync",
@@ -1933,7 +1933,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "FSLY": {
       "source": "external_sync",
@@ -1942,7 +1942,7 @@
       "snapshot_backfill": true,
       "rows": 1900,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "FTAI": {
       "source": "external_sync",
@@ -1951,7 +1951,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "FTNT": {
       "source": "external_sync",
@@ -1960,7 +1960,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "FUBO": {
       "source": "external_sync",
@@ -1969,7 +1969,7 @@
       "snapshot_backfill": true,
       "rows": 2239,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "FUTU": {
       "source": "external_sync",
@@ -1978,7 +1978,7 @@
       "snapshot_backfill": true,
       "rows": 1949,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "FXI": {
       "source": "external_sync",
@@ -1987,7 +1987,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GAP": {
       "source": "external_sync",
@@ -1996,7 +1996,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GD": {
       "source": "external_sync",
@@ -2005,7 +2005,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GDDY": {
       "source": "external_sync",
@@ -2014,7 +2014,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GDX": {
       "source": "external_sync",
@@ -2023,7 +2023,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GE": {
       "source": "external_sync",
@@ -2032,7 +2032,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GEN": {
       "source": "external_sync",
@@ -2041,7 +2041,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GEO": {
       "source": "external_sync",
@@ -2050,7 +2050,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GILD": {
       "source": "external_sync",
@@ -2059,7 +2059,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GLW": {
       "source": "external_sync",
@@ -2068,7 +2068,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GLXY": {
       "source": "external_sync",
@@ -2077,7 +2077,7 @@
       "snapshot_backfill": true,
       "rows": 392,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GM": {
       "source": "external_sync",
@@ -2086,7 +2086,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GME": {
       "source": "external_sync",
@@ -2095,7 +2095,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GNRC": {
       "source": "external_sync",
@@ -2104,7 +2104,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GOOG": {
       "source": "external_sync",
@@ -2113,7 +2113,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GOOGL": {
       "source": "external_sync",
@@ -2122,7 +2122,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GOOS": {
       "source": "external_sync",
@@ -2131,7 +2131,7 @@
       "snapshot_backfill": true,
       "rows": 2446,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GPRO": {
       "source": "external_sync",
@@ -2140,7 +2140,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GS": {
       "source": "external_sync",
@@ -2149,7 +2149,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "GSK": {
       "source": "external_sync",
@@ -2158,7 +2158,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HAL": {
       "source": "external_sync",
@@ -2167,7 +2167,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HD": {
       "source": "external_sync",
@@ -2176,7 +2176,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HIMS": {
       "source": "external_sync",
@@ -2185,7 +2185,7 @@
       "snapshot_backfill": true,
       "rows": 1818,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HL": {
       "source": "external_sync",
@@ -2194,7 +2194,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HLF": {
       "source": "external_sync",
@@ -2203,7 +2203,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HLT": {
       "source": "external_sync",
@@ -2212,7 +2212,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HOG": {
       "source": "external_sync",
@@ -2221,7 +2221,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HON": {
       "source": "external_sync",
@@ -2230,7 +2230,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HPE": {
       "source": "external_sync",
@@ -2239,7 +2239,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HPQ": {
       "source": "external_sync",
@@ -2248,7 +2248,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HRL": {
       "source": "external_sync",
@@ -2257,7 +2257,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HSBC": {
       "source": "external_sync",
@@ -2266,7 +2266,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HSY": {
       "source": "external_sync",
@@ -2275,7 +2275,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HTZ": {
       "source": "external_sync",
@@ -2284,7 +2284,7 @@
       "snapshot_backfill": true,
       "rows": 1365,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HUM": {
       "source": "external_sync",
@@ -2293,7 +2293,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HWM": {
       "source": "external_sync",
@@ -2302,7 +2302,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IBKR": {
       "source": "external_sync",
@@ -2311,7 +2311,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IBM": {
       "source": "external_sync",
@@ -2320,7 +2320,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IBRX": {
       "source": "external_sync",
@@ -2329,7 +2329,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IEFA": {
       "source": "external_sync",
@@ -2338,7 +2338,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IEMG": {
       "source": "external_sync",
@@ -2347,7 +2347,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IGV": {
       "source": "external_sync",
@@ -2356,7 +2356,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IJH": {
       "source": "external_sync",
@@ -2365,7 +2365,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IJR": {
       "source": "external_sync",
@@ -2374,7 +2374,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "INO": {
       "source": "external_sync",
@@ -2383,7 +2383,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "INOD": {
       "source": "external_sync",
@@ -2392,7 +2392,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "INTC": {
       "source": "external_sync",
@@ -2401,7 +2401,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "INTU": {
       "source": "external_sync",
@@ -2410,7 +2410,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IOVA": {
       "source": "external_sync",
@@ -2419,7 +2419,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IP": {
       "source": "external_sync",
@@ -2428,7 +2428,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IQ": {
       "source": "external_sync",
@@ -2437,7 +2437,7 @@
       "snapshot_backfill": true,
       "rows": 2185,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IRM": {
       "source": "external_sync",
@@ -2446,7 +2446,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ISRG": {
       "source": "external_sync",
@@ -2455,7 +2455,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IVV": {
       "source": "external_sync",
@@ -2464,7 +2464,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IWD": {
       "source": "external_sync",
@@ -2473,7 +2473,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IWF": {
       "source": "external_sync",
@@ -2482,7 +2482,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IWM": {
       "source": "external_sync",
@@ -2491,7 +2491,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IWN": {
       "source": "external_sync",
@@ -2500,7 +2500,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "IWO": {
       "source": "external_sync",
@@ -2509,7 +2509,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "JBLU": {
       "source": "external_sync",
@@ -2518,7 +2518,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "JD": {
       "source": "external_sync",
@@ -2527,7 +2527,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "JETS": {
       "source": "external_sync",
@@ -2536,7 +2536,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "JMIA": {
       "source": "external_sync",
@@ -2545,7 +2545,7 @@
       "snapshot_backfill": true,
       "rows": 1924,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "JNJ": {
       "source": "external_sync",
@@ -2554,7 +2554,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "JPM": {
       "source": "external_sync",
@@ -2563,7 +2563,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "KBE": {
       "source": "external_sync",
@@ -2572,7 +2572,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "KEY": {
       "source": "external_sync",
@@ -2581,7 +2581,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "KGC": {
       "source": "external_sync",
@@ -2590,7 +2590,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "KHC": {
       "source": "external_sync",
@@ -2599,7 +2599,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "KKR": {
       "source": "external_sync",
@@ -2608,7 +2608,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "KLAC": {
       "source": "external_sync",
@@ -2617,7 +2617,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "KMB": {
       "source": "external_sync",
@@ -2626,7 +2626,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "KMI": {
       "source": "external_sync",
@@ -2635,7 +2635,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "KO": {
       "source": "external_sync",
@@ -2644,7 +2644,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "KR": {
       "source": "external_sync",
@@ -2653,7 +2653,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "KRE": {
       "source": "external_sync",
@@ -2662,7 +2662,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "KSS": {
       "source": "external_sync",
@@ -2671,7 +2671,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "KTOS": {
       "source": "external_sync",
@@ -2680,7 +2680,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "KWEB": {
       "source": "external_sync",
@@ -2689,7 +2689,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LAC": {
       "source": "external_sync",
@@ -2698,7 +2698,7 @@
       "snapshot_backfill": true,
       "rows": 799,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LCID": {
       "source": "external_sync",
@@ -2707,7 +2707,7 @@
       "snapshot_backfill": true,
       "rows": 1562,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LDI": {
       "source": "external_sync",
@@ -2716,7 +2716,7 @@
       "snapshot_backfill": true,
       "rows": 1462,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LEN": {
       "source": "external_sync",
@@ -2725,7 +2725,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LEVI": {
       "source": "external_sync",
@@ -2734,7 +2734,7 @@
       "snapshot_backfill": true,
       "rows": 1940,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LHX": {
       "source": "external_sync",
@@ -2743,7 +2743,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LI": {
       "source": "external_sync",
@@ -2752,7 +2752,7 @@
       "snapshot_backfill": true,
       "rows": 1597,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LLY": {
       "source": "external_sync",
@@ -2761,7 +2761,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LMND": {
       "source": "external_sync",
@@ -2770,7 +2770,7 @@
       "snapshot_backfill": true,
       "rows": 1616,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LMT": {
       "source": "external_sync",
@@ -2779,7 +2779,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LNG": {
       "source": "external_sync",
@@ -2788,7 +2788,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LOW": {
       "source": "external_sync",
@@ -2797,7 +2797,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LQDA": {
       "source": "external_sync",
@@ -2806,7 +2806,7 @@
       "snapshot_backfill": true,
       "rows": 2103,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LRCX": {
       "source": "external_sync",
@@ -2815,7 +2815,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LULU": {
       "source": "external_sync",
@@ -2824,7 +2824,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LUMN": {
       "source": "external_sync",
@@ -2833,7 +2833,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LUV": {
       "source": "external_sync",
@@ -2842,7 +2842,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LVS": {
       "source": "external_sync",
@@ -2851,7 +2851,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "LYFT": {
       "source": "external_sync",
@@ -2860,7 +2860,7 @@
       "snapshot_backfill": true,
       "rows": 1934,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "M": {
       "source": "external_sync",
@@ -2869,7 +2869,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MA": {
       "source": "external_sync",
@@ -2878,7 +2878,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MAGS": {
       "source": "external_sync",
@@ -2887,7 +2887,7 @@
       "snapshot_backfill": true,
       "rows": 919,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MANU": {
       "source": "external_sync",
@@ -2896,7 +2896,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MAR": {
       "source": "external_sync",
@@ -2905,7 +2905,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MAT": {
       "source": "external_sync",
@@ -2914,7 +2914,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MCD": {
       "source": "external_sync",
@@ -2923,7 +2923,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MCHP": {
       "source": "external_sync",
@@ -2932,7 +2932,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MCK": {
       "source": "external_sync",
@@ -2941,7 +2941,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MDB": {
       "source": "external_sync",
@@ -2950,7 +2950,7 @@
       "snapshot_backfill": true,
       "rows": 2295,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MDLZ": {
       "source": "external_sync",
@@ -2959,7 +2959,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MDT": {
       "source": "external_sync",
@@ -2968,7 +2968,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MDY": {
       "source": "external_sync",
@@ -2977,7 +2977,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MELI": {
       "source": "external_sync",
@@ -2986,7 +2986,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "META": {
       "source": "external_sync",
@@ -2995,7 +2995,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MGM": {
       "source": "external_sync",
@@ -3004,7 +3004,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MLCO": {
       "source": "external_sync",
@@ -3013,7 +3013,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MMM": {
       "source": "external_sync",
@@ -3022,7 +3022,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MNKD": {
       "source": "external_sync",
@@ -3031,7 +3031,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MO": {
       "source": "external_sync",
@@ -3040,7 +3040,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MOO": {
       "source": "external_sync",
@@ -3049,7 +3049,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MOS": {
       "source": "external_sync",
@@ -3058,7 +3058,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MP": {
       "source": "external_sync",
@@ -3067,7 +3067,7 @@
       "snapshot_backfill": true,
       "rows": 1624,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MPT": {
       "source": "external_sync",
@@ -3076,7 +3076,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MRK": {
       "source": "external_sync",
@@ -3085,7 +3085,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MRNA": {
       "source": "external_sync",
@@ -3094,7 +3094,7 @@
       "snapshot_backfill": true,
       "rows": 2010,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MRVL": {
       "source": "external_sync",
@@ -3103,7 +3103,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MS": {
       "source": "external_sync",
@@ -3112,7 +3112,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MSFT": {
       "source": "external_sync",
@@ -3121,7 +3121,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MSOS": {
       "source": "external_sync",
@@ -3130,7 +3130,7 @@
       "snapshot_backfill": true,
       "rows": 1573,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MSTR": {
       "source": "external_sync",
@@ -3139,7 +3139,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MT": {
       "source": "external_sync",
@@ -3148,7 +3148,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MTCH": {
       "source": "external_sync",
@@ -3157,7 +3157,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "MVIS": {
       "source": "external_sync",
@@ -3166,7 +3166,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NBIS": {
       "source": "external_sync",
@@ -3175,7 +3175,7 @@
       "snapshot_backfill": true,
       "rows": 1852,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NCLH": {
       "source": "external_sync",
@@ -3184,7 +3184,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NEE": {
       "source": "external_sync",
@@ -3193,7 +3193,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NEM": {
       "source": "external_sync",
@@ -3202,7 +3202,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NET": {
       "source": "external_sync",
@@ -3211,7 +3211,7 @@
       "snapshot_backfill": true,
       "rows": 1818,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NFE": {
       "source": "external_sync",
@@ -3220,7 +3220,7 @@
       "snapshot_backfill": true,
       "rows": 1974,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NFLX": {
       "source": "external_sync",
@@ -3229,7 +3229,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NIO": {
       "source": "external_sync",
@@ -3238,7 +3238,7 @@
       "snapshot_backfill": true,
       "rows": 2070,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NKE": {
       "source": "external_sync",
@@ -3247,7 +3247,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NLY": {
       "source": "external_sync",
@@ -3256,7 +3256,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NOK": {
       "source": "external_sync",
@@ -3265,7 +3265,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NOW": {
       "source": "external_sync",
@@ -3274,7 +3274,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NRG": {
       "source": "external_sync",
@@ -3283,7 +3283,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NSC": {
       "source": "external_sync",
@@ -3292,7 +3292,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NTAP": {
       "source": "external_sync",
@@ -3301,7 +3301,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NTR": {
       "source": "external_sync",
@@ -3310,7 +3310,7 @@
       "snapshot_backfill": true,
       "rows": 2245,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NU": {
       "source": "external_sync",
@@ -3319,7 +3319,7 @@
       "snapshot_backfill": true,
       "rows": 1253,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NUE": {
       "source": "external_sync",
@@ -3328,7 +3328,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NVAX": {
       "source": "external_sync",
@@ -3337,7 +3337,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NVDL": {
       "source": "external_sync",
@@ -3346,7 +3346,7 @@
       "snapshot_backfill": true,
       "rows": 999,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NVO": {
       "source": "external_sync",
@@ -3355,7 +3355,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NVTS": {
       "source": "external_sync",
@@ -3364,7 +3364,7 @@
       "snapshot_backfill": true,
       "rows": 1288,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NXPI": {
       "source": "external_sync",
@@ -3373,7 +3373,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "O": {
       "source": "external_sync",
@@ -3382,7 +3382,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "OEF": {
       "source": "external_sync",
@@ -3391,7 +3391,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "OKTA": {
       "source": "external_sync",
@@ -3400,7 +3400,7 @@
       "snapshot_backfill": true,
       "rows": 2430,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ON": {
       "source": "external_sync",
@@ -3409,7 +3409,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ONDS": {
       "source": "external_sync",
@@ -3418,7 +3418,7 @@
       "snapshot_backfill": true,
       "rows": 1600,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "OPEN": {
       "source": "external_sync",
@@ -3427,7 +3427,7 @@
       "snapshot_backfill": true,
       "rows": 1626,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ORCL": {
       "source": "external_sync",
@@ -3436,7 +3436,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "OXY": {
       "source": "external_sync",
@@ -3445,7 +3445,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PAA": {
       "source": "external_sync",
@@ -3454,7 +3454,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PAAS": {
       "source": "external_sync",
@@ -3463,7 +3463,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PANW": {
       "source": "external_sync",
@@ -3472,7 +3472,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PBR": {
       "source": "external_sync",
@@ -3481,7 +3481,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PCG": {
       "source": "external_sync",
@@ -3490,7 +3490,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PDD": {
       "source": "external_sync",
@@ -3499,7 +3499,7 @@
       "snapshot_backfill": true,
       "rows": 2103,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PEP": {
       "source": "external_sync",
@@ -3508,7 +3508,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PFE": {
       "source": "external_sync",
@@ -3517,7 +3517,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PG": {
       "source": "external_sync",
@@ -3526,7 +3526,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PGR": {
       "source": "external_sync",
@@ -3535,7 +3535,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PHM": {
       "source": "external_sync",
@@ -3544,7 +3544,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PINS": {
       "source": "external_sync",
@@ -3553,7 +3553,7 @@
       "snapshot_backfill": true,
       "rows": 1920,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PLUG": {
       "source": "external_sync",
@@ -3562,7 +3562,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PM": {
       "source": "external_sync",
@@ -3571,7 +3571,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PNC": {
       "source": "external_sync",
@@ -3580,7 +3580,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "POET": {
       "source": "external_sync",
@@ -3589,7 +3589,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PPG": {
       "source": "external_sync",
@@ -3598,7 +3598,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PSX": {
       "source": "external_sync",
@@ -3607,7 +3607,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PTON": {
       "source": "external_sync",
@@ -3616,7 +3616,7 @@
       "snapshot_backfill": true,
       "rows": 1809,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PYPL": {
       "source": "external_sync",
@@ -3625,7 +3625,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "QCOM": {
       "source": "external_sync",
@@ -3634,7 +3634,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "QQQ": {
       "source": "external_sync",
@@ -3643,7 +3643,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "QS": {
       "source": "external_sync",
@@ -3652,7 +3652,7 @@
       "snapshot_backfill": true,
       "rows": 1585,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "QUBT": {
       "source": "external_sync",
@@ -3661,7 +3661,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "RANI": {
       "source": "external_sync",
@@ -3670,7 +3670,7 @@
       "snapshot_backfill": true,
       "rows": 1345,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "RBLX": {
       "source": "external_sync",
@@ -3679,7 +3679,7 @@
       "snapshot_backfill": true,
       "rows": 1444,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "RCAT": {
       "source": "external_sync",
@@ -3688,7 +3688,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "RCL": {
       "source": "external_sync",
@@ -3697,7 +3697,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "REGN": {
       "source": "external_sync",
@@ -3706,7 +3706,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "RH": {
       "source": "external_sync",
@@ -3715,7 +3715,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "RIG": {
       "source": "external_sync",
@@ -3724,7 +3724,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "RILY": {
       "source": "external_sync",
@@ -3733,7 +3733,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "RKT": {
       "source": "external_sync",
@@ -3742,7 +3742,7 @@
       "snapshot_backfill": true,
       "rows": 1592,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "RNG": {
       "source": "external_sync",
@@ -3751,7 +3751,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ROST": {
       "source": "external_sync",
@@ -3760,7 +3760,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "RSP": {
       "source": "external_sync",
@@ -3769,7 +3769,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "RTX": {
       "source": "external_sync",
@@ -3778,7 +3778,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "RUN": {
       "source": "external_sync",
@@ -3787,7 +3787,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SAP": {
       "source": "external_sync",
@@ -3796,7 +3796,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SBUX": {
       "source": "external_sync",
@@ -3805,7 +3805,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SCHW": {
       "source": "external_sync",
@@ -3814,7 +3814,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SE": {
       "source": "external_sync",
@@ -3823,7 +3823,7 @@
       "snapshot_backfill": true,
       "rows": 2294,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SFIX": {
       "source": "external_sync",
@@ -3832,7 +3832,7 @@
       "snapshot_backfill": true,
       "rows": 2274,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SHAK": {
       "source": "external_sync",
@@ -3841,7 +3841,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SHEL": {
       "source": "external_sync",
@@ -3850,7 +3850,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SHOP": {
       "source": "external_sync",
@@ -3859,7 +3859,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SIG": {
       "source": "external_sync",
@@ -3868,7 +3868,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SIRI": {
       "source": "external_sync",
@@ -3877,7 +3877,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SLB": {
       "source": "external_sync",
@@ -3886,7 +3886,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SMCI": {
       "source": "external_sync",
@@ -3895,7 +3895,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SMCX": {
       "source": "external_sync",
@@ -3904,7 +3904,7 @@
       "snapshot_backfill": true,
       "rows": 576,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SMH": {
       "source": "external_sync",
@@ -3913,7 +3913,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SMMT": {
       "source": "external_sync",
@@ -3922,7 +3922,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SNAP": {
       "source": "external_sync",
@@ -3931,7 +3931,7 @@
       "snapshot_backfill": true,
       "rows": 2456,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SNOW": {
       "source": "external_sync",
@@ -3940,7 +3940,7 @@
       "snapshot_backfill": true,
       "rows": 1564,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SNPS": {
       "source": "external_sync",
@@ -3949,7 +3949,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SO": {
       "source": "external_sync",
@@ -3958,7 +3958,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SOFI": {
       "source": "external_sync",
@@ -3967,7 +3967,7 @@
       "snapshot_backfill": true,
       "rows": 1489,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SONY": {
       "source": "external_sync",
@@ -3976,7 +3976,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SOXS": {
       "source": "external_sync",
@@ -3985,7 +3985,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SOXX": {
       "source": "external_sync",
@@ -3994,7 +3994,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SPCE": {
       "source": "external_sync",
@@ -4003,7 +4003,7 @@
       "snapshot_backfill": true,
       "rows": 2309,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SPGI": {
       "source": "external_sync",
@@ -4012,7 +4012,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SPOT": {
       "source": "external_sync",
@@ -4021,7 +4021,7 @@
       "snapshot_backfill": true,
       "rows": 2183,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SPXL": {
       "source": "external_sync",
@@ -4030,7 +4030,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SPXS": {
       "source": "external_sync",
@@ -4039,7 +4039,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SPYM": {
       "source": "external_sync",
@@ -4048,7 +4048,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SQQQ": {
       "source": "external_sync",
@@ -4057,7 +4057,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SRPT": {
       "source": "external_sync",
@@ -4066,7 +4066,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "STLA": {
       "source": "external_sync",
@@ -4075,7 +4075,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "STM": {
       "source": "external_sync",
@@ -4084,7 +4084,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "STX": {
       "source": "external_sync",
@@ -4093,7 +4093,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "STZ": {
       "source": "external_sync",
@@ -4102,7 +4102,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SU": {
       "source": "external_sync",
@@ -4111,7 +4111,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "T": {
       "source": "external_sync",
@@ -4120,7 +4120,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TEAM": {
       "source": "external_sync",
@@ -4129,7 +4129,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TECK": {
       "source": "external_sync",
@@ -4138,7 +4138,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TEVA": {
       "source": "external_sync",
@@ -4147,7 +4147,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TGT": {
       "source": "external_sync",
@@ -4156,7 +4156,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TGTX": {
       "source": "external_sync",
@@ -4165,7 +4165,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TIGR": {
       "source": "external_sync",
@@ -4174,7 +4174,7 @@
       "snapshot_backfill": true,
       "rows": 1941,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TJX": {
       "source": "external_sync",
@@ -4183,7 +4183,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TLRY": {
       "source": "external_sync",
@@ -4192,7 +4192,7 @@
       "snapshot_backfill": true,
       "rows": 2108,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TMC": {
       "source": "external_sync",
@@ -4201,7 +4201,7 @@
       "snapshot_backfill": true,
       "rows": 1316,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TMO": {
       "source": "external_sync",
@@ -4210,7 +4210,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TMUS": {
       "source": "external_sync",
@@ -4219,7 +4219,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TNA": {
       "source": "external_sync",
@@ -4228,7 +4228,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TPR": {
       "source": "external_sync",
@@ -4237,7 +4237,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TQQQ": {
       "source": "external_sync",
@@ -4246,7 +4246,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TRIP": {
       "source": "external_sync",
@@ -4255,7 +4255,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TSCO": {
       "source": "external_sync",
@@ -4264,7 +4264,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TSLR": {
       "source": "external_sync",
@@ -4273,7 +4273,7 @@
       "snapshot_backfill": true,
       "rows": 827,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TSM": {
       "source": "external_sync",
@@ -4282,7 +4282,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TTD": {
       "source": "external_sync",
@@ -4291,7 +4291,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TTWO": {
       "source": "external_sync",
@@ -4300,7 +4300,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TXN": {
       "source": "external_sync",
@@ -4309,7 +4309,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TXRH": {
       "source": "external_sync",
@@ -4318,7 +4318,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TZA": {
       "source": "external_sync",
@@ -4327,7 +4327,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "UAL": {
       "source": "external_sync",
@@ -4336,7 +4336,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "UAMY": {
       "source": "external_sync",
@@ -4345,7 +4345,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "UBER": {
       "source": "external_sync",
@@ -4354,7 +4354,7 @@
       "snapshot_backfill": true,
       "rows": 1905,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "UEC": {
       "source": "external_sync",
@@ -4363,7 +4363,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ULTA": {
       "source": "external_sync",
@@ -4372,7 +4372,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "UNH": {
       "source": "external_sync",
@@ -4381,7 +4381,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "UNP": {
       "source": "external_sync",
@@ -4390,7 +4390,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "UPRO": {
       "source": "external_sync",
@@ -4399,7 +4399,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "UPS": {
       "source": "external_sync",
@@ -4408,7 +4408,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "UPST": {
       "source": "external_sync",
@@ -4417,7 +4417,7 @@
       "snapshot_backfill": true,
       "rows": 1500,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "URBN": {
       "source": "external_sync",
@@ -4426,7 +4426,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "URI": {
       "source": "external_sync",
@@ -4435,7 +4435,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "USB": {
       "source": "external_sync",
@@ -4444,7 +4444,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "UUUU": {
       "source": "external_sync",
@@ -4453,7 +4453,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "UWMC": {
       "source": "external_sync",
@@ -4462,7 +4462,7 @@
       "snapshot_backfill": true,
       "rows": 1659,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "V": {
       "source": "external_sync",
@@ -4471,7 +4471,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "VALE": {
       "source": "external_sync",
@@ -4480,7 +4480,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "VEA": {
       "source": "external_sync",
@@ -4489,7 +4489,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "VERU": {
       "source": "external_sync",
@@ -4498,7 +4498,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "VKTX": {
       "source": "external_sync",
@@ -4507,7 +4507,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "VLO": {
       "source": "external_sync",
@@ -4516,7 +4516,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "VOD": {
       "source": "external_sync",
@@ -4525,7 +4525,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "VOO": {
       "source": "external_sync",
@@ -4534,7 +4534,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "VRTX": {
       "source": "external_sync",
@@ -4543,7 +4543,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "VST": {
       "source": "external_sync",
@@ -4552,7 +4552,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "VTI": {
       "source": "external_sync",
@@ -4561,7 +4561,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "VZ": {
       "source": "external_sync",
@@ -4570,7 +4570,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "W": {
       "source": "external_sync",
@@ -4579,7 +4579,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "WB": {
       "source": "external_sync",
@@ -4588,7 +4588,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "WDAY": {
       "source": "external_sync",
@@ -4597,7 +4597,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "WEN": {
       "source": "external_sync",
@@ -4606,7 +4606,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "WFC": {
       "source": "external_sync",
@@ -4615,7 +4615,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "WMB": {
       "source": "external_sync",
@@ -4624,7 +4624,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "WMT": {
       "source": "external_sync",
@@ -4633,7 +4633,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "WOOF": {
       "source": "external_sync",
@@ -4642,7 +4642,7 @@
       "snapshot_backfill": true,
       "rows": 1481,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "WPM": {
       "source": "external_sync",
@@ -4651,7 +4651,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "WULF": {
       "source": "external_sync",
@@ -4660,7 +4660,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "WWR": {
       "source": "external_sync",
@@ -4669,7 +4669,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "WYNN": {
       "source": "external_sync",
@@ -4678,7 +4678,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XBI": {
       "source": "external_sync",
@@ -4687,7 +4687,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XHB": {
       "source": "external_sync",
@@ -4696,7 +4696,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XLB": {
       "source": "external_sync",
@@ -4705,7 +4705,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XLC": {
       "source": "external_sync",
@@ -4714,7 +4714,7 @@
       "snapshot_backfill": true,
       "rows": 2129,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XLE": {
       "source": "external_sync",
@@ -4723,7 +4723,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XLF": {
       "source": "external_sync",
@@ -4732,7 +4732,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XLI": {
       "source": "external_sync",
@@ -4741,7 +4741,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XLK": {
       "source": "external_sync",
@@ -4750,7 +4750,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XLP": {
       "source": "external_sync",
@@ -4759,7 +4759,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XLRE": {
       "source": "external_sync",
@@ -4768,7 +4768,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XLU": {
       "source": "external_sync",
@@ -4777,7 +4777,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XLV": {
       "source": "external_sync",
@@ -4786,7 +4786,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XLY": {
       "source": "external_sync",
@@ -4795,7 +4795,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XME": {
       "source": "external_sync",
@@ -4804,7 +4804,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XOM": {
       "source": "external_sync",
@@ -4813,7 +4813,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XOP": {
       "source": "external_sync",
@@ -4822,7 +4822,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XP": {
       "source": "external_sync",
@@ -4831,7 +4831,7 @@
       "snapshot_backfill": true,
       "rows": 1756,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XPEV": {
       "source": "external_sync",
@@ -4840,7 +4840,7 @@
       "snapshot_backfill": true,
       "rows": 1577,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XRT": {
       "source": "external_sync",
@@ -4849,7 +4849,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "XYZ": {
       "source": "external_sync",
@@ -4858,7 +4858,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "Z": {
       "source": "external_sync",
@@ -4867,7 +4867,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ZM": {
       "source": "external_sync",
@@ -4876,7 +4876,7 @@
       "snapshot_backfill": true,
       "rows": 1920,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ZS": {
       "source": "external_sync",
@@ -4885,7 +4885,7 @@
       "snapshot_backfill": true,
       "rows": 2194,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "CTRA": {
       "source": "external_sync",
@@ -4894,7 +4894,7 @@
       "snapshot_backfill": true,
       "rows": 2369,
       "last": "2026-05-06",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "DBRG": {
       "source": "external_sync",
@@ -4903,7 +4903,7 @@
       "snapshot_backfill": true,
       "rows": 2469,
       "last": "2026-09-29",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "EA": {
       "source": "external_sync",
@@ -4912,7 +4912,7 @@
       "snapshot_backfill": true,
       "rows": 2430,
       "last": "2026-08-04",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "EXAS": {
       "source": "external_sync",
@@ -4921,7 +4921,7 @@
       "snapshot_backfill": true,
       "rows": 2337,
       "last": "2026-03-20",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "HOOD": {
       "source": "external_sync",
@@ -4930,7 +4930,7 @@
       "snapshot_backfill": true,
       "rows": 1346,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "NVDA": {
       "source": "external_sync",
@@ -4939,7 +4939,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PENN": {
       "source": "external_sync",
@@ -4948,7 +4948,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "PLTR": {
       "source": "external_sync",
@@ -4957,7 +4957,7 @@
       "snapshot_backfill": true,
       "rows": 1554,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "ROKU": {
       "source": "external_sync",
@@ -4966,7 +4966,7 @@
       "snapshot_backfill": true,
       "rows": 2290,
       "last": "2026-11-06",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SATS": {
       "source": "external_sync",
@@ -4975,7 +4975,7 @@
       "snapshot_backfill": true,
       "rows": 36,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "SNV": {
       "source": "external_sync",
@@ -4984,7 +4984,7 @@
       "snapshot_backfill": true,
       "rows": 2283,
       "last": "2025-12-31",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "TSLA": {
       "source": "external_sync",
@@ -4993,7 +4993,7 @@
       "snapshot_backfill": true,
       "rows": 2517,
       "last": "2026-12-09",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     },
     "WBD": {
       "source": "external_sync",
@@ -5002,8 +5002,8 @@
       "snapshot_backfill": true,
       "rows": 2473,
       "last": "2026-10-05",
-      "updated_at_utc": "2026-12-10T12:34:38+00:00"
+      "updated_at_utc": "2026-12-10T19:35:33+00:00"
     }
   },
-  "generated_at_utc": "2026-12-10T12:34:38+00:00"
+  "generated_at_utc": "2026-12-10T19:35:33+00:00"
 }
