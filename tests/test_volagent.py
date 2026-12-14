@@ -277,7 +277,9 @@ def test_run_is_dry_safe_on_synthetic_universe(monkeypatch, tmp_path):
     monkeypatch.setattr(paths, "VOL_DIR", tmp_path)
     monkeypatch.setattr(paths, "ensure_dirs", lambda: None)
 
-    out = volagent.run(dry_run=True, settings={"vol_agent": {}})
+    # Synthetic universe has 2 names; relax the production pool floor so this
+    # still exercises the scoring path rather than the readiness refusal.
+    out = volagent.run(dry_run=True, settings={"vol_agent": {"min_universe": 2}})
     assert out["agent"] == "volatility"
     assert out["alerts"] == []
 

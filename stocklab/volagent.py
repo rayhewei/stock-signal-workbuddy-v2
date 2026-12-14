@@ -50,6 +50,11 @@ HORIZON = 5               # sessions the claim covers
 THRESHOLD = 0.15          # "large move" = 15%
 WARMUP = 260              # bars needed before a feature row is usable
 MIN_BARS = 330            # a symbol with less history cannot be scored
+# A production run must see the wide candidate pool. When sync-data is skipped
+# (the upstream bar has not been published yet) a clean CI checkout holds only
+# the ~47 whitelisted frames. Scoring those fits a DIFFERENT, unmeasured model -
+# see the 2026-12-11 incident in docs/METHODOLOGY.md.
+MIN_UNIVERSE = 400
 N_FOLDS = 5
 FOLD_CUTS = (0.40, 0.52, 0.64, 0.76, 0.88, 1.00)
 MIN_TRAIN_ROWS = 2000
@@ -80,6 +85,10 @@ DEFAULT_CFG: dict[str, Any] = {
     # short list. Empty list = alert on anything that clears the policy.
     "focus": [],
     "min_bars": MIN_BARS,
+    # Production invariant: a run whose wide candidate pool did not land must
+    # refuse to score. A clean CI checkout holds only ~47 whitelisted frames;
+    # fitting on those is a different, unmeasured model (2026-12-11 incident).
+    "min_universe": MIN_UNIVERSE,
     # Structural guard: never make a call on a name whose own historical
     # 5-session large-move rate is below this. It is a selection rule, not a
     # fitted parameter, and it is what makes a 90% claim physically possible.
@@ -729,13 +738,51 @@ def decide(scored: pd.DataFrame, cfg: dict[str, Any], policy: dict[str, Any],
 
 
 # --------------------------------------------------------------------------- #
+# data-readiness gate (production invariant, not a tunable threshold)
+# --------------------------------------------------------------------------- #
+def data_readiness(as_of: str, universe_size: int,
+                   cfg: dict[str, Any], expect_day: dt.date | None) -> str | None:
+    """Return a refusal reason, or ``None`` when this run may publish a call.
+
+    Two independent ways a guarded run can emit a claim nobody measured:
+
+    * ``degraded_universe`` -- ``sync-data`` was skipped (the upstream bar had
+      not been published yet), so a clean CI checkout holds only the ~47
+      whitelisted frames. Fitting on those is a *different model* with a
+      different calibration and a different measured accuracy.
+    * ``stale_data`` -- the newest local bar predates the trading day the run
+      is attributed to. Scoring it would publish yesterday's prices as today's
+      decision, and (worse) consume the idempotency slot for a session whose
+      bars have not landed yet.
+
+    Both were live on 2026-12-11: a 47-name model sent an MSTU DM and wrote a
+    ``2026-12-11`` marker while its data was still ``2026-12-10``, so the real
+    12-11 bar was never scored. See docs/METHODOLOGY.md.
+    """
+    min_universe = int(cfg.get("min_universe") or MIN_UNIVERSE)
+    if universe_size < min_universe:
+        return "degraded_universe"
+    if expect_day is not None and as_of[:10] < expect_day.isoformat():
+        return "stale_data"
+    return None
+
+
+# --------------------------------------------------------------------------- #
 # entry point
 # --------------------------------------------------------------------------- #
 def run(dry_run: bool = False, settings: dict[str, Any] | None = None,
-        day: dt.date | None = None, send: bool = True) -> dict[str, Any]:
+        day: dt.date | None = None, send: bool = True,
+        expect_day: dt.date | None = None, guard: bool = False) -> dict[str, Any]:
     """Score the universe, send one DM, archive the decision.
 
-    ``refresh`` rebuilds the panel from disk (400+ symbols, ~20s). Passing a
+    ``expect_day`` is the trading day the scheduler attributes this run to. It
+    is a *contract*, not a label: the newest bar must reach it and the wide
+    candidate pool must have landed, otherwise the run refuses to score, to
+    archive, to send a DM or to take the idempotency slot. Idempotency is keyed
+    on the data's own ``as_of`` (the archive filename), never on the calendar
+    attribution -- that mismatch is what lost 2026-12-11.
+
+    The panel is always rebuilt from disk (~550 symbols, ~20s). Passing a
     prebuilt panel is not exposed on purpose: a stale panel is worse than a slow
     run, because the DM would quote yesterday's bars as today's.
     """
@@ -764,6 +811,51 @@ def run(dry_run: bool = False, settings: dict[str, Any] | None = None,
         store.log_line("vol-agent: feature panel empty")
         return payload
 
+    # The DATA's own latest bar is the only honest identity for this run. The
+    # archive filename, the idempotency marker and the freshness contract must
+    # all be derived from it - never from the calendar-attributed trading day.
+    data_as_of = str(panel["date"].max())[:10]
+    payload["as_of"] = data_as_of
+
+    # The pool check is unconditional; the freshness check only applies when a
+    # scheduler gave us a calendar attribution. A local --no-send run has no
+    # attribution but must still refuse to fit a degraded model.
+    reason = data_readiness(data_as_of, len(symbols), cfg, expect_day)
+    if reason:
+        payload.update({
+            "skipped": True,
+            "reason": reason,
+            "expected": expect_day.isoformat() if expect_day is not None else None,
+            "universe_size": len(symbols),
+            "min_universe": int(cfg.get("min_universe") or MIN_UNIVERSE),
+            "alerts": [], "watch": [], "suppressed": [], "scored": 0,
+        })
+        store.log_line(
+            f"vol-agent: REFUSED {reason} as_of={data_as_of} "
+            f"universe={len(symbols)} expected={payload['expected']} "
+            "- no score, no archive, no DM, no marker"
+        )
+        return payload
+
+    # Two-piece idempotency, keyed on the data day. A committed archive is hard
+    # evidence even for a manual dispatch (which bypasses the marker); a marker
+    # covers the window before the commit lands. Without the archive check a
+    # stale run could take the slot for a bar that had not arrived yet.
+    if guard and not dry_run:
+        archive_exists = paths.vol_archive(data_as_of).exists()
+        marker_exists = store.has_session_run(data_as_of, "vol")
+        if archive_exists or (marker_exists and not timeguard.bypassed()):
+            payload.update({
+                "skipped": True, "reason": "already_scored",
+                "archive": archive_exists, "marker": marker_exists,
+                "alerts": [], "watch": [], "suppressed": [], "scored": 0,
+            })
+            store.log_line(
+                f"vol-agent: already scored {data_as_of} "
+                f"(archive={archive_exists} marker={marker_exists}) - no duplicate DM"
+            )
+            return payload
+
     oos = walk_forward(panel, cfg)
     metrics = rolling_evaluation(oos, cfg) if not oos.empty else {"tiers": {}, "policies": []}
     policy = policy_of(cfg)
@@ -777,7 +869,8 @@ def run(dry_run: bool = False, settings: dict[str, Any] | None = None,
     decision = decide(scored, cfg, policy, hist)
 
     payload.update({
-        "as_of": score_meta.get("as_of"),
+        "as_of": data_as_of,
+        "attributed_day": expect_day.isoformat() if expect_day is not None else None,
         "policy": policy,
         "focus": cfg.get("focus") or [],
         "tiers": metrics.get("tiers", {}),
@@ -794,7 +887,7 @@ def run(dry_run: bool = False, settings: dict[str, Any] | None = None,
 
     paths.ensure_dirs()
     paths.VOL_DIR.mkdir(parents=True, exist_ok=True)
-    as_of = str(payload.get("as_of") or (day or timeguard.trading_day_for_run()).isoformat())
+    as_of = data_as_of
     if not dry_run:
         paths.vol_archive(as_of).write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
         (paths.REPORT_DIR / "vol_agent_latest.json").write_text(

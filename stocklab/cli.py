@@ -151,9 +151,13 @@ def cmd_vol_signal(args: argparse.Namespace) -> dict[str, Any]:
     """Volatility agent: who is about to move >= 15%, how soon, how big.
 
     Runs on the morning after the close, once ``sync-data`` has landed the
-    settled bar, so it is attributed to the last CLOSED trading day - not to
-    the calendar day of the run. ``guard("postclose")`` would refuse such a run
-    as "too early", which is why this command carries its own idempotency rule.
+    settled bar. With ``--guard`` the run is attributed to the last CLOSED
+    trading day, and that day is passed to the agent as a *data-readiness
+    contract*: if the wide candidate pool or the newest bar has not landed, the
+    agent refuses to score and takes no idempotency slot, so the real bar can
+    still be scored on a later run. Idempotency itself lives in
+    ``volagent.run`` (marker OR committed archive, both keyed on the data's
+    own ``as_of``), because only the agent knows which bars it actually saw.
     """
     from . import volagent
 
@@ -164,16 +168,21 @@ def cmd_vol_signal(args: argparse.Namespace) -> dict[str, Any]:
 
         now = timeguard.now_et()
         day = timeguard.last_closed_trading_day(now)
-        if not timeguard.bypassed() and store.has_session_run(day.isoformat(), "vol"):
-            reason = f"already ran vol for trading day {day}"
-            store.log_line(f"guard[vol]: {reason}")
-            return {"skipped": True, "reason": reason, "session": "vol",
-                    "trading_day_et": day.isoformat()}
-        store.log_line(f"guard[vol]: trading day {day} (now {now:%Y-%m-%d %H:%M} ET)")
-    result = volagent.run(dry_run=args.dry_run, settings=settings, day=day,
-                          send=not getattr(args, "no_send", False))
-    if args.guard and not args.dry_run and day and not result.get("skipped"):
-        store.mark_session_run(day.isoformat(), "vol", {"alerts": len(result.get("alerts") or [])})
+        store.log_line(f"guard[vol]: attributed to trading day {day} "
+                       f"(now {now:%Y-%m-%d %H:%M} ET)")
+    result = volagent.run(
+        dry_run=args.dry_run, settings=settings, day=day,
+        send=not getattr(args, "no_send", False),
+        expect_day=day, guard=args.guard,
+    )
+    if args.guard and not args.dry_run and not result.get("skipped"):
+        # Bind the marker to the DATA day - the same key the archive is filed
+        # under. The calendar-attributed day used to disagree with ``as_of``:
+        # a stale run then consumed the slot for a bar that had not arrived.
+        as_of = str(result.get("as_of") or "")[:10]
+        if as_of:
+            store.mark_session_run(as_of, "vol",
+                                   {"alerts": len(result.get("alerts") or [])})
     return result
 
 
