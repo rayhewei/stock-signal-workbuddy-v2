@@ -22,7 +22,7 @@
 - Python：`/c/Users/rayhe/.workbuddy/binaries/python/envs/default/Scripts/python`（含 numpy/pandas/scipy/requests/pytest）；系统 python 缺依赖
 - `gh` CLI 未安装 → 查 CI 一律用 PAT + GitHub REST API
 - `github.com` 与 `raw.githubusercontent.com` 走本地代理 CONNECT 502，但 `api.github.com` 通 → **推送一律用 `scripts/gh_push.py --from HEAD~1`**；读上游文件用 `api.github.com/.../contents/<path>?ref=<sha>` + `Accept: application/vnd.github.raw`
-- 验证：`python -m pytest tests/ -q`（基线 148 passed，含 19 例 `tests/test_suspension.py` + 14 例 `tests/test_volagent.py`）、`python -m compileall -q stocklab/ scripts/`、`node --check`、无头 Chrome 在 `/c/Program Files/Google/Chrome/Application/chrome.exe`
+- 验证：`python -m pytest tests/ -q`（2026-12-14 基线 **168 passed**，含 19 例 `tests/test_suspension.py` + 14 例 `tests/test_volagent.py` + 14 例 `tests/test_vol_readiness.py`）、`python -m compileall -q stocklab/ scripts/`、`node --check`、无头 Chrome 在 `/c/Program Files/Google/Chrome/Application/chrome.exe`
 - 用户偏好：中文输出；改完要推送到 GitHub 并如实说明验证范围
 
 ## 核心语义
@@ -64,3 +64,5 @@
 - `timeguard` 两个假日边界错误（元旦逢周六、Juneteenth 起始年份）
 - `gh_push.py` 删除条目崩溃（D 条目需 `sha: None`）
 - 趋势暂停窗口改造（12-04）：`pd.Timestamp` 被当成 `dt.date` 导致 `fromisoformat` 崩、默认 kwarg 打破两参数 monkeypatch、`next_earnings` 只在有方向时查、mock `suspension.note` 掩盖断言、raw media 解析 `JSONDecodeError`、本地 config 漂移导致注册表倒退（详见 skill `incidents.md` 第 8 条）
+- **波动 agent 降级池 + marker 日期错配（12-11 发生、12-14 修复）**：`sync-data` skipped → 干净 checkout 只剩 47 只 whitelisted frames → 拟合出没测量过的模型、发 MSTU DM、覆盖正确 12-10 档案；同时 `cmd_vol_signal` 用日历归因日 12-11 写 marker，`volagent.run()` 用数据 `as_of=12-10` 命名档案，12-12 全量池到位的 run 被 `already ran vol for trading day 2026-12-11` 挡掉，`vol/2026-12-11.json` 永久缺失。修复：`MIN_UNIVERSE=400` + `data_readiness()` 拒绝 `degraded_universe` / `stale_data` 且不产生任何副作用；`as_of` 统一档案 / marker / freshness；幂等 `archive_exists or (marker_exists and not bypassed())`。恢复被污染档案用 `7660add5b`，补跑让 CI dispatch `49279667190` 完成（`as_of=12-11 scored=546 alerts=0 tiers 187/0.861`）。详见 `incidents.md` 第 9 条
+- **数据就绪契约（长期约束）**：`vol-signal` 的一切身份绑 `data_as_of`；`workflow_dispatch` 的 `STOCKLAB_SKIP_GUARD=1` 只绕 marker、绕不过已提交档案；**补历史档案绝不能用本地 `StockData/daily` 复算**（高估 315/89.84% vs 生产 187/86.1%），只能让生产 CI 用全量快照跑

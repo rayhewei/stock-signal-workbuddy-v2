@@ -49,7 +49,7 @@ agent_created: true
 
 ## 流程 4 — 每次改动的验证清单
 
-- `python -m pytest tests/ -q`（当前基线 154 passed）
+- `python -m pytest tests/ -q`（当前基线 168 passed，含 14 例 `tests/test_vol_readiness.py`）
 - `python -m compileall -q stocklab/ scripts/`
 - 若改了生成出的 JS：抽出 `<script>` 内容存临时文件后 `node --check`
 - 若改了页面：无头 Chrome `--headless=new --dump-dom "file:///D:/Software/WorkBuddy/StockUsaV2/dashboard_site/dashboard.html"`，grep `refresh-status` 与表格行确认 JS 真的重绘；必要时 `--screenshot` 看布局
@@ -83,6 +83,8 @@ agent_created: true
 - 名单怎么来的：远端 `config/strategy_registry.json` 里 `status ∈ {active, watch}` 且 `oos.precision ≥ 0.70`，2026-12-08 为 11 只（AAOI AXTI COHR EOSE KEEL MSTU RIOT SBET SOXL U VFC）。改阈值必须重新核对远端注册表，别用本地旧文件。
 - 手动跑一次：`POST /actions/workflows/vol-move-monitor.yml/dispatches`（`inputs` 值传字符串，`STOCKLAB_SKIP_GUARD=1` 会绕过时钟 guard），或本地 `python -m stocklab.cli vol-signal --no-send`。
 - ⚠️ **这套系统的失败是安静的**：数据不动就不发 DM，所以「没消息」既可能是没机会，也可能是流水线死了。停监控期间不要用「今天没收到 DM」当活着的证据。
+- **数据就绪契约（2026-12-14 事故后）**：`volagent.run()` 的一切身份都来自面板的 `data_as_of = panel["date"].max()` —— `payload["as_of"]`、`StockData/vol/<as_of>.json`、`_runs/<as_of>_vol.json`、freshness 全绑它，`attributed_day` 只是审计字段。`cmd_vol_signal --guard` 把 `last_closed_trading_day()` 当 `expect_day` 传进去：`data_readiness()` 在 `universe_size < min_universe`（默认 400）或 `as_of < expect_day` 时拒绝，且拒绝**不占幂等槽**。幂等是 `archive_exists or (marker_exists and not timeguard.bypassed())`，key 为 `as_of`；`STOCKLAB_SKIP_GUARD=1` 的手动 dispatch 绕得过 marker、绕不过已提交档案。详见 `references/incidents.md` 第 9 条。
+- **补历史 archives 只能让生产 CI 跑**：本地 `StockData/daily` 起点 2021-01，本地 `vol-signal` 会给偏高的 `tiers 315 / 0.8984`；生产全量快照口径是 `187 / 0.861`。发现 `vol/` 缺某天档案时，顺序是「推代码 → 恢复被污染的档案 → 删脏 marker → dispatch `vol-move-monitor.yml`」，不要用本地错误口径档案填空。
 
 ## 语义速查（用户反复追问的口径）
 

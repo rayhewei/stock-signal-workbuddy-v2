@@ -91,3 +91,22 @@ guard[postclose]: too early for postclose: before 16:30 ET on 2026-12-02 (now 20
 - **本地 config 漂移**：全量重跑前不拉回 `universe_auto.yaml` / `discovery_shadow.yaml` / `candidates_batch.yaml` / `settings.yaml`，会用旧 universe 把注册表从 43 条目倒退。REST 拉回后确认 `active_symbols=43` 与 registry keys 一致，再备份 registry 到 `/tmp/`。
 
 **约定**：口径变更（旧「只抑制新趋势发布」→ 新「强制终止 + 重启」）必须**代码、测试、文档、skill、长期记忆一起改**；`stocklab/earnings.py` 的 docstring 也要同步，否则代码注释会继续描述已废弃的非对称语义。改风险窗口/标签后按 `SKILL.md` 流程 5 做全量重跑。
+
+## 9. 波动 agent「降级池 + marker 日期错配」丢掉 2026-12-11（12-11 发现，12-14 修复）
+
+**症状**：`StockData/daily` 已同步到 12-11，`StockData/vol/` 却停在 `2026-12-10.json`；12-10 档案被一个 `scored=47 / universe_size=47 / alerts=[MSTU 0.9167] / tiers 102 / 0.8922` 的降级模型覆盖，并真的发了 Slack DM；12-12 之后所有 schedule run 都是绿色空跑。
+
+**根因（两个独立缺陷互相喂）**：
+1. `sync-data` 在 12-11 21:57 UTC 的 run `48884163378` 里 `skipped=true`（上游 12-11 CSV 未到 22:54 UTC 才发布）。CI 是干净 checkout，跳过同步就只剩约 47 只 whitelisted frames；`vol-signal --guard` 照跑，拟合出一个**没人测量过的模型**，还用 `tiers 102/0.8922` 覆盖了同日 05:47 UTC 正常模型（`48723124674`，`scored=546 / alerts=[]`）写出的正确 12-10 档案。同一份 12-10 数据、两个模型、结论相反。
+2. `cmd_vol_signal` 用 `last_closed_trading_day()`（日历归因日 12-11）查 `(day, "vol")` marker 并写 `_runs/2026-12-11_vol.json`，而 `volagent.run()` 用**数据实际** `as_of=2026-12-10` 命名档案。于是 12-12 的 run `49023959429` 明明已 `bootstrap=True` 拉齐全量 556 只 + 12-11 bar（`bars=1203096`），却被 `guard[vol]: already ran vol for trading day 2026-12-11` 挡掉 —— **脏 marker 吃掉了还没到的那根 bar 的幂等槽**，12-11 档案永远缺失。
+
+**修复（2026-12-14，提交 `7d6f947` / 远端 `b5b070059a`）**：
+- `volagent.MIN_UNIVERSE = 400` + `data_readiness(as_of, universe_size, cfg, expect_day)`：无条件拒绝 `degraded_universe`，`expect_day` 存在时拒绝 `stale_data`。拒绝时**不打分、不归档、不发 DM、不写 marker**（不占幂等槽）。
+- `run(..., expect_day=None, guard=False)`：一切身份都来自 `data_as_of = panel["date"].max()`，`payload["as_of"]`、档案名、marker、freshness 全部绑定它；`attributed_day` 只作审计字段。
+- 幂等改成 `archive_exists or (marker_exists and not timeguard.bypassed())`，key 为 `data_as_of`：已提交档案是硬证据，连 `STOCKLAB_SKIP_GUARD=1` 的手动 dispatch 也绕不过；scheduled run 仍靠 marker 去重。
+- `cmd_vol_signal` 删掉日历 marker 提前 return，成功后 `store.mark_session_run(result["as_of"], "vol", ...)`。
+- `tests/test_vol_readiness.py` 14 例锁死「拒绝无副作用」「按 as_of 幂等」「marker 用 as_of 不用日历日」。
+
+**数据修复顺序（照抄即可）**：① 推送代码；② 从事故前 commit `7660add5b` 恢复被污染的 `StockData/vol/2026-12-10.json` 与 `_reports/vol_agent_latest.json`；③ REST DELETE 脏 `_runs/2026-12-11_vol.json`；④ dispatch `vol-move-monitor.yml` 让 **CI 自己**用全量快照补跑。run `49279667190` 结果：`as_of=2026-12-11 scored=546 alerts=0 tiers 187/0.861/wilson_lb 0.8041 focus_tiers 5/unmeasured`，无 DM；⑤ 拉回远端档案重建看板并推送。
+
+**约定**：本地 `StockData/daily` 起点 2021-01，本地补跑会得到 `tiers 315 / 0.8984` 的高估口径 —— **绝不能推**。补历史一律让生产 CI 跑；`workflow_dispatch` 带 `STOCKLAB_SKIP_GUARD=1` 只绕过 marker，不再绕过已提交档案。诊断「绿色空跑」时除 guard 日志外，必须同时核 `vol/` 档案、`_runs/` marker 与 `_sync/state.json` 的 `bootstrap` / `sessions_done`。
