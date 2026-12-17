@@ -1,0 +1,74 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8">
+<title>K 线形态研究 · 5 日 ≥15% 大幅波动</title>
+<style>
+:root{--fg:#1a1a1a;--mut:#666;--bd:#ddd;--bg:#fff;--soft:#f6f7f8;--ok:#0a7c42;--no:#b4232a}
+*{box-sizing:border-box}body{margin:0;padding:32px;background:var(--bg);color:var(--fg);
+font:14px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif}
+.wrap{max-width:1120px;margin:0 auto}h1{font-size:22px;font-weight:600;margin:0 0 6px}
+h2{font-size:16px;font-weight:600;margin:30px 0 10px;padding-bottom:6px;border-bottom:1px solid var(--bd)}
+.sub{color:var(--mut);font-size:13px;margin-bottom:22px}
+.card{background:var(--soft);border:1px solid var(--bd);border-radius:10px;padding:16px 18px;margin:14px 0}
+.hd{font-weight:600;margin-bottom:6px}.ok{color:var(--ok)}.no{color:var(--no)}
+table{border-collapse:collapse;width:100%;font-size:12.5px;margin:8px 0}
+th,td{border-bottom:1px solid var(--bd);padding:7px 9px;text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left}th{background:var(--soft);font-weight:600}
+tr:hover td{background:#fafbfc}code{background:var(--soft);padding:1px 5px;border-radius:4px;font-size:12px}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin:12px 0}
+.kpi{background:var(--soft);border:1px solid var(--bd);border-radius:8px;padding:12px}
+.kpi b{display:block;font-size:20px;font-weight:600}.kpi span{color:var(--mut);font-size:12px}
+</style></head><body><div class="wrap">
+<h1>K 线形态研究：对「5 个交易日内 ≥15% 大幅波动」有无增量信息</h1>
+<div class="sub">离线探针 · 2026-12-17T13:06:16+00:00 · 数据 2018-01-12 ~ 2026-12-04 ·
+554 只 / 554,505 行 / OOS 552,717 行 ·
+5 折 expanding purged walk-forward，embargo=5，FDR q=0.1</div>
+
+<div class="card"><div class="hd">结论</div>K 线形态在 FDR 校正后有 15 个显著、9 个折内复制成功；增量模型 AUC -0.00118、Brier -0.000038。<b class='no'>没有带来可用的预测增量。</b>
+<div style="margin-top:8px;color:var(--mut)">基准率 11.28%，「永远预测不出现」已有 88.72% 的整体 accuracy —— 再次说明整体 accuracy 不是有效指标，本报告只用 precision / lift / Wilson 下界 / AUC / Brier。</div></div>
+
+<div class="grid">
+<div class="kpi"><b>11.28%</b><span>振幅口径基准率</span></div>
+<div class="kpi"><b>15 / 20</b><span>FDR 后显著形态</span></div>
+<div class="kpi"><b class="ok">9</b><span>折内复制成功形态</span></div>
+<div class="kpi"><b>-0.00118</b><span>增量模型 AUC 变化</span></div>
+</div>
+
+<h2>1 · 口径与安全边界</h2>
+<div class="card">这是<b>离线研究</b>：只新增特征算子，不碰 <code>vol-signal</code>、<code>signals.run</code>、
+Slack 投递、注册表与看板。标签与 <code>scripts/analyze_volatility_5d.py</code> 一致（振幅口径为主），
+评估沿用同一套 purged walk-forward、Wilson 下界、BH-FDR 与折内复制要求。
+<br><b class="no">数据是本地 StockData/daily，不是生产口径</b>（生产面板由上游快照从 2016-12 重建）：
+541/556 只从 2021-01-04 起，仅 NVDA / TSLA 从 2016-12-01、PLTR 从 2020-09-30，面板日期并集
+2018-01-12 ~ 2026-12-04。因此第 1 折训练样本只有 1,778 行
+（早期只有这两只长历史票），该折基准率 28.97% 明显偏高，读逐折表时要单独看。
+本页数字不得当作生产精度引用，也不得用于告警。90% 目标在生产口径已判定不可达，本研究不做该目标的尝试。</div>
+
+<h2>2 · 逐形态检验（振幅口径，pooled OOS）</h2>
+<table><thead><tr><th>形态</th><th>触发数</th><th>事件数</th><th>命中率</th><th>lift</th><th>Wilson LB</th><th>p 值</th><th>FDR 显著</th><th>支持折数</th><th>复制成功</th></tr></thead>
+<tbody><tr><td>doji</td><td>57,090</td><td>6,150</td><td>10.77%</td><td>0.955</td><td>10.52%</td><td>1.35e-04</td><td>是</td><td>0</td><td>否</td></tr><tr><td>marubozu_bull</td><td>4,939</td><td>573</td><td>11.60%</td><td>1.029</td><td>10.74%</td><td>4.72e-01</td><td>否</td><td>0</td><td>否</td></tr><tr><td>marubozu_bear</td><td>4,945</td><td>702</td><td>14.20%</td><td>1.259</td><td>13.25%</td><td>3.38e-10</td><td>是</td><td>4</td><td>是</td></tr><tr><td>hammer</td><td>2,535</td><td>427</td><td>16.84%</td><td>1.494</td><td>15.44%</td><td>8.15e-17</td><td>是</td><td>4</td><td>是</td></tr><tr><td>inverted_hammer</td><td>2,623</td><td>401</td><td>15.29%</td><td>1.356</td><td>13.96%</td><td>5.01e-10</td><td>是</td><td>4</td><td>是</td></tr><tr><td>hanging_man</td><td>2,866</td><td>394</td><td>13.75%</td><td>1.219</td><td>12.53%</td><td>4.54e-05</td><td>是</td><td>3</td><td>是</td></tr><tr><td>shooting_star</td><td>2,999</td><td>411</td><td>13.71%</td><td>1.216</td><td>12.52%</td><td>4.09e-05</td><td>是</td><td>2</td><td>是</td></tr><tr><td>bullish_engulfing</td><td>19,781</td><td>2,440</td><td>12.34%</td><td>1.094</td><td>11.88%</td><td>3.25e-06</td><td>是</td><td>4</td><td>是</td></tr><tr><td>bearish_engulfing</td><td>22,937</td><td>2,750</td><td>11.99%</td><td>1.063</td><td>11.58%</td><td>6.92e-04</td><td>是</td><td>2</td><td>是</td></tr><tr><td>bullish_harami</td><td>21,986</td><td>2,247</td><td>10.22%</td><td>0.906</td><td>9.83%</td><td>5.70e-07</td><td>是</td><td>0</td><td>否</td></tr><tr><td>bearish_harami</td><td>19,511</td><td>2,051</td><td>10.51%</td><td>0.932</td><td>10.09%</td><td>6.85e-04</td><td>是</td><td>0</td><td>否</td></tr><tr><td>piercing_line</td><td>7,878</td><td>864</td><td>10.97%</td><td>0.973</td><td>10.30%</td><td>4.03e-01</td><td>否</td><td>0</td><td>否</td></tr><tr><td>dark_cloud_cover</td><td>9,329</td><td>1,083</td><td>11.61%</td><td>1.030</td><td>10.97%</td><td>3.10e-01</td><td>否</td><td>0</td><td>否</td></tr><tr><td>morning_star</td><td>14,644</td><td>1,622</td><td>11.08%</td><td>0.982</td><td>10.58%</td><td>4.56e-01</td><td>否</td><td>0</td><td>否</td></tr><tr><td>evening_star</td><td>13,782</td><td>1,555</td><td>11.28%</td><td>1.001</td><td>10.76%</td><td>9.79e-01</td><td>否</td><td>0</td><td>否</td></tr><tr><td>three_white_soldiers</td><td>46,621</td><td>4,784</td><td>10.26%</td><td>0.910</td><td>9.99%</td><td>2.42e-12</td><td>是</td><td>0</td><td>否</td></tr><tr><td>three_black_crows</td><td>45,174</td><td>6,061</td><td>13.42%</td><td>1.190</td><td>13.11%</td><td>1.13e-44</td><td>是</td><td>5</td><td>是</td></tr><tr><td>inside_bar</td><td>64,806</td><td>7,160</td><td>11.05%</td><td>0.980</td><td>10.81%</td><td>6.79e-02</td><td>是</td><td>1</td><td>否</td></tr><tr><td>outside_bar</td><td>50,063</td><td>5,364</td><td>10.71%</td><td>0.950</td><td>10.45%</td><td>6.75e-05</td><td>是</td><td>0</td><td>否</td></tr><tr><td>long_range_expansion</td><td>18,311</td><td>3,221</td><td>17.59%</td><td>1.560</td><td>17.05%</td><td>1.79e-140</td><td>是</td><td>5</td><td>是</td></tr></tbody></table>
+<div style="color:var(--mut);font-size:12.5px">p 值为「形态触发时事件率 = 全局基准率」的双侧精确二项检验；
+FDR 在 20 个形态上做 Benjamini-Hochberg 校正（q=0.10）。「复制成功」要求 FDR 显著且 ≥2 个 fold 独立支持
+（单侧 p&lt;0.05），对齐 <code>discovery.py</code> 的复制性精神与探针验收指标。</div>
+
+<h2>3 · 增量模型：11 个波动特征 vs 加 21 个形态特征</h2>
+<table><thead><tr><th>指标</th><th>baseline</th><th>baseline + 形态</th><th>变化</th></tr></thead><tbody><tr><td>AUC</td><td>0.87246</td><td>0.87128</td><td>-0.00118</td></tr><tr><td>Brier（越低越好）</td><td>0.075378</td><td>0.07534</td><td>-0.000038</td></tr><tr><td>阈值扫描最高 precision</td><td>81.49%</td><td>82.08%</td><td>+0.59pp</td></tr><tr><td>低覆盖率（≤1%）最高 precision</td><td>81.49%</td><td>82.08%</td><td>—</td></tr></tbody></table>
+<div style="color:var(--mut);font-size:12.5px">两模型在<b>同一折、同一份 OOS</b> 上训练与评分，标准化参数一致，
+可直接配对比较。LogisticRegression(C=1.0, max_iter=2000)。</div>
+<div class="card"><div class="hd">为什么「单看显著」却「加进去没用」</div>FDR 显著的形态几乎全是<b>波动 / 振幅的代理</b>：<code>long_range_expansion</code> 的定义就是「当日振幅 &gt; 2×20 日均振幅」，hammer / inverted_hammer / marubozu / three_black_crows 也都是长影线或大实体，本质上在重复 <code>amp20</code> / <code>atr14</code> / <code>rng5</code> / <code>rv_ratio</code> 已经告诉模型的事。所以逐形态检验能测到 lift（最高 1.56），但放进同一个 logistic 模型后只剩共线性噪声：5 折 AUC 全部小幅下降，Brier 改善 0.000038 属噪声级别。阈值扫描最高 precision 从 81.49% 微升到 82.08%，但那是 200 个阈值上取最大值，本身带选择偏差，且离 90% 仍很远。<b>这不是「形态无效」，而是「形态没有新信息」</b> —— 对「换搜索机制」这一命题，这是比「完全没信号」更有价值的否定证据。</div>
+
+<h2>4 · 逐折稳定性（振幅口径）</h2>
+<table><thead><tr><th>折</th><th>测试起</th><th>测试止</th><th>基准率</th><th>AUC base</th><th>AUC +形态</th><th>ΔAUC</th></tr></thead><tbody><tr><td>1</td><td>2021-08-03</td><td>2022-08-24</td><td>28.97%</td><td>0.72773</td><td>0.69525</td><td>-0.03248</td></tr><tr><td>2</td><td>2022-08-25</td><td>2023-09-20</td><td>9.30%</td><td>0.88805</td><td>0.88643</td><td>-0.00162</td></tr><tr><td>3</td><td>2023-09-21</td><td>2024-10-14</td><td>9.48%</td><td>0.89122</td><td>0.89079</td><td>-0.00043</td></tr><tr><td>4</td><td>2024-10-15</td><td>2025-11-07</td><td>12.34%</td><td>0.86937</td><td>0.8688</td><td>-0.00057</td></tr><tr><td>5</td><td>2025-11-10</td><td>2026-12-04</td><td>12.59%</td><td>0.87069</td><td>0.87041</td><td>-0.00028</td></tr></tbody></table>
+
+<h2>5 · 收盘价口径（对照）</h2>
+<div class="card">基准率 7.58%（「永远 NO」= 92.42%）；
+FDR 显著 14 个、复制成功 9 个；
+增量 AUC -0.00172、Brier -0.000025。
+收盘标签事件更稀有，形态信号更不稳定，用振幅口径做主结论是保守选择。</div>
+
+<h2>6 · 结论对「LLM 自主研究智能体」评估的含义</h2>
+<div class="card">这正是评估里说的「只增特征算子、不碰投递链路」的探针该有的样子：用同一套验证栈、同一份折切分、FDR 与复制性双门禁去问一个很窄的问题。结果为负，进一步支持评估结论：当前瓶颈是证据不够、反馈环没转，而不是假设空间不够；扩大搜索自由度（包括上 LLM 自由生成代码）只会放大多重性惩罚。</div>
+
+<div style="margin-top:26px;color:var(--mut);font-size:12px">生成脚本
+<code>scripts/analyze_candlestick_5d.py</code> · 机器可读结果
+<code>StockData/_reports/candlestick_5d.json</code> · 逐形态表
+<code>StockData/_reports/candlestick_5d_patterns.csv</code></div>
+</div></body></html>
