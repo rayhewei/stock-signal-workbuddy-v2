@@ -1,22 +1,33 @@
 {
   "skipped": false,
-  "reason": "session 2026-12-17 due 2026-12-18 05:00 UTC, now 2026-12-18 11:17 UTC",
+  "reason": "session 2026-12-18 due 2026-12-19 05:00 UTC, now 2026-12-19 09:59 UTC",
   "source_repo": "water80email/stock-data-usa",
-  "source_sha": "a1d6ee62c5609c97d1f85bc8e0f76038070ceb5e",
+  "source_sha": "c4f6cfe12bf62385e7ecd5787a2dd616c6099065",
   "snapshot_blob_sha": "3439cf0ffe327848a8412bac94ec15b9b450f819",
   "bootstrap": true,
-  "latest_closed_session": "2026-12-17",
+  "latest_closed_session": "2026-12-18",
   "sessions_read": [
-    "2026-12-11",
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
   ],
   "symbols_targeted": 556,
-  "symbols_updated": 509,
-  "bars_added": 1203096,
+  "symbols_updated": 556,
+  "bars_added": 1203143,
   "updated": [
+    "AA",
+    "AAL",
+    "AAOI",
+    "AAP",
+    "AAPL",
+    "ABAT",
+    "ABBV",
+    "ABNB",
+    "ABR",
+    "ABT",
+    "ACHR",
     "ACI",
     "ACN",
     "ADBE",
@@ -25,28 +36,17 @@
     "ADP",
     "ADSK",
     "AEM",
-    "AEO",
-    "AES",
-    "AFL",
-    "AFRM",
-    "AG",
-    "AGNC",
-    "AI",
-    "AIG",
-    "AKAM",
-    "ALB",
-    "ALGN",
-    "ALT"
+    "AEO"
   ],
   "failed": {},
   "dry_run": false,
-  "synced_at_utc": "2026-12-18T11:18:17+00:00",
+  "synced_at_utc": "2026-12-19T09:59:39+00:00",
   "sessions_done": [
-    "2026-12-11",
     "2026-12-14",
     "2026-12-15",
     "2026-12-16",
-    "2026-12-17"
+    "2026-12-17",
+    "2026-12-18"
   ],
-  "bars_added_total": 25277718
+  "bars_added_total": 26480861
 }
