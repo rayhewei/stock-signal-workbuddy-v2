@@ -1,6 +1,6 @@
 {
   "skipped": false,
-  "reason": "guard bypassed by STOCKLAB_SKIP_GUARD",
+  "reason": "session 2026-12-22 due 2026-12-23 05:00 UTC, now 2026-12-23 11:25 UTC",
   "source_repo": "water80email/stock-data-usa",
   "source_sha": "a47697f64f30f9c0ac8adcecf8c47e6a561776d0",
   "snapshot_blob_sha": "3439cf0ffe327848a8412bac94ec15b9b450f819",
@@ -14,20 +14,9 @@
     "2026-12-22"
   ],
   "symbols_targeted": 556,
-  "symbols_updated": 555,
-  "bars_added": 1203136,
+  "symbols_updated": 509,
+  "bars_added": 1203090,
   "updated": [
-    "AA",
-    "AAL",
-    "AAOI",
-    "AAP",
-    "AAPL",
-    "ABAT",
-    "ABBV",
-    "ABNB",
-    "ABR",
-    "ABT",
-    "ACHR",
     "ACI",
     "ACN",
     "ADBE",
@@ -36,11 +25,22 @@
     "ADP",
     "ADSK",
     "AEM",
-    "AEO"
+    "AEO",
+    "AES",
+    "AFL",
+    "AFRM",
+    "AG",
+    "AGNC",
+    "AI",
+    "AIG",
+    "AKAM",
+    "ALB",
+    "ALGN",
+    "ALT"
   ],
   "failed": {},
   "dry_run": false,
-  "synced_at_utc": "2026-12-23T06:22:45+00:00",
+  "synced_at_utc": "2026-12-23T11:25:33+00:00",
   "sessions_done": [
     "2026-12-16",
     "2026-12-17",
@@ -48,5 +48,5 @@
     "2026-12-21",
     "2026-12-22"
   ],
-  "bars_added_total": 31293332
+  "bars_added_total": 32496422
 }
