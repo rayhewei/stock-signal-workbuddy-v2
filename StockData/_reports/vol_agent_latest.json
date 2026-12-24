@@ -1,6 +1,6 @@
 {
   "agent": "volatility",
-  "generated_at_utc": "2026-12-23T06:22:48+00:00",
+  "generated_at_utc": "2026-12-24T05:48:52+00:00",
   "config": {
     "horizon_days": 5,
     "move_threshold": 0.15,
@@ -9,9 +9,9 @@
     "max_alerts": 6
   },
   "universe_size": 556,
-  "as_of": "2026-12-22",
+  "as_of": "2026-12-23",
   "focus_scored": 11,
-  "attributed_day": "2026-12-22",
+  "attributed_day": "2026-12-23",
   "policy": {
     "tau": 0.9,
     "min_symbol_base_rate": 0.2,
@@ -48,9 +48,9 @@
     "precision": 0.8595,
     "wilson_lb": 0.802,
     "coverage": 0.00023,
-    "base_rate": 0.1139,
-    "lift_vs_base": 7.547,
-    "eval_rows": 813493,
+    "base_rate": 0.1138,
+    "lift_vs_base": 7.55,
+    "eval_rows": 813543,
     "target_accuracy": 0.9,
     "target_met": false,
     "calls_per_trading_day": 0.122
@@ -60,9 +60,9 @@
     "precision": 0.4,
     "wilson_lb": 0.1176,
     "coverage": 0.00035,
-    "base_rate": 0.4249,
+    "base_rate": 0.425,
     "lift_vs_base": 0.941,
-    "eval_rows": 14324,
+    "eval_rows": 14335,
     "target_accuracy": 0.9,
     "target_met": false,
     "calls_per_trading_day": 0.004,
@@ -106,63 +106,63 @@
     {
       "fold": 1,
       "from": "2020-12-08",
-      "to": "2022-02-18",
+      "to": "2022-02-22",
       "n_called": 132,
       "precision": 0.8712,
-      "base_rate": 0.0978
+      "base_rate": 0.0982
     },
     {
       "fold": 2,
-      "from": "2022-02-22",
-      "to": "2023-05-05",
+      "from": "2022-02-23",
+      "to": "2023-05-08",
       "n_called": 22,
       "precision": 0.6818,
-      "base_rate": 0.1318
+      "base_rate": 0.1315
     },
     {
       "fold": 5,
-      "from": "2025-10-08",
-      "to": "2026-12-15",
+      "from": "2025-10-09",
+      "to": "2026-12-16",
       "n_called": 31,
       "precision": 0.9355,
-      "base_rate": 0.1288
+      "base_rate": 0.1286
     }
   ],
   "floor_curve": [
     {
       "floor": 0.85,
-      "n_called": 676,
-      "precision": 0.8506,
-      "wilson_lb": 0.8217,
-      "calls_per_trading_day": 0.4471
+      "n_called": 607,
+      "precision": 0.8451,
+      "wilson_lb": 0.8142,
+      "calls_per_trading_day": 0.4012
     },
     {
       "floor": 0.9,
       "n_called": 185,
       "precision": 0.8595,
       "wilson_lb": 0.802,
-      "calls_per_trading_day": 0.1224
+      "calls_per_trading_day": 0.1223
     },
     {
       "floor": 0.92,
       "n_called": 185,
       "precision": 0.8595,
       "wilson_lb": 0.802,
-      "calls_per_trading_day": 0.1224
+      "calls_per_trading_day": 0.1223
     },
     {
       "floor": 0.94,
       "n_called": 153,
       "precision": 0.8758,
       "wilson_lb": 0.8142,
-      "calls_per_trading_day": 0.1012
+      "calls_per_trading_day": 0.1011
     },
     {
       "floor": 0.95,
       "n_called": 145,
       "precision": 0.8759,
       "wilson_lb": 0.8123,
-      "calls_per_trading_day": 0.0959
+      "calls_per_trading_day": 0.0958
     },
     {
       "floor": 0.96,
@@ -306,20 +306,20 @@
   "watch": [
     {
       "symbol": "MSTU",
-      "probability": 0.8677,
-      "hist_freq": 0.8413
+      "probability": 0.7798,
+      "hist_freq": 0.8452
     },
     {
       "symbol": "SOXL",
-      "probability": 0.7802,
-      "hist_freq": 0.7659
+      "probability": 0.7476,
+      "hist_freq": 0.7698
     },
     {
       "symbol": "EOSE",
-      "probability": 0.7175,
-      "hist_freq": 0.6151
+      "probability": 0.6832,
+      "hist_freq": 0.619
     }
   ],
   "suppressed": [],
-  "scored": 539
+  "scored": 542
 }
