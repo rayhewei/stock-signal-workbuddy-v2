@@ -1,6 +1,6 @@
 {
   "agent": "volatility",
-  "generated_at_utc": "2026-12-24T05:48:52+00:00",
+  "generated_at_utc": "2026-12-25T11:29:15+00:00",
   "config": {
     "horizon_days": 5,
     "move_threshold": 0.15,
@@ -9,9 +9,9 @@
     "max_alerts": 6
   },
   "universe_size": 556,
-  "as_of": "2026-12-23",
+  "as_of": "2026-12-24",
   "focus_scored": 11,
-  "attributed_day": "2026-12-23",
+  "attributed_day": "2026-12-24",
   "policy": {
     "tau": 0.9,
     "min_symbol_base_rate": 0.2,
@@ -44,13 +44,13 @@
     "VFC"
   ],
   "tiers": {
-    "n_called": 185,
-    "precision": 0.8595,
-    "wilson_lb": 0.802,
+    "n_called": 184,
+    "precision": 0.8587,
+    "wilson_lb": 0.801,
     "coverage": 0.00023,
     "base_rate": 0.1138,
-    "lift_vs_base": 7.55,
-    "eval_rows": 813543,
+    "lift_vs_base": 7.543,
+    "eval_rows": 813122,
     "target_accuracy": 0.9,
     "target_met": false,
     "calls_per_trading_day": 0.122
@@ -60,9 +60,9 @@
     "precision": 0.4,
     "wilson_lb": 0.1176,
     "coverage": 0.00035,
-    "base_rate": 0.425,
+    "base_rate": 0.4251,
     "lift_vs_base": 0.941,
-    "eval_rows": 14335,
+    "eval_rows": 14346,
     "target_accuracy": 0.9,
     "target_met": false,
     "calls_per_trading_day": 0.004,
@@ -105,7 +105,7 @@
   "per_fold": [
     {
       "fold": 1,
-      "from": "2020-12-08",
+      "from": "2020-12-09",
       "to": "2022-02-22",
       "n_called": 132,
       "precision": 0.8712,
@@ -114,55 +114,55 @@
     {
       "fold": 2,
       "from": "2022-02-23",
-      "to": "2023-05-08",
+      "to": "2023-05-09",
       "n_called": 22,
       "precision": 0.6818,
-      "base_rate": 0.1315
+      "base_rate": 0.1313
     },
     {
       "fold": 5,
-      "from": "2025-10-09",
-      "to": "2026-12-16",
-      "n_called": 31,
-      "precision": 0.9355,
-      "base_rate": 0.1286
+      "from": "2025-10-10",
+      "to": "2026-12-17",
+      "n_called": 30,
+      "precision": 0.9333,
+      "base_rate": 0.1287
     }
   ],
   "floor_curve": [
     {
       "floor": 0.85,
-      "n_called": 607,
-      "precision": 0.8451,
-      "wilson_lb": 0.8142,
-      "calls_per_trading_day": 0.4012
+      "n_called": 593,
+      "precision": 0.8482,
+      "wilson_lb": 0.8171,
+      "calls_per_trading_day": 0.3919
     },
     {
       "floor": 0.9,
-      "n_called": 185,
-      "precision": 0.8595,
-      "wilson_lb": 0.802,
-      "calls_per_trading_day": 0.1223
+      "n_called": 184,
+      "precision": 0.8587,
+      "wilson_lb": 0.801,
+      "calls_per_trading_day": 0.1216
     },
     {
       "floor": 0.92,
-      "n_called": 185,
-      "precision": 0.8595,
-      "wilson_lb": 0.802,
-      "calls_per_trading_day": 0.1223
+      "n_called": 183,
+      "precision": 0.8634,
+      "wilson_lb": 0.8061,
+      "calls_per_trading_day": 0.121
     },
     {
       "floor": 0.94,
-      "n_called": 153,
-      "precision": 0.8758,
-      "wilson_lb": 0.8142,
-      "calls_per_trading_day": 0.1011
+      "n_called": 152,
+      "precision": 0.875,
+      "wilson_lb": 0.813,
+      "calls_per_trading_day": 0.1005
     },
     {
       "floor": 0.95,
-      "n_called": 145,
-      "precision": 0.8759,
-      "wilson_lb": 0.8123,
-      "calls_per_trading_day": 0.0958
+      "n_called": 144,
+      "precision": 0.875,
+      "wilson_lb": 0.8111,
+      "calls_per_trading_day": 0.0952
     },
     {
       "floor": 0.96,
@@ -207,8 +207,8 @@
     },
     {
       "sym": "BYND",
-      "n": 14,
-      "hits": 14,
+      "n": 13,
+      "hits": 13,
       "precision": 1.0
     },
     {
@@ -306,20 +306,20 @@
   "watch": [
     {
       "symbol": "MSTU",
-      "probability": 0.7798,
-      "hist_freq": 0.8452
-    },
-    {
-      "symbol": "SOXL",
-      "probability": 0.7476,
-      "hist_freq": 0.7698
+      "probability": 0.7775,
+      "hist_freq": 0.8492
     },
     {
       "symbol": "EOSE",
-      "probability": 0.6832,
-      "hist_freq": 0.619
+      "probability": 0.7183,
+      "hist_freq": 0.623
+    },
+    {
+      "symbol": "SOXL",
+      "probability": 0.7183,
+      "hist_freq": 0.7738
     }
   ],
   "suppressed": [],
-  "scored": 542
+  "scored": 546
 }
