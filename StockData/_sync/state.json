@@ -1,6 +1,6 @@
 {
   "skipped": false,
-  "reason": "session 2026-12-29 due 2026-12-30 05:00 UTC, now 2026-12-30 11:48 UTC",
+  "reason": "session 2026-12-29 due 2026-12-30 05:00 UTC, now 2026-12-30 12:50 UTC",
   "source_repo": "water80email/stock-data-usa",
   "source_sha": "4e45bbfd1695ec0ac63e6e0b628dc26cf8af48ae",
   "snapshot_blob_sha": "3439cf0ffe327848a8412bac94ec15b9b450f819",
@@ -40,7 +40,7 @@
   ],
   "failed": {},
   "dry_run": false,
-  "synced_at_utc": "2026-12-30T11:48:38+00:00",
+  "synced_at_utc": "2026-12-30T12:50:32+00:00",
   "sessions_done": [
     "2026-12-22",
     "2026-12-23",
@@ -48,5 +48,5 @@
     "2026-12-28",
     "2026-12-29"
   ],
-  "bars_added_total": 48136840
+  "bars_added_total": 49339936
 }
