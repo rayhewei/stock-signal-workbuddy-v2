@@ -153,6 +153,11 @@ evolution:
   revalidate_days: 30
 
 slack:
+  # Delivery kill switch (2026-12-30, user request: "stop sending slack
+  # message"). false => no DM from any path (vol agent or trend signal);
+  # decisions still archive with slack.skipped = disabled_in_settings.
+  # Flip to true to resume delivery.
+  enabled: false
   # DM delivery is the default. chat.postMessage accepts a raw user ID as the
   # channel and Slack opens the DM automatically - no invite, no extra scopes.
   # Filled in via `python scripts/slack_pair.py`, or set SLACK_DM_USER_ID.

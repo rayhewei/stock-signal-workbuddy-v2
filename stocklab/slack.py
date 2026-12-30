@@ -28,6 +28,21 @@ def _token() -> str:
     return tok
 
 
+def enabled(settings: dict[str, Any] | None = None) -> bool:
+    """Delivery kill switch: ``slack.enabled: false`` in settings stops DMs.
+
+    Defaults to True so nothing changes unless explicitly switched off. Every
+    caller still archives its decision with ``slack.skipped`` set - the point
+    is to stop delivery, not to stop the audit trail.
+    """
+    if not isinstance(settings, dict):
+        return True
+    block = settings.get("slack")
+    if not isinstance(block, dict):
+        return True
+    return bool(block.get("enabled", True))
+
+
 def _call(method: str, payload: dict[str, Any], *, retries: int = 3) -> dict[str, Any]:
     last: dict[str, Any] = {}
     for attempt in range(retries):

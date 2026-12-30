@@ -440,21 +440,25 @@ def run(
     if not dry_run and alerts:
         from . import slack
 
-        try:
-            # Direct message by default: a user ID needs no channel invite and
-            # no scopes beyond chat:write. Channel delivery is opt-in via
-            # SLACK_CHANNEL_ID / SLACK_CHANNEL_NAME.
-            channel = slack.ensure_dm(settings)
-            meta = {
-                "data_status": f"{len(alerts)}/{len(entries)} symbols priced",
-                "market_status": alerts[0].get("market_status") if alerts else "n/a",
-                "registry_version": registry.get("version", 1),
-            }
-            text, blocks = slack.build_signal_message(alerts, session, meta)
-            resp = slack.post_message(channel, text, blocks)
-            payload["slack"] = {"ok": bool(resp.get("ok")), "error": resp.get("error"), "destination": channel}
-        except Exception as exc:  # noqa: BLE001
-            payload["slack"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+        if not slack.enabled(settings):
+            payload["slack"] = {"ok": None, "error": None,
+                                "skipped": "disabled_in_settings"}
+        else:
+            try:
+                # Direct message by default: a user ID needs no channel invite and
+                # no scopes beyond chat:write. Channel delivery is opt-in via
+                # SLACK_CHANNEL_ID / SLACK_CHANNEL_NAME.
+                channel = slack.ensure_dm(settings)
+                meta = {
+                    "data_status": f"{len(alerts)}/{len(entries)} symbols priced",
+                    "market_status": alerts[0].get("market_status") if alerts else "n/a",
+                    "registry_version": registry.get("version", 1),
+                }
+                text, blocks = slack.build_signal_message(alerts, session, meta)
+                resp = slack.post_message(channel, text, blocks)
+                payload["slack"] = {"ok": bool(resp.get("ok")), "error": resp.get("error"), "destination": channel}
+            except Exception as exc:  # noqa: BLE001
+                payload["slack"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
         # Re-write so the committed audit artifact includes the delivery verdict.
         store.write_signals(today.isoformat(), payload)
 

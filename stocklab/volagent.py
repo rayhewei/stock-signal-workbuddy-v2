@@ -896,14 +896,18 @@ def run(dry_run: bool = False, settings: dict[str, Any] | None = None,
     if not dry_run and payload["alerts"] and send:
         from . import slack
 
-        try:
-            channel = slack.ensure_dm(settings)
-            text, blocks = slack.build_vol_message(payload)
-            resp = slack.post_message(channel, text, blocks)
-            payload["slack"] = {"ok": bool(resp.get("ok")), "error": resp.get("error"),
-                                "destination": channel}
-        except Exception as exc:  # noqa: BLE001
-            payload["slack"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
+        if not slack.enabled(settings):
+            payload["slack"] = {"ok": None, "error": None,
+                                "skipped": "disabled_in_settings"}
+        else:
+            try:
+                channel = slack.ensure_dm(settings)
+                text, blocks = slack.build_vol_message(payload)
+                resp = slack.post_message(channel, text, blocks)
+                payload["slack"] = {"ok": bool(resp.get("ok")), "error": resp.get("error"),
+                                    "destination": channel}
+            except Exception as exc:  # noqa: BLE001
+                payload["slack"] = {"ok": False, "error": f"{type(exc).__name__}: {exc}"}
         if not dry_run:
             paths.vol_archive(as_of).write_text(json.dumps(payload, indent=2, default=str), encoding="utf-8")
     elif not dry_run:
